@@ -1,0 +1,24 @@
+<p class="lead">Die Newtonschen Axiome gelten in Inertialsystemen. Beschreibt man eine Bewegung aus einem rotierenden System, muss man Trägheitskräfte einführen, die keine Wechselwirkung mit einem anderen Körper sind, sondern eine Folge der Beschleunigung des Bezugssystems.</p>
+<ul class="inhalt-liste"><li><a href="#newton">Newtonsche Axiome</a></li><li><a href="#rotierend">Rotierende Bezugssysteme</a></li></ul>
+</section>
+
+<h2 id="newton"><span class="nummer">3.1</span>Newtonsche Axiome</h2>
+<div class="text">
+<ol>
+<li><strong>Trägheitsgesetz.</strong> Ein Körper, auf den keine resultierende Kraft wirkt, bewegt sich im Inertialsystem geradlinig gleichförmig.</li>
+<li><strong>Bewegungsgesetz.</strong> \(\vec F_\text{res} = \dfrac{\mathrm d\vec p}{\mathrm dt} = m\vec a\) (bei konstanter Masse).</li>
+<li><strong>Reaktionsprinzip.</strong> \(\vec F_{12} = -\vec F_{21}\).</li>
+</ol>
+</div>
+
+<h2 id="rotierend"><span class="nummer">3.2</span>Rotierende Bezugssysteme</h2>
+<div class="text">
+<p>Ein System \(S'\) rotiere mit konstanter Winkelgeschwindigkeit \(\vec\omega\) gegenüber dem Inertialsystem \(S\). Für die Zeitableitung eines Vektors gilt \(\bigl(\frac{\mathrm d}{\mathrm dt}\bigr)_S = \bigl(\frac{\mathrm d}{\mathrm dt}\bigr)_{S'} + \vec\omega\times\). Zweimal angewandt auf \(\vec r\) ergibt sich die Bewegungsgleichung in \(S'\):</p>
+<div class="formel">$$m\vec a' = \vec F \;\underbrace{-\,2m\,\vec\omega\times\vec v'}_{\text{Corioliskraft}}\;\underbrace{-\,m\,\vec\omega\times(\vec\omega\times\vec r')}_{\text{Zentrifugalkraft}} .$$</div>
+<p>Die Zentrifugalkraft zeigt radial nach aussen und hat den Betrag \(m\omega^2 r_\perp\). Die Corioliskraft wirkt nur auf Körper, die sich in \(S'\) bewegen; sie steht senkrecht auf \(\vec v'\) und verrichtet daher keine Arbeit. Der Faktor 2 entsteht, weil die Drehung sowohl die Richtung von \(\vec v'\) als auch den Ortsvektor mitnimmt.</p>
+<p>Die Simulation berechnet die Bahn zweimal: in \(S\) als geradlinige Bewegung, in \(S'\) durch numerische Integration der obigen Gleichung mit \(\vec F = 0\). Die Anzeige «Abweichung» vergleicht die in \(S'\) integrierte Bahn mit der transformierten Bahn aus \(S\); sie bleibt im Bereich numerischer Rundung.</p>
+</div>
+<div class="sim" data-sim="coriolis"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Starte in der Mitte radial nach aussen: In \(S'\) wird der Körper entgegen dem Drehsinn abgelenkt. Kehre das Vorzeichen von \(\omega\) um, und die Ablenkung wechselt die Seite. Starte vom Rand mit kleiner Relativgeschwindigkeit: In \(S\) trägt der Körper zusätzlich die Bahngeschwindigkeit \(\vec\omega\times\vec r\) des Startpunkts, in \(S'\) treibt ihn die Zentrifugalkraft nach aussen.</p>
+</div>

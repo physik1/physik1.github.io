@@ -1,0 +1,35 @@
+<p class="lead">Die Thermodynamik beschreibt Systeme aus sehr vielen Teilchen durch wenige Zustandsgrössen wie Druck, Volumen und Temperatur. Die kinetische Gastheorie verbindet diese Grössen mit der Mechanik der einzelnen Teilchen.</p>
+<ul class="inhalt-liste"><li><a href="#gastheorie">Kinetische Gastheorie</a></li><li><a href="#prozesse">Zustandsänderungen</a></li></ul>
+</section>
+
+<h2 id="gastheorie"><span class="nummer">7.1</span>Kinetische Gastheorie</h2>
+<div class="text">
+<p>Der Druck eines Gases entsteht durch den Impulsübertrag der Teilchen auf die Wand: Ein Teilchen, das elastisch reflektiert wird, überträgt \(2mv_\perp\). Mittelt man über alle Teilchen, erhält man in drei Dimensionen</p>
+<div class="formel">$$pV = \tfrac13 Nm\langle v^2\rangle = \tfrac23 N\langle E_\text{kin}\rangle .$$</div>
+<p>Der Vergleich mit der Zustandsgleichung \(pV = Nk_\text{B}T\) zeigt, was Temperatur mikroskopisch ist: \(\langle E_\text{kin}\rangle = \tfrac32 k_\text{B}T\), also \(\tfrac12 k_\text{B}T\) pro Freiheitsgrad der Translation (Gleichverteilungssatz).</p>
+<p>Die Simulation zeigt ein zweidimensionales Gas aus harten Scheiben, weil sich dort die einzelnen Teilchen gut verfolgen lassen. In zwei Dimensionen gibt es zwei Translationsfreiheitsgrade, und die entsprechenden Beziehungen lauten</p>
+<div class="formel">$$\langle E_\text{kin}\rangle = k_\text{B}T,\qquad pA = Nk_\text{B}T,\qquad f(v) = \frac{mv}{k_\text{B}T}\,\exp\Bigl(-\frac{mv^2}{2k_\text{B}T}\Bigr),$$</div>
+<p>wobei \(p\) hier Kraft pro Wandlänge und \(A\) die Fläche ist. Der Druck wird in der Simulation direkt aus dem Impulsübertrag auf die Wände gemessen.</p>
+</div>
+<div class="sim" data-sim="gas"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Starte mit gleich schnellen Teilchen: Durch die Stösse stellt sich innerhalb kurzer Zeit die Maxwell-Verteilung ein, ohne dass die Gesamtenergie sich ändert. Bei kleinen Teilchen ist \(pA/(Nk_\text{B}T)\approx1\). Vergrössere den Radius: Weil die Scheiben selbst Fläche beanspruchen, steigt der Druck über den Wert des idealen Gases; das ist der Eigenvolumen-Term der Van-der-Waals-Gleichung. Das rot markierte Teilchen führt eine Zufallsbewegung aus.</p>
+</div>
+
+<h2 id="prozesse"><span class="nummer">7.2</span>Zustandsänderungen des idealen Gases</h2>
+<div class="text">
+<p>Der erste Hauptsatz ist die Energieerhaltung, ergänzt um die Wärme:</p>
+<div class="formel">$$\Delta U = Q + W,\qquad W = -\int p\,\mathrm dV ,$$</div>
+<p>wobei \(Q\) und \(W\) positiv zählen, wenn sie dem Gas Energie zuführen. Für das ideale Gas mit \(f\) Freiheitsgraden ist \(U = \tfrac f2\nu RT\), also \(C_{V,\text{mol}} = \tfrac f2R\), \(C_{p,\text{mol}} = C_{V,\text{mol}} + R\) und \(\kappa = C_p/C_V = (f+2)/f\).</p>
+<ul>
+<li><strong>Isochor</strong> (\(V\) const): \(W = 0\), \(Q = \Delta U = \nu C_{V,\text{mol}}\Delta T\).</li>
+<li><strong>Isobar</strong> (\(p\) const): \(W = -p\,\Delta V\), \(Q = \nu C_{p,\text{mol}}\Delta T\).</li>
+<li><strong>Isotherm</strong> (\(T\) const): \(\Delta U = 0\), \(W = -\nu RT\ln(V_2/V_1) = -Q\).</li>
+<li><strong>Adiabatisch</strong> (\(Q = 0\)): \(pV^\kappa = \text{const}\), \(W = \Delta U\).</li>
+</ul>
+<p>In der \(pV\)-Ebene ist der Betrag der Arbeit die Fläche unter dem Prozessweg. Die Adiabate ist steiler als die Isotherme, weil bei adiabatischer Kompression die Arbeit vollständig in innere Energie geht und die Temperatur steigt.</p>
+</div>
+<div class="sim" data-sim="pv"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Komprimiere dasselbe Gas einmal isotherm und einmal adiabatisch auf 10 L: Die adiabatische Kompression erfordert mehr Arbeit und endet bei höherem Druck. Wechsle die Gasart: Je mehr Freiheitsgrade, desto kleiner \(\kappa\), und die Adiabate nähert sich der Isotherme. Die Zeile «W numerisch integriert» berechnet \(-\int p\,\mathrm dV\) unabhängig von der geschlossenen Formel.</p>
+</div>

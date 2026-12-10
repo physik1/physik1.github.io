@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Kinematik · Physik I interaktiv</title>
+<meta name="description" content="Kapitel 2: Kinematik, Bahn, Geschwindigkeit und Beschleunigung. Interaktive Simulationen.">
+<meta name="theme-color" content="#1c5496">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script type="module" src="assets/main.js"></script>
+</head>
+<body>
+<header class="kopf"><div class="kopf-innen">
+<a class="marke" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+<ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ort)" stroke-width="1.8" transform="rotate(-25 16 16)"/>
+<circle cx="16" cy="16" r="3" fill="#f2b632"/><circle cx="27.2" cy="11" r="2.4" fill="var(--ort)"/></svg><span>Physik I interaktiv</span></a>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
+<nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
+<a href="einfuehrung.html">1&nbsp;Einführung</a>
+<a href="kinematik.html" aria-current="page">2&nbsp;Kinematik</a>
+<a href="dynamik.html">3&nbsp;Dynamik</a>
+<a href="erhaltungsgroessen.html">4&nbsp;Erhaltungsgrössen</a>
+<a href="starre-koerper.html">5&nbsp;Starre Körper</a>
+<a href="schwingungen.html">6&nbsp;Schwingungen</a>
+<a href="thermodynamik.html">7&nbsp;Thermodynamik</a>
+</nav>
+</div></header>
+<main>
+<section class="held"><p class="ueberzeile">Kapitel 2</p><h1>Kinematik</h1>
+<p class="lead">Die Kinematik beschreibt Bewegungen, ohne nach ihren Ursachen zu fragen. Grundlage ist der Ortsvektor \(\vec r(t)\); Geschwindigkeit und Beschleunigung sind seine erste und zweite Zeitableitung.</p>
+<ul class="inhalt-liste"><li><a href="#grundgroessen">Grundgrössen</a></li><li><a href="#wurf">Schiefer Wurf</a></li></ul>
+</section>
+
+<h2 id="grundgroessen"><span class="nummer">2.1</span>Ort, Geschwindigkeit, Beschleunigung</h2>
+<div class="text">
+<div class="formel">$$\vec v(t) = \dot{\vec r}(t) = \frac{\mathrm d\vec r}{\mathrm dt},\qquad \vec a(t) = \dot{\vec v}(t) = \ddot{\vec r}(t).$$</div>
+<p>Die Geschwindigkeit ist stets tangential zur Bahn. Die Beschleunigung hat dagegen im Allgemeinen eine Komponente längs der Bahn (sie ändert den Betrag von \(\vec v\)) und eine senkrecht dazu (sie ändert die Richtung).</p>
+</div>
+
+<h2 id="wurf"><span class="nummer">2.2</span>Schiefer Wurf als Superposition</h2>
+<div class="text">
+<p>Bei konstanter Beschleunigung \(\vec a = -g\,\hat e_y\) zerfällt die Bewegung in zwei unabhängige Anteile: eine gleichförmige Bewegung in \(x\) und einen freien Fall in \(y\). Mit Abwurfgeschwindigkeit \(v_0\), Winkel \(\alpha\) und Starthöhe \(h\) gilt</p>
+<div class="formel">$$x(t) = v_0\cos\alpha\;t,\qquad y(t) = h + v_0\sin\alpha\;t - \tfrac12 g t^2 .$$</div>
+<p>Eliminiert man \(t\), erhält man die Wurfparabel. Die Flugzeit folgt aus \(y(t_W) = 0\), die Wurfweite aus \(x_W = x(t_W)\):</p>
+<div class="formel">$$t_W = \frac{v_0\sin\alpha + \sqrt{v_0^2\sin^2\alpha + 2gh}}{g},\qquad
+x_W = v_0\cos\alpha\;t_W .$$</div>
+<p>Für \(h = 0\) wird daraus \(x_W = v_0^2\sin 2\alpha / g\), maximal bei \(\alpha = 45^\circ\). Mit Starthöhe ist der optimale Winkel kleiner als 45°.</p>
+</div>
+<div class="sim" data-sim="wurf"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Beobachte die Komponenten von \(\vec v\): Die horizontale bleibt konstant, die vertikale nimmt linear ab, und \(\vec a\) zeigt immer senkrecht nach unten. Suche mit \(h = 10\,\mathrm m\) den Winkel maximaler Wurfweite. Schalte den Luftwiderstand \(\vec F = -k\,v\,\vec v\) ein (Newtonsche Reibung, Kapitel 3): Die Bahn wird asymmetrisch, die Beschleunigung zeigt nicht mehr senkrecht nach unten, und die optimale Abwurfrichtung wird flacher.</p>
+</div>
+<nav class="kapitelwechsel" aria-label="Kapitelwechsel">
+<a href="einfuehrung.html"><small>← Kapitel 1</small>Einführung</a>
+<a href="dynamik.html"><small>Kapitel 3 →</small>Dynamik</a>
+</nav></main>
+<footer><div class="innen">
+<p>Physik I interaktiv: Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik).
+Inoffizielles Lernangebot von Studierenden, kein offizielles Material der Vorlesung oder der Hochschule.
+Alle Simulationen rechnen live im Browser; der Quelltext ist <a href="https://github.com/physik1/physik1.github.io">öffentlich</a>.</p>
+</div></footer>
+</body>
+</html>

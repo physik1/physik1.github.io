@@ -1,0 +1,25 @@
+<section class="held">
+<p class="ueberzeile">Klassische Mechanik und Thermodynamik</p>
+<h1>Physik I interaktiv</h1>
+<p class="lead">Simulationen zu den zentralen Modellen der Vorlesung Physik I. Jede Simulation löst die Bewegungsgleichungen numerisch im Browser; die Parameter lassen sich mit Reglern verändern, und gemessene Grössen werden laufend mit den analytischen Ergebnissen verglichen.</p>
+<p class="text">Die Seiten folgen dem Aufbau der Vorlesung. Zu jedem Thema stehen die tragenden Gleichungen, ihre Herkunft in Kurzform und Hinweise, worauf man beim Experimentieren achten sollte. Sie ersetzen kein Skript, sondern sollen zeigen, wie sich die Lösungen verhalten, wenn man die Parameter variiert.</p>
+</section>
+
+<div class="sim" data-sim="kepler"></div>
+
+<h2>Kapitel</h2>
+<div class="karten">
+<a class="karte" href="einfuehrung.html"><span class="kn">Kapitel 1</span><h3>Einführung</h3><p>Physikalische Grössen, Einheiten und Dimensionsanalyse.</p><div class="sims"><span>Fadenpendel</span></div></a>
+<a class="karte" href="kinematik.html"><span class="kn">Kapitel 2</span><h3>Kinematik</h3><p>Ort, Geschwindigkeit und Beschleunigung als Vektoren; Superposition von Bewegungen.</p><div class="sims"><span>Schiefer Wurf</span></div></a>
+<a class="karte" href="dynamik.html"><span class="kn">Kapitel 3</span><h3>Dynamik</h3><p>Newtonsche Axiome, Reibung, rotierende Bezugssysteme und Trägheitskräfte.</p><div class="sims"><span>Coriolis- und Zentrifugalkraft</span></div></a>
+<a class="karte" href="erhaltungsgroessen.html"><span class="kn">Kapitel 4</span><h3>Erhaltungsgrössen</h3><p>Energie, Impuls und Drehimpuls; Stossprozesse und das Keplerproblem.</p><div class="sims"><span>Gerader Stoss</span><span>Keplerbahnen</span></div></a>
+<a class="karte" href="starre-koerper.html"><span class="kn">Kapitel 5</span><h3>Starre Körper</h3><p>Trägheitsmoment, Drehimpuls und rollende Körper.</p><div class="sims"><span>Rollen auf der schiefen Ebene</span></div></a>
+<a class="karte" href="schwingungen.html"><span class="kn">Kapitel 6</span><h3>Schwingungen</h3><p>Harmonischer Oszillator mit Dämpfung und Antrieb, Resonanz, Normalmoden.</p><div class="sims"><span>Gedämpfter Oszillator</span><span>Resonanz</span><span>Gekoppelte Pendel</span></div></a>
+<a class="karte" href="thermodynamik.html"><span class="kn">Kapitel 7</span><h3>Thermodynamik</h3><p>Temperatur als mittlere kinetische Energie, ideales Gas, erster Hauptsatz.</p><div class="sims"><span>Kinetische Gastheorie</span><span>pV-Diagramm</span></div></a>
+</div>
+
+<h2>Zur Darstellung</h2>
+<div class="text">
+<p>Alle Abbildungen verwenden denselben Farbcode: <span style="color:var(--ort)">Ort</span> blau, <span style="color:var(--v)">Geschwindigkeit</span> grün, <span style="color:var(--a)">Beschleunigung</span> orange, <span style="color:var(--F)">Kraft</span> rot und <span style="color:var(--dreh)">Drehgrössen</span> violett. Grössen werden in SI-Einheiten angegeben, sofern nicht ausdrücklich anders vermerkt.</p>
+<p>Integriert wird mit dem klassischen Runge-Kutta-Verfahren vierter Ordnung, beim Keplerproblem mit einem symplektischen Leapfrog-Verfahren, das die Energie über viele Umläufe hinweg nicht systematisch verfälscht. Die Simulationen laufen nur, solange sie sichtbar sind.</p>
+</div>

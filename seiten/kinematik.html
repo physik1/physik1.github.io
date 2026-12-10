@@ -1,0 +1,23 @@
+<p class="lead">Die Kinematik beschreibt Bewegungen, ohne nach ihren Ursachen zu fragen. Grundlage ist der Ortsvektor \(\vec r(t)\); Geschwindigkeit und Beschleunigung sind seine erste und zweite Zeitableitung.</p>
+<ul class="inhalt-liste"><li><a href="#grundgroessen">Grundgrössen</a></li><li><a href="#wurf">Schiefer Wurf</a></li></ul>
+</section>
+
+<h2 id="grundgroessen"><span class="nummer">2.1</span>Ort, Geschwindigkeit, Beschleunigung</h2>
+<div class="text">
+<div class="formel">$$\vec v(t) = \dot{\vec r}(t) = \frac{\mathrm d\vec r}{\mathrm dt},\qquad \vec a(t) = \dot{\vec v}(t) = \ddot{\vec r}(t).$$</div>
+<p>Die Geschwindigkeit ist stets tangential zur Bahn. Die Beschleunigung hat dagegen im Allgemeinen eine Komponente längs der Bahn (sie ändert den Betrag von \(\vec v\)) und eine senkrecht dazu (sie ändert die Richtung).</p>
+</div>
+
+<h2 id="wurf"><span class="nummer">2.2</span>Schiefer Wurf als Superposition</h2>
+<div class="text">
+<p>Bei konstanter Beschleunigung \(\vec a = -g\,\hat e_y\) zerfällt die Bewegung in zwei unabhängige Anteile: eine gleichförmige Bewegung in \(x\) und einen freien Fall in \(y\). Mit Abwurfgeschwindigkeit \(v_0\), Winkel \(\alpha\) und Starthöhe \(h\) gilt</p>
+<div class="formel">$$x(t) = v_0\cos\alpha\;t,\qquad y(t) = h + v_0\sin\alpha\;t - \tfrac12 g t^2 .$$</div>
+<p>Eliminiert man \(t\), erhält man die Wurfparabel. Die Flugzeit folgt aus \(y(t_W) = 0\), die Wurfweite aus \(x_W = x(t_W)\):</p>
+<div class="formel">$$t_W = \frac{v_0\sin\alpha + \sqrt{v_0^2\sin^2\alpha + 2gh}}{g},\qquad
+x_W = v_0\cos\alpha\;t_W .$$</div>
+<p>Für \(h = 0\) wird daraus \(x_W = v_0^2\sin 2\alpha / g\), maximal bei \(\alpha = 45^\circ\). Mit Starthöhe ist der optimale Winkel kleiner als 45°.</p>
+</div>
+<div class="sim" data-sim="wurf"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Beobachte die Komponenten von \(\vec v\): Die horizontale bleibt konstant, die vertikale nimmt linear ab, und \(\vec a\) zeigt immer senkrecht nach unten. Suche mit \(h = 10\,\mathrm m\) den Winkel maximaler Wurfweite. Schalte den Luftwiderstand \(\vec F = -k\,v\,\vec v\) ein (Newtonsche Reibung, Kapitel 3): Die Bahn wird asymmetrisch, die Beschleunigung zeigt nicht mehr senkrecht nach unten, und die optimale Abwurfrichtung wird flacher.</p>
+</div>

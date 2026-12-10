@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Starre Körper · Physik I interaktiv</title>
+<meta name="description" content="Kapitel 5: Starre Körper, Trägheitsmoment und Rollbewegung. Interaktive Simulationen.">
+<meta name="theme-color" content="#1c5496">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script type="module" src="assets/main.js"></script>
+</head>
+<body>
+<header class="kopf"><div class="kopf-innen">
+<a class="marke" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+<ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ort)" stroke-width="1.8" transform="rotate(-25 16 16)"/>
+<circle cx="16" cy="16" r="3" fill="#f2b632"/><circle cx="27.2" cy="11" r="2.4" fill="var(--ort)"/></svg><span>Physik I interaktiv</span></a>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
+<nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
+<a href="einfuehrung.html">1&nbsp;Einführung</a>
+<a href="kinematik.html">2&nbsp;Kinematik</a>
+<a href="dynamik.html">3&nbsp;Dynamik</a>
+<a href="erhaltungsgroessen.html">4&nbsp;Erhaltungsgrössen</a>
+<a href="starre-koerper.html" aria-current="page">5&nbsp;Starre Körper</a>
+<a href="schwingungen.html">6&nbsp;Schwingungen</a>
+<a href="thermodynamik.html">7&nbsp;Thermodynamik</a>
+</nav>
+</div></header>
+<main>
+<section class="held"><p class="ueberzeile">Kapitel 5</p><h1>Starre Körper</h1>
+<p class="lead">Ein starrer Körper hat sechs Freiheitsgrade: drei der Translation seines Schwerpunkts und drei der Rotation. Bei Drehung um eine feste Achse übernimmt das Trägheitsmoment die Rolle, die bei der Translation die Masse spielt.</p>
+<ul class="inhalt-liste"><li><a href="#traegheit">Trägheitsmoment</a></li><li><a href="#rollen">Rollende Körper</a></li></ul>
+</section>
+
+<h2 id="traegheit"><span class="nummer">5.1</span>Trägheitsmoment</h2>
+<div class="text">
+<p>Für die Drehung um eine feste Achse ist die kinetische Energie \(\tfrac12 I\omega^2\) mit</p>
+<div class="formel">$$I = \int r_\perp^2\,\mathrm dm ,$$</div>
+<p>wobei \(r_\perp\) der Abstand des Massenelements von der Achse ist. Massen weit aussen tragen quadratisch mehr bei. Für Körper mit Radius \(r\) und Masse \(m\) um die Symmetrieachse gilt \(I_S = k\,mr^2\) mit \(k = \tfrac25\) (Vollkugel), \(\tfrac12\) (Vollzylinder), \(\tfrac23\) (dünne Hohlkugel) und \(1\) (dünner Hohlzylinder).</p>
+</div>
+
+<h2 id="rollen"><span class="nummer">5.2</span>Rollen ohne Gleiten auf der schiefen Ebene</h2>
+<div class="text">
+<p>Beim Rollen ohne Gleiten ruht der Auflagepunkt momentan; daraus folgt die Rollbedingung \(v_S = \omega r\). Die Energiebilanz nach dem Höhenverlust \(\Delta h\) lautet</p>
+<div class="formel">$$mg\,\Delta h = \tfrac12 m v_S^2 + \tfrac12 I_S\omega^2 = \tfrac12 m v_S^2\,(1 + k) .$$</div>
+<p>Ein Teil der potentiellen Energie geht in die Rotation. Leitet man nach der Zeit ab (oder stellt Kraft- und Momentengleichung um den Schwerpunkt auf), erhält man eine konstante Beschleunigung längs der Ebene:</p>
+<div class="formel">$$a = \frac{g\sin\beta}{1 + I_S/(mr^2)} = \frac{g\sin\beta}{1+k} .$$</div>
+<p>Masse und Radius kürzen sich heraus; es zählt nur die Massenverteilung, ausgedrückt durch \(k\). Die Haftreibungskraft, die das Rollen erzwingt, verrichtet keine Arbeit, weil ihr Angriffspunkt ruht. Ein reibungsfrei gleitender Klotz (\(k = 0\)) ist schneller als jeder rollende Körper.</p>
+</div>
+<div class="sim" data-sim="rollen"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Die Reihenfolge im Ziel ist bei jedem Neigungswinkel dieselbe, nur die Zeiten skalieren mit \(1/\sqrt{\sin\beta}\). Das Zeitverhältnis zweier Körper beträgt \(\sqrt{(1+k_1)/(1+k_2)}\), zum Beispiel \(\sqrt{2/1.4}\approx1.20\) zwischen Hohlzylinder und Vollkugel.</p>
+</div>
+<nav class="kapitelwechsel" aria-label="Kapitelwechsel">
+<a href="erhaltungsgroessen.html"><small>← Kapitel 4</small>Erhaltungsgrössen</a>
+<a href="schwingungen.html"><small>Kapitel 6 →</small>Schwingungen</a>
+</nav></main>
+<footer><div class="innen">
+<p>Physik I interaktiv: Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik).
+Inoffizielles Lernangebot von Studierenden, kein offizielles Material der Vorlesung oder der Hochschule.
+Alle Simulationen rechnen live im Browser; der Quelltext ist <a href="https://github.com/physik1/physik1.github.io">öffentlich</a>.</p>
+</div></footer>
+</body>
+</html>

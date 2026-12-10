@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Schwingungen · Physik I interaktiv</title>
+<meta name="description" content="Kapitel 6: Schwingungen, gedämpft, erzwungen und gekoppelt. Interaktive Simulationen.">
+<meta name="theme-color" content="#1c5496">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script type="module" src="assets/main.js"></script>
+</head>
+<body>
+<header class="kopf"><div class="kopf-innen">
+<a class="marke" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+<ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ort)" stroke-width="1.8" transform="rotate(-25 16 16)"/>
+<circle cx="16" cy="16" r="3" fill="#f2b632"/><circle cx="27.2" cy="11" r="2.4" fill="var(--ort)"/></svg><span>Physik I interaktiv</span></a>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
+<nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
+<a href="einfuehrung.html">1&nbsp;Einführung</a>
+<a href="kinematik.html">2&nbsp;Kinematik</a>
+<a href="dynamik.html">3&nbsp;Dynamik</a>
+<a href="erhaltungsgroessen.html">4&nbsp;Erhaltungsgrössen</a>
+<a href="starre-koerper.html">5&nbsp;Starre Körper</a>
+<a href="schwingungen.html" aria-current="page">6&nbsp;Schwingungen</a>
+<a href="thermodynamik.html">7&nbsp;Thermodynamik</a>
+</nav>
+</div></header>
+<main>
+<section class="held"><p class="ueberzeile">Kapitel 6</p><h1>Schwingungen</h1>
+<p class="lead">Kleine Auslenkungen aus einer stabilen Gleichgewichtslage führen fast immer auf den harmonischen Oszillator. Mit Reibung, äusserem Antrieb und Kopplung entstehen daraus die Grundmuster aller linearen Schwingungen: Abklingen, Resonanz und Normalmoden.</p>
+<ul class="inhalt-liste"><li><a href="#gedaempft">Gedämpfter Oszillator</a></li><li><a href="#erzwungen">Erzwungene Schwingung</a></li><li><a href="#gekoppelt">Gekoppelte Pendel</a></li></ul>
+</section>
+
+<h2 id="gedaempft"><span class="nummer">6.1</span>Gedämpfter harmonischer Oszillator</h2>
+<div class="text">
+<p>Mit Rückstellkraft \(-Dx\) und geschwindigkeitsproportionaler Reibung \(-b\dot x\) lautet die Bewegungsgleichung</p>
+<div class="formel">$$\ddot x + 2\delta\,\dot x + \omega_0^2\,x = 0,\qquad \delta = \frac{b}{2m},\quad \omega_0 = \sqrt{\frac Dm} .$$</div>
+<p>Der Exponentialansatz \(x = e^{\lambda t}\) führt auf \(\lambda_{1,2} = -\delta\pm\sqrt{\delta^2-\omega_0^2}\). Welche Lösung entsteht, entscheidet allein die dimensionslose Zahl \(\delta/\omega_0\):</p>
+<ul>
+<li>\(\delta<\omega_0\), <strong>Schwingfall</strong>: \(x(t) = A_0\,e^{-\delta t}\cos(\omega t+\varphi_0)\) mit \(\omega = \sqrt{\omega_0^2-\delta^2}\).</li>
+<li>\(\delta=\omega_0\), <strong>aperiodischer Grenzfall</strong>: \(x(t) = (C_1 + C_2t)\,e^{-\delta t}\); schnellste Rückkehr ohne Überschwingen.</li>
+<li>\(\delta>\omega_0\), <strong>Kriechfall</strong>: Summe zweier abklingender Exponentialfunktionen.</li>
+</ul>
+<p>Die Energie nimmt ab mit \(\dot E = -b\dot x^2 \le 0\). Im Phasenraum \((x,\dot x)\) wird aus der Ellipse des ungedämpften Oszillators eine Spirale zum Ursprung. Die Güte \(Q = \omega_0/(2\delta)\) gibt grob an, wie viele Schwingungen (mal \(\pi\)) bis zum Abklingen vergehen.</p>
+</div>
+<div class="sim" data-sim="gedaempft"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Vergleiche bei fester Anfangsauslenkung den Grenzfall mit einem deutlich überdämpften Fall: Im Kriechfall dauert die Rückkehr länger, obwohl die Reibung grösser ist. Mit \(v_0 \ne 0\) kann auch im Grenzfall die Ruhelage einmal durchlaufen werden.</p>
+</div>
+
+<h2 id="erzwungen"><span class="nummer">6.2</span>Erzwungene Schwingung und Resonanz</h2>
+<div class="text">
+<p>Eine äussere Kraft \(F_0\cos\Omega t\) macht die Gleichung inhomogen:</p>
+<div class="formel">$$\ddot x + 2\delta\,\dot x + \omega_0^2\,x = \frac{F_0}{m}\cos\Omega t .$$</div>
+<p>Die allgemeine Lösung ist die abklingende Eigenschwingung plus eine partikuläre Lösung. Nach dem <em>Einschwingvorgang</em> (Dauer von der Ordnung \(1/\delta\)) bleibt nur der stationäre Zustand \(x(t) = A_\text{os}\cos(\Omega t + \varphi_0)\). Mit \(\eta = \Omega/\omega_0\) und \(\xi = \delta/\omega_0\) ist</p>
+<div class="formel">$$\frac{A_\text{os}}{x_\text{st}} = \frac{1}{\sqrt{(1-\eta^2)^2 + 4\xi^2\eta^2}},\qquad
+\tan\varphi_0 = -\frac{2\xi\eta}{1-\eta^2},\qquad x_\text{st} = \frac{F_0}{m\omega_0^2} .$$</div>
+<p>Das Maximum liegt bei \(\eta_\text{res} = \sqrt{1-2\xi^2}\), also etwas unterhalb der Eigenfrequenz, und existiert nur für \(\xi<1/\sqrt2\). Die Phase \(\varphi_0\) läuft von 0 (tief abgestimmt, das System folgt dem Antrieb) über \(-\pi/2\) bei \(\eta=1\) bis \(-\pi\) (hoch abgestimmt, Gegenphase).</p>
+</div>
+<div class="sim" data-sim="erzwungen"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Fahre bei \(\xi = 0.1\) mehrere Werte von \(\eta\) an und warte jeweils, bis der Messpunkt erscheint: Er liegt auf der Resonanzkurve. Achte bei \(\eta\approx1\) auf die Phase: Die Auslenkung ist eine Viertelperiode hinter der Kraft. Bei kleinem \(\xi\) sieht man im Einschwingvorgang eine Schwebung zwischen Eigen- und Anregungsfrequenz.</p>
+</div>
+
+<h2 id="gekoppelt"><span class="nummer">6.3</span>Gekoppelte Pendel und Normalmoden</h2>
+<div class="text">
+<p>Zwei gleiche Fadenpendel (Länge \(l\), Masse \(m\)) seien durch eine Feder \(D\) verbunden. Für kleine Auslenkungen gilt</p>
+<div class="formel">$$m\ddot x_1 + \frac{mg}{l}\,x_1 + D\,(x_1-x_2) = 0,\qquad
+m\ddot x_2 + \frac{mg}{l}\,x_2 + D\,(x_2-x_1) = 0 .$$</div>
+<p>Summe und Differenz entkoppeln das System: \(z_2 = x_1+x_2\) und \(z_1 = x_1-x_2\) sind unabhängige harmonische Oszillatoren mit den <em>Normalfrequenzen</em></p>
+<div class="formel">$$\omega_2 = \omega_0 = \sqrt{\frac gl}\quad\text{(gleichläufig)},\qquad
+\omega_1 = \sqrt{\omega_0^2 + \frac{2D}{m}}\quad\text{(gegenläufig)} .$$</div>
+<p>In der gleichläufigen Mode bleibt die Feder entspannt; in der gegenläufigen wird sie um \(2x_1\) gedehnt und verstärkt die Rückstellung. Lenkt man nur ein Pendel aus, sind beide Moden gleich stark angeregt, und es entsteht eine Schwebung: Die Energie wandert vollständig zum zweiten Pendel und zurück, jeweils nach der Zeit \(\pi/(\omega_1-\omega_2)\).</p>
+</div>
+<div class="sim" data-sim="gekoppelt"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Starte eine reine Mode: Beide Pendel schwingen mit einer Frequenz, und eine der Normalkoordinaten bleibt null. Je schwächer die Kopplung \(D/m\), desto langsamer der Energieaustausch, weil \(\omega_1-\omega_2\approx D/(m\omega_0)\) klein wird.</p>
+</div>
+<nav class="kapitelwechsel" aria-label="Kapitelwechsel">
+<a href="starre-koerper.html"><small>← Kapitel 5</small>Starre Körper</a>
+<a href="thermodynamik.html"><small>Kapitel 7 →</small>Thermodynamik</a>
+</nav></main>
+<footer><div class="innen">
+<p>Physik I interaktiv: Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik).
+Inoffizielles Lernangebot von Studierenden, kein offizielles Material der Vorlesung oder der Hochschule.
+Alle Simulationen rechnen live im Browser; der Quelltext ist <a href="https://github.com/physik1/physik1.github.io">öffentlich</a>.</p>
+</div></footer>
+</body>
+</html>

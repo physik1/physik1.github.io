@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 Einführung · Physik I interaktiv</title>
+<meta name="description" content="Kapitel 1: Einführung, Grössen, Einheiten und Dimensionsanalyse. Interaktive Simulationen.">
+<meta name="theme-color" content="#1c5496">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script type="module" src="assets/main.js"></script>
+</head>
+<body>
+<header class="kopf"><div class="kopf-innen">
+<a class="marke" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+<ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ort)" stroke-width="1.8" transform="rotate(-25 16 16)"/>
+<circle cx="16" cy="16" r="3" fill="#f2b632"/><circle cx="27.2" cy="11" r="2.4" fill="var(--ort)"/></svg><span>Physik I interaktiv</span></a>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
+<nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
+<a href="einfuehrung.html" aria-current="page">1&nbsp;Einführung</a>
+<a href="kinematik.html">2&nbsp;Kinematik</a>
+<a href="dynamik.html">3&nbsp;Dynamik</a>
+<a href="erhaltungsgroessen.html">4&nbsp;Erhaltungsgrössen</a>
+<a href="starre-koerper.html">5&nbsp;Starre Körper</a>
+<a href="schwingungen.html">6&nbsp;Schwingungen</a>
+<a href="thermodynamik.html">7&nbsp;Thermodynamik</a>
+</nav>
+</div></header>
+<main>
+<section class="held"><p class="ueberzeile">Kapitel 1</p><h1>Einführung</h1>
+<p class="lead">Physikalische Aussagen sind Gleichungen zwischen Grössen, und jede Grösse ist ein Zahlenwert mal eine Einheit. Schon die Forderung, dass beide Seiten einer Gleichung dieselbe Dimension haben, schränkt mögliche Gesetze stark ein.</p>
+<ul class="inhalt-liste"><li><a href="#dimensionsanalyse">Dimensionsanalyse</a></li><li><a href="#pendel">Fadenpendel</a></li></ul>
+</section>
+
+<h2 id="dimensionsanalyse"><span class="nummer">1.1</span>Dimensionsanalyse</h2>
+<div class="text">
+<p>Jede mechanische Grösse lässt sich auf die Basisdimensionen Länge \(\mathsf L\), Masse \(\mathsf M\) und Zeit \(\mathsf T\) zurückführen, zum Beispiel \([v] = \mathsf{L\,T^{-1}}\) und \([F] = \mathsf{M\,L\,T^{-2}}\). Eine physikalisch sinnvolle Gleichung muss in jedem Term dieselbe Dimension haben.</p>
+<p><strong>Frage:</strong> Wovon kann die Periodendauer \(T\) eines Fadenpendels abhängen? Als Kandidaten kommen die Fadenlänge \(l\), die Masse \(m\), die Fallbeschleunigung \(g\) und die Amplitude \(\varphi_0\) in Frage. Mit dem Ansatz \(T = C\,l^\alpha m^\beta g^\gamma\) folgt aus dem Dimensionsvergleich</p>
+<div class="formel">$$\mathsf T^1 = \mathsf L^{\alpha}\,\mathsf M^{\beta}\,(\mathsf L\,\mathsf T^{-2})^{\gamma}
+\quad\Longrightarrow\quad
+\alpha + \gamma = 0,\quad \beta = 0,\quad -2\gamma = 1 .$$</div>
+<p>Also \(\gamma = -\tfrac12\), \(\alpha = \tfrac12\), \(\beta = 0\):</p>
+<div class="formel">$$T = C(\varphi_0)\,\sqrt{\frac lg} .$$</div>
+<p>Die Masse kann gar nicht vorkommen, weil keine andere Grösse die Dimension \(\mathsf M\) kompensieren könnte. Der Winkel \(\varphi_0\) ist dimensionslos; die Dimensionsanalyse kann daher über die Funktion \(C(\varphi_0)\) nichts aussagen. Sie folgt erst aus der Bewegungsgleichung.</p>
+</div>
+
+<h2 id="pendel"><span class="nummer">1.2</span>Überprüfung am Fadenpendel</h2>
+<div class="text">
+<p>Die Bewegungsgleichung des mathematischen Pendels lautet \(\ddot\varphi = -\frac gl\sin\varphi\). Für kleine Ausschläge (\(\sin\varphi\approx\varphi\)) ist sie die Gleichung des harmonischen Oszillators mit \(T_0 = 2\pi\sqrt{l/g}\), also \(C = 2\pi\). Für grosse Amplituden wächst die Periode; die exakte Lösung lässt sich mit dem arithmetisch-geometrischen Mittel (AGM) schreiben:</p>
+<div class="formel">$$\frac{T}{T_0} = \frac{1}{\operatorname{AGM}\bigl(1,\cos\frac{\varphi_0}{2}\bigr)} = 1 + \frac{\varphi_0^2}{16} + \dots$$</div>
+</div>
+<div class="sim" data-sim="pendel"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Verändere \(m\) bei festen \(l\), \(g\): Die gemessene Periode bleibt gleich. Vervierfache \(l\): \(T\) verdoppelt sich. Erhöhe dann \(\varphi_0\) schrittweise und sammle Messpunkte: Bis etwa 20° weicht \(T\) um weniger als 1 % von \(T_0\) ab; gegen 180° divergiert \(T\), weil das Pendel nahe der instabilen oberen Lage beliebig lange verweilt.</p>
+</div>
+<nav class="kapitelwechsel" aria-label="Kapitelwechsel">
+<a href="kinematik.html"><small>Kapitel 2 →</small>Kinematik</a>
+</nav></main>
+<footer><div class="innen">
+<p>Physik I interaktiv: Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik).
+Inoffizielles Lernangebot von Studierenden, kein offizielles Material der Vorlesung oder der Hochschule.
+Alle Simulationen rechnen live im Browser; der Quelltext ist <a href="https://github.com/physik1/physik1.github.io">öffentlich</a>.</p>
+</div></footer>
+</body>
+</html>

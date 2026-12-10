@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Dynamik · Physik I interaktiv</title>
+<meta name="description" content="Kapitel 3: Dynamik, Newtonsche Axiome und beschleunigte Bezugssysteme. Interaktive Simulationen.">
+<meta name="theme-color" content="#1c5496">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script type="module" src="assets/main.js"></script>
+</head>
+<body>
+<header class="kopf"><div class="kopf-innen">
+<a class="marke" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+<ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ort)" stroke-width="1.8" transform="rotate(-25 16 16)"/>
+<circle cx="16" cy="16" r="3" fill="#f2b632"/><circle cx="27.2" cy="11" r="2.4" fill="var(--ort)"/></svg><span>Physik I interaktiv</span></a>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
+<nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
+<a href="einfuehrung.html">1&nbsp;Einführung</a>
+<a href="kinematik.html">2&nbsp;Kinematik</a>
+<a href="dynamik.html" aria-current="page">3&nbsp;Dynamik</a>
+<a href="erhaltungsgroessen.html">4&nbsp;Erhaltungsgrössen</a>
+<a href="starre-koerper.html">5&nbsp;Starre Körper</a>
+<a href="schwingungen.html">6&nbsp;Schwingungen</a>
+<a href="thermodynamik.html">7&nbsp;Thermodynamik</a>
+</nav>
+</div></header>
+<main>
+<section class="held"><p class="ueberzeile">Kapitel 3</p><h1>Dynamik</h1>
+<p class="lead">Die Newtonschen Axiome gelten in Inertialsystemen. Beschreibt man eine Bewegung aus einem rotierenden System, muss man Trägheitskräfte einführen, die keine Wechselwirkung mit einem anderen Körper sind, sondern eine Folge der Beschleunigung des Bezugssystems.</p>
+<ul class="inhalt-liste"><li><a href="#newton">Newtonsche Axiome</a></li><li><a href="#rotierend">Rotierende Bezugssysteme</a></li></ul>
+</section>
+
+<h2 id="newton"><span class="nummer">3.1</span>Newtonsche Axiome</h2>
+<div class="text">
+<ol>
+<li><strong>Trägheitsgesetz.</strong> Ein Körper, auf den keine resultierende Kraft wirkt, bewegt sich im Inertialsystem geradlinig gleichförmig.</li>
+<li><strong>Bewegungsgesetz.</strong> \(\vec F_\text{res} = \dfrac{\mathrm d\vec p}{\mathrm dt} = m\vec a\) (bei konstanter Masse).</li>
+<li><strong>Reaktionsprinzip.</strong> \(\vec F_{12} = -\vec F_{21}\).</li>
+</ol>
+</div>
+
+<h2 id="rotierend"><span class="nummer">3.2</span>Rotierende Bezugssysteme</h2>
+<div class="text">
+<p>Ein System \(S'\) rotiere mit konstanter Winkelgeschwindigkeit \(\vec\omega\) gegenüber dem Inertialsystem \(S\). Für die Zeitableitung eines Vektors gilt \(\bigl(\frac{\mathrm d}{\mathrm dt}\bigr)_S = \bigl(\frac{\mathrm d}{\mathrm dt}\bigr)_{S'} + \vec\omega\times\). Zweimal angewandt auf \(\vec r\) ergibt sich die Bewegungsgleichung in \(S'\):</p>
+<div class="formel">$$m\vec a' = \vec F \;\underbrace{-\,2m\,\vec\omega\times\vec v'}_{\text{Corioliskraft}}\;\underbrace{-\,m\,\vec\omega\times(\vec\omega\times\vec r')}_{\text{Zentrifugalkraft}} .$$</div>
+<p>Die Zentrifugalkraft zeigt radial nach aussen und hat den Betrag \(m\omega^2 r_\perp\). Die Corioliskraft wirkt nur auf Körper, die sich in \(S'\) bewegen; sie steht senkrecht auf \(\vec v'\) und verrichtet daher keine Arbeit. Der Faktor 2 entsteht, weil die Drehung sowohl die Richtung von \(\vec v'\) als auch den Ortsvektor mitnimmt.</p>
+<p>Die Simulation berechnet die Bahn zweimal: in \(S\) als geradlinige Bewegung, in \(S'\) durch numerische Integration der obigen Gleichung mit \(\vec F = 0\). Die Anzeige «Abweichung» vergleicht die in \(S'\) integrierte Bahn mit der transformierten Bahn aus \(S\); sie bleibt im Bereich numerischer Rundung.</p>
+</div>
+<div class="sim" data-sim="coriolis"></div>
+<div class="text aufgabe">
+<p><strong>Zum Ausprobieren.</strong> Starte in der Mitte radial nach aussen: In \(S'\) wird der Körper entgegen dem Drehsinn abgelenkt. Kehre das Vorzeichen von \(\omega\) um, und die Ablenkung wechselt die Seite. Starte vom Rand mit kleiner Relativgeschwindigkeit: In \(S\) trägt der Körper zusätzlich die Bahngeschwindigkeit \(\vec\omega\times\vec r\) des Startpunkts, in \(S'\) treibt ihn die Zentrifugalkraft nach aussen.</p>
+</div>
+<nav class="kapitelwechsel" aria-label="Kapitelwechsel">
+<a href="kinematik.html"><small>← Kapitel 2</small>Kinematik</a>
+<a href="erhaltungsgroessen.html"><small>Kapitel 4 →</small>Erhaltungsgrössen</a>
+</nav></main>
+<footer><div class="innen">
+<p>Physik I interaktiv: Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik).
+Inoffizielles Lernangebot von Studierenden, kein offizielles Material der Vorlesung oder der Hochschule.
+Alle Simulationen rechnen live im Browser; der Quelltext ist <a href="https://github.com/physik1/physik1.github.io">öffentlich</a>.</p>
+</div></footer>
+</body>
+</html>
