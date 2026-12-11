@@ -180,9 +180,9 @@ def startseite() -> str:
             f'<li class="kkarte farbe-{nr}"><a href="{slug}.html"><span class="kz">Kapitel {nr}</span>'
             f'<span class="kname">{name}</span>'
             f'<span class="kbeschr">{html.escape(beschreibung)}</span>'
-            f'<span class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><span class="fb"><i></i></span><span class="ft"></span></span>'
             f'<span class="kbild"><figure class="abb" data-abb="{LEITBILD[slug]}" data-verh="0.62"></figure></span>'
-            f'<span class="kpfeil" aria-hidden="true"></span></a></li>')
+            f'<span class="kfuss"><span class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><span class="fb"><i></i></span><span class="ft"></span></span>'
+            f'<span class="kpfeil" aria-hidden="true"></span></span></a></li>')
     inhalt = (SEITEN / "index.html").read_text(encoding="utf-8")
     inhalt = inhalt.replace("<!--INHALT-->", '<div class="reihe"><ol class="inhalt karten">\n' + "\n".join(eintraege) + "\n</ol></div>"
                             '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button><button class="rp" data-richtung="1" aria-label="Weiter"></button></div>')

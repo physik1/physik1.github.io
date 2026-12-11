@@ -972,3 +972,16 @@ html.overlay-offen { overflow: hidden; }
 .ki-text p, .ki-text li { font-size: 18px; line-height: 1.6; color: var(--text); }
 .ki-text .katex-display { margin: 18px 0; }
 @media (max-width: 640px) { .ki-dinnen { padding: 44px 22px 32px; } .ki-zu { margin: -24px -6px 0 0; } .ki-karte { height: 430px; } }
+
+/* Kapitelkarten: eine Farbfläche, Abbildung vollständig auf weissem Feld, Fusszeile mit Fortschritt und Pfeil */
+.kkarte a { background: var(--k1) !important; height: auto; min-height: 560px; padding: 30px 26px 22px !important; }
+.kkarte .kbeschr { min-height: calc(3 * 1.55em); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.kkarte .kbild { flex: 1; margin: 14px 0 0 !important; background: #fff; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; overflow: hidden; min-height: 230px; }
+.kkarte .kbild figure { width: 100%; }
+.kfuss { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.kkarte .fortschritt { flex: 1; margin: 0 !important; max-width: none !important; color: rgba(29,29,31,.66) !important; }
+.kkarte .fortschritt .fb { background: rgba(29,29,31,.12) !important; height: 6px; }
+.kpfeil { position: relative !important; right: auto !important; bottom: auto !important; flex: none; background: #fff !important; }
+/* Abbildungen in Karten breiter zeichnen und verkleinert zeigen, damit Beschriftungen am Rand Platz haben */
+.kkarte .kbild figure, .ki-bild figure { width: 130% !important; flex: none; margin: 0 -15% !important; transform: scale(.77); transform-origin: center center; }
+.ki-bild { overflow: hidden; }
