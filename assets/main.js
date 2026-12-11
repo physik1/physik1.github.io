@@ -339,7 +339,7 @@ document.querySelectorAll(".reihe, .ki-reihe").forEach((reihe) => {
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {
@@ -711,6 +711,53 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
       const rechnen = () => { aus.textContent = zahl(f(...ein.map((i) => parseFloat(i.value)))); };
       ein.forEach((i) => i.addEventListener("input", rechnen));
       rechnen();
+    });
+  }
+}
+
+// ---------- Rückmeldung ----------
+// Adresse des Cloudflare Workers; leer = Rückmeldefunktion ausgeblendet
+const RUECKMELDUNG_URL = "";
+{
+  const dlg = document.getElementById("rueckmeldung");
+  if (!RUECKMELDUNG_URL) document.documentElement.classList.add("rm-aus");
+  if (dlg && RUECKMELDUNG_URL) {
+    const form = dlg.querySelector("form"), wahl = form.elements.abschnitt, status = dlg.querySelector(".rm-status");
+    const titel = (h) => [...h.childNodes].map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
+    const abschnitte = [...document.querySelectorAll(".lesen > h2[id], .fs-gruppe h2, .startseite section > h2")];
+    const aktuell = () => {
+      let best = null;
+      for (const h of abschnitte) { if (h.getBoundingClientRect().top < innerHeight * 0.4) best = h; else break; }
+      return best;
+    };
+    const fuellen = () => {
+      const jetzt = aktuell();
+      wahl.textContent = "";
+      wahl.append(new Option("Ganze Seite / allgemein", ""));
+      abschnitte.forEach((h) => { const o = new Option(titel(h), titel(h)); if (h === jetzt) o.selected = true; wahl.append(o); });
+    };
+    document.querySelectorAll(".rm-oeffnen").forEach((b) => b.addEventListener("click", () => {
+      fuellen(); status.textContent = ""; status.className = "rm-status";
+      setTimeout(() => form.elements.text.focus(), 60);
+    }));
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = form.elements.text.value.trim();
+      if (text.length < 5) { status.textContent = "Bitte beschreibe kurz, worum es geht."; status.className = "rm-status fehler"; return; }
+      const knopf = form.querySelector("button[type=submit]");
+      knopf.disabled = true; status.textContent = "Wird gesendet …"; status.className = "rm-status";
+      try {
+        const r = await fetch(RUECKMELDUNG_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ art: form.elements.art.value, abschnitt: wahl.value, text,
+            seite: document.title.replace(/ · Physik I$/, "") + " (" + location.pathname.split("/").pop() + ")", website: form.elements.website.value }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.fehler || "Fehler");
+        status.textContent = "Danke, die Meldung ist angekommen."; status.className = "rm-status ok";
+        form.elements.text.value = "";
+      } catch (err) {
+        status.textContent = err.message === "Bitte kurz warten" ? "Bitte einen Moment warten und nochmals senden." : "Senden hat nicht geklappt. Bitte später nochmals versuchen.";
+        status.className = "rm-status fehler";
+      } finally { knopf.disabled = false; }
     });
   }
 }

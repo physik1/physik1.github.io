@@ -1384,3 +1384,41 @@ mark.fs-treffer { background: color-mix(in srgb, var(--akzent) 18%, transparent)
 .formelseite .fs-intro { font-size: 15px; }
 .formelseite .fs-mehr-innen > :first-child { margin-top: 6px; }
 @media (max-width: 700px) { .fs-steuerung { position: static; } }
+
+/* ---------- Rückmeldung ---------- */
+html.rm-aus .rm-knopf, html.rm-aus .rm-nur { display: none !important; }
+.rm-knopf { position: fixed; z-index: 50; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 8px; padding: 11px 18px 11px 14px; border: 0; border-radius: 980px;
+  cursor: pointer; font: inherit; font-size: 14.5px; font-weight: 550; color: var(--text);
+  background: color-mix(in srgb, var(--papier) 78%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent), 0 10px 30px rgba(0,0,0,.12); transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
+.rm-knopf:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 14px 36px rgba(0,0,0,.16); }
+.rm-knopf svg { width: 19px; height: 19px; color: var(--akzent); }
+html.overlay-offen .rm-knopf, html.leiste-offen .rm-knopf { opacity: 0; pointer-events: none; }
+@media (max-width: 700px) { .rm-knopf { padding: 12px; right: 16px; bottom: 16px; } .rm-knopf span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.fuss-rm { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.fuss-rm:hover { text-decoration: underline; }
+.rm-dialog .ki-dinnen { max-width: 560px; }
+.rm-form { display: grid; gap: 16px; margin-top: 8px; }
+.rm-arten { border: 0; margin: 0; padding: 3px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: var(--flaeche-2, #ececf0); border-radius: 12px; }
+.rm-arten legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rm-arten label { position: relative; }
+.rm-arten input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.rm-arten span { display: block; text-align: center; padding: 8px 4px; border-radius: 9px; font-size: 14px; font-weight: 550; color: var(--text-2); transition: background .2s, color .2s; }
+.rm-arten input:checked + span { background: var(--papier); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.rm-arten input:focus-visible + span { outline: 2px solid var(--akzent); }
+.rm-feld { display: grid; gap: 6px; }
+.rm-feld > span { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.rm-feld select, .rm-feld textarea { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; }
+.rm-feld textarea { resize: vertical; min-height: 130px; line-height: 1.5; }
+.rm-feld select:focus, .rm-feld textarea:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akzent) 18%, transparent); }
+.rm-topf { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rm-hinweis { margin: 0; font-size: 13px; color: var(--text-3); }
+.rm-fuss { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.rm-status { margin: 0; font-size: 14px; color: var(--text-2); }
+.rm-status.ok { color: #1f7a3f; font-weight: 600; }
+.rm-status.fehler { color: #c0392b; }
+.ki-dialog.rm-dialog { width: min(600px, calc(100vw - 32px)) !important; max-width: min(600px, calc(100vw - 32px)) !important; }
+.rm-dialog .ki-dinnen { max-width: none; }
+.rm-dialog .ki-dtitel { font-size: clamp(26px, 3.4vw, 34px); }
+html:not(.rm-aus) .leiste-knopf { max-width: min(420px, calc(100vw - 120px)); }
+@media (max-width: 700px) { html:not(.rm-aus) .leiste-knopf { left: 16px; bottom: 16px; max-width: calc(100vw - 104px); } }

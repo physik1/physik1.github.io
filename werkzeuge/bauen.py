@@ -75,14 +75,34 @@ def _fuss() -> str:
             'Simulationen und Kontrollfragen.</p></div>'
             f'<div><p class="fuss-kopf">Kapitel</p><ul>{kap}</ul></div>'
             '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li>'
-            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li>'
+            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
             'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>'
             '</div></footer>')
 
 
-FUSS = _fuss()
+RUECKMELDUNG = (
+    '<button type="button" class="rm-oeffnen rm-knopf" data-dialog="rueckmeldung" aria-haspopup="dialog">'
+    '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 14H9l-4 3v-3H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+    '<span>Rückmeldung</span></button>'
+    '<dialog class="ki-dialog rm-dialog" id="rueckmeldung" aria-label="Rückmeldung"><div class="ki-dinnen">'
+    '<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
+    '<p class="ki-kat">Rückmeldung</p><h3 class="ki-dtitel">Fehler gefunden oder etwas unklar?</h3>'
+    '<form class="rm-form" novalidate>'
+    '<fieldset class="rm-arten"><legend>Art</legend>'
+    + "".join(f'<label><input type="radio" name="art" value="{a}"{" checked" if i == 0 else ""}><span>{t}</span></label>'
+              for i, (a, t) in enumerate([("Fehler", "Fehler"), ("Unklar", "Unklar"), ("Vorschlag", "Vorschlag"), ("Lob", "Lob")]))
+    + '</fieldset>'
+    '<label class="rm-feld"><span>Betrifft</span><select name="abschnitt"></select></label>'
+    '<label class="rm-feld"><span>Beschreibung</span><textarea name="text" rows="6" maxlength="4000" required '
+    'placeholder="Was ist falsch oder unklar? Nenne wenn möglich die Gleichung, Abbildung oder Aufgabe."></textarea></label>'
+    '<label class="rm-topf" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
+    '<p class="rm-hinweis">Die Meldung wird ohne Namen übermittelt. Bitte keine persönlichen Angaben machen.</p>'
+    '<div class="rm-fuss"><button type="submit" class="knopf primaer">Senden</button><p class="rm-status" role="status" aria-live="polite"></p></div>'
+    '</form></div></dialog>'
+)
+FUSS = _fuss() + RUECKMELDUNG
 
 
 def abschnitte(inhalt: str):
