@@ -58,7 +58,7 @@ async function abbLaden(fig) {
     const z = (await import(`./abb/${modul}.js`)).default[name];
     const fl = fig.querySelector(".abb-flaeche");
     const verh = +fig.dataset.verh || 0.62;
-    const lw = new Leinwand(fl, { verhaeltnis: verh, minHoehe: 60, maxHoehe: 2000 });
+    const lw = new Leinwand(fl, { verhaeltnis: verh, minHoehe: 60, maxHoehe: Math.max(280, Math.round(innerHeight * 0.62)) });
     fl.style.aspectRatio = "";
     const zeichne = () => { lw.leeren(); z(lw.ctx, lw.w, lw.h); };
     lw.beiGroesse = zeichne;

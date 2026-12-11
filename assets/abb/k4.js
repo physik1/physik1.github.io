@@ -260,21 +260,21 @@ export default {
     [0, 1].forEach((i) => {
       const M = [halb * i + halb * 0.55, h * 0.5];
       kreis(c, M[0], M[1], 18, C.a, null);
-      const pts = []; for (let k = 0; k <= 60; k++) { const s = -1 + 2 * k / 60; pts.push([M[0] - halb * 0.4 * Math.abs(s) ** 1.2 * 1 + 26 * (1 - s * s), M[1] + s * h * 0.36]); }
+      const pts = []; for (let k = 0; k <= 60; k++) { const s = -1 + 2 * k / 60; pts.push([M[0] - halb * 0.4 * Math.abs(s) ** 1.2 * 1 + 26 * (1 - s * s), M[1] + s * h * 0.3]); }
       linie(c, pts, C.text_3, 1.4, [4, 4]);
       const A = pts[4], E = pts[56];
-      const vA = [halb * 0.16, -h * 0.12];
+      const vA = [halb * 0.16, -h * 0.08];
       if (i === 0) {
         pfeil(c, A[0], A[1], A[0] + vA[0], A[1] + vA[1], C.v, 2.2);
         pfeil(c, E[0], E[1], E[0] - vA[0], E[1] + vA[1], C.v, 2.2);
-        t(c, "System des Planeten", M[0] - halb * 0.1, h * 0.06, { ausr: "center", farbe: C.text, gew: 600 });
+        t(c, "System des Planeten", M[0] - halb * 0.1, h * 0.05, { ausr: "center", farbe: C.text, gew: 600 });
         t(c, "gleiches Tempo", M[0] - halb * 0.1, h * 0.96, { ausr: "center", farbe: C.text_2 });
       } else {
         pfeil(c, M[0] + 20, M[1], M[0] + 20 + halb * 0.22, M[1], C.a, 2.2);
         f(c, "v_J", M[0] + 24 + halb * 0.11, M[1] - 12, C.a, "center", 13.5);
         pfeil(c, A[0], A[1], A[0] + vA[0] - halb * 0.22, A[1] + vA[1], C.v, 2.2);
         pfeil(c, E[0], E[1], E[0] - vA[0] + halb * 0.44, E[1] + vA[1], C.v, 2.4);
-        t(c, "System der Sonne", M[0] - halb * 0.1, h * 0.06, { ausr: "center", farbe: C.text, gew: 600 });
+        t(c, "System der Sonne", M[0] - halb * 0.1, h * 0.05, { ausr: "center", farbe: C.text, gew: 600 });
         t(c, "danach schneller", M[0] - halb * 0.1, h * 0.96, { ausr: "center", farbe: C.text_2 });
       }
     });

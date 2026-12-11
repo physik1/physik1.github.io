@@ -1227,3 +1227,4 @@ html.anim .schau-bild.auf.da2 { opacity: 1; transform: none; }
   .schau-live { height: 300px; }
   .schau-bild { min-height: 0; padding: 14px; border-radius: 22px; }
 }
+.abb-flaeche { max-width: 100%; overflow: hidden; } .abb-flaeche canvas { display: block; width: 100% !important; max-width: 100%; }

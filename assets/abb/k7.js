@@ -204,7 +204,8 @@ export default {
       pfeil(c, a[0], a[1], e[0], e[1], farbe, 2.6, 9);
       punkt(c, pts[0][0], pts[0][1], farbe);
       t(c, titel[i], (b.x0 + b.x1) / 2, h * 0.07, { ausr: "center", farbe: C.text, gew: 600, gr: 13.5 });
-      t(c, unter[i], (b.x0 + b.x1) / 2, h * 0.92, { ausr: "center", farbe, gr: 12 });
+      if (unter[i].includes("^")) f(c, unter[i], (b.x0 + b.x1) / 2, h * 0.92, farbe, "center", 12.5);
+      else t(c, unter[i], (b.x0 + b.x1) / 2, h * 0.92, { ausr: "center", farbe, gr: 12 });
     }
   },
 
