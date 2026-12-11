@@ -64,7 +64,11 @@ export default {
       },
       body: JSON.stringify({ title: titel, body: koerper, labels: ["rückmeldung"] }),
     });
-    if (!r.ok) return antwort(502, { ok: false, fehler: "Weiterleitung fehlgeschlagen" }, cors);
+    if (!r.ok) {
+      // GitHub-Status mitgeben (nie das Token): erleichtert die Fehlersuche
+      let grund = ""; try { grund = (await r.json()).message || ""; } catch {}
+      return antwort(502, { ok: false, fehler: "Weiterleitung fehlgeschlagen", github: r.status, grund: String(grund).slice(0, 120) }, cors);
+    }
     return antwort(200, { ok: true }, cors);
   },
 };
