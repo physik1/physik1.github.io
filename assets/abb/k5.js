@@ -193,4 +193,27 @@ export default {
     f(c, "h/4", B[0] - R0 * 0.5 - 4, B[1] - H / 8, C.text_2, "right", 13);
     f(c, "R_0", B[0] + R0 / 2, B[1] + 14, C.text_2, "center", 13);
   },
+  // Garnrolle: Zugrichtung und Auflagepunkt
+  garnrolle(c, w, h) {
+    const yb = h * 0.84, R = h * 0.36, r = R * 0.5, M = [w * 0.36, yb - R];
+    linie(c, [[w * 0.04, yb], [w * 0.96, yb]], C.text_3, 1.6);
+    kreis(c, M[0], M[1], R, C.koerper, C.koerper_rand, 1.4);
+    kreis(c, M[0], M[1], r, C.flaeche_2, C.koerper_rand, 1.2);
+    punkt(c, M[0], M[1], C.text_3, 2.5);
+    const th = 0.75, A = [M[0] + r * Math.sin(th), M[1] + r * Math.cos(th)], L = w * 0.4;
+    const E = [A[0] + L * Math.cos(th), A[1] - L * Math.sin(th)];
+    linie(c, [A, E], C.text, 1.3);
+    pfeil(c, E[0] - 0.35 * L * Math.cos(th), E[1] + 0.35 * L * Math.sin(th), E[0], E[1], C.F, 2, 7);
+    f(c, "F", E[0] + 6, E[1] - 4, C.F, "left", 15);
+    const P = [M[0], yb];
+    punkt(c, P[0], P[1], C.text, 3.5);
+    f(c, "P", P[0] - 8, P[1] + 16, C.text, "right", 15);
+    linie(c, [[A[0] - 0.55 * L * Math.cos(th), A[1] + 0.55 * L * Math.sin(th)], A], C.text_3, 1, [4, 4]);
+    bogen(c, A[0], A[1], 34, -th, 0, C.text_2, 1.2);
+    f(c, "θ", A[0] + 40, A[1] - 12, C.text_2, "left", 14);
+    linie(c, [[M[0], M[1]], [M[0] + R * 0.7071, M[1] - R * 0.7071]], C.text_3, 1);
+    f(c, "R", M[0] + R * 0.42, M[1] - R * 0.5, C.text_2, "left", 14);
+    linie(c, [[M[0], M[1]], [M[0] - r, M[1]]], C.text_3, 1);
+    f(c, "r", M[0] - r * 0.55, M[1] - 10, C.text_2, "center", 14);
+  },
 };

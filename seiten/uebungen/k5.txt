@@ -1,0 +1,130 @@
+=== Garnrolle
+ziel: Die Drehrichtung aus dem Drehmoment um den Auflagepunkt bestimmen.
+Eine Garnrolle mit Aussenradius \(R = 3.0\,\mathrm{cm}\) und Achsradius \(r = 1.5\,\mathrm{cm}\) liegt auf dem Tisch. Der Faden kommt unten von der Achse und wird unter dem Winkel \(\theta\) gegen die Horizontale gezogen. Die Rolle rollt ohne zu gleiten.
+abb: k5/garnrolle 0.5 | Rollt die Rolle ohne Gleiten, ist der Auflagepunkt \(P\) momentan in Ruhe. Entscheidend ist, auf welcher Seite von \(P\) die Wirkungslinie von \(\vec F\) vorbeiläuft.
+--- Unter welchem Grenzwinkel \(\theta^*\) bleibt die Rolle in Ruhe?
+tipp: Berechne das Drehmoment von \(\vec F\) um \(P\). Normalkraft, Gewicht und Haftreibung greifen in \(P\) an oder zielen durch \(P\) und tragen nichts bei.
+tipp: Der Hebelarm von \(\vec F\) bezüglich \(P\) ist \(R\cos\theta - r\).
+zahl: 60 | ° | 0.01
+loesung:
+Hebelarm | Der senkrechte Abstand der Wirkungslinie von \(P\) ist \(R\cos\theta - r\).
+Grenze | Das Drehmoment verschwindet bei \(\cos\theta^* = r/R = 0.5\), also \(\theta^* = 60^\circ\).
+--- Was geschieht bei flachem Zug, \(\theta < \theta^*\)?
+wahl: *Die Rolle rollt in Zugrichtung und wickelt dabei Faden auf.
+wahl: Die Rolle rollt vom Ziehenden weg. || Für \(\theta < \theta^*\) läuft die Wirkungslinie oberhalb von \(P\) vorbei; das Drehmoment dreht die Rolle in Zugrichtung.
+wahl: Die Rolle dreht sich am Ort. || Rollen ohne Gleiten koppelt Drehung und Verschiebung.
+loesung:
+Deutung | Für \(R\cos\theta > r\) dreht das Drehmoment um \(P\) die Rolle so, dass sie zur ziehenden Hand rollt. Dabei wickelt sie Faden auf. Für \(\theta > \theta^*\) kehrt sich die Richtung um.
+
+=== Kugel auf der schiefen Ebene
+ziel: Translation und Rotation beim Rollen koppeln.
+Eine homogene Vollkugel rollt ohne zu gleiten eine Ebene mit \(\alpha = 20^\circ\) hinunter. \(I_S = \tfrac25mR^2\).
+abb: k5/wettlauf 0.5 | Körper mit grösserem \(I_S/(mR^2)\) rollen langsamer, unabhängig von Masse und Radius.
+--- Wie gross ist die Beschleunigung des Schwerpunkts?
+tipp: Bewegungsgleichungen \(ma = mg\sin\alpha - F_R\) und \(I_S\dot\omega = F_RR\) mit der Rollbedingung \(a = R\dot\omega\).
+zahl: 2.40 | m/s² | 0.02
+loesung:
+Reibungskraft | Aus der Drehgleichung \(F_R = I_Sa/R^2 = \tfrac25ma\).
+Einsetzen | \(ma = mg\sin\alpha - \tfrac25ma\), also \(a = \tfrac57g\sin\alpha = 2.40\,\mathrm{m/s^2}\).
+--- Wie schnell ist die Kugel, nachdem sie 1.0 m Höhe verloren hat?
+zahl: 3.74 | m/s | 0.02
+loesung:
+Energiesatz | Beim Rollen ohne Gleiten verrichtet die Haftreibung keine Arbeit: \(mgh = \tfrac12mv^2 + \tfrac12I_S\omega^2 = \tfrac7{10}mv^2\).
+Ergebnis | \(v = \sqrt{\tfrac{10}7gh} = 3.74\,\mathrm{m/s}\), weniger als \(\sqrt{2gh} = 4.43\,\mathrm{m/s}\) beim Gleiten ohne Reibung.
+--- Welcher Haftreibungskoeffizient ist mindestens nötig, damit die Kugel nicht rutscht?
+zahl: 0.104 | | 0.02
+loesung:
+Bedingung | \(F_R = \tfrac27mg\sin\alpha \le \mu_Hmg\cos\alpha\), also \(\mu_H \ge \tfrac27\tan\alpha = 0.104\).
+
+=== Massstück am Schwungrad
+ziel: Ein System aus Translation und Rotation über die Seilkraft koppeln.
+Um die Trommel \((r = 5.0\,\mathrm{cm})\) eines Schwungrads mit \(I = 0.020\,\mathrm{kg\,m^2}\) ist eine Schnur gewickelt, an der ein Massstück \(m = 0.50\,\mathrm{kg}\) hängt. Die Lager sind reibungsfrei.
+--- Mit welcher Beschleunigung sinkt das Massstück?
+tipp: Massstück: \(ma = mg - T\). Rad: \(I\dot\omega = Tr\), \(a = r\dot\omega\).
+zahl: 0.577 | m/s² | 0.02
+loesung:
+Elimination | \(T = Ia/r^2\), also \(ma = mg - Ia/r^2\).
+Ergebnis | \(a = \frac{mg}{m + I/r^2} = \frac{4.905}{0.50 + 8.0}\,\mathrm{m/s^2} = 0.577\,\mathrm{m/s^2}\). Das Rad wirkt wie eine zusätzliche träge Masse \(I/r^2 = 8.0\,\mathrm{kg}\).
+--- Nach welcher Zeit ist es 1.0 m gesunken?
+zahl: 1.86 | s | 0.02
+loesung:
+Kinematik | \(t = \sqrt{2s/a} = \sqrt{2/0.577}\,\mathrm s = 1.86\,\mathrm s\).
+
+=== Dickwandige Hohlkugel
+ziel: Trägheitsmomente durch Integration und Grenzfälle prüfen.
+Eine homogene Hohlkugel hat Innenradius \(R_1\), Aussenradius \(R_2\) und Masse \(M\).
+abb: k5/traegheit 0.5 | Trägheitsmomente einfacher Körper um ihre Symmetrieachse.
+--- Zeige, dass für eine Achse durch den Mittelpunkt gilt
+$$I = \frac25M\,\frac{R_2^5 - R_1^5}{R_2^3 - R_1^3}.$$
+tipp: Eine Vollkugel vom Radius \(R\) und Dichte \(\rho\) hat \(I = \tfrac25\bigl(\tfrac43\pi\rho R^3\bigr)R^2 = \tfrac{8\pi}{15}\rho R^5\). Ziehe die innere Kugel ab.
+loesung:
+Differenz | \(I = \tfrac{8\pi}{15}\rho\,(R_2^5 - R_1^5)\).
+Dichte | \(M = \tfrac43\pi\rho\,(R_2^3 - R_1^3)\); eingesetzt ergibt sich die Formel.
+Grenzfälle | \(R_1 = 0\): Vollkugel \(\tfrac25MR^2\). \(R_1 \to R_2\): Mit \(\frac{R_2^5 - R_1^5}{R_2^3 - R_1^3} \to \frac{5R^4}{3R^2}\) folgt die dünne Schale \(\tfrac23MR^2\).
+--- Berechne \(I\) für \(M = 2.0\,\mathrm{kg}\), \(R_1 = 8.0\,\mathrm{cm}\), \(R_2 = 10.0\,\mathrm{cm}\).
+zahl: 0.0110 | kg m² | 0.02
+loesung:
+Einsetzen | \(I = 0.80\cdot\frac{10^{-5} - 3.277\cdot10^{-6}}{10^{-3} - 5.12\cdot10^{-4}}\,\mathrm{kg\,m^2} = 0.0110\,\mathrm{kg\,m^2}\), zwischen Vollkugel \((0.0080)\) und dünner Schale \((0.0133)\).
+
+=== Stab als Pendel
+ziel: Satz von Steiner und physikalisches Pendel.
+Ein dünner homogener Stab der Länge \(L = 1.0\,\mathrm m\) ist an einem Ende drehbar aufgehängt und schwingt mit kleiner Amplitude.
+abb: k5/physpendel 0.5 | Physikalisches Pendel: Das Drehmoment der Schwerkraft greift im Schwerpunkt an.
+--- Wie gross ist das Trägheitsmoment um die Aufhängung, ausgedrückt als Vielfaches von \(mL^2\)?
+tipp: Um den Schwerpunkt ist \(I_S = \tfrac1{12}mL^2\); der Abstand zur Aufhängung ist \(L/2\).
+zahl: 0.333 | | 0.02
+loesung:
+Steiner | \(I_A = I_S + m\bigl(\tfrac L2\bigr)^2 = \tfrac1{12}mL^2 + \tfrac14mL^2 = \tfrac13mL^2\).
+--- Wie gross ist die Periode?
+tipp: Für kleine Auslenkungen \(I_A\ddot\varphi = -mgs\,\varphi\) mit \(s = L/2\).
+zahl: 1.64 | s | 0.02
+loesung:
+Eigenfrequenz | \(\omega_0^2 = \frac{mgs}{I_A} = \frac{3g}{2L}\).
+Periode | \(T = 2\pi\sqrt{\tfrac{2L}{3g}} = 1.64\,\mathrm s\). Ein mathematisches Pendel gleicher Periode hätte die reduzierte Länge \(\tfrac23L\).
+
+=== Kind auf der Drehscheibe
+ziel: Drehimpulserhaltung bei veränderlichem Trägheitsmoment.
+Eine Drehscheibe (homogene Scheibe, 200 kg, Radius 2.0 m) dreht sich reibungsfrei mit \(\omega_1 = 1.0\,\mathrm{rad/s}\). Ein Kind (30 kg, als Massenpunkt) geht vom Rand zur Mitte.
+--- Wie gross ist die Winkelgeschwindigkeit danach?
+tipp: Es wirkt kein äusseres Drehmoment um die Achse.
+zahl: 1.30 | rad/s | 0.02
+loesung:
+Trägheitsmomente | Scheibe \(\tfrac12MR^2 = 400\,\mathrm{kg\,m^2}\), Kind am Rand \(mR^2 = 120\,\mathrm{kg\,m^2}\), in der Mitte null.
+Erhaltung | \((400 + 120)\cdot1.0 = 400\,\omega_2\), \(\omega_2 = 1.30\,\mathrm{rad/s}\).
+--- Um welchen Faktor nimmt die Rotationsenergie zu, und woher kommt sie?
+zahl: 1.30 | | 0.02
+loesung:
+Verhältnis | \(\frac{E_2}{E_1} = \frac{L^2/2I_2}{L^2/2I_1} = \frac{I_1}{I_2} = 1.30\).
+Herkunft | Das Kind muss sich beim Hineingehen mit einer nach innen gerichteten Kraft festhalten. Diese Kraft verrichtet längs seines Weges Arbeit, die als Rotationsenergie erscheint.
+
+=== Leiter an der Wand
+ziel: Statisches Gleichgewicht mit Kräften und Drehmomenten.
+Eine homogene Leiter lehnt an einer glatten Wand. Der Haftreibungskoeffizient am Boden ist \(\mu_H = 0.40\).
+abb: k5/gleichgewicht 0.5 | Gleichgewicht verlangt verschwindende Kraft- und Drehmomentsumme.
+--- Welchen Winkel gegen den Boden muss die Leiter mindestens haben, damit sie nicht rutscht?
+tipp: Kräfte: \(F_{N,B} = mg\), \(F_R = F_{N,W}\). Drehmomente um den Fusspunkt: Gewicht in der Mitte, Wandkraft am oberen Ende.
+zahl: 51.3 | ° | 0.02
+loesung:
+Drehmomente | \(mg\,\tfrac L2\cos\alpha = F_{N,W}\,L\sin\alpha\), also \(F_{N,W} = \frac{mg}{2\tan\alpha}\).
+Haften | \(F_R = F_{N,W} \le \mu_Hmg\) ergibt \(\tan\alpha \ge \frac1{2\mu_H} = 1.25\), \(\alpha \ge 51.3^\circ\).
+
+=== Drehimpuls der Erde
+ziel: Grössenordnungen von Rotationsgrössen abschätzen.
+Die Erde hat \(M = 5.97\cdot10^{24}\,\mathrm{kg}\), \(R = 6371\,\mathrm{km}\), \(\omega = 7.29\cdot10^{-5}\,\mathrm{s^{-1}}\). Wegen der Dichtezunahme nach innen ist \(I = 0.33\,MR^2\) statt \(0.4\,MR^2\).
+abb: k5/praezession 0.5 | Ein Drehmoment senkrecht zum Drehimpuls dreht \(\vec L\), ohne seinen Betrag zu ändern.
+--- Wie gross ist der Drehimpuls der Erde (in \(10^{33}\,\mathrm{kg\,m^2/s}\))?
+zahl: 5.83 | 10³³ kg m²/s | 0.02
+loesung:
+Einsetzen | \(L = I\omega = 0.33\cdot5.97\cdot10^{24}\cdot(6.371\cdot10^6)^2\cdot7.29\cdot10^{-5} = 5.83\cdot10^{33}\,\mathrm{kg\,m^2/s}\).
+--- Warum ist \(\omega\) der siderische und nicht der Sonnentag?
+wahl: *Weil \(\omega\) gegenüber einem Inertialsystem gemessen werden muss.
+wahl: Weil der Sonnentag nur im Sommer gilt. || Der Unterschied kommt vom Umlauf um die Sonne, nicht von den Jahreszeiten.
+wahl: Es ist gleichgültig. || Der Unterschied beträgt 0.27 %, prinzipiell gilt aber nur die Drehung gegen die Fixsterne.
+loesung:
+Deutung | Drehimpuls und Drehgleichung gelten im Inertialsystem. Die Erde dreht sich in 23 h 56 min einmal gegenüber den Fixsternen.
+--- Sonne und Mond üben ein Drehmoment auf den Äquatorwulst aus. Was ist die Folge?
+wahl: Die Erde dreht sich schneller. || Ein Drehmoment senkrecht zu \(\vec L\) ändert die Richtung, nicht den Betrag.
+wahl: *Die Erdachse präzediert langsam auf einem Kegel (Periode rund 26 000 Jahre).
+wahl: Die Erdachse kippt in die Bahnebene. || Beim schnellen Kreisel weicht \(\vec L\) senkrecht zum Drehmoment aus.
+loesung:
+Kreisel | \(d\vec L/dt = \vec M\) steht senkrecht auf \(\vec L\); die Achse beschreibt einen Kegel um die Normale der Bahnebene.
