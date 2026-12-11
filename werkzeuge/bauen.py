@@ -108,7 +108,7 @@ FUSS = _fuss() + RUECKMELDUNG
 SKRIPT_RUECKMELDUNG = (
     '<dialog class="ki-dialog rm-dialog skrm-dialog" id="rueckmeldung-skript" aria-label="Rückmeldung zum Skript"><div class="ki-dinnen">'
     '<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
-    '<p class="ki-kat">Rückmeldung zum Skript</p><h3 class="ki-dtitel">Rückmeldung zum Skript</h3>'
+    '<p class="ki-kat">Rückmeldung zum Skript</p><h3 class="ki-dtitel">Hinweis zum Skript</h3>'
     '<p class="skrm-einleitung">Je genauer die Stelle, desto schneller ist sie korrigiert. Die Meldung geht direkt an die Bearbeitung des Skripts.</p>'
     '<form class="rm-form" novalidate>'
     '<fieldset class="rm-arten skrm-arten"><legend>Art</legend>'

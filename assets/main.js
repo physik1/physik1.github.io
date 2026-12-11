@@ -761,7 +761,7 @@ const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
   if (dlg && RUECKMELDUNG_URL) {
     const form = dlg.querySelector("form"), wahl = form.elements.abschnitt, status = dlg.querySelector(".rm-status");
     const titel = (h) => [...h.childNodes].map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
-    const abschnitte = [...document.querySelectorAll(".lesen > h2[id], .fs-gruppe h2, .startseite section > h2")];
+    const abschnitte = [...document.querySelectorAll(".lesen > h2[id], .fs-gruppe h2, .startseite section > h2")].filter((h) => h.id !== "skript-titel");
     const aktuell = () => {
       let best = null;
       for (const h of abschnitte) { if (h.getBoundingClientRect().top < innerHeight * 0.4) best = h; else break; }
@@ -772,7 +772,23 @@ const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
       wahl.textContent = "";
       wahl.append(new Option("Ganze Seite / allgemein", ""));
       abschnitte.forEach((h) => { const o = new Option(titel(h), titel(h)); if (h === jetzt) o.selected = true; wahl.append(o); });
+      if (RUECKMELDUNG_SKRIPT) wahl.append(new Option("Skript (PDF) …", "__skript"));
     };
+    // Meldungen zum Skript laufen über das eigene Formular mit Kapitel und Abschnitt
+    wahl.addEventListener("change", () => {
+      if (wahl.value !== "__skript") return;
+      const knopf = document.querySelector(".sk-rm-oeffnen");
+      if (knopf) {
+        const sf = document.querySelector("#rueckmeldung-skript form");
+        if (sf) {
+          if (!sf.elements.text.value.trim()) sf.elements.text.value = form.elements.text.value;
+          const art = [...sf.querySelectorAll("input[name=art]")].find((r) => r.value === form.elements.art.value);
+          if (art) art.checked = true;
+        }
+        wahl.value = ""; dlg.close(); knopf.click();
+      }
+      else location.href = "index.html?rm=skript#skript-titel";
+    });
     document.querySelectorAll(".rm-oeffnen").forEach((b) => b.addEventListener("click", () => {
       fuellen(); status.textContent = ""; status.className = "rm-status";
       setTimeout(() => form.elements.text.focus(), 60);
@@ -853,5 +869,10 @@ const RUECKMELDUNG_SKRIPT = true;
         status.className = "rm-status fehler";
       } finally { knopf.disabled = false; }
     });
+    // Aufruf von einer anderen Seite: index.html?rm=skript öffnet direkt dieses Formular
+    if (new URLSearchParams(location.search).get("rm") === "skript") {
+      history.replaceState(null, "", location.pathname + location.hash);
+      setTimeout(() => document.querySelector(".sk-rm-oeffnen")?.click(), 400);
+    }
   }
 }
