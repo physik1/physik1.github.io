@@ -338,6 +338,26 @@ document.querySelectorAll(".reihe, .ki-reihe").forEach((reihe) => {
   aktualisieren();
 });
 
+// ---------- Waagrechte Reihen: senkrechtes Scrollen nie abfangen ----------
+// Trackpads liefern bei einer senkrechten Geste oft eine kleine waagrechte Komponente;
+// der Browser bindet die Geste dann an die Kartenreihe, und die Seite bleibt stehen.
+// Pro Geste wird die Achse einmal bestimmt: senkrecht → Seite scrollt, waagrecht → Reihe.
+document.querySelectorAll(".inhalt.karten, .ki-liste, .gk-liste, .kf-liste").forEach((liste) => {
+  let achse = null, zuletzt = 0;
+  liste.addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return; // Zoomgeste
+    const jetzt = performance.now();
+    if (jetzt - zuletzt > 180) achse = null; // neue Geste
+    zuletzt = jetzt;
+    const dx = Math.abs(e.deltaX), dy = Math.abs(e.deltaY);
+    if (achse === null && (dx || dy)) achse = e.shiftKey || dx > dy * 1.2 ? "x" : "y";
+    if (achse !== "y" || e.shiftKey) return;
+    e.preventDefault();
+    const f = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    scrollBy({ top: e.deltaY * f, behavior: "instant" });
+  }, { passive: false });
+});
+
 // ---------- Vertiefungen im Overlay ----------
 document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
@@ -393,7 +413,7 @@ function leinwand(cv) {
 }
 function sichtbarSchleife(el, zeichne) {
   let laeuft = false, t0 = performance.now();
-  const schritt = (t) => { if (!laeuft) return; zeichne((t - t0) / 1000 * 0.6); requestAnimationFrame(schritt); };
+  const schritt = (t) => { if (!laeuft) return; zeichne((t - t0) / 1000 * 0.4); requestAnimationFrame(schritt); };
   new IntersectionObserver(([e]) => {
     const vorher = laeuft; laeuft = e.isIntersecting && !ruhig;
     if (laeuft && !vorher) requestAnimationFrame(schritt);
@@ -564,6 +584,7 @@ const SZENEN = {
   // Resonanzkurve, der Antrieb fährt langsam über die Eigenfrequenz
   resonanz(c, w, h) {
     const xi = 0.1, A = (eta) => 1 / Math.sqrt((1 - eta * eta) ** 2 + 4 * xi * xi * eta * eta);
+    let alt = null, phase = 0; // Phase aufintegrieren: sonst wächst die scheinbare Frequenz mit t
     return (t) => {
       c.clearRect(0, 0, w, h);
       const m = 30, gx = m + 70, gw = w - gx - m, gy = h - 40, gh = h - 80, amax = 5.4;
@@ -571,11 +592,13 @@ const SZENEN = {
       c.strokeStyle = farbe("--linie-2"); c.lineWidth = 1; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + gw, gy); c.moveTo(gx, gy); c.lineTo(gx, gy - gh); c.stroke();
       c.beginPath(); for (let k = 0; k <= 300; k++) { const e = 2 * k / 300; k ? c.lineTo(X(e), Y(A(e))) : c.moveTo(X(e), Y(A(e))); }
       c.strokeStyle = farbe("--text"); c.lineWidth = 1.6; c.stroke();
-      const eta = 1 + 0.85 * Math.sin(t * 0.45), a = A(eta);
+      const eta = 1 + 0.85 * Math.sin(t * 0.3), a = A(eta);
+      const dt = alt === null ? 0 : Math.min(Math.max(t - alt, 0), 0.1); alt = t;
+      phase += 2 * Math.PI * 1.1 * eta * dt;
       c.setLineDash([3, 4]); c.strokeStyle = farbe("--text-3"); c.beginPath(); c.moveTo(X(eta), gy); c.lineTo(X(eta), Y(a)); c.stroke(); c.setLineDash([]);
       c.beginPath(); c.arc(X(eta), Y(a), 6, 0, 2 * Math.PI); c.fillStyle = farbe("--akzent"); c.fill();
       // schwingender Körper links, Auslenkung proportional zur Amplitude
-      const bx = m + 22, y0 = gy - gh / 2, aus = (a / amax) * gh * 0.48 * Math.cos(2 * Math.PI * 1.6 * eta * t);
+      const bx = m + 22, y0 = gy - gh / 2, aus = (a / amax) * gh * 0.48 * Math.cos(phase);
       c.strokeStyle = farbe("--text-3"); c.lineWidth = 1.2; c.beginPath(); c.moveTo(bx, gy - gh); c.lineTo(bx, y0 + aus - 12); c.stroke();
       c.fillStyle = farbe("--ort"); c.fillRect(bx - 14, y0 + aus - 12, 28, 24);
       c.font = "500 12.5px Inter Variable, Inter, system-ui, sans-serif"; c.fillStyle = farbe("--text-3"); c.textAlign = "center";
