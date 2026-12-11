@@ -290,7 +290,7 @@ else addEventListener("load", () => formelnSetzen(document.body));
 // zugehörigen Absatzes heben, statt sie erst nach dem Absatz beginnen zu lassen.
 // In schmalen Ansichten bleibt die ursprüngliche Reihenfolge erhalten.
 const RAND = ".lesen > .merke, .lesen > .gueltig, .lesen > .randnotiz, .lesen > .abb.rand";
-const breitRand = matchMedia("(min-width: 1500px)");
+const breitRand = matchMedia("(min-width: 1400px)");
 const randElemente = [...document.querySelectorAll(RAND)].map((el) => {
   const marke = document.createComment("rand");
   el.before(marke);
