@@ -166,23 +166,49 @@ const BILDER = {
 
   // 7 Thermodynamik: Isothermen, Adiabaten und ein Kreisprozess in der pV-Ebene
   kreisprozess(c, W, H, t, T) {
-    const x0 = W * 0.1, y0 = H * 0.9, sx = W * 0.8, sy = H * 0.8, kap = 1.4;
-    const P = (V, p) => [x0 + sx * V / 4, y0 - sy * p / 4];
+    // Carnot-Prozess eines einatomigen idealen Gases (κ = 5/3), Einheiten mit nR = 1.
+    // Links das p-V-Diagramm, rechts (bei genug Breite) der Energiefluss der Maschine.
+    const breit = W > H * 2.2;
+    const sx = breit ? Math.min(W * 0.5, H * 1.3) : W * 0.8, sy = H * 0.8;
+    const x0 = breit ? W * 0.06 : W * 0.1, y0 = H * 0.9, kap = 5 / 3, Vmax = 7.8, pmax = 8.6;
+    const P = (V, p) => [x0 + sx * V / Vmax, y0 - sy * p / pmax];
     linie(c, [[x0, y0], [x0 + sx * 1.02, y0]], T.fein, 1); linie(c, [[x0, y0], [x0, y0 - sy * 1.02]], T.fein, 1);
     c.font = SCHRIFT; c.fillStyle = T.text; c.textAlign = "left"; c.textBaseline = "middle";
     c.fillText("V", x0 + sx * 1.04, y0); c.fillText("p", x0 - 4, y0 - sy * 1.06);
-    for (let k = 1; k <= 7; k++) { const pts = []; for (let V = 0.25; V <= 4; V += 0.02) { const p = 0.45 * k / V; if (p <= 4) pts.push(P(V, p)); } linie(c, pts, T.zart.replace("0.10", "0.22").replace("0.07", "0.16"), 1); }
-    const Th = 2.9, Tt = 1.25, Va = 0.6, Vb = 1.25;
-    const Vc = Vb * (Th / Tt) ** (1 / (kap - 1)), Vd = Va * (Th / Tt) ** (1 / (kap - 1));
-    const wege = [];
+    c.save(); c.beginPath(); c.rect(x0, y0 - sy * 1.02, sx * 1.02, sy * 1.02); c.clip();
+    for (let k = 1; k <= 8; k++) { const pts = []; for (let V = 0.2; V <= Vmax; V += 0.03) pts.push(P(V, 1.4 * k / V)); linie(c, pts, T.zart.replace("0.10", "0.20").replace("0.07", "0.14"), 1); }
+    const Th = 8, Tt = 4, Va = 1, Vb = 2.6;
+    const f = (Th / Tt) ** (1 / (kap - 1)), Vc = Vb * f, Vd = Va * f;
     const iso = (TT, A, B) => { const q = []; for (let i = 0; i <= 60; i++) { const V = A + (B - A) * i / 60; q.push([V, TT / V]); } return q; };
     const adi = (A, pA, B) => { const q = []; for (let i = 0; i <= 60; i++) { const V = A + (B - A) * i / 60; q.push([V, pA * (A / V) ** kap]); } return q; };
-    wege.push([iso(Th, Va, Vb), T.F], [adi(Vb, Th / Vb, Vc), T.linie], [iso(Tt, Vc, Vd), T.ort], [adi(Vd, Tt / Vd, Va), T.linie]);
-    c.fillStyle = T === TON.dunkel ? "rgba(79,211,207,0.12)" : "rgba(0,128,127,0.08)";
+    const wege = [[iso(Th, Va, Vb), T.F], [adi(Vb, Th / Vb, Vc), T.linie], [iso(Tt, Vc, Vd), T.ort], [adi(Vd, Tt / Vd, Va), T.linie]];
+    c.fillStyle = T === TON.dunkel ? "rgba(79,211,207,0.14)" : "rgba(0,128,127,0.10)";
     c.beginPath(); wege.flatMap((w) => w[0]).forEach((q, i) => { const [x, y] = P(...q); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); c.fill();
-    wege.forEach(([w, f]) => linie(c, w.map((q) => P(...q)), f, 1.8));
-    const alle = wege.flatMap((w) => w[0]), k = Math.floor((t * 40) % alle.length);
-    punkt(c, ...P(...alle[k]), 4.5, T.linie);
+    wege.forEach(([w, farbe]) => linie(c, w.map((q) => P(...q)), farbe, 2));
+    c.restore();
+    // Punkt: jede Teilstrecke dauert gleich lang, er bleibt auf dem geschlossenen Zyklus
+    const dauer = 2.2, phase = (t / dauer) % 4, stufe = Math.floor(phase), u = phase - stufe;
+    const weg = wege[stufe][0], q = weg[Math.min(weg.length - 1, Math.round(u * (weg.length - 1)))];
+    punkt(c, ...P(...q), 5, T.linie);
+    if (!breit) return;
+    // Energiefluss: heisses Reservoir, Maschine, kaltes Reservoir
+    const mx = W * 0.06 + sx + (W - (W * 0.06 + sx)) * 0.5, oben = H * 0.12, unten = H * 0.88, mitte = H * 0.5, bb = Math.min(220, W * 0.16);
+    const kasten = (y, farbe, txt, aktiv) => {
+      c.fillStyle = farbe; c.globalAlpha = aktiv ? 0.32 : 0.14; c.beginPath(); c.roundRect(mx - bb / 2, y - 22, bb, 44, 10); c.fill(); c.globalAlpha = 1;
+      c.fillStyle = T.linie; c.textAlign = "center"; c.fillText(txt, mx, y);
+    };
+    kasten(oben, T.F, "heisses Reservoir  T₁", stufe === 0);
+    kasten(unten, T.ort, "kaltes Reservoir  T₂", stufe === 2);
+    c.strokeStyle = T.fein; c.lineWidth = 1.4; c.beginPath(); c.arc(mx, mitte, 34, 0, 2 * Math.PI); c.stroke();
+    c.fillStyle = T.text; c.textAlign = "center"; c.fillText("Gas", mx, mitte);
+    const an = (x) => x ? 1 : 0.28;
+    c.globalAlpha = an(stufe === 0); pfeil(c, mx, oben + 24, mx, mitte - 38, T.F, 2.4, 9); c.globalAlpha = 1;
+    c.globalAlpha = an(stufe === 2); pfeil(c, mx, mitte + 38, mx, unten - 24, T.ort, 2.4, 9); c.globalAlpha = 1;
+    c.globalAlpha = an(stufe === 0 || stufe === 1); pfeil(c, mx + 38, mitte, mx + bb * 0.75, mitte, T.energie, 2.4, 9); c.globalAlpha = 1;
+    c.fillStyle = T.text; c.textAlign = "left";
+    c.fillText("Q₁ zugeführt", mx + 10, (oben + mitte) / 2);
+    c.fillText("Q₂ abgegeben", mx + 10, (unten + mitte) / 2);
+    c.fillText("Arbeit W = Q₁ − Q₂", mx + 42, mitte - 16);
   },
 };
 function hochz(e) { const z = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" }; return String(e).split("").map((ch) => z[ch]).join(""); }

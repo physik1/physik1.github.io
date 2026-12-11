@@ -28,15 +28,6 @@
 <a href="thermodynamik.html"><span class="nr">7</span>Thermodynamik</a>
 </nav>
 </div><div class="lesebalken" aria-hidden="true"></div></header>
-<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">Schwingungen</div><ol>
-<li data-ziel="ho"><a href="#ho"><span class="nr">6.1</span><span>Der harmonische Oszillator</span><span class="haken">✓</span></a></li>
-<li data-ziel="gedaempft"><a href="#gedaempft"><span class="nr">6.2</span><span>Gedämpfte Schwingungen</span><span class="haken">✓</span></a></li>
-<li data-ziel="erzwungen"><a href="#erzwungen"><span class="nr">6.3</span><span>Erzwungene Schwingungen und Resonanz</span><span class="haken">✓</span></a></li>
-<li data-ziel="ueberlagerung"><a href="#ueberlagerung"><span class="nr">6.4</span><span>Überlagerung von Schwingungen</span><span class="haken">✓</span></a></li>
-<li data-ziel="gekoppelt"><a href="#gekoppelt"><span class="nr">6.5</span><span>Gekoppelte Schwingungen</span><span class="haken">✓</span></a></li>
-<li data-ziel="uebungen"><a href="#uebungen"><span class="nr">6.6</span><span>Übungsaufgaben</span><span class="haken">✓</span></a></li>
-<li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">6.7</span><span>Zusammenfassung</span><span class="haken">✓</span></a></li>
-</ol></nav><main class="raster">
 <header class="kapitelkopf"><div class="kk-innen">
 <h1><span class="knr">6</span>Schwingungen</h1>
 <div class="emblem" data-emblem="schwingung" data-ton="dunkel" aria-hidden="true"></div>
@@ -50,6 +41,16 @@
 <li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">6.7</span><span class="t">Zusammenfassung</span><span class="haken" aria-label="gelöst">✓</span></a></li>
 </ol></div>
 </div></header>
+<div class="seite">
+<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">Schwingungen</div><ol>
+<li data-ziel="ho"><a href="#ho"><span class="nr">6.1</span><span>Der harmonische Oszillator</span><span class="haken">✓</span></a></li>
+<li data-ziel="gedaempft"><a href="#gedaempft"><span class="nr">6.2</span><span>Gedämpfte Schwingungen</span><span class="haken">✓</span></a></li>
+<li data-ziel="erzwungen"><a href="#erzwungen"><span class="nr">6.3</span><span>Erzwungene Schwingungen und Resonanz</span><span class="haken">✓</span></a></li>
+<li data-ziel="ueberlagerung"><a href="#ueberlagerung"><span class="nr">6.4</span><span>Überlagerung von Schwingungen</span><span class="haken">✓</span></a></li>
+<li data-ziel="gekoppelt"><a href="#gekoppelt"><span class="nr">6.5</span><span>Gekoppelte Schwingungen</span><span class="haken">✓</span></a></li>
+<li data-ziel="uebungen"><a href="#uebungen"><span class="nr">6.6</span><span>Übungsaufgaben</span><span class="haken">✓</span></a></li>
+<li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">6.7</span><span>Zusammenfassung</span><span class="haken">✓</span></a></li>
+</ol></nav><main class="lesen">
 
 
 <p>Eine <strong>mechanische Schwingung</strong> hat drei Merkmale: eine stabile Gleichgewichtslage, eine Kraft, die bei Auslenkung zu dieser Lage zurückzieht, und einen periodischen Wechsel der Energie zwischen zwei Formen, etwa zwischen Spannenergie einer Feder und kinetischer Energie.</p>
@@ -348,13 +349,13 @@ $$\ddot x + 2\delta\,\dot x + \omega_0^2\,x = 0,\qquad \delta = \frac{b}{2m},\qu
 <div class="formel">$$\lambda^2 + 2\delta\lambda + \omega_0^2 = 0\quad\Longrightarrow\quad \lambda_{1,2} = -\delta\pm\sqrt{\delta^2-\omega_0^2} .$$</div>
 <p>Das Vorzeichen des Radikanden entscheidet über das Verhalten:</p>
 
-<table class="tabelle">
+<div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Fall</th><th>Bedingung</th><th>Lösung</th></tr></thead>
 <tbody>
 <tr><td>Schwingfall</td><td>\(\delta<\omega_0\)</td><td>\(x = A_0e^{-\delta t}\cos(\omega t+\varphi_0)\), \(\;\omega = \sqrt{\omega_0^2-\delta^2}\)</td></tr>
 <tr><td>Aperiodischer Grenzfall</td><td>\(\delta=\omega_0\)</td><td>\(x = (A_1 + A_2t)\,e^{-\delta t}\)</td></tr>
 <tr><td>Kriechfall</td><td>\(\delta>\omega_0\)</td><td>\(x = e^{-\delta t}\bigl(A_1e^{\kappa t} + A_2e^{-\kappa t}\bigr)\), \(\;\kappa = \sqrt{\delta^2-\omega_0^2}\)</td></tr>
-</tbody></table>
+</tbody></table></div>
 
 <p><strong>Schwingfall.</strong> Die Wurzeln sind komplex, \(\lambda = -\delta\pm i\omega\). Die Schwingung ist der Realteil eines Zeigers, der mit \(\omega\) rotiert und dessen Länge mit \(e^{-\delta t}\) schrumpft. Die Amplitude fällt in der Zeit \(1/\delta\) auf \(1/e\). Die gedämpfte Schwingung ist etwas langsamer als die ungedämpfte, \(\omega<\omega_0\), weil die Reibung den Körper auf jedem Weg zur Ruhelage bremst; bei schwacher Dämpfung ist der Unterschied klein, da \(\delta\) nur quadratisch eingeht.</p>
 
@@ -471,13 +472,13 @@ $$A_\mathrm{os} = \frac{F_0}{m}\,\frac{1}{\sqrt{(\omega_0^2-\Omega^2)^2 + 4\delt
 </div></details>
 
 <p>Die Phase \(\varphi_0\) gibt an, um wie viel die Auslenkung dem Antrieb nachläuft. Sie wechselt bei \(\eta = 1\) unabhängig von der Dämpfung durch \(-\pi/2\). Die drei Bereiche versteht man, ohne zu rechnen, wenn man fragt, welcher Term der Bewegungsgleichung überwiegt:</p>
-<table class="tabelle">
+<div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Bereich</th><th>dominanter Term</th><th>Amplitude</th><th>Phase</th></tr></thead>
 <tbody>
 <tr><td>\(\Omega\ll\omega_0\)</td><td>Feder: \(Dx\approx F\)</td><td>\(A\approx F_0/D\)</td><td>\(\varphi_0\approx0\), in Phase</td></tr>
 <tr><td>\(\Omega\approx\omega_0\)</td><td>Reibung: \(b\dot x\approx F\)</td><td>\(A\approx Q\,F_0/D\)</td><td>\(\varphi_0 = -\pi/2\)</td></tr>
 <tr><td>\(\Omega\gg\omega_0\)</td><td>Trägheit: \(m\ddot x\approx F\)</td><td>\(A\approx F_0/(m\Omega^2)\)</td><td>\(\varphi_0\approx-\pi\), gegenphasig</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Langsam angetrieben gibt die Feder einfach der momentanen Kraft nach. Schnell angetrieben folgt die Beschleunigung der Kraft; da bei einer Schwingung die Beschleunigung stets der Auslenkung entgegengesetzt ist, ist die Auslenkung gegenphasig zur Kraft. In der Resonanz heben sich Feder- und Trägheitskraft gerade auf, und der Antrieb muss nur noch die Reibung ausgleichen: Er ist in Phase mit der <em>Geschwindigkeit</em>.</p>
 
 <div class="mc vorhersage" data-id="k6-v-resonanz">
@@ -739,7 +740,7 @@ $$\frac{d^2}{dt^2}\begin{pmatrix}x_1\\x_2\end{pmatrix} = -\underbrace{\begin{pma
 
 <!-- ================================================================ -->
 <h2 id="zusammenfassung"><span class="nr">6.7</span>Zusammenfassung</h2>
-<table class="tabelle">
+<div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
 <tbody>
 <tr><td>Harmonischer Oszillator</td><td>\(\ddot x+\omega_0^2x=0\), \(\omega_0^2 = \)Rückstellstärke/Trägheit; Periode unabhängig von der Amplitude.</td></tr>
@@ -752,13 +753,14 @@ $$\frac{d^2}{dt^2}\begin{pmatrix}x_1\\x_2\end{pmatrix} = -\underbrace{\begin{pma
 <tr><td>Resonanz</td><td>Amplitude maximal bei \(\eta = \sqrt{1-2\xi^2}\), Überhöhung \(\approx Q\); Leistung maximal exakt bei \(\omega_0\), \(\Delta\Omega = 2\delta\), \(\Delta\Omega\,\tau_E = 1\).</td></tr>
 <tr><td>Überlagerung</td><td>Gleiche Frequenz: Zeigeraddition, \(A^2 = A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi\). Schwebung: \(f_S = |f_1-f_2|\).</td></tr>
 <tr><td>Kopplung</td><td>Normalmoden \(\omega_0\) und \(\sqrt{\omega_0^2+2D/m}\); Energieübertrag in \(\pi/(\omega_1-\omega_2)\).</td></tr>
-</tbody></table>
+</tbody></table></div>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">
 <a href="starre-koerper.html"><small>Zurück zu Kapitel 5</small>Starre Körper</a>
 <a class="weiter" href="thermodynamik.html"><small>Weiter mit Kapitel 7</small>Thermodynamik</a>
 </nav>
 </main>
+</div>
 <footer><div class="innen">
 <p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
 Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>

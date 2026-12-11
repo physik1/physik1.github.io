@@ -90,6 +90,10 @@ def kapitelseite(i: int) -> str:
     if m:
         inhalt = inhalt[:m.start()] + inhalt[m.end():]
     inhalt = inhalt.replace("<!--UEBERSICHT-->", "")
+    inhalt = re.sub(r'(<table class="tabelle".*?</table>)', r'<div class="tabrahmen">\1</div>', inhalt, flags=re.S)
+    zaehler = iter(range(1, 1000))
+    inhalt = re.sub(r'(<figure class="abb[^"]*"[^>]*>(?:(?!</figure>).)*?<figcaption>)(?:<b>Abbildung [\d.]+</b>\s*)?',
+                    lambda m: f'{m.group(1)}<b>Abbildung {nr}.{next(zaehler)}</b> ', inhalt, flags=re.S)
     liste = '<ol class="kk-abschnitte">\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span class="t">{html.escape(t)}</span><span class="haken" aria-label="gelöst">✓</span></a></li>'
         for a, n, t in teile) + "\n</ol>"
@@ -110,9 +114,10 @@ def kapitelseite(i: int) -> str:
         wechsel.append(f'<a class="weiter" href="{s_}.html"><small>Weiter mit Kapitel {n}</small>{t}</a>')
     wechsel.append("</nav>")
     return (kopf(f"{nr} {name} · Physik I", beschreibung, slug)
-            + leiste
-            + '<main class="raster">\n' + kopfband
-            + inhalt + "\n" + "\n".join(wechsel) + "\n</main>\n" + FUSS)
+            + kopfband
+            + '<div class="seite">\n' + leiste
+            + '<main class="lesen">\n'
+            + inhalt + "\n" + "\n".join(wechsel) + "\n</main>\n</div>\n" + FUSS)
 
 
 def startseite() -> str:

@@ -19,6 +19,7 @@ $$\sum_i\vec F_i = \vec 0\quad\Longleftrightarrow\quad\vec v = \text{konstant}.$
 <p>Die Aussage ist weniger selbstverständlich, als sie klingt, denn «geradlinig gleichförmig» hängt vom Bezugssystem ab. Auf einem drehenden Karussell beschreibt ein kräftefreier Körper eine gekrümmte Bahn. Das erste Axiom ist deshalb zugleich eine Definition: Ein <strong>Inertialsystem</strong> ist ein Bezugssystem, in dem das Trägheitsgesetz gilt. Dass es solche Systeme gibt, ist die eigentliche physikalische Aussage. Ein Labor auf der Erde ist näherungsweise ein Inertialsystem; die Drehung der Erde erzeugt kleine Abweichungen, die man in <a href="#rotierend">Abschnitt 3.7</a> berechnet.</p>
 
 <h3><span class="nr">3.1.1</span>Galilei-Transformation und Relativitätsprinzip</h3>
+<figure class="abb rand" data-abb="k3/galilei" data-verh="0.78"><figcaption>Das System \(S'\) bewegt sich mit der konstanten Geschwindigkeit \(\vec u\) gegenüber \(S\). Für denselben Punkt \(P\) gilt \(\vec r = \vec r^{\,\prime} + \vec u\,t\). Ableiten zeigt: Geschwindigkeiten unterscheiden sich um \(\vec u\), Beschleunigungen sind in beiden Systemen gleich.</figcaption></figure>
 <p>Ist \(S\) ein Inertialsystem und bewegt sich \(S'\) relativ zu \(S\) mit konstanter Geschwindigkeit \(\vec u\), wobei die Ursprünge bei \(t = 0\) zusammenfallen, so hängen die Koordinaten eines Punktes über die <strong>Galilei-Transformation</strong> zusammen:</p>
 <div class="kern"><span class="etikett">Galilei-Transformation</span>
 $$\vec r^{\prime} = \vec r - \vec u\,t,\qquad t' = t,\qquad \vec v^{\prime} = \vec v - \vec u,\qquad \vec a^{\prime} = \vec a .$$
@@ -52,6 +53,7 @@ $$\vec r^{\prime} = \vec r - \vec u\,t,\qquad t' = t,\qquad \vec v^{\prime} = \v
 
 <!-- ================================================================ -->
 <h2 id="aktion"><span class="nr">3.2</span>Kraft, Masse und Impuls</h2>
+<figure class="abb rand" data-abb="k3/kraftstoss" data-verh="0.78"><figcaption>Kraftstoss: Die Impulsänderung ist die Fläche unter \(F(t)\). Ein kurzer, starker Stoss und eine lange, schwache Kraft mit gleicher Fläche bewirken dieselbe Impulsänderung. Die gestrichelte Linie ist die mittlere Kraft mit derselben Fläche.</figcaption></figure>
 
 <p>Wenn eine Kraft die Bewegung ändert, muss man festlegen, wie stark. Das zweite Axiom verknüpft die Kraft mit der Beschleunigung, und die Proportionalitätskonstante ist eine Eigenschaft des Körpers: seine <strong>träge Masse</strong>.</p>
 
@@ -78,9 +80,16 @@ $$\vec F = \frac{d\vec p}{dt},\qquad \vec p = m\vec v\qquad\Longrightarrow\qquad
 </div>
 
 <details class="loesung"><summary>Beispiel: Kiste an zwei Seilen<span class="zusatz">Vektoraddition von Kräften</span></summary><div class="inhalt">
-<p><span class="schritt">Situation</span>Eine Kiste (\(m = 20\) kg) steht auf glattem Eis. Zwei Personen ziehen waagrecht mit je \(F = 50\) N, die Seile schliessen den Winkel \(60^\circ\) ein.</p>
-<p><span class="schritt">Kräfte</span>Senkrecht heben sich Gewichtskraft und Normalkraft auf. Waagrecht liegt die \(x\)-Achse auf der Winkelhalbierenden; jede Seilkraft hat dort die Komponente \(F\cos30^\circ\), senkrecht dazu heben sich die Komponenten \(\pm F\sin30^\circ\) auf.</p>
-<p><span class="schritt">Ergebnis</span>\(F_\mathrm{res} = 2F\cos30^\circ = 86.6\) N, also \(a = 4.33\,\mathrm{m/s^2}\) längs der Winkelhalbierenden. Ziehen beide in dieselbe Richtung, wären es 100 N; ziehen sie gegeneinander, null. Zwischen diesen Grenzfällen interpoliert die Vektoraddition.</p>
+<figure class="abb im" data-abb="k3/zweiseile" data-verh="0.6"><figcaption>Draufsicht. Die Komponenten quer zur Winkelhalbierenden heben sich auf, die Komponenten längs der Winkelhalbierenden addieren sich.</figcaption></figure>
+<p><span class="schritt">Situation</span>Eine Kiste (\(m = 20\) kg) steht auf glattem Eis. Zwei Personen ziehen waagrecht mit je \(F = 50\) N; die Seile schliessen den Winkel \(60^\circ\) ein.</p>
+<p><span class="schritt">Senkrecht</span>Gewichtskraft und Normalkraft heben sich auf; die Bewegung findet in der Ebene des Eises statt.</p>
+<p><span class="schritt">Koordinaten</span>Die \(x\)-Achse liegt auf der Winkelhalbierenden. Jedes Seil ist um \(30^\circ\) gegen sie geneigt:</p>
+$$\vec F_1 = F\begin{pmatrix}\cos30^\circ\\ \sin30^\circ\end{pmatrix},\qquad \vec F_2 = F\begin{pmatrix}\cos30^\circ\\ -\sin30^\circ\end{pmatrix}.$$
+<p><span class="schritt">Addieren</span>Die \(y\)-Komponenten heben sich auf:</p>
+$$\vec F_\mathrm{res} = \vec F_1+\vec F_2 = \begin{pmatrix}2F\cos30^\circ\\ 0\end{pmatrix} = \begin{pmatrix}86.6\ \mathrm N\\ 0\end{pmatrix}.$$
+<p><span class="schritt">Beschleunigung</span></p>
+$$a = \frac{F_\mathrm{res}}{m} = \frac{86.6\ \mathrm N}{20\ \mathrm{kg}} = 4.33\ \mathrm{m/s^2}\quad\text{längs der Winkelhalbierenden.}$$
+<p><span class="schritt">Deutung</span>Ziehen beide in dieselbe Richtung, sind es 100 N; ziehen sie gegeneinander, null. Die Vektoraddition liefert alle Fälle dazwischen.</p>
 </div></details>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 3.2</h4>
@@ -110,6 +119,7 @@ $$\vec F = \frac{d\vec p}{dt},\qquad \vec p = m\vec v\qquad\Longrightarrow\qquad
 <p>Hier steckt eine bemerkenswerte Tatsache. Die Masse tritt zweimal auf: als Mass der Trägheit in \(F = m_t a\) und als «Ladung» der Schwerkraft, \(F_G = m_s g\). Begrifflich sind <strong>träge Masse</strong> \(m_t\) und <strong>schwere Masse</strong> \(m_s\) verschieden. Dass alle Körper gleich schnell fallen, heisst \(m_s/m_t\) ist für alle Stoffe gleich; man wählt die Einheiten so, dass das Verhältnis 1 ist. Moderne Experimente bestätigen die Gleichheit auf etwa \(10^{-15}\). Einstein machte sie zum Ausgangspunkt der allgemeinen Relativitätstheorie.</p>
 
 <h3><span class="nr">3.3.2</span>Federkraft</h3>
+<figure class="abb rand" data-abb="k3/hooke" data-verh="0.8"><figcaption>Federkraft gegen Auslenkung. Das Hookesche Gesetz \(F = -Dx\) ist eine Gerade durch den Ursprung; die Kraft zeigt immer zur Ruhelage zurück. Reale Federn weichen bei grosser Auslenkung davon ab (gestrichelt).</figcaption></figure>
 <p>Eine Feder, die um \(\Delta x\) aus ihrer entspannten Länge gedehnt oder gestaucht wird, zieht bzw. drückt zurück. Für kleine Verformungen gilt das <strong>Hookesche Gesetz</strong></p>
 <div class="formel">$$F_x = -D\,\Delta x ,$$</div>
 <p>mit der Federkonstante \(D\) in N/m. Das Minuszeichen macht die Kraft zur <em>Rückstellkraft</em>. Mit einer geeichten Feder lassen sich Kräfte messen (Federwaage). Das lineare Gesetz ist kein Naturgesetz, sondern die erste Näherung jeder Kraft um eine stabile Gleichgewichtslage; deshalb ist es so allgegenwärtig (vgl. <a href="schwingungen.html">Kapitel 6</a>).</p>
@@ -118,9 +128,18 @@ $$\vec F = \frac{d\vec p}{dt},\qquad \vec p = m\vec v\qquad\Longrightarrow\qquad
 <p>Ein Buch liegt auf dem Tisch und fällt nicht hindurch. Die Unterlage verformt sich minimal und übt eine Kraft senkrecht zur Berührfläche aus, die <strong>Normalkraft</strong> \(\vec F_N\). Ihr Betrag folgt keinem eigenen Gesetz: Sie stellt sich gerade so ein, dass der Körper die Unterlage nicht durchdringt. Kräfte dieser Art, die eine Bewegung auf eine Fläche oder Bahn zwingen, heissen <strong>Zwangskräfte</strong>; dazu gehören auch Seil- und Stangenkräfte. Man bestimmt sie aus der Bewegungsgleichung, nachdem man die Zwangsbedingung eingesetzt hat.</p>
 
 <details class="loesung"><summary>Beispiel: Personenwaage im Lift<span class="zusatz">Normalkraft hängt von der Beschleunigung ab</span></summary><div class="inhalt">
-<p><span class="schritt">Kräfte</span>Auf die Person (Masse \(m\)) wirken die Gewichtskraft \(-mg\hat z\) und die Normalkraft der Waage \(F_N\hat z\). Der Lift beschleunige mit \(a\) nach oben.</p>
-<p><span class="schritt">Gleichung</span>\(ma = F_N - mg\), also \(F_N = m(g+a)\).</p>
-<p><span class="schritt">Deutung</span>Die Waage zeigt die Normalkraft an. Beim Anfahren nach oben (\(a>0\)) ist sie grösser als \(mg\), beim Bremsen kleiner. Bei konstanter Fahrt (\(a = 0\)) zeigt sie das normale Gewicht, wie es das Relativitätsprinzip verlangt. Reisst das Seil (\(a = -g\)), wird \(F_N = 0\): Die Person ist schwerelos, obwohl die Schwerkraft unverändert wirkt.</p>
+<figure class="abb im" data-abb="k3/aufzug" data-verh="0.62"><figcaption>Die Waage misst die Normalkraft (Pfeil nach oben), nicht die Gewichtskraft (Pfeil nach unten). Die beiden sind nur gleich, wenn der Lift nicht beschleunigt.</figcaption></figure>
+<p><span class="schritt">Kräfte</span>Auf die Person (Masse \(m\)) wirken die Gewichtskraft \(-mg\,\hat z\) und die Normalkraft der Waage \(F_N\,\hat z\). Der Lift beschleunigt mit \(a\) nach oben.</p>
+<p><span class="schritt">Newton</span>Die Person bewegt sich mit dem Lift, hat also dieselbe Beschleunigung:</p>
+$$ma = F_N - mg.$$
+<p><span class="schritt">Auflösen</span></p>
+$$F_N = m\,(g+a).$$
+<p><span class="schritt">Deutung</span>Die Waage zeigt \(F_N\) an.</p>
+<ul>
+<li>Anfahren nach oben (\(a>0\)): Sie zeigt mehr als \(mg\).</li>
+<li>Konstante Fahrt (\(a = 0\)): Sie zeigt genau \(mg\), wie es das Relativitätsprinzip verlangt.</li>
+<li>Seil reisst (\(a = -g\)): \(F_N = 0\). Die Person ist schwerelos, obwohl die Schwerkraft unverändert wirkt.</li>
+</ul>
 </div></details>
 
 <h3><span class="nr">3.3.4</span>Schiefe Ebene</h3>
@@ -169,9 +188,15 @@ $$F_Z = m\omega^2R = \frac{mv^2}{R}\quad\text{zum Kreismittelpunkt}$$
 <p><strong>Zentralkräfte</strong> sind Kräfte, die stets längs der Verbindungslinie zu einem festen Zentrum zeigen und deren Betrag nur vom Abstand abhängt, \(\vec F = F(r)\,\hat r\). Gravitation und Coulombkraft sind Zentralkräfte; in <a href="erhaltungsgroessen.html">Kapitel 4</a> folgt daraus die Erhaltung des Drehimpulses.</p>
 
 <details class="loesung"><summary>Beispiel: Auto in der Kurve<span class="zusatz">Haftreibung als Zentripetalkraft</span></summary><div class="inhalt">
-<p><span class="schritt">Modell</span>Ein Auto fährt mit \(v\) durch eine flache Kurve vom Radius \(R\). Die einzige waagrechte Kraft ist die Haftreibung zwischen Reifen und Strasse; sie ist höchstens \(\mu_HF_N = \mu_Hmg\) (<a href="#reibung">Abschnitt 3.4</a>).</p>
-<p><span class="schritt">Bedingung</span>\(\frac{mv^2}{R}\le\mu_Hmg\quad\Longrightarrow\quad v\le\sqrt{\mu_HgR}\).</p>
-<p><span class="schritt">Zahlen</span>Trockener Asphalt \(\mu_H\approx0.8\), \(R = 50\) m: \(v_\mathrm{max} = 19.8\) m/s \(\approx71\) km/h. Auf Eis (\(\mu_H\approx0.1\)) sind es nur 25 km/h. Die Masse kürzt sich heraus; ein schwerer Lastwagen kann die Kurve (in diesem Modell) gleich schnell durchfahren.</p>
+<figure class="abb im" data-abb="k3/kurve" data-verh="0.62"><figcaption>Draufsicht. Die Haftreibung zwischen Reifen und Strasse zeigt zum Kurvenmittelpunkt; sie allein zwingt das Auto auf die Kreisbahn.</figcaption></figure>
+<p><span class="schritt">Modell</span>Ein Auto fährt mit \(v\) durch eine flache Kurve vom Radius \(R\). Die einzige waagrechte Kraft ist die Haftreibung; sie ist höchstens \(\mu_HF_N = \mu_Hmg\) (<a href="#reibung">Abschnitt 3.4</a>).</p>
+<p><span class="schritt">Bedingung</span>Die nötige Zentripetalkraft darf die grösstmögliche Haftreibung nicht übersteigen:</p>
+$$\frac{mv^2}{R}\le\mu_H\,mg.$$
+<p><span class="schritt">Auflösen</span>Die Masse kürzt sich:</p>
+$$v\le v_\mathrm{max} = \sqrt{\mu_H\,g\,R}.$$
+<p><span class="schritt">Zahlen</span>Trockener Asphalt, \(\mu_H\approx0.8\), \(R = 50\) m:</p>
+$$v_\mathrm{max} = \sqrt{0.8\cdot9.81\ \mathrm{m/s^2}\cdot50\ \mathrm m} = 19.8\ \mathrm{m/s}\approx71\ \mathrm{km/h}.$$
+<p><span class="schritt">Deutung</span>Auf Eis (\(\mu_H\approx0.1\)) sind es nur 25 km/h. Weil sich die Masse kürzt, kommt ein schwerer Lastwagen in diesem Modell gleich schnell durch die Kurve wie ein leichtes Auto.</p>
 </div></details>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 3.3</h4>
@@ -200,6 +225,7 @@ $$F_Z = m\omega^2R = \frac{mv^2}{R}\quad\text{zum Kreismittelpunkt}$$
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein schwerer Schrank lässt sich erst mit grosser Kraft in Bewegung setzen. Sobald er rutscht, genügt weniger. Warum?</p></div>
 
 <h3><span class="nr">3.4.1</span>Festkörperreibung</h3>
+<figure class="abb rand" data-abb="k3/reibung" data-verh="0.8"><figcaption>Reibungskraft gegen die angreifende Kraft \(F\). Solange der Körper haftet, ist die Reibung genau so gross wie \(F\). Erreicht sie \(\mu_HF_N\), reisst der Körper los, und es wirkt nur noch die kleinere Gleitreibung \(\mu_GF_N\), unabhängig von \(F\).</figcaption></figure>
 <p>Liegen zwei Festkörper aufeinander, so wirkt längs der Berührfläche eine Kraft, die der Relativbewegung (oder ihrer Tendenz) entgegengesetzt ist. Man unterscheidet zwei Fälle:</p>
 <div class="kern"><span class="etikett">Haft- und Gleitreibung</span>
 $$\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\qquad\qquad \text{Gleitreibung:}\quad F_R = \mu_G\,F_N,\qquad \mu_G<\mu_H$$
@@ -227,6 +253,7 @@ $$\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\qquad\qquad \text{Gleitreibung:}\qu
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Gewichtskraft (rot) ist in Hangabtrieb und Normalkomponente zerlegt. Die Normalkraft (blau) kompensiert die Normalkomponente; die Reibung (violett) wirkt hangaufwärts. Solange der Klotz haftet, ist der violette Pfeil genau so lang wie der Hangabtrieb. <strong>Ausprobieren.</strong> Erhöhe den Winkel langsam, bis der Klotz losrutscht, und vergleiche \(\tan\alpha\) mit \(\mu_H\). Stelle dann einen Winkel zwischen \(\arctan\mu_G\) und \(\arctan\mu_H\) ein: Der Klotz haftet, gleitet nach einem Anstoss aber beschleunigt weiter. Unterhalb von \(\arctan\mu_G\) bremst er nach dem Anstoss ab und bleibt liegen.</p>
 
 <h3><span class="nr">3.4.2</span>Reibung in Flüssigkeiten und Gasen</h3>
+<figure class="abb rand" data-abb="k3/fallv" data-verh="0.8"><figcaption>Fall aus der Ruhe mit Reibung. Beide Kurven beginnen mit der Steigung \(g\) wie der freie Fall und nähern sich der Grenzgeschwindigkeit \(v_\infty\). Bei Reibung \(\propto v^2\) bleibt der Körper länger nahe am freien Fall und biegt dann schärfer ab.</figcaption></figure>
 <p>Bewegt sich ein Körper durch ein Fluid, so hängt die Reibungskraft von der Geschwindigkeit ab. Zwei Grenzfälle sind wichtig:</p>
 <ul>
 <li><strong>Laminare Strömung</strong> (langsam, klein, zäh): Das Fluid strömt in glatten Schichten um den Körper. Für eine Kugel vom Radius \(R\) in einer Flüssigkeit der Viskosität \(\eta\) gilt das <strong>Stokessche Gesetz</strong> \(F_R = 6\pi\eta Rv\), proportional zu \(v\).</li>
@@ -242,7 +269,19 @@ $$\text{laminar: }\ v_\infty = \frac{mg}{k},\qquad \text{turbulent: }\ v_\infty 
 <p>mit \(F_R = kv\) bzw. \(F_R = cv^2\). Laminar nähert sich \(v\) exponentiell, \(v(t) = v_\infty(1-e^{-t/\tau})\) mit \(\tau = m/k\).</p>
 </div>
 <details class="herleitung"><summary>Herleitung<span class="zusatz">laminarer Fall</span></summary><div class="inhalt">
-<p>Mit \(z\) nach unten lautet die Bewegungsgleichung \(m\dot v = mg - kv\). Mit \(u = v - v_\infty\), \(v_\infty = mg/k\), wird daraus \(\dot u = -\frac{k}{m}u\), also \(u = u_0e^{-t/\tau}\) mit \(\tau = m/k\). Aus \(v(0) = 0\) folgt \(u_0 = -v_\infty\) und \(v(t) = v_\infty(1-e^{-t/\tau})\). Die Tangente im Ursprung hat die Steigung \(g\) und erreicht \(v_\infty\) genau zur Zeit \(\tau\). Im turbulenten Fall führt Trennung der Variablen auf \(v = v_\infty\tanh(gt/v_\infty)\).</p>
+<p><span class="schritt">1</span>Mit \(z\) nach unten wirken die Gewichtskraft \(mg\) und die Reibung \(-kv\):</p>
+$$m\dot v = mg - kv.$$
+<p><span class="schritt">2</span>Für \(\dot v = 0\) bleibt die Geschwindigkeit konstant. Das liefert die Grenzgeschwindigkeit:</p>
+$$v_\infty = \frac{mg}{k}.$$
+<p><span class="schritt">3</span>Mit der Abweichung \(u = v - v_\infty\) (also \(\dot u = \dot v\)) wird die Gleichung homogen:</p>
+$$m\dot u = mg - k(u+v_\infty) = -ku\qquad\Longrightarrow\qquad \dot u = -\frac{u}{\tau},\quad \tau = \frac mk.$$
+<p><span class="schritt">4</span>Diese Gleichung hat die Lösung</p>
+$$u(t) = u_0\,e^{-t/\tau}.$$
+<p><span class="schritt">5</span>Aus \(v(0) = 0\) folgt \(u_0 = -v_\infty\), also</p>
+$$v(t) = v_\infty\left(1-e^{-t/\tau}\right).$$
+<p><span class="schritt">Deutung</span>Die Tangente im Ursprung hat die Steigung \(\dot v(0) = g\): Am Anfang ist die Reibung null, und der Körper fällt frei. Diese Tangente erreicht \(v_\infty\) genau zur Zeit \(\tau\). Nach \(3\tau\) sind 95 % der Grenzgeschwindigkeit erreicht.</p>
+<p><span class="schritt">Turbulent</span>Mit \(F_R = cv^2\) lautet die Gleichung \(m\dot v = mg - cv^2\). Trennung der Variablen ergibt</p>
+$$v(t) = v_\infty\tanh\!\left(\frac{g\,t}{v_\infty}\right),\qquad v_\infty = \sqrt{\frac{mg}{c}}.$$
 </div></details>
 
 <div class="sim" data-sim="fallreibung" data-nr="3.2"></div>
@@ -250,11 +289,17 @@ $$\text{laminar: }\ v_\infty = \frac{mg}{k},\qquad \text{turbulent: }\ v_\infty 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links der fallende Körper mit Gewichtskraft (rot) und Reibungskraft (violett), rechts \(v(t)\). Anfangs folgt \(v\) dem freien Fall (gestrichelt), dann flacht die Kurve ab, bis Reibung und Gewicht gleich gross sind. <strong>Ausprobieren.</strong> Verdopple die Masse: Laminar verdoppelt sich \(v_\infty\), turbulent steigt sie nur um den Faktor \(\sqrt2\). Darum fallen schwere Körper in Luft schneller als leichte; erst im Vakuum fallen alle gleich.</p>
 
 <details class="loesung"><summary>Beispiel: Pfefferkorn in Öl<span class="zusatz">Abbremsen und Sinken nach Stokes</span></summary><div class="inhalt">
-<p><span class="schritt">Situation</span>Ein kugelförmiges Korn (Radius \(R\), Dichte \(\rho_K\)) fällt mit waagrechter Anfangsgeschwindigkeit \(v_{xa}\) in Öl (Viskosität \(\eta\), Dichte \(\rho_\mathrm{Öl}&lt;\rho_K\)).</p>
-<p><span class="schritt">Waagrecht</span>Nur Reibung: \(m\dot v_x = -6\pi\eta Rv_x\), also \(v_x = v_{xa}e^{-t/\tau}\) mit \(\tau = \frac{m}{6\pi\eta R}\). Die waagrechte Bewegung kommt nach einer Strecke \(v_{xa}\tau\) zum Stillstand.</p>
-<p><span class="schritt">Senkrecht</span>Gewicht minus Auftrieb, \((\rho_K-\rho_\mathrm{Öl})\frac43\pi R^3g\), steht der Reibung gegenüber. Im Gleichgewicht ist die Sinkgeschwindigkeit</p>
-$$v_\mathrm{sink} = \frac{2R^2(\rho_K-\rho_\mathrm{Öl})\,g}{9\eta}.$$
-<p><span class="schritt">Deutung</span>\(v_\mathrm{sink}\propto R^2\): Kleine Teilchen sinken sehr langsam. Feiner Staub bleibt lange in der Luft, und aus der Sinkgeschwindigkeit kleiner Öltröpfchen bestimmte Millikan ihren Radius und damit die Elementarladung.</p>
+<figure class="abb im" data-abb="k3/pfefferkorn" data-verh="0.95"><figcaption>Oben die Bahn des Korns mit den Kräften an einer Stelle: Gewicht minus Auftrieb nach unten, Reibung entgegen der Geschwindigkeit. Unten die beiden Geschwindigkeitskomponenten: \(v_x\) klingt exponentiell ab, \(v_z\) strebt gegen die Sinkgeschwindigkeit. Beide mit derselben Zeitkonstante \(\tau\).</figcaption></figure>
+<p><span class="schritt">Situation</span>Ein kugelförmiges Korn (Radius \(R\), Dichte \(\rho_K\), Masse \(m\)) gelangt mit waagrechter Anfangsgeschwindigkeit \(v_{xa}\) in Öl (Viskosität \(\eta\), Dichte \(\rho_\mathrm{Öl}&lt;\rho_K\)). Die Reibung ist laminar, \(\vec F_R = -6\pi\eta R\,\vec v\). Sie wirkt komponentenweise, deshalb trennen sich die Richtungen.</p>
+<p><span class="schritt">Waagrecht</span>Hier wirkt nur die Reibung:</p>
+$$m\dot v_x = -6\pi\eta R\,v_x\qquad\Longrightarrow\qquad v_x(t) = v_{xa}\,e^{-t/\tau},\qquad \tau = \frac{m}{6\pi\eta R}.$$
+<p>Die waagrecht zurückgelegte Strecke ist endlich:</p>
+$$x_\infty = \int_0^\infty v_x\,dt = v_{xa}\,\tau.$$
+<p><span class="schritt">Senkrecht</span>Gewicht minus Auftrieb zieht nach unten, die Reibung bremst:</p>
+$$m\dot v_z = (\rho_K-\rho_\mathrm{Öl})\,\tfrac43\pi R^3 g - 6\pi\eta R\,v_z.$$
+<p><span class="schritt">Gleichgewicht</span>Für \(\dot v_z = 0\) erhält man die Sinkgeschwindigkeit:</p>
+$$v_\mathrm{sink} = \frac{(\rho_K-\rho_\mathrm{Öl})\,\tfrac43\pi R^3 g}{6\pi\eta R} = \frac{2R^2(\rho_K-\rho_\mathrm{Öl})\,g}{9\eta}.$$
+<p><span class="schritt">Deutung</span>\(v_\mathrm{sink}\propto R^2\): Kleine Teilchen sinken sehr langsam. Feiner Staub bleibt deshalb lange in der Luft. Aus der Sinkgeschwindigkeit kleiner Öltröpfchen bestimmte Millikan ihren Radius und damit die Elementarladung.</p>
 </div></details>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 3.4</h4>
@@ -323,6 +368,7 @@ $$\vec F_{21} = -\vec F_{12}$$
 <p>unabhängig von der Motorleistung. Auf Eis drehen die Räder durch, egal wie stark der Motor ist.</p>
 
 <h3><span class="nr">3.5.2</span>Auftrieb</h3>
+<figure class="abb rand" data-abb="k3/auftrieb" data-verh="0.85"><figcaption>Der Druck in einer Flüssigkeit wächst mit der Tiefe. Auf die Unterseite eines eingetauchten Körpers drückt deshalb mehr als auf die Oberseite; die Seitenkräfte heben sich auf. Die Differenz ist der Auftrieb, gleich dem Gewicht der verdrängten Flüssigkeit.</figcaption></figure>
 <p>Ein Körper, der in eine Flüssigkeit eintaucht, verdrängt ein Volumen \(V\). Vorher wurde dieses Flüssigkeitsvolumen von der umgebenden Flüssigkeit getragen: Die Druckkräfte auf seine Oberfläche hoben genau sein Gewicht \(\rho_\mathrm{Fl}Vg\) auf. Dieselben Druckkräfte wirken nun auf den Körper.</p>
 <div class="kern"><span class="etikett">Archimedisches Prinzip</span>
 $$F_A = \rho_\mathrm{Fl}\,V_\mathrm{verdrängt}\,g\qquad\text{(nach oben)}$$
@@ -404,6 +450,7 @@ $$m\,\vec a^{\prime} = \vec F - m\vec A_0 = \vec F + \vec F_T,\qquad \vec F_T = 
 
 <!-- ================================================================ -->
 <h2 id="rotierend"><span class="nr">3.7</span>Rotierende Bezugssysteme</h2>
+<figure class="abb rand" data-abb="k3/rotierend" data-verh="0.62"><figcaption>Dieselbe Situation in zwei Systemen. Von aussen braucht die Kugel auf der Kreisbahn eine Zentripetalkraft (hier die Seilkraft). Im mitrotierenden System ruht sie; dort muss eine Trägheitskraft \(m\omega^2r\) nach aussen die Seilkraft ausgleichen.</figcaption></figure>
 
 <p>Die Erde dreht sich, ebenso Karussells, Zentrifugen und Wetterkarten. Wer in einem solchen System rechnet, braucht die Bewegungsgleichung für ein Bezugssystem \(S'\), das sich mit der Winkelgeschwindigkeit \(\vec\omega\) gegenüber dem Inertialsystem \(S\) dreht. Der Schlüssel ist der Satz über rotierende Vektoren aus <a href="kinematik.html#omega">Abschnitt 2.8</a>.</p>
 
@@ -441,6 +488,7 @@ $$m\vec a^{\prime} = \vec F\;\underbrace{-\,m\vec A_0}_{\text{Translation}}\;\un
 <p class="aufgabe"><strong>Was du siehst.</strong> Links die Bewegung im Inertialsystem: Ohne Kraft ist sie geradlinig. Rechts dieselbe Bewegung im mitrotierenden System: Die Bahn ist gekrümmt, und die Krümmung wird durch Corioliskraft (rot) und Zentrifugalkraft (orange) genau erklärt. Die Bahn rechts wird durch Integration der Bewegungsgleichung in \(S'\) berechnet, nicht durch Umrechnen; dass beide Bilder zusammenpassen, bestätigt die Formel. <strong>Ausprobieren.</strong> Starte in der Mitte mit verschiedenen Richtungen: Die Ablenkung ist immer nach rechts. Kehre den Drehsinn um, und sie wechselt die Seite. Starte am Rand mit kleiner Relativgeschwindigkeit: In \(S\) trägt die Kugel die Bahngeschwindigkeit \(\omega R\) des Randes und fliegt tangential davon.</p>
 
 <h3><span class="nr">3.7.3</span>Die Erde als rotierendes System</h3>
+<figure class="abb rand" data-abb="k3/coriolis" data-verh="0.8"><figcaption>Corioliskraft auf der Erde. Waagrechte Bewegungen werden auf der Nordhalbkugel nach rechts, auf der Südhalbkugel nach links abgelenkt. Am Äquator verschwindet die waagrechte Ablenkung, weil dort \(\sin\varphi = 0\).</figcaption></figure>
 <p>Die Erde dreht sich einmal pro Sterntag (23.93 h) um ihre Achse, \(\omega_E = 7.29\cdot10^{-5}\,\mathrm{s^{-1}}\). Beide Trägheitskräfte sind klein, aber messbar:</p>
 <ul>
 <li><strong>Zentrifugalbeschleunigung</strong> am Äquator: \(\omega_E^2R_E = 0.034\,\mathrm{m/s^2}\), etwa 0.3 % von \(g\). Die gemessene Fallbeschleunigung ist die Summe aus Gravitation und Zentrifugalbeschleunigung; sie ist am Äquator kleiner als an den Polen, und die Erde ist dadurch leicht abgeplattet.</li>
@@ -448,11 +496,18 @@ $$m\vec a^{\prime} = \vec F\;\underbrace{-\,m\vec A_0}_{\text{Translation}}\;\un
 </ul>
 
 <details class="loesung"><summary>Beispiel: Federkarussell<span class="zusatz">Gleichgewicht im rotierenden System</span></summary><div class="inhalt">
-<p><span class="schritt">Situation</span>Eine Masse \(m\) hängt an einer Feder (Ruhelänge \(l_0\), Federkonstante \(D\)) an der Achse eines Karussells. In Ruhe hängt sie senkrecht mit der Länge \(l_1\), also \(mg = D(l_1-l_0)\). Dreht sich das Karussell mit \(\omega\), stellt sich die Feder auf die Länge \(l_2\) unter dem Winkel \(\alpha\) zur Senkrechten ein.</p>
-<p><span class="schritt">Im rotierenden System</span>Die Masse ruht. Auf sie wirken Federkraft \(D(l_2-l_0)\) längs der Feder, Gewichtskraft \(mg\) und Zentrifugalkraft \(m\omega^2l_2\sin\alpha\).</p>
-<p><span class="schritt">Senkrecht</span>\(D(l_2-l_0)\cos\alpha = mg = D(l_1-l_0)\quad\Longrightarrow\quad\cos\alpha = \dfrac{l_1-l_0}{l_2-l_0}\).</p>
-<p><span class="schritt">Waagrecht</span>\(D(l_2-l_0)\sin\alpha = m\omega^2l_2\sin\alpha\quad\Longrightarrow\quad\omega^2 = \dfrac{D(l_2-l_0)}{ml_2} = \dfrac{g\,(l_2-l_0)}{l_2\,(l_1-l_0)}\).</p>
-<p><span class="schritt">Kontrolle</span>Lässt man \(l_2\to l_1\) gehen (\(\alpha\to0\)), so folgt \(\omega^2\to g/l_1\). Unterhalb dieser Drehrate hängt die Feder senkrecht; erst darüber lenkt sie aus. Die Schwelle ist gerade die Kreisfrequenz eines Fadenpendels der Länge \(l_1\). Im Inertialsystem führt dieselbe Rechnung zum selben Ergebnis; dort ist \(m\omega^2l_2\sin\alpha\) die nötige Zentripetalkraft.</p>
+<figure class="abb im" data-abb="k3/karussell" data-verh="0.75"><figcaption>Im mitrotierenden System ruht die Masse. Federkraft (längs der Feder), Gewichtskraft und Zentrifugalkraft heben sich auf.</figcaption></figure>
+<p><span class="schritt">Situation</span>Eine Masse \(m\) hängt an einer Feder (Ruhelänge \(l_0\), Federkonstante \(D\)) an der Achse eines Karussells. In Ruhe hängt sie senkrecht mit der Länge \(l_1\):</p>
+$$mg = D\,(l_1-l_0).$$
+<p>Dreht sich das Karussell mit \(\omega\), stellt sich die Feder auf die Länge \(l_2\) unter dem Winkel \(\alpha\) zur Senkrechten ein. Der Abstand der Masse von der Achse ist \(l_2\sin\alpha\).</p>
+<p><span class="schritt">Kräfte im rotierenden System</span>Die Masse ruht. Auf sie wirken die Federkraft \(D(l_2-l_0)\) längs der Feder, die Gewichtskraft \(mg\) und die Zentrifugalkraft \(m\omega^2\,l_2\sin\alpha\) nach aussen.</p>
+<p><span class="schritt">Senkrecht</span></p>
+$$D(l_2-l_0)\cos\alpha = mg = D(l_1-l_0)\qquad\Longrightarrow\qquad\cos\alpha = \frac{l_1-l_0}{l_2-l_0}.$$
+<p><span class="schritt">Waagrecht</span>Der Faktor \(\sin\alpha\) steht auf beiden Seiten und kürzt sich (für \(\alpha\ne0\)):</p>
+$$D(l_2-l_0)\sin\alpha = m\omega^2\,l_2\sin\alpha\qquad\Longrightarrow\qquad\omega^2 = \frac{D(l_2-l_0)}{m\,l_2}.$$
+<p><span class="schritt">Masse eliminieren</span>Mit \(D/m = g/(l_1-l_0)\) aus der Ruhelage:</p>
+$$\omega^2 = \frac{g\,(l_2-l_0)}{l_2\,(l_1-l_0)}.$$
+<p><span class="schritt">Kontrolle</span>Für \(l_2\to l_1\) (also \(\alpha\to0\)) folgt \(\omega^2\to g/l_1\). Unterhalb dieser Drehrate hängt die Feder senkrecht, erst darüber lenkt sie aus. Die Schwelle ist die Kreisfrequenz eines Fadenpendels der Länge \(l_1\). Im Inertialsystem führt dieselbe Rechnung zum selben Ergebnis; dort ist \(m\omega^2l_2\sin\alpha\) die nötige Zentripetalkraft.</p>
 </div></details>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 3.7</h4>
@@ -497,6 +552,8 @@ $$\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_K = \sqrt{\frac{
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein Körper wird aus 400 km Höhe waagrecht abgeworfen; die Gravitationskraft (rot) zeigt stets zum Erdmittelpunkt. <strong>Ausprobieren.</strong> Bei kleinen Geschwindigkeiten entsteht ein Wurf, der auf der Erde endet. Stelle \(v_0\) auf den angezeigten Wert \(v_K\): Die Bahn wird ein Kreis, und Geschwindigkeit und Kraft stehen überall senkrecht aufeinander. Darüber werden die Bahnen Ellipsen, und ab etwa \(\sqrt2\,v_K\) kehrt der Körper nicht mehr zurück (Fluchtgeschwindigkeit, <a href="erhaltungsgroessen.html">Kapitel 4</a>). Mit «Bahn behalten» lassen sich mehrere Bahnen vergleichen.</p>
 
 <h3><span class="nr">3.8.2</span>Gravitationsfeld</h3>
+<figure class="abb rand" data-abb="k3/feld" data-verh="0.8"><figcaption>Gravitationsfeld einer Kugel. Die Feldlinien zeigen radial zum Mittelpunkt. Durch jede Kugelschale tritt dieselbe Zahl von Linien; weil ihre Oberfläche wie \(r^2\) wächst, nimmt die Feldstärke wie \(1/r^2\) ab.</figcaption></figure>
+<figure class="abb rand" data-abb="k3/gvonr" data-verh="0.75"><figcaption>Betrag der Schwerebeschleunigung einer homogenen Kugel vom Radius \(R\). Innen wirkt nur die Masse innerhalb des Radius \(r\), deshalb wächst \(g\) linear; aussen fällt es wie \(1/r^2\).</figcaption></figure>
 <p>Die Kraft auf einen Probekörper ist proportional zu seiner Masse. Teilt man sie durch \(m\), bleibt eine Grösse, die nur von den felderzeugenden Massen und vom Ort abhängt, das <strong>Gravitationsfeld</strong></p>
 <div class="formel">$$\vec g(\vec r) = \frac{\vec F}{m} = -\frac{GM}{r^2}\,\hat r,\qquad\vec F = m\,\vec g(\vec r).$$</div>
 <p>Für mehrere Massen addieren sich die Felder vektoriell. Das Feldkonzept trennt die Frage «welches Feld erzeugen die Massen?» von der Frage «wie bewegt sich ein Körper im Feld?». In der Elektrodynamik wird es zentral.</p>

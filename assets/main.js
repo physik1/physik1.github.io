@@ -2,6 +2,7 @@
 // auswerten, Lernfortschritt speichern (nur lokal im Browser) und anzeigen.
 
 import { emblemeStarten } from "./embleme.js";
+import { Leinwand, beiFarbwechsel } from "./sim.js";
 
 const SPEICHER = "physik1-fortschritt-v1";
 
@@ -35,6 +36,38 @@ async function laden(root) {
 }
 document.querySelectorAll(".sim[data-sim]").forEach((s) => beobachter.observe(s));
 
+// ---------- Gezeichnete Abbildungen ----------
+// Markup: <figure class="abb [rand|breit]" data-abb="k2/sekante" data-verh="0.7"><figcaption>…</figcaption></figure>
+const abbBeobachter = new IntersectionObserver((eintraege) => {
+  for (const e of eintraege) {
+    if (!e.isIntersecting) continue;
+    abbBeobachter.unobserve(e.target);
+    abbLaden(e.target);
+  }
+}, { rootMargin: "800px" });
+document.querySelectorAll("figure[data-abb]").forEach((f) => {
+  const fl = document.createElement("div");
+  fl.className = "abb-flaeche";
+  fl.style.aspectRatio = String(1 / (+f.dataset.verh || 0.62));
+  f.prepend(fl);
+  abbBeobachter.observe(f);
+});
+async function abbLaden(fig) {
+  const [modul, name] = fig.dataset.abb.split("/");
+  try {
+    await document.fonts.ready;
+    const z = (await import(`./abb/${modul}.js`)).default[name];
+    const fl = fig.querySelector(".abb-flaeche");
+    const verh = +fig.dataset.verh || 0.62;
+    const lw = new Leinwand(fl, { verhaeltnis: verh, minHoehe: 60, maxHoehe: 2000 });
+    fl.style.aspectRatio = "";
+    const zeichne = () => { lw.leeren(); z(lw.ctx, lw.w, lw.h); };
+    lw.beiGroesse = zeichne;
+    zeichne();
+    beiFarbwechsel(zeichne);
+  } catch (err) { console.error(fig.dataset.abb, err); }
+}
+
 // ---------- Menü ----------
 const knopf = document.querySelector(".menue-knopf");
 const nav = document.querySelector(".kapitelnav");
@@ -54,7 +87,7 @@ function nummerIn(box) {
 
 function abschnittVon(el) {
   let n = el;
-  while (n && n.parentElement && !n.parentElement.classList.contains("raster")) n = n.parentElement;
+  while (n && n.parentElement && !n.parentElement.matches(".raster, .lesen")) n = n.parentElement;
   for (let s = n; s; s = s.previousElementSibling) if (s.tagName === "H2" && s.id) return s.id;
   return null;
 }
@@ -242,7 +275,7 @@ if (balken) {
   setzen();
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const ziele = document.querySelectorAll(".raster > :not(.kapitelkopf):not(.held)");
+  const ziele = document.querySelectorAll(".raster > :not(.kapitelkopf):not(.held), .lesen > *");
   const einblenden = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da"); einblenden.unobserve(e.target); }
   }, { rootMargin: "0px 0px -6% 0px" });

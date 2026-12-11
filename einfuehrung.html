@@ -28,13 +28,6 @@
 <a href="thermodynamik.html"><span class="nr">7</span>Thermodynamik</a>
 </nav>
 </div><div class="lesebalken" aria-hidden="true"></div></header>
-<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">Einführung</div><ol>
-<li data-ziel="methoden"><a href="#methoden"><span class="nr">1.1</span><span>Methoden der Physik</span><span class="haken">✓</span></a></li>
-<li data-ziel="groessen"><a href="#groessen"><span class="nr">1.2</span><span>Physikalische Grössen und Einheiten</span><span class="haken">✓</span></a></li>
-<li data-ziel="dimension"><a href="#dimension"><span class="nr">1.3</span><span>Dimensionsanalyse</span><span class="haken">✓</span></a></li>
-<li data-ziel="aufbau"><a href="#aufbau"><span class="nr">1.4</span><span>Aufbau der klassischen Mechanik</span><span class="haken">✓</span></a></li>
-<li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">1.5</span><span>Zusammenfassung</span><span class="haken">✓</span></a></li>
-</ol></nav><main class="raster">
 <header class="kapitelkopf"><div class="kk-innen">
 <h1><span class="knr">1</span>Einführung</h1>
 <div class="emblem" data-emblem="groessen" data-ton="dunkel" aria-hidden="true"></div>
@@ -46,12 +39,21 @@
 <li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">1.5</span><span class="t">Zusammenfassung</span><span class="haken" aria-label="gelöst">✓</span></a></li>
 </ol></div>
 </div></header>
+<div class="seite">
+<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">Einführung</div><ol>
+<li data-ziel="methoden"><a href="#methoden"><span class="nr">1.1</span><span>Methoden der Physik</span><span class="haken">✓</span></a></li>
+<li data-ziel="groessen"><a href="#groessen"><span class="nr">1.2</span><span>Physikalische Grössen und Einheiten</span><span class="haken">✓</span></a></li>
+<li data-ziel="dimension"><a href="#dimension"><span class="nr">1.3</span><span>Dimensionsanalyse</span><span class="haken">✓</span></a></li>
+<li data-ziel="aufbau"><a href="#aufbau"><span class="nr">1.4</span><span>Aufbau der klassischen Mechanik</span><span class="haken">✓</span></a></li>
+<li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">1.5</span><span>Zusammenfassung</span><span class="haken">✓</span></a></li>
+</ol></nav><main class="lesen">
 
 
 <p>Gegenstand dieses Kurses ist die <strong>klassische Mechanik</strong>: die Beschreibung der Bewegung von Körpern und die Frage nach ihren Ursachen. Den Abschluss bildet eine Einführung in die <strong>Thermodynamik</strong>. Alles, was folgt, stützt sich auf die drei Grundlagen dieses Kapitels: Modelle mit Gültigkeitsbereich, Grössen mit Einheiten und die Kontrolle durch Dimensionen.</p>
 
 <!-- ================================================================ -->
 <h2 id="methoden"><span class="nr">1.1</span>Methoden der Physik</h2>
+<figure class="abb rand" data-abb="k1/methode" data-verh="0.8"><figcaption><b>Abbildung 1.1</b> Der Kreislauf der Physik. Aus Beobachtungen entsteht ein idealisiertes Modell, aus dem Modell eine Vorhersage, und das Experiment prüft sie. Ein Modell gilt nie absolut, sondern nur in dem Bereich, in dem es diesen Test bestanden hat.</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Darf man die Erde als Punkt behandeln? Für ihre Bahn um die Sonne ja, für Ebbe und Flut nein. Was entscheidet darüber?</p></div>
 
@@ -91,8 +93,9 @@ $$X = \{X\}\cdot[X]\qquad\text{Grösse = Zahlenwert × Einheit}$$
 <p>Formeln verknüpfen Grössen, etwa \(v = \ell/t\) mit \([v] = \mathrm{m/s}\). Einheiten werden dabei wie algebraische Faktoren behandelt: Sie werden multipliziert, dividiert und gekürzt.</p>
 
 <h3><span class="nr">1.2.1</span>Das Internationale Einheitensystem</h3>
+<figure class="abb rand" data-abb="k1/praefixe" data-verh="0.42"><figcaption><b>Abbildung 1.2</b> Die Vorsätze des SI auf einer logarithmischen Skala. Zwischen zwei benachbarten Vorsätzen liegt ein Faktor 1000.</figcaption></figure>
 <p>Grundlage ist das SI mit sieben Basiseinheiten. Seit 2019 sind sie über festgelegte Werte von Naturkonstanten definiert, etwa die Sekunde über eine Übergangsfrequenz des Cäsiumatoms und der Meter über die Lichtgeschwindigkeit. Damit ist jede Einheit in jedem Labor reproduzierbar, ohne Urmeter oder Urkilogramm.</p>
-<table class="tabelle">
+<div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Grösse</th><th>Einheit</th><th>Zeichen</th><th>festgelegt über</th></tr></thead>
 <tbody>
 <tr><td>Zeit</td><td>Sekunde</td><td>s</td><td>Cäsium-Übergangsfrequenz \(\Delta\nu_\mathrm{Cs}\)</td></tr>
@@ -102,10 +105,11 @@ $$X = \{X\}\cdot[X]\qquad\text{Grösse = Zahlenwert × Einheit}$$
 <tr><td>Temperatur</td><td>Kelvin</td><td>K</td><td>Boltzmann-Konstante \(k_B\)</td></tr>
 <tr><td>Stoffmenge</td><td>Mol</td><td>mol</td><td>Avogadro-Konstante \(N_A\)</td></tr>
 <tr><td>Lichtstärke</td><td>Candela</td><td>cd</td><td>Lichtausbeute \(K_\mathrm{cd}\)</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Alle anderen Einheiten sind abgeleitet, etwa das Newton \(1\,\mathrm N = 1\,\mathrm{kg\,m/s^2}\), das Joule \(1\,\mathrm J = 1\,\mathrm{N\,m}\) und das Watt \(1\,\mathrm W = 1\,\mathrm{J/s}\).</p>
 
 <h3><span class="nr">1.2.2</span>Grössen hängen nicht von der Einheit ab</h3>
+<figure class="abb rand" data-abb="k1/einheit" data-verh="0.5"><figcaption><b>Abbildung 1.3</b> Eine Grösse ist Zahlenwert mal Einheit. Wird die Einheit hundertmal kleiner, wird der Zahlenwert hundertmal grösser; die Länge selbst bleibt dieselbe.</figcaption></figure>
 <p>Der Zahlenwert hängt von der Einheit ab, die Grösse selbst nicht: Ersetzt man \([X]\) durch \(k[X]\), so wird \(\{X\}\to\{X\}/k\), und das Produkt bleibt gleich. 1 km und 1000 m sind dieselbe Länge. Physikalische Gesetze verknüpfen <em>Grössen</em>, nicht Zahlenwerte, und müssen deshalb bei jeder Wahl der Einheiten gelten.</p>
 <div class="merke"><span class="etikett">Arbeitsregel</span><p>Rechne mit Grössen samt Einheit und setze Zahlen erst am Schluss ein. So bleiben die Einheiten bis zum Ende kontrollierbar, und man sieht an der Formel, wie das Ergebnis von den Eingangsgrössen abhängt.</p></div>
 <p>Grössen sind <em>immer</em> mit Einheit anzugeben. Die Verwechslung von Einheiten hat wiederholt zu folgenschweren Fehlern geführt; bekannt ist der Verlust einer Marssonde im Jahr 1999, bei dem zwei Teams unterschiedliche Einheitensysteme verwendeten.</p>
@@ -141,6 +145,7 @@ $$X = \{X\}\cdot[X]\qquad\text{Grösse = Zahlenwert × Einheit}$$
 <p>Regel 3 folgt aus Regel 2, denn \(e^x = 1 + x + \frac12x^2 + \dots\) ist eine Summe von Potenzen von \(x\). Hätte \(x\) eine Einheit, so hätten die Summanden verschiedene Einheiten. Deshalb steht in einer Exponentialfunktion immer ein Verhältnis, etwa \(e^{-t/\tau}\) mit einer charakteristischen Zeit \(\tau\), und im Sinus ein Winkel, etwa \(\sin(\omega t)\) mit \([\omega] = \mathrm{s^{-1}}\).</p>
 
 <h3><span class="nr">1.3.2</span>Die Form eines Ergebnisses erraten</h3>
+<figure class="abb rand" data-abb="k1/pendelwurzel" data-verh="0.8"><figcaption><b>Abbildung 1.4</b> Die Dimensionsanalyse liefert \(T\propto\sqrt{l/g}\), ohne die Bewegungsgleichung zu lösen. Eine viermal längere Schnur verdoppelt die Schwingungsdauer.</figcaption></figure>
 <p>Die Dimensionsanalyse prüft nicht nur, sie verrät oft schon die <em>Form</em> eines Ergebnisses. Hängt die Schwingungsdauer \(T\) eines Fadenpendels nur von der Fadenlänge \(l\) (m), der Masse \(m\) (kg) und der Fallbeschleunigung \(g\) (m/s²) ab, so macht man den Ansatz</p>
 <div class="formel">$$T = C\,m^\alpha\,l^\beta\,g^\gamma$$</div>
 <p>mit einer dimensionslosen Zahl \(C\). Die Einheiten beider Seiten müssen übereinstimmen:</p>
@@ -216,14 +221,15 @@ $$X = \{X\}\cdot[X]\qquad\text{Grösse = Zahlenwert × Einheit}$$
 
 <!-- ================================================================ -->
 <h2 id="aufbau"><span class="nr">1.4</span>Aufbau der klassischen Mechanik</h2>
+<figure class="abb breit" data-abb="k1/aufbau" data-verh="0.2"><figcaption><b>Abbildung 1.5</b> Der Weg durch den Kurs. Die Kinematik beschreibt Bewegungen, die Dynamik erklärt sie mit Kräften. Alles Weitere folgt aus Newtons Gesetzen: Erhaltungssätze, ausgedehnte Körper, Schwingungen und schliesslich Systeme aus sehr vielen Teilchen.</figcaption></figure>
 <p>Mit Modell, Grösse und Dimension sind die Werkzeuge bereit. Die Mechanik fragt, <em>wie</em> und <em>warum</em> sich Körper bewegen. Der Kurs folgt drei Stufen:</p>
-<table class="tabelle">
+<div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Stufe</th><th>Frage</th><th>Inhalt</th></tr></thead>
 <tbody>
 <tr><td><a href="kinematik.html">Kinematik</a></td><td>Wie bewegt sich ein Körper?</td><td>Ort, Geschwindigkeit, Beschleunigung; Würfe, Kreisbewegungen</td></tr>
 <tr><td><a href="dynamik.html">Dynamik</a></td><td>Warum bewegt er sich so?</td><td>Newtonsche Axiome, Kraftgesetze, Bezugssysteme, Gravitation</td></tr>
 <tr><td><a href="erhaltungsgroessen.html">Erhaltungsgrössen</a></td><td>Was bleibt dabei gleich?</td><td>Energie, Impuls, Drehimpuls; Stösse, Raketen, Planetenbahnen</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Die Dynamik führt auf die <strong>Bewegungsgleichung</strong> \(m\ddot{\vec r} = \vec F(\vec r,\dot{\vec r},t)\), eine Differentialgleichung, deren Lösung zusammen mit den Anfangsbedingungen die Bahn festlegt. Nicht jede solche Gleichung lässt sich geschlossen lösen. Die Erhaltungssätze umgehen dieses Problem oft: Statt den ganzen Verlauf zu berechnen, vergleicht man nur Anfang und Ende.</p>
 <p>Die Modelle werden schrittweise verfeinert: vom Massenpunkt über Systeme von Massenpunkten zu ausgedehnten <a href="starre-koerper.html">starren Körpern</a>. Darauf bauen die Anwendungen auf, die <a href="schwingungen.html">Schwingungen</a> und die <a href="thermodynamik.html">Thermodynamik</a>, in der die Mechanik sehr vieler Teilchen zur Wärmelehre wird.</p>
 <p>Je nach Problem verwendet man verschiedene <strong>Koordinatensysteme</strong> (kartesisch, polar, Zylinder- und Kugelkoordinaten) und <strong>Bezugssysteme</strong> (Inertialsystem, Laborsystem, mitbewegtes, beschleunigtes oder Schwerpunktsystem). Eine geschickte Wahl vereinfacht die Rechnung oft erheblich.</p>
@@ -239,7 +245,7 @@ $$X = \{X\}\cdot[X]\qquad\text{Grösse = Zahlenwert × Einheit}$$
 
 <!-- ================================================================ -->
 <h2 id="zusammenfassung"><span class="nr">1.5</span>Zusammenfassung</h2>
-<table class="tabelle">
+<div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
 <tbody>
 <tr><td>Modell</td><td>Idealisierung mit Gültigkeitsbereich, angegeben durch einen kleinen dimensionslosen Parameter.</td></tr>
@@ -248,12 +254,13 @@ $$X = \{X\}\cdot[X]\qquad\text{Grösse = Zahlenwert × Einheit}$$
 <tr><td>Dimensionsanalyse</td><td>Ansatz \(X = C\,a^\alpha b^\beta c^\gamma\), Exponentenvergleich; liefert Potenzgesetze bis auf dimensionslose Faktoren, z. B. \(T\propto\sqrt{l/g}\).</td></tr>
 <tr><td>Kontrolle</td><td>Dimension, Vorzeichen, Grenzfälle, Grössenordnung.</td></tr>
 <tr><td>Aufbau</td><td>Kinematik, Dynamik, Erhaltungsgrössen; Massenpunkt, System, starrer Körper.</td></tr>
-</tbody></table>
+</tbody></table></div>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">
 <a class="weiter" href="kinematik.html"><small>Weiter mit Kapitel 2</small>Kinematik</a>
 </nav>
 </main>
+</div>
 <footer><div class="innen">
 <p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
 Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>

@@ -4,7 +4,9 @@
    PICTURE je Kapitel ein bewegtes Leitbild (Wurfparabeln, Keplerellipse, Phasenraum …)
    COLOUR Weiss, Tinte #1d1d1f, Nachtschwarz für Köpfe; Farbcode der Physik für Vektoren
    TYPE   Inter für Titel und Bedienung, Source Serif 4 für den Fliesstext
-   LAYOUT Textspalte 690px, Simulationen und Abbildungen breiter, Abschnittsnummern hängend */
+   LAYOUT Drei Spalten auf breiten Schirmen: Inhaltsverzeichnis links, Textspalte 720px,
+          Randspalte rechts für Merksätze und kleine Abbildungen; Simulationen, breite
+          Abbildungen und Kontrollaufgaben über Text und Rand. Schmaler: eine Spalte. */
 @import url("fonts/fonts.css");
 
 :root {
@@ -35,8 +37,14 @@
   --serif: "Source Serif 4 Variable", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --textbreite: 690px;
-  --breit: 1180px;
+  --textbreite: 720px;
+  --randbreite: 392px;
+  --spalt: 56px;
+  --lesebreite: calc(var(--textbreite) + var(--spalt) + var(--randbreite));
+  --leiste: 216px;
+  --leistenspalt: 72px;
+  --seite: calc(var(--leiste) + var(--leistenspalt) + var(--lesebreite));
+  --breit: var(--seite);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -117,10 +125,12 @@ canvas, svg, img { display: block; max-width: 100%; }
 .raster > * { grid-column: text; min-width: 0; }
 .raster > .sim, .raster > .kontrolle, .raster > .kapitelwechsel, .raster > .drei, .raster > .inhalt { grid-column: breit; }
 .raster > .kapitelkopf, .raster > .held { grid-column: voll; }
+.kopf-innen, footer .innen { max-width: calc(var(--seite) + 80px) !important; padding-left: 40px !important; padding-right: 40px !important; }
+@media (max-width: 1099px) { .kopf-innen, footer .innen { padding-left: 20px !important; padding-right: 20px !important; } }
 
 /* ---------- Kapitelkopf: dunkle Bühne ---------- */
-.kapitelkopf { background: var(--nacht); color: #f5f5f7; padding: 72px 20px 64px; }
-.kk-innen { max-width: var(--breit); margin: 0 auto; }
+.kapitelkopf { background: var(--nacht); color: #f5f5f7; padding: 80px 40px 72px; }
+.kk-innen { max-width: var(--seite); margin: 0 auto; }
 .kapitelkopf h1 { color: #f5f5f7; hyphens: auto; -webkit-hyphens: auto; font-family: var(--sans); font-size: clamp(36px, 7.4vw, 92px); line-height: 1; font-weight: 700; letter-spacing: -.045em; margin: 0; }
 .knr { color: rgba(255, 255, 255, 0.34); margin-right: .32em; font-variant-numeric: tabular-nums; }
 .kapitelkopf .emblem { height: clamp(220px, 30vw, 360px); margin: 36px 0 40px; }
@@ -133,6 +143,7 @@ canvas, svg, img { display: block; max-width: 100%; }
 .kk-abschnitte .nr { color: rgba(255, 255, 255, 0.4); width: 30px; flex: none; font-variant-numeric: tabular-nums; }
 .kk-abschnitte .haken { margin-left: auto; color: #52d394; visibility: hidden; }
 .kk-abschnitte .erledigt .haken { visibility: visible; }
+@media (max-width: 1099px) { .kapitelkopf { padding-left: 20px; padding-right: 20px; } }
 @media (max-width: 760px) {
   .kapitelkopf { padding: 48px 20px 44px; }
   .kk-unten { grid-template-columns: 1fr; }
@@ -141,33 +152,52 @@ canvas, svg, img { display: block; max-width: 100%; }
 .emblem { position: relative; display: block; }
 .emblem canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-/* Seitliches Inhaltsverzeichnis (breite Schirme, erst nach dem Kapitelkopf) */
+/* ---------- Kapitelseiten: Inhaltsverzeichnis | Text | Rand ---------- */
+.seite { max-width: calc(var(--seite) + 80px); margin: 0 auto; padding: 0 40px; }
+.lesen { display: flow-root; padding-top: 96px; max-width: var(--lesebreite); }
+.lesen > * { max-width: var(--textbreite); }
+.lesen > .sim, .lesen > .kontrolle, .lesen > .kapitelwechsel, .lesen > .abb.breit, .lesen > .reihe { max-width: none; clear: both; }
+.lesen > h2 { clear: both; }
+.lesen > :first-child { margin-top: 0; }
 .seitenleiste { display: none; }
-@media (min-width: 1680px) {
+@media (max-width: 1099px) {
+  .seite { padding: 0 20px; }
+  .lesen { margin: 0 auto; max-width: 860px; padding-top: 64px; }
+}
+@media (max-width: 760px) { .lesen { padding-top: 44px; } }
+@media (min-width: 1100px) {
+  .seite { display: grid; grid-template-columns: var(--leiste) minmax(0, 1fr); column-gap: var(--leistenspalt); }
   .seitenleiste {
-    display: block; position: fixed; top: 92px; left: max(24px, calc(50% - 700px)); width: 190px;
-    font-family: var(--sans); font-size: 13px; line-height: 1.4; transition: opacity .3s;
+    display: block; position: sticky; top: 48px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: none;
+    padding: 96px 0 40px; font-family: var(--sans); font-size: 13.5px; line-height: 1.4;
   }
-  body.kopf-sichtbar .seitenleiste { opacity: 0; pointer-events: none; }
-  .seitenleiste .titel { color: var(--text); font-size: 13px; font-weight: 650; margin-bottom: 12px; }
+  .seitenleiste::-webkit-scrollbar { display: none; }
+  .seitenleiste .titel { color: var(--text); font-size: 13.5px; font-weight: 650; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid var(--linie); }
   .seitenleiste ol { list-style: none; margin: 0; padding: 0; }
   .seitenleiste li { margin: 0; }
-  .seitenleiste a { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; color: var(--text-3); }
+  .seitenleiste a { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; color: var(--text-3); transition: color .15s; }
   .seitenleiste a:hover { color: var(--text); text-decoration: none; }
   .seitenleiste a.aktiv { color: var(--text); font-weight: 550; }
-  .seitenleiste .nr { font-variant-numeric: tabular-nums; min-width: 24px; }
+  .seitenleiste .nr { font-variant-numeric: tabular-nums; min-width: 28px; flex: none; }
   .seitenleiste .haken { margin-left: auto; color: var(--richtig); visibility: hidden; }
   .seitenleiste .erledigt .haken { visibility: visible; }
+}
+/* Randspalte: Merksätze, Gültigkeit, kleine Abbildungen neben dem Text */
+@media (min-width: 1100px) and (max-width: 1439px) {
+  :root { --leiste: 188px; --leistenspalt: 48px; --textbreite: 660px; --spalt: 40px; }
+}
+@media (min-width: 1320px) {
+  .lesen > .merke, .lesen > .gueltig, .lesen > .abb.rand, .lesen > .randnotiz {
+    float: right; clear: right; width: calc(100% - var(--textbreite) - var(--spalt)); max-width: var(--randbreite); margin: 6px 0 28px var(--spalt);
+  }
+  .lesen > .abb.rand { margin-top: 10px; }
 }
 
 /* ---------- Typografie ---------- */
 main { padding-bottom: 0; }
 h1, h2, h3, h4 { font-family: var(--sans); color: var(--text); }
-h2 { position: relative; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.035em; margin: 150px 0 28px; }
+h2 { position: relative; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.035em; margin: 140px 0 30px; padding-top: 28px; border-top: 1px solid var(--text); }
 h2 .nr { color: var(--text-3); font-weight: 600; margin-right: .3em; font-variant-numeric: tabular-nums; }
-@media (min-width: 1180px) {
-  h2 .nr { position: absolute; right: 100%; margin-right: .45em; }
-}
 h3 { font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; margin: 68px 0 14px; }
 h3 .nr { color: var(--text-3); font-weight: 550; margin-right: 12px; font-variant-numeric: tabular-nums; }
 h4 { font-size: 22px; font-weight: 650; letter-spacing: -.015em; margin: 0 0 6px; }
@@ -192,10 +222,7 @@ figure:has(> table) { overflow-x: auto; }
 .frage { position: relative; margin: 34px 0 30px; }
 .frage .etikett { color: var(--a); }
 .frage p { font-size: 25px; line-height: 1.42; letter-spacing: -.005em; margin: 0; }
-@media (min-width: 1180px) {
-  .frage .etikett { position: absolute; right: calc(100% + 28px); top: 7px; width: 120px; text-align: right; }
-}
-.kern { margin: 28px 0 30px; padding: 22px 28px 8px; background: var(--flaeche); border-radius: 16px; }
+.kern { overflow-x: auto; margin: 28px 0 30px; padding: 22px 28px 8px; background: var(--flaeche); border-radius: 16px; }
 .kern .katex-display { margin: 10px 0 14px !important; }
 .kern .katex-display .katex { font-size: 1.12em; }
 .kern p { font-size: 17.5px; }
@@ -381,3 +408,22 @@ footer p { margin: 0 0 6px; }
 .einblenden { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
 .einblenden.da { opacity: 1; transform: none; }
 @media print { .einblenden { opacity: 1; transform: none; } .kopf, .seitenleiste { display: none; } .kapitelkopf, .held { background: none; color: inherit; } }
+
+/* ---------- Gezeichnete Abbildungen ---------- */
+.abb-flaeche { width: 100%; }
+.abb-flaeche canvas { width: 100%; }
+.lesen > .abb.rand figcaption { font-size: 13.5px; }
+.abb.breit .abb-flaeche { background: var(--flaeche); border-radius: 18px; padding: 10px 14px; }
+
+.abb.im { max-width: 460px; margin: 14px 0 22px; }
+.abb.im figcaption { font-size: 13.5px; }
+details > summary { padding-right: 4px; }
+details > summary:focus { outline: none; }
+details > summary:focus-visible { outline: 2px solid color-mix(in srgb, var(--akzent) 45%, transparent); outline-offset: 4px; border-radius: 6px; }
+details > .inhalt .katex-display { margin: 10px 0 16px !important; }
+details > .inhalt p { margin-bottom: 10px; }
+details > .inhalt .schritt { display: inline-block; min-width: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.tabrahmen { overflow-x: auto; margin: 16px 0 24px; }
+.tabrahmen > table.tabelle { margin: 0; }
+.katex { position: relative; }
