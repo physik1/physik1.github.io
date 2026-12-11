@@ -230,7 +230,7 @@ $$2a_0(z-z_0) = 2v_0v_z - 2v_0^2 + v_z^2 - 2v_0v_z + v_0^2 = v_z^2 - v_0^2.$$
 <div class="erklaerung"><p>Im höchsten Punkt kehrt die Bewegung um: \(v_z = 0\). Die Beschleunigung ist dort wie überall \(-g\); sonst bliebe der Ball oben stehen. In der Simulation sieht man den \(v\)-\(t\)-Graphen als Gerade durch null gehen, während der \(a\)-\(t\)-Graph waagrecht bleibt.</p></div>
 </div>
 
-<div class="sim" data-sim="diagramme" data-nr="2.1"></div>
+<div class="sim" id="sim-2.1" data-sim="diagramme" data-nr="2.1"></div>
 
 <p class="aufgabe"><strong>Beobachten.</strong> Die drei Diagramme hängen über Ableitung und Fläche zusammen. Die Steigung im \(z\)-\(t\)-Diagramm ist der Wert im \(v\)-\(t\)-Diagramm; die schattierte Fläche unter \(v(t)\) ist die Ortsänderung. Wo \(v\) negativ wird, zählt die Fläche negativ, und der Ort nimmt ab.</p>
 
@@ -296,7 +296,7 @@ $$x_W = \frac{v_0^2}{g}\sin(2\alpha),\qquad \text{maximal bei }\alpha = 45^\circ
 <div class="erklaerung"><p>Die Starthöhe schenkt Flugzeit, also lohnt es sich, mehr in die horizontale Geschwindigkeit zu investieren. Prüfe es: Stelle die Starthöhe ein und vergleiche die Weiten bei 40° und 45°.</p></div>
 </div>
 
-<div class="sim" data-sim="wurf" data-nr="2.2"></div>
+<div class="sim" id="sim-2.2" data-sim="wurf" data-nr="2.2"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Vergleiche 30° und 60° ohne Starthöhe: gleiche Weite, verschiedene Flugzeit und Scheitelhöhe. Schalte dann die Luftreibung zu. Die Bahn ist nun keine Parabel mehr, der absteigende Ast ist steiler als der aufsteigende, und das Optimum liegt unter 45°. Hier gilt die Superposition nicht mehr, weil die Reibung von beiden Geschwindigkeitskomponenten abhängt.</p>
 
@@ -402,7 +402,7 @@ $$a_\perp = \frac{v^2}{R} = \omega^2R = \omega v$$
 <div class="erklaerung"><p>Der Hammer behält seine momentane Geschwindigkeit, und die ist tangential. Der Wurfzeitpunkt muss deshalb so gewählt werden, dass die Tangente in den Sektor zeigt.</p></div>
 </div>
 
-<div class="sim" data-sim="kreis" data-nr="2.3"></div>
+<div class="sim" id="sim-2.3" data-sim="kreis" data-nr="2.3"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Ohne Winkelbeschleunigung zeigt \(\vec a\) genau zur Mitte. Mit \(\alpha>0\) kippt \(\vec a\) nach vorn, weil die tangentiale Komponente hinzukommt; der Körper wird schneller, und \(a_\perp = \omega^2R\) wächst quadratisch. Drücke «Loslassen»: Ab diesem Moment fliegt der Körper geradlinig entlang der Tangente weiter.</p>
 
@@ -449,7 +449,7 @@ $$\ddot{\vec r} = \left(\ddot r - r\dot\varphi^2\right)\hat r + \left(r\ddot\var
 <p>Der Faktor 2 hat zwei Ursachen: Ein Beitrag stammt aus der Zunahme des Betrags der Tangentialgeschwindigkeit \(r\dot\varphi\) mit wachsendem \(r\), der andere aus der Drehung der Radialgeschwindigkeit \(\dot r\hat r\). In Kapitel 3 kehrt derselbe Term als <strong>Corioliskraft</strong> wieder, in Kapitel 4 dient der Satz zur Herleitung der Planetenbahnen.</p>
 <aside class="randnotiz"><span class="etikett">Vorschau</span><p>Der Term \(2\dot r\dot\varphi\) taucht in Kapitel 3 als Corioliskraft wieder auf, \(r\dot\varphi^2\) als Zentrifugalkraft. Beide sind nichts anderes als diese kinematischen Terme, auf die andere Seite der Bewegungsgleichung gebracht.</p></aside>
 
-<div class="sim" data-sim="perle" data-nr="2.4"></div>
+<div class="sim" id="sim-2.4" data-sim="perle" data-nr="2.4"></div>
 
 <p class="aufgabe"><strong>Beobachten.</strong> Eine Perle gleitet mit konstantem \(\dot r\) auf einer Stange, die sich mit konstantem \(\omega\) dreht. Obwohl beide Raten konstant sind, hat die Beschleunigung eine tangentiale Komponente \(2\dot r\omega\): Die Stange muss die Perle seitlich anschieben. Die Bahn im Labor ist eine archimedische Spirale.</p>
 
@@ -759,10 +759,4 @@ $$\dot{\vec r}(t) = \begin{pmatrix}-R\omega\sin\omega t\\ R\omega\cos\omega t\\ 
 </nav>
 </main>
 </div>
-<footer><div class="innen">
-<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
-<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
-</div></footer>
-</body>
-</html>
+<footer class="fuss"><div class="innen"><div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, Simulationen und Kontrollfragen.</p></div><div><p class="fuss-kopf">Kapitel</p><ul><li><a href="einfuehrung.html">1&#8194;Einführung</a></li><li><a href="kinematik.html">2&#8194;Kinematik</a></li><li><a href="dynamik.html">3&#8194;Dynamik</a></li><li><a href="erhaltungsgroessen.html">4&#8194;Erhaltungsgrössen</a></li><li><a href="starre-koerper.html">5&#8194;Starre Körper</a></li><li><a href="schwingungen.html">6&#8194;Schwingungen</a></li><li><a href="thermodynamik.html">7&#8194;Thermodynamik</a></li></ul></div><div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li><li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div><p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p></div></footer>

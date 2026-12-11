@@ -3,15 +3,102 @@
 <h1>Physik I</h1>
 <p class="ein-text">Der ganze Stoff der Einführungsvorlesung, Schritt für Schritt: Herleitungen, die man nachvollziehen kann, Abbildungen und Simulationen zum Ausprobieren und nach jedem Abschnitt Fragen, die sofort zeigen, ob es sitzt.</p>
 <p class="ein-knoepfe"><a class="knopf primaer gross" href="einfuehrung.html">Mit Kapitel 1 beginnen</a><a class="knopf gross" href="#kapitel">Alle Kapitel</a></p>
-<ul class="ein-punkte"><li><b>7</b> Kapitel</li><li><b>56</b> Übungsaufgaben mit Lösungsweg</li><li>Fortschritt wird im Browser gespeichert</li></ul>
 </section>
+
+<figure class="held-bahn" aria-label="Planet auf einer Keplerellipse: Der Fahrstrahl überstreicht in gleichen Zeiten gleiche Flächen.">
+<canvas></canvas>
+<figcaption><span>Keplerbahn mit Exzentrizität 0.6.</span> Der Fahrstrahl überstreicht in gleichen Zeiten gleiche Flächen; nahe der Sonne ist der Planet am schnellsten. Berechnet aus der Keplergleichung.</figcaption>
+</figure>
+
+<!--KENNZAHLEN-->
 
 <h2 id="kapitel" class="zweiton"><b>Sieben Kapitel.</b> Von der Messung bis zur Wärmekraftmaschine.</h2>
 <!--INHALT-->
 
+<section class="lernweg" aria-labelledby="lernweg-titel">
+<h2 id="lernweg-titel" class="zweiton"><b>So lernst du hier.</b> Jeder Abschnitt folgt demselben Weg.</h2>
+<div class="lw-raster">
+<div class="lw-buehne" aria-hidden="true">
+<div class="lw-tafel aktiv" data-schritt="1">
+<p class="lw-marke">Frage</p>
+<p class="lw-gross">Unter welchem Winkel fliegt ein Wurf am weitesten?</p>
+<figure class="abb" data-abb="k2/winkel" data-verh="0.42"></figure>
+</div>
+<div class="lw-tafel" data-schritt="2">
+<p class="lw-marke">Vorhersage</p>
+<p class="lw-gross">Was erwartest du?</p>
+<ul class="lw-wahl"><li>Unter 30°, flach ist schneller.</li><li class="gewaehlt">Unter 45°, genau in der Mitte.</li><li>Unter 60°, hoch bleibt länger in der Luft.</li></ul>
+</div>
+<div class="lw-tafel" data-schritt="3">
+<p class="lw-marke">Simulation</p>
+<canvas class="lw-wurf"></canvas>
+<p class="lw-klein">Gleiche Abwurfgeschwindigkeit, Winkel von 15° bis 75°.</p>
+</div>
+<div class="lw-tafel" data-schritt="4">
+<p class="lw-marke">Deutung</p>
+<div class="lw-formel">$$x_W = \frac{v_0^2}{g}\,\sin 2\alpha$$</div>
+<p class="lw-klein">\(\sin 2\alpha\) ist bei \(2\alpha = 90^\circ\) maximal. Winkel, die sich zu 90° ergänzen, fliegen gleich weit.</p>
+</div>
+<div class="lw-tafel" data-schritt="5">
+<p class="lw-marke">Kontrolle</p>
+<p class="lw-gross">Wie weit fliegt ein Ball mit 20 m/s unter 45°?</p>
+<div class="lw-eingabe"><span>\(x_W =\)</span><b>40.8</b><span>m</span><i>Richtig</i></div>
+</div>
+</div>
+<ol class="lw-schritte">
+<li data-schritt="1"><span class="lw-nr">1</span><h3>Eine Frage am Anfang</h3><p>Jeder Abschnitt beginnt mit einem Problem, nicht mit einer Definition. So ist von Anfang an klar, wozu die folgende Rechnung dient.</p></li>
+<li data-schritt="2"><span class="lw-nr">2</span><h3>Zuerst selbst vorhersagen</h3><p>Bevor die Antwort kommt, legst du dich fest. Eine falsche Vorhersage ist kein Fehler, sondern zeigt genau die Stelle, an der die Intuition nachgeschärft werden muss.</p></li>
+<li data-schritt="3"><span class="lw-nr">3</span><h3>In der Simulation prüfen</h3><p>Die Simulationen lösen die Bewegungsgleichungen numerisch. Man ändert Parameter und sieht sofort, welche Grösse worauf wirkt.</p></li>
+<li data-schritt="4"><span class="lw-nr">4</span><h3>Das Ergebnis deuten</h3><p>Die Herleitung folgt Schritt für Schritt. Danach wird das Ergebnis gelesen: Dimensionen, Grenzfälle, Gültigkeit. Wer mehr Zwischenschritte braucht, öffnet «Genauer erklärt».</p></li>
+<li data-schritt="5"><span class="lw-nr">5</span><h3>Selbst kontrollieren</h3><p>Auswahlfragen mit begründeter Rückmeldung und Zahlenaufgaben mit Toleranzprüfung zeigen sofort, ob es sitzt. Der Fortschritt bleibt in diesem Browser gespeichert.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="galerie" aria-labelledby="galerie-titel">
+<h2 id="galerie-titel" class="zweiton"><b>Ausprobieren statt glauben.</b> Eine Auswahl der Simulationen.</h2>
+<!--SIMGALERIE-->
+</section>
+
+<section class="formeln-kurs" aria-labelledby="formeln-titel">
+<h2 id="formeln-titel" class="zweiton"><b>Zwölf Gleichungen.</b> Sie tragen den ganzen Kurs.</h2>
+<ul class="fk-raster">
+<li><span class="fk-kap">Kinematik</span><div class="fk-f">$$\vec v = \dot{\vec r},\quad \vec a = \ddot{\vec r}$$</div><p>Geschwindigkeit und Beschleunigung als Zeitableitungen des Ortes.</p></li>
+<li><span class="fk-kap">Kinematik</span><div class="fk-f">$$a_Z = \omega^2 r = \frac{v^2}{r}$$</div><p>Jede Kreisbewegung ist beschleunigt, auch bei konstantem Tempo.</p></li>
+<li><span class="fk-kap">Dynamik</span><div class="fk-f">$$\vec F = \frac{d\vec p}{dt}$$</div><p>Kraft ist Impulsänderung pro Zeit; für konstante Masse \(\vec F = m\vec a\).</p></li>
+<li><span class="fk-kap">Dynamik</span><div class="fk-f">$$F = G\,\frac{m_1m_2}{r^2}$$</div><p>Dieselbe Kraft hält den Apfel und den Mond auf ihrer Bahn.</p></li>
+<li><span class="fk-kap">Erhaltungsgrössen</span><div class="fk-f">$$T + U = \text{const}$$</div><p>Energiesatz für konservative Kräfte, \(T\) kinetische, \(U\) potentielle Energie; Reibung wandelt Energie in Wärme.</p></li>
+<li><span class="fk-kap">Erhaltungsgrössen</span><div class="fk-f">$$\sum_i \vec p_i = \text{const}$$</div><p>Ohne äussere Kräfte bleibt der Gesamtimpuls erhalten, bei jedem Stoss.</p></li>
+<li><span class="fk-kap">Erhaltungsgrössen</span><div class="fk-f">$$\vec M = \frac{d\vec L}{dt}$$</div><p>Ohne Drehmoment bleibt der Drehimpuls erhalten: Flächensatz, Pirouette, Kreisel.</p></li>
+<li><span class="fk-kap">Starre Körper</span><div class="fk-f">$$I_A = I_S + m a^2$$</div><p>Satz von Steiner: Trägheitsmoment um eine parallele Achse.</p></li>
+<li><span class="fk-kap">Schwingungen</span><div class="fk-f">$$\ddot x + \omega_0^2 x = 0$$</div><p>Fast jedes System schwingt nahe seiner Ruhelage harmonisch.</p></li>
+<li><span class="fk-kap">Schwingungen</span><div class="fk-f">$$Q = \frac{\omega_0}{2\delta}$$</div><p>Der Gütefaktor bestimmt Abklingzeit und Schärfe der Resonanz.</p></li>
+<li><span class="fk-kap">Thermodynamik</span><div class="fk-f">$$pV = \nu RT$$</div><p>Zustandsgleichung des idealen Gases, mikroskopisch \(pV = Nk_BT\).</p></li>
+<li><span class="fk-kap">Thermodynamik</span><div class="fk-f">$$\Delta U = \Delta Q + \Delta W$$</div><p>Erster Hauptsatz: Die innere Energie ändert sich durch Wärme und Arbeit.</p></li>
+</ul>
+</section>
+
+<section class="pruefung" aria-labelledby="pruefung-titel">
+<h2 id="pruefung-titel" class="zweiton"><b>Bereit für die Prüfung.</b> Fünf Schritte, die wirken.</h2>
+<ol class="pr-raster">
+<li><span class="pr-nr">01</span><h3>Überblick holen</h3><p>Pro Kapitel zuerst «Das Wichtigste» und die Zusammenfassung lesen. Wer die vier Kernideen erklären kann, hat das Gerüst.</p></li>
+<li><span class="pr-nr">02</span><h3>Ohne Notizen antworten</h3><p>Die Kontrollfragen aus dem Gedächtnis beantworten. Was nicht sitzt, zeigt der Fortschrittsbalken jedes Kapitels.</p></li>
+<li><span class="pr-nr">03</span><h3>Herleitungen selbst führen</h3><p>Zentrale Herleitungen auf Papier nachrechnen und erst dann mit «Genauer erklärt» vergleichen.</p></li>
+<li><span class="pr-nr">04</span><h3>Aufgaben unter Zeitdruck</h3><p>Die Übungsaufgaben zuerst ohne Tipp lösen, gestufte Tipps nur bei Bedarf. Jede Teilaufgabe prüft das Zahlenergebnis.</p></li>
+<li><span class="pr-nr">05</span><h3>Ergebnisse prüfen</h3><p>Jedes Ergebnis auf Einheit, Grenzfälle und Grössenordnung kontrollieren. Das findet die meisten Fehler, bevor sie Punkte kosten.</p></li>
+</ol>
+<!--GESAMTSTAND-->
+</section>
+
+<section class="hinweise">
+<div>
 <h2 id="benutzung">Hinweise zur Benutzung</h2>
 <p>Die Abschnitte bauen aufeinander auf und sind in der angegebenen Reihenfolge gedacht. Herleitungen und Lösungen sind eingeklappt und lassen sich bei Bedarf öffnen. Bei Auswahlfragen wird jede Antwort begründet; Zahlenergebnisse können eingegeben und geprüft werden. Beantwortete Fragen werden nur lokal in diesem Browser gespeichert.</p>
 <p>Die Simulationen lösen die Bewegungsgleichungen numerisch, in der Regel mit dem Runge-Kutta-Verfahren vierter Ordnung, bei Umlaufbahnen mit einem symplektischen Verfahren.</p>
-
+</div>
+<div>
 <h2 id="darstellung">Notation und Farben</h2>
-<p>Grössen stehen in SI-Einheiten, Dezimalstellen mit Punkt. In allen Abbildungen gilt derselbe Farbcode: <span style="color:var(--ort)">Ort</span> blau, <span style="color:var(--v)">Geschwindigkeit</span> grün, <span style="color:var(--a)">Beschleunigung</span> orange, <span style="color:var(--F)">Kraft</span> rot, <span style="color:var(--dreh)">Drehgrössen</span> violett, <span style="color:var(--energie)">Energie</span> petrol.</p>
+<p>Grössen stehen in SI-Einheiten, Dezimalstellen mit Punkt. In allen Abbildungen gilt derselbe Farbcode:</p>
+<ul class="farbcode"><li style="--c:var(--ort)">Ort</li><li style="--c:var(--v)">Geschwindigkeit</li><li style="--c:var(--a)">Beschleunigung</li><li style="--c:var(--F)">Kraft</li><li style="--c:var(--dreh)">Drehgrössen</li><li style="--c:var(--energie)">Energie</li></ul>
+</div>
+</section>

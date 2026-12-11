@@ -68,14 +68,21 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 """
 
 
-FUSS = """<footer><div class="innen">
-<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
-<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
-</div></footer>
-</body>
-</html>
-"""
+def _fuss() -> str:
+    kap = "".join(f'<li><a href="{sl}.html">{n}&#8194;{html.escape(t)}</a></li>' for sl, n, t, _ in KAPITEL)
+    return ('<footer class="fuss"><div class="innen">'
+            '<div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, '
+            'Simulationen und Kontrollfragen.</p></div>'
+            f'<div><p class="fuss-kopf">Kapitel</p><ul>{kap}</ul></div>'
+            '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li>'
+            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li>'
+            '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div>'
+            '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
+            'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>'
+            '</div></footer>')
+
+
+FUSS = _fuss()
 
 
 def abschnitte(inhalt: str):
@@ -114,6 +121,7 @@ def kapitelseite(i: int) -> str:
     slug, nr, name, beschreibung = KAPITEL[i]
     inhalt = (SEITEN / f"{slug}.html").read_text(encoding="utf-8")
     inhalt = genauer(inhalt, nr)
+    inhalt = re.sub(r'<div class="sim" data-sim="([^"]+)" data-nr="([^"]+)"', r'<div class="sim" id="sim-\2" data-sim="\1" data-nr="\2"', inhalt)
     inhalt = uebungen.einsetzen(inhalt, int(nr), SEITEN / "uebungen")
     teile = abschnitte(inhalt)
     m = re.search(r'<p class="lead">(.*?)</p>\s*', inhalt, re.S)
@@ -199,8 +207,21 @@ LEITBILD = {"einfuehrung": "k1/pendelwurzel", "kinematik": "k2/weitsprung", "dyn
             "thermodynamik": "k7/isothermen"}
 
 
+GALERIE = [  # (Simulation, Abbildung als Vorschau)
+    ("wurf", "k2/winkel"), ("coriolis", "k3/coriolis"), ("kepler", "k4/flaechensatz"), ("billard", "k4/billard"),
+    ("rollen", "k5/wettlauf"), ("kreisel", "k5/praezession"), ("erzwungen", "k6/resonanz"), ("gekoppelt", "k6/moden"),
+    ("gas", "k7/maxwell"), ("kreisprozess", "k7/vierprozesse"),
+]
+
+
+def sim_titel(name: str) -> str:
+    m = re.search(r'titel:\s*"([^"]+)"', (WURZEL / "assets" / "sims" / f"{name}.js").read_text(encoding="utf-8"))
+    return m.group(1) if m else name
+
+
 def startseite() -> str:
     eintraege = []
+    alle_fragen, n_sims, n_abb, n_ue, n_gz, n_ki, sim_ort = [], 0, 0, 0, 0, 0, {}
     for slug, nr, name, beschreibung in KAPITEL:
         datei = SEITEN / f"{slug}.html"
         inhalt = datei.read_text(encoding="utf-8") if datei.exists() else ""
@@ -208,6 +229,17 @@ def startseite() -> str:
         teile = abschnitte(inhalt)
         fragen = re.findall(r'<div class="(?:mc(?![^"]*vorhersage)[^"]*|zahl)" data-id="([^"]+)"', inhalt)
         sims = len(re.findall(r'class="sim"', inhalt))
+        alle_fragen += fragen
+        n_sims += sims
+        n_abb += len(re.findall(r'<figure class="abb', inhalt))
+        n_ue += len(re.findall(r'class="uebung"', inhalt))
+        for f_ in [SEITEN / "genauer" / f"k{nr}.txt", SEITEN / "kernideen" / f"k{nr}.txt"]:
+            if f_.exists():
+                anz = len(re.findall(r"^=== ", f_.read_text(encoding="utf-8"), re.M))
+                if "genauer" in str(f_): n_gz += anz
+                else: n_ki += anz
+        for sname, snr in re.findall(r'<div class="sim" data-sim="([^"]+)" data-nr="([^"]+)"', inhalt):
+            sim_ort[sname] = (slug, snr, name)
         liste = "".join(f"<li>{html.escape(t)}</li>" for _, n, t in teile if t not in ("Übungsaufgaben", "Zusammenfassung"))
         eintraege.append(
             f'<li class="kkarte farbe-{nr}"><a href="{slug}.html"><span class="kz">Kapitel {nr}</span>'
@@ -217,6 +249,28 @@ def startseite() -> str:
             f'<span class="kfuss"><span class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><span class="fb"><i></i></span><span class="ft"></span></span>'
             f'<span class="kpfeil" aria-hidden="true"></span></span></a></li>')
     inhalt = (SEITEN / "index.html").read_text(encoding="utf-8")
+    zahlen = [(n_sims, "Simulationen", "lösen die Bewegungsgleichungen live im Browser"),
+              (n_abb, "Abbildungen", "gezeichnet im einheitlichen Farbcode"),
+              (len(alle_fragen), "Fragen", "mit sofortiger, begründeter Rückmeldung"),
+              (n_gz + n_ki, "Vertiefungen", "Kernideen und Herleitungen im Overlay")]
+    inhalt = inhalt.replace("<!--KENNZAHLEN-->", '<section class="kennzahlen" aria-label="Der Kurs in Zahlen"><ul>' + "".join(
+        f'<li><b data-zahl="{z}">{z}</b><span class="kz-name">{t}</span><span class="kz-text">{u}</span></li>' for z, t, u in zahlen) + "</ul></section>")
+    karten = []
+    for sname, abb in GALERIE:
+        if sname not in sim_ort:
+            continue
+        sslug, snr, kname = sim_ort[sname]
+        karten.append(f'<li class="gk"><a href="{sslug}.html#sim-{snr}"><span class="gk-nr">Simulation {snr}</span>'
+                      f'<span class="gk-titel">{html.escape(sim_titel(sname))}</span><span class="gk-kap">{kname}</span>'
+                      f'<span class="gk-bild"><figure class="abb" data-abb="{abb}" data-verh="0.62"></figure></span>'
+                      f'<span class="gk-los">Öffnen</span></a></li>')
+    inhalt = inhalt.replace("<!--SIMGALERIE-->", '<div class="reihe galerie-reihe"><ol class="gk-liste">' + "".join(karten) + '</ol></div>'
+                            '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button><button class="rp" data-richtung="1" aria-label="Weiter"></button></div>'
+                            f'<p class="galerie-fuss">Insgesamt {n_sims} Simulationen, jeweils direkt im zugehörigen Abschnitt.</p>')
+    inhalt = inhalt.replace("<!--GESAMTSTAND-->", '<div class="gesamtstand"><div><p class="gs-titel">Dein Stand über alle Kapitel</p>'
+                            f'<p class="gs-text">{len(alle_fragen)} Kontrollfragen und Aufgabenteile, gespeichert nur in diesem Browser.</p></div>'
+                            f'<div class="fortschritt gross" data-kapitel-fragen="{" ".join(alle_fragen)}"><div class="fb"><i></i></div><span class="ft"></span></div>'
+                            '<a class="knopf primaer" href="einfuehrung.html">Weiterlernen</a></div>')
     inhalt = inhalt.replace("<!--INHALT-->", '<div class="reihe"><ol class="inhalt karten">\n' + "\n".join(eintraege) + "\n</ol></div>"
                             '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button><button class="rp" data-richtung="1" aria-label="Weiter"></button></div>')
     return (kopf("Physik I: Klassische Mechanik und Thermodynamik",

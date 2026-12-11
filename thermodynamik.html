@@ -111,7 +111,7 @@ $$TV^{\kappa-1} = \text{const},\qquad pV^\kappa = \text{const}.$$
 </ol>
 <p>Dieses Kapitel behandelt den nullten und den ersten Hauptsatz und alles, was daraus für das ideale Gas folgt.</p>
 
-<div class="sim" data-sim="waermeaustausch" data-nr="7.1"></div>
+<div class="sim" id="sim-7.1" data-sim="waermeaustausch" data-nr="7.1"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Zwei Wassermengen in thermischem Kontakt. Der Wärmestrom ist proportional zur Temperaturdifferenz und fliesst stets vom wärmeren zum kälteren Körper; rechts die beiden Temperaturen über der Zeit. Die gestrichelte Linie ist die Mischtemperatur \(\vartheta_m = (C_1\vartheta_1 + C_2\vartheta_2)/(C_1 + C_2)\) aus der Energiebilanz. <strong>Ausprobieren.</strong> Die Voreinstellung ist das Aquarium: Der kleine Körper ändert seine Temperatur stark, der grosse kaum. Mach beide Massen gleich: \(\vartheta_m\) liegt dann genau in der Mitte. Die Zeile «Bilanz» bleibt stets null. Die Simulation hält beides fest, was die Thermodynamik verlangt: Energie bleibt erhalten (erster Hauptsatz), und die Richtung des Ausgleichs ist festgelegt (zweiter Hauptsatz). Im Endzustand fliesst nichts mehr: thermisches Gleichgewicht.</p>
 
@@ -168,7 +168,7 @@ $$TV^{\kappa-1} = \text{const},\qquad pV^\kappa = \text{const}.$$
 <div class="erklaerung"><p>Jede Gasmenge und jedes verdünnte Gas extrapoliert auf denselben Punkt \(\vartheta = -273.15\,{}^\circ\mathrm C\). Da ein negativer Druck für ein Gas nicht möglich ist, ist das eine untere Grenze der Temperatur, ein natürlicher Nullpunkt.</p></div>
 </div>
 
-<div class="sim" data-sim="gasthermometer" data-nr="7.2"></div>
+<div class="sim" id="sim-7.2" data-sim="gasthermometer" data-nr="7.2"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links ein starres Gefäss mit Gas und Manometer; die Teilchen bewegen sich umso schneller, je höher die Temperatur. Rechts der Druck über der Celsius-Temperatur für drei Gasmengen. Unterhalb von etwa \(-180\,{}^\circ\mathrm C\) würden reale Gase (ausser Helium und Wasserstoff) flüssig; dort gibt es keine Messwerte mehr, nur die gestrichelte Extrapolation. <strong>Ausprobieren.</strong> Vergleiche die beiden letzten Zeilen der Anzeige: \(p/T\) ist für eine Gasmenge konstant, \(p/\vartheta\) dagegen nicht und bei 0 °C sogar unbestimmt. Eine Proportionalität gilt nur mit der richtigen Nullpunktwahl. Schalte die Verlängerung aus und wieder ein: Die Geraden schneiden sich im selben Punkt.</p>
 
@@ -319,7 +319,7 @@ $$\langle E_\mathrm{kin}\rangle = \tfrac32k_BT$$
 <p>Die Herleitung zeigt, welche Annahmen eingehen: Die Teilchen stossen elastisch, ihr Eigenvolumen ist vernachlässigbar, und zwischen den Stössen wirken keine Kräfte. Stösse der Teilchen untereinander ändern das Ergebnis nicht, denn sie erhalten Impuls und Energie und lassen die Verteilung im Mittel unverändert. Bei hoher Dichte oder tiefer Temperatur, wenn Eigenvolumen und Anziehung der Teilchen eine Rolle spielen, gilt die Gleichung nicht mehr.</p>
 <aside class="randnotiz"><span class="etikett">Wann ist ein Gas ideal?</span><p>Wenn die Teilchen im Mittel weit voneinander entfernt sind und ihre Bewegungsenergie die Anziehung deutlich übertrifft: bei niedrigem Druck und hoher Temperatur. Luft bei Raumbedingungen weicht nur um etwa 0.1 % ab; nahe der Verflüssigung versagt das Modell.</p></aside>
 
-<div class="sim" data-sim="wandstoss" data-nr="7.3"></div>
+<div class="sim" id="sim-7.3" data-sim="wandstoss" data-nr="7.3"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Teilchen in einem Würfel, ohne Stösse untereinander (gezeigt ist die Projektion auf eine Seitenfläche). Jeder Treffer auf die rote Wand ist rechts ein kurzer Kraftstoss, dessen Höhe dem Impulsübertrag \(2m|v_x|\) entspricht. Die blaue Linie ist die über die ganze Laufzeit gemittelte Kraft, die gestrichelte die Vorhersage \((Nm/l)\langle v_x^2\rangle\). <strong>Ausprobieren.</strong> Mit einem einzigen Teilchen ist die «Kraft» eine Folge einzelner Schläge; erst der zeitliche Mittelwert ist eine sinnvolle Grösse, und er stimmt mit der Vorhersage überein. Erhöhe \(N\): Die Stösse folgen so dicht, dass die Wand eine nahezu konstante Kraft spürt. Das ist der Druck. Verdopple die Geschwindigkeitsskala: Die Kraft vervierfacht sich. Schalte «nur Bewegung in x-Richtung» ein: Dann gilt \(\langle v_x^2\rangle = \langle v^2\rangle\), und die Isotropie, die den Faktor \(\frac13\) liefert, ist verletzt.</p>
 
@@ -332,7 +332,7 @@ $$v_\mathrm{rms} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\f
 <p>In einem realen Gas stossen die Teilchen auch untereinander. Dadurch stellt sich eine charakteristische Verteilung der Geschwindigkeiten ein, die <strong>Maxwell-Verteilung</strong>, ganz gleich, wie die Geschwindigkeiten am Anfang verteilt waren. Die folgende Simulation zeigt das für ein zweidimensionales Gas aus harten Scheiben. In zwei Dimensionen gibt es nur zwei Translationsfreiheitsgrade; entsprechend gilt dort \(\langle E_\mathrm{kin}\rangle = k_BT\) und \(pA = Nk_BT\), wobei \(p\) eine Kraft pro Wandlänge und \(A\) die Fläche ist.</p>
 <figure class="abb rand" data-abb="k7/maxwell" data-verh="0.78"><figcaption><b>Abbildung 7.6</b> Geschwindigkeitsverteilung bei zwei Temperaturen. Bei höherer Temperatur verschiebt sich das Maximum zu grösseren \(v\), und die Verteilung wird breiter und flacher; die Fläche bleibt 1.</figcaption></figure>
 
-<div class="sim" data-sim="gas" data-nr="7.4"></div>
+<div class="sim" id="sim-7.4" data-sim="gas" data-nr="7.4"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links das Gas, rechts das Histogramm der Geschwindigkeitsbeträge und die Maxwell-Verteilung \(f(v) = \frac{mv}{k_BT}\,e^{-mv^2/(2k_BT)}\) (in 2D). Der Druck wird direkt aus dem Impulsübertrag auf die Wände gemessen. <strong>Ausprobieren.</strong> Starte mit gleich schnellen Teilchen: Durch die Stösse stellt sich in kurzer Zeit die Maxwell-Verteilung ein, ohne dass sich die Gesamtenergie ändert. Bei kleinen Teilchen ist \(pA/(Nk_BT)\approx1\), das Gas ist ideal. Vergrössere den Teilchenradius: Weil die Scheiben selbst Fläche beanspruchen, steigt der Druck über den Wert des idealen Gases. Das rot markierte Teilchen führt eine Zufallsbewegung aus.</p>
 
@@ -371,7 +371,7 @@ $$\langle\varepsilon\rangle = \tfrac12k_BT\quad\text{je Freiheitsgrad}$$
 <p>Die Übereinstimmung mit der Tabelle in 7.2.4 ist für einatomige und die meisten zweiatomigen Gase sowie für viele Metalle sehr gut. Die Abweichungen zeigen die Grenzen des klassischen Modells: Ein Freiheitsgrad ist nur dann verfügbar, wenn \(k_BT\) gross ist gegen den Energieabstand seiner quantenmechanischen Niveaus. Die Molekülschwingung von N₂ wird erst oberhalb von etwa 1000 K angeregt, und bei Festkörpern mit leichten, fest gebundenen Atomen wie Diamant ist die Gitterschwingung bei Raumtemperatur nur teilweise angeregt.</p>
 <aside class="randnotiz"><span class="etikett">Eingefrorene Freiheitsgrade</span><p>Schwingungen des Moleküls tragen erst bei hohen Temperaturen bei, Rotationen von Wasserstoff erst oberhalb etwa 100 K. Die Erklärung liefert die Quantenmechanik: Ein Freiheitsgrad zählt erst, wenn \(k_BT\) gross gegen seine kleinste Anregungsenergie ist.</p></aside>
 
-<div class="sim" data-sim="freiheitsgrade" data-nr="7.5"></div>
+<div class="sim" id="sim-7.5" data-sim="freiheitsgrade" data-nr="7.5"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links das Teilchen mit seinen Bewegungsformen; die Balken zeigen, zu welchem Anteil Translation, Rotation und Schwingung bei der gewählten Temperatur angeregt sind. Rechts die molare Wärmekapazität über der Temperatur (logarithmische Achse); die gestrichelten Linien sind die klassischen Stufen \(\frac32\), \(\frac52\), \(\frac72\). Das Modell ist vereinfacht, gibt aber die Lage der Stufen richtig wieder. <strong>Ausprobieren.</strong> Wasserstoff ist das klassische Beispiel: Unter etwa 50 K verhält er sich wie ein einatomiges Gas, bei Raumtemperatur ist \(C_V\approx\frac52R\), und erst bei einigen tausend Kelvin kommt die Schwingung hinzu. Vergleiche Kupfer und Diamant bei 293 K: Kupfer erreicht den Wert von Dulong-Petit, Diamant nur etwa ein Viertel davon. Die Zeile \(\kappa\) zeigt, dass der Adiabatenkoeffizient (Abschnitt 7.5) mit der Zahl der angeregten Freiheitsgrade sinkt.</p>
 
@@ -524,7 +524,7 @@ $$\kappa = \frac{C_p}{C_V} = \frac{f+2}{f}$$
 <p>Einatomig \(\kappa = \frac53\approx1.67\), zweiatomig \(\frac75 = 1.40\), nichtlinear mehratomig \(\frac43\). Stets ist \(\kappa &gt; 1\), und \(\kappa\) sinkt mit der Zahl der Freiheitsgrade. Eine Messung von \(\kappa\) ist deshalb eine Messung von \(f\).</p>
 </div>
 
-<div class="sim" data-sim="kolben" data-nr="7.6"></div>
+<div class="sim" id="sim-7.6" data-sim="kolben" data-nr="7.6"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein Mol Gas unter einem Kolben, darunter eine Heizung mit konstanter Leistung. Rechts die Energiebilanz: zugeführte Wärme \(Q\), am Gas verrichtete Arbeit \(W\) (negativ, wenn das Gas Arbeit abgibt) und Änderung der inneren Energie \(\Delta U\). <strong>Ausprobieren.</strong> Heize bei festgehaltenem Kolben: \(W = 0\), \(\Delta U = Q\), und \(Q/(\nu\Delta T)\) ergibt \(C_{V,\mathrm{mol}} = 12.5\,\mathrm{J/(mol\,K)}\) für das einatomige Gas. Löse den Kolben und heize erneut: Das Gas hebt die Last, \(W\) wird negativ, und für dieselbe Temperaturerhöhung braucht es mehr Wärme, nämlich \(C_{p,\mathrm{mol}} = 20.8\,\mathrm{J/(mol\,K)}\). Prüfe, dass \(-W/Q = R/C_{p,\mathrm{mol}}\) ist: beim einatomigen Gas 40 %, beim zweiatomigen nur 29 %.</p>
 
@@ -590,7 +590,7 @@ $$\frac{p_2}{p_1} = \left(\frac{V_1}{V_2}\right)^{\kappa} = 10^{1.4}\approx25.$$
 <div class="erklaerung"><p>Bei der adiabatischen Kompression steigt die Temperatur und damit der Druck stärker; die Adiabate liegt beim Verdichten über der Isotherme, die Fläche darunter ist grösser. Bei der isothermen Kompression fliesst die zugeführte Energie laufend als Wärme ab.</p></div>
 </div>
 
-<div class="sim" data-sim="pv" data-nr="7.7"></div>
+<div class="sim" id="sim-7.7" data-sim="pv" data-nr="7.7"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links der Prozessweg in der \(pV\)-Ebene, zum Vergleich die Isotherme und die Adiabate durch den Startpunkt; die getönte Fläche ist der Betrag der Arbeit. Rechts die Bilanz des ersten Hauptsatzes. <strong>Ausprobieren.</strong> Komprimiere dasselbe Gas isotherm und adiabatisch auf 10 L: Die adiabatische Kompression endet bei höherem Druck und erfordert mehr Arbeit. Wechsle die Gasart: Je mehr Freiheitsgrade, desto kleiner \(\kappa\), und die Adiabate nähert sich der Isotherme. Die Zeile «W numerisch integriert» berechnet \(-\int p\,dV\) unabhängig von der geschlossenen Formel; beide stimmen überein.</p>
 
@@ -623,7 +623,7 @@ $$\omega_0^2 = \kappa\,\frac{p_0A^2}{mV_0}\qquad\Longrightarrow\qquad\kappa = \f
 <p>Unter isothermer Annahme fehlte der Faktor \(\kappa\); die Periode wäre um \(\sqrt\kappa\) länger. Die Messung bestätigt den adiabatischen Wert und liefert für Luft \(\kappa\approx1.4\), also \(f = 5\): Die Moleküle der Luft sind zweiatomig, und ihre Schwingung ist bei Raumtemperatur eingefroren.</p>
 <aside class="randnotiz"><span class="etikett">Messgrösse κ</span><p>Der Versuch ist eine elegante Methode, \(\kappa\) und damit die Zahl der Freiheitsgrade zu bestimmen. Aus demselben Grund enthält die Schallgeschwindigkeit in Gasen den Faktor \(\sqrt\kappa\): Schallwellen sind zu schnell für einen Wärmeausgleich.</p></aside>
 
-<div class="sim" data-sim="ruechardt" data-nr="7.8"></div>
+<div class="sim" id="sim-7.8" data-sim="ruechardt" data-nr="7.8"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Kugel schwingt im Flaschenhals (Auslenkung im Bild stark überhöht); darunter der momentane Überdruck im Gas. Rechts die gemessene Auslenkung und gestrichelt die Vorhersage unter isothermer Annahme. <strong>Ausprobieren.</strong> Die beiden Kurven laufen schnell auseinander; die Messung folgt der adiabatischen. Halbiere das Volumen: Die «Luftfeder» wird doppelt so steif, die Periode sinkt um \(\sqrt2\). Fülle die Flasche mit Argon: \(\kappa\) steigt auf \(\frac53\), die Periode wird kürzer, und aus ihr folgt \(f = 3\). Die letzte Zeile rechnet aus der Periode rückwärts auf die Zahl der Freiheitsgrade, genau wie im Experiment.</p>
 
@@ -670,7 +670,7 @@ $$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{
 <li>Wegen \(Q_\mathrm{ab} = Q_\mathrm{zu} + W\) gilt \(\varepsilon_\mathrm{WP} = \varepsilon_\mathrm{KS} + 1\).</li>
 </ul>
 
-<div class="sim" data-sim="kreisprozess" data-nr="7.9"></div>
+<div class="sim" id="sim-7.9" data-sim="kreisprozess" data-nr="7.9"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links ein Kreisprozess von einem Mol Luft in der \(pV\)-Ebene. Rot sind die Teilwege, auf denen das Gas Wärme aufnimmt, blau jene, auf denen es Wärme abgibt, grau die adiabatischen; die getönte Fläche ist die Nettoarbeit. Rechts die Energieflüsse pro Umlauf. <strong>Ausprobieren.</strong> Beim Stirling-Prozess wird Wärme auf der heissen Isotherme aufgenommen und auf der kalten abgegeben; auch auf den Isochoren wird Wärme ausgetauscht. Kehre den Umlaufsinn um: Alle Pfeile kehren sich um, aus der Wärmekraftmaschine wird eine Wärmepumpe, und die Leistungszahl ist grösser als eins. Vergrössere beim Otto-Prozess das Volumenverhältnis \(r\): Der Wirkungsgrad steigt nach \(\eta = 1 - r^{1-\kappa}\), unabhängig von \(T_\mathrm{hoch}\). Bei keinem Prozess und keiner Einstellung erreicht \(\eta\) den Wert eins: \(Q_\mathrm{ab}\) bleibt stets positiv.</p>
 
@@ -884,10 +884,4 @@ $$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{
 </nav>
 </main>
 </div>
-<footer><div class="innen">
-<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
-<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
-</div></footer>
-</body>
-</html>
+<footer class="fuss"><div class="innen"><div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, Simulationen und Kontrollfragen.</p></div><div><p class="fuss-kopf">Kapitel</p><ul><li><a href="einfuehrung.html">1&#8194;Einführung</a></li><li><a href="kinematik.html">2&#8194;Kinematik</a></li><li><a href="dynamik.html">3&#8194;Dynamik</a></li><li><a href="erhaltungsgroessen.html">4&#8194;Erhaltungsgrössen</a></li><li><a href="starre-koerper.html">5&#8194;Starre Körper</a></li><li><a href="schwingungen.html">6&#8194;Schwingungen</a></li><li><a href="thermodynamik.html">7&#8194;Thermodynamik</a></li></ul></div><div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li><li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div><p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p></div></footer>

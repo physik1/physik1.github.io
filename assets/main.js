@@ -327,12 +327,14 @@ document.querySelectorAll(".reihe, .ki-reihe").forEach((reihe) => {
   const knoepfe = pfeile.querySelectorAll(".rp");
   const schritt = () => (liste.querySelector("li")?.getBoundingClientRect().width || 400) + 20;
   const aktualisieren = () => {
+    pfeile.classList.toggle("unnoetig", liste.scrollWidth <= liste.clientWidth + 4);
     knoepfe[0].disabled = liste.scrollLeft < 4;
     knoepfe[1].disabled = liste.scrollLeft + liste.clientWidth > liste.scrollWidth - 4;
   };
   knoepfe.forEach((k) => k.addEventListener("click", () => liste.scrollBy({ left: +k.dataset.richtung * schritt(), behavior: "smooth" })));
   liste.addEventListener("scroll", aktualisieren, { passive: true });
   addEventListener("resize", aktualisieren);
+  if ("ResizeObserver" in window) new ResizeObserver(aktualisieren).observe(liste);
   aktualisieren();
 });
 
@@ -362,16 +364,164 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     ".lesen > .merke", ".lesen > .gueltig", ".lesen > .randnotiz", ".lesen > .frage", ".lesen > figure",
     ".lesen > .sim", ".lesen > .kontrolle", ".lesen > .uebung", ".lesen > details", ".lesen > .tabrahmen",
     ".lesen > .katex-display", ".lesen > .gz", ".kapitelkopf > *", ".ki-titel", ".ki", ".kkarte", ".einstieg > *", ".startseite > h2", ".startseite > p",
+    ".startseite section > h2", ".kennzahlen li", ".gk", ".fk-raster > li", ".pr-raster > li", ".gesamtstand", ".hinweise > div", ".held-bahn",
   ].join(","));
   const io = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da2"); io.unobserve(e.target); }
   }, { rootMargin: "0px 0px -6% 0px" });
   ziele.forEach((el) => {
-    if (el.matches(".ki, .kkarte, .einstieg > *, .kapitelkopf > *")) {
+    if (el.matches(".ki, .kkarte, .einstieg > *, .kapitelkopf > *, .kennzahlen li, .gk, .fk-raster > li, .pr-raster > li")) {
       const i = [...el.parentElement.children].indexOf(el);
-      el.style.transitionDelay = Math.min(i, 6) * 80 + "ms";
+      el.style.transitionDelay = (el.matches(".fk-raster > li") ? (i % 3) * 90 : Math.min(i, 6) * 80) + "ms";
     }
     el.classList.add("auf");
     io.observe(el);
   });
+}
+
+
+// ---------- Startseite: Bewegung ----------
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const farbe = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function leinwand(cv) {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const r = cv.getBoundingClientRect();
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [c, r.width, r.height];
+}
+function sichtbarSchleife(el, zeichne) {
+  let laeuft = false, t0 = performance.now();
+  const schritt = (t) => { if (!laeuft) return; zeichne((t - t0) / 1000); requestAnimationFrame(schritt); };
+  new IntersectionObserver(([e]) => {
+    const vorher = laeuft; laeuft = e.isIntersecting && !ruhig;
+    if (laeuft && !vorher) requestAnimationFrame(schritt);
+    if (ruhig) zeichne(2.2);
+  }).observe(el);
+}
+
+// Keplerbahn im Kopf der Startseite (Keplergleichung M = E - e sin E)
+{
+  const cv = document.querySelector(".held-bahn canvas");
+  if (cv) {
+    const e = 0.6, T = 9;
+    let c, w, h;
+    const groesse = () => { [c, w, h] = leinwand(cv); };
+    groesse(); addEventListener("resize", groesse);
+    const lage = (t) => {
+      const M = 2 * Math.PI * ((t / T) % 1);
+      let E = M; for (let k = 0; k < 8; k++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      return [Math.cos(E) - e, Math.sqrt(1 - e * e) * Math.sin(E), E];
+    };
+    sichtbarSchleife(cv, (t) => {
+      const a = Math.min(w * 0.4, (h * 0.44) / Math.sqrt(1 - e * e)), b = a * Math.sqrt(1 - e * e);
+      const cx = w / 2, cy = h / 2, fx = cx + a * e;
+      const X = (x) => fx + a * x, Y = (y) => cy - a * y;
+      const sx = fx, sy = cy;
+      c.clearRect(0, 0, w, h);
+      const text = farbe("--text"), akz = farbe("--akzent"), grau = farbe("--text-3"), vf = farbe("--v");
+      // Sektoren gleicher Zeit
+      for (let k = 0; k < 6; k++) {
+        const ta = (k / 6) * T, tb = ta + T / 12;
+        c.beginPath(); c.moveTo(sx, sy);
+        for (let s = 0; s <= 24; s++) { const [x, y] = lage(ta + (tb - ta) * s / 24); c.lineTo(X(x), Y(y)); }
+        c.closePath(); c.fillStyle = akz; c.globalAlpha = 0.07; c.fill(); c.globalAlpha = 1;
+      }
+      c.beginPath(); c.ellipse(cx, cy, a, b, 0, 0, 2 * Math.PI);
+      c.strokeStyle = text; c.globalAlpha = 0.85; c.lineWidth = 1.4; c.stroke(); c.globalAlpha = 1;
+      // Fahrstrahl und Planet
+      const [x, y] = lage(t), px = X(x), py = Y(y);
+      const [x2, y2] = lage(t + 0.02), vx = (X(x2) - px) / 0.02, vy = (Y(y2) - py) / 0.02;
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(px, py); c.strokeStyle = grau; c.lineWidth = 1; c.setLineDash([3, 4]); c.stroke(); c.setLineDash([]);
+      const k = 0.22, ex = px + vx * k, ey = py + vy * k, ang = Math.atan2(vy, vx);
+      c.beginPath(); c.moveTo(px, py); c.lineTo(ex, ey); c.strokeStyle = vf; c.lineWidth = 2.2; c.lineCap = "round"; c.stroke();
+      c.beginPath(); c.moveTo(ex + 7 * Math.cos(ang), ey + 7 * Math.sin(ang));
+      c.lineTo(ex + 7 * Math.cos(ang + 2.5), ey + 7 * Math.sin(ang + 2.5)); c.lineTo(ex + 7 * Math.cos(ang - 2.5), ey + 7 * Math.sin(ang - 2.5));
+      c.closePath(); c.fillStyle = vf; c.fill();
+      c.beginPath(); c.arc(sx, sy, 9, 0, 2 * Math.PI); c.fillStyle = text; c.fill();
+      c.beginPath(); c.arc(px, py, 7, 0, 2 * Math.PI); c.fillStyle = akz; c.fill();
+      c.lineWidth = 2.5; c.strokeStyle = farbe("--papier"); c.stroke();
+      c.font = "500 13px Inter Variable, Inter, system-ui, sans-serif"; c.fillStyle = vf; c.fillText("v", ex + 8, ey - 6);
+    });
+  }
+}
+
+// Wurfbahnen im Lernweg
+{
+  const cv = document.querySelector(".lw-wurf");
+  if (cv) {
+    let c, w, h; const groesse = () => { [c, w, h] = leinwand(cv); }; groesse(); addEventListener("resize", groesse);
+    const winkel = [15, 30, 45, 60, 75];
+    sichtbarSchleife(cv, (t) => {
+      c.clearRect(0, 0, w, h);
+      const g = 9.81, v0 = 20, xmax = v0 * v0 / g, m = 18, s = (w - 2 * m) / xmax, boden = h - 26;
+      c.strokeStyle = farbe("--linie-2") || "#d2d2d7"; c.lineWidth = 1; c.beginPath(); c.moveTo(m, boden); c.lineTo(w - m, boden); c.stroke();
+      const zyklus = 4.2, u = (t % zyklus) / 3.2;
+      winkel.forEach((wg, i) => {
+        const al = wg * Math.PI / 180, tl = 2 * v0 * Math.sin(al) / g, tt = Math.min(u, 1) * tl;
+        c.beginPath();
+        for (let k = 0; k <= 60; k++) { const tk = tt * k / 60; const x = v0 * Math.cos(al) * tk, y = v0 * Math.sin(al) * tk - g * tk * tk / 2; const X = m + x * s, Y = boden - y * s; k ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+        const hervor = wg === 45;
+        c.strokeStyle = hervor ? farbe("--akzent") : farbe("--text-3"); c.lineWidth = hervor ? 2.6 : 1.4; c.stroke();
+        const x = v0 * Math.cos(al) * tt, y = v0 * Math.sin(al) * tt - g * tt * tt / 2;
+        c.beginPath(); c.arc(m + x * s, boden - y * s, hervor ? 5 : 3.5, 0, 2 * Math.PI); c.fillStyle = hervor ? farbe("--akzent") : farbe("--text-2"); c.fill();
+        if (u >= 1) { c.font = "500 12px Inter Variable, Inter, system-ui, sans-serif"; c.fillStyle = hervor ? farbe("--akzent") : farbe("--text-3");
+          const xe = v0 * v0 * Math.sin(2 * al) / g; c.fillText(wg + "°", m + xe * s - 10, boden + 18 - (i % 2 ? 0 : 0)); }
+      });
+    });
+  }
+}
+
+// Lernweg: Tafel wechselt mit dem Schritt, der gerade in der Mitte steht
+{
+  const schritte = document.querySelectorAll(".lw-schritte > li");
+  const tafeln = document.querySelectorAll(".lw-tafel");
+  if (schritte.length) {
+    const setzen = (n) => {
+      tafeln.forEach((t) => t.classList.toggle("aktiv", t.dataset.schritt === n));
+      schritte.forEach((s) => s.classList.toggle("aktiv", s.dataset.schritt === n));
+    };
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setzen(e.target.dataset.schritt); },
+      { rootMargin: "-45% 0px -45% 0px" });
+    schritte.forEach((s) => io.observe(s));
+    setzen("1");
+  }
+}
+
+// Kennzahlen zählen hoch
+{
+  const zahlen = document.querySelectorAll("[data-zahl]");
+  if (zahlen.length && !ruhig && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        const ziel = +e.target.dataset.zahl, t0 = performance.now(), dauer = 1400;
+        const lauf = (t) => {
+          const u = Math.min((t - t0) / dauer, 1), f = 1 - Math.pow(1 - u, 4);
+          e.target.textContent = Math.round(ziel * f);
+          if (u < 1) requestAnimationFrame(lauf);
+        };
+        e.target.textContent = "0"; requestAnimationFrame(lauf);
+      }
+    }, { threshold: 0.6 });
+    zahlen.forEach((z) => io.observe(z));
+  }
+}
+
+// Kopf der Startseite: Bahn wächst beim Scrollen leicht an, Text tritt zurück
+{
+  const bahn = document.querySelector(".held-bahn"), kopf = document.querySelector(".einstieg");
+  if (bahn && kopf && !ruhig) {
+    let wartet = false;
+    const neu = () => {
+      wartet = false;
+      const u = Math.min(Math.max(scrollY / (innerHeight * 0.9), 0), 1);
+      kopf.style.transform = `translateY(${u * -40}px)`; kopf.style.opacity = String(1 - u * 0.75);
+      bahn.style.setProperty("--zoom", String(0.94 + 0.06 * Math.min(scrollY / (innerHeight * 0.5), 1)));
+    };
+    addEventListener("scroll", () => { if (!wartet) { wartet = true; requestAnimationFrame(neu); } }, { passive: true });
+    neu();
+  }
 }

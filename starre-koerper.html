@@ -155,7 +155,7 @@ $$F_W > \mu_HF_N = \mu_Hmg\qquad\Longleftrightarrow\qquad\tan\alpha < \frac{1}{2
 <p><span class="schritt">Deutung</span>Masse und Länge fallen heraus. Je steiler die Leiter, desto kleiner die nötige Reibung; ohne Reibung rutscht sie bei jedem Winkel. Steigt eine Person hinauf, wächst das Drehmoment um den Fuss mit ihrer Höhe und damit \(F_W\), während \(F_N\) nur einmal um ihr Gewicht zunimmt. Darum rutschen Leitern, wenn man oben steht.</p>
 </div></details>
 
-<div class="sim" data-sim="leiter" data-nr="5.1"></div>
+<div class="sim" id="sim-5.1" data-sim="leiter" data-nr="5.1"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Kräfte auf die Leiter, massstäblich. Die violette Haftreibung ist jene, die für das Gleichgewicht <em>nötig</em> wäre; die graue Marke zeigt, wie viel der Boden höchstens liefern kann. <strong>Ausprobieren.</strong> Lass die Person hinaufsteigen und beobachte, wie \(F_W\) wächst, bis die Leiter rutscht. Wie steil muss sie stehen, damit man bei \(\mu_H = 0.4\) bis ganz oben steigen kann? Der angezeigte Grenzwinkel beantwortet es.</p>
 
@@ -191,7 +191,7 @@ $$\sum_i\vec F_i = 0,\qquad \sum_i\vec M_i = \sum_i\vec r_i\times\vec F_i = 0 .$
 <div class="erklaerung"><p>Der Kippwinkel ist \(\arctan(0.5/1) = 26.6^\circ\). Bei 25° liegt der Schwerpunkt noch knapp links der Kante, das Drehmoment richtet den Quader auf. Ein Grad mehr, und er fällt um. Im Diagramm der Simulation ist \(\theta_k\) das Maximum von \(z_S(\theta)\): eine labile Gleichgewichtslage zwischen zwei stabilen.</p></div>
 </div>
 
-<div class="sim" data-sim="kippen" data-nr="5.2"></div>
+<div class="sim" id="sim-5.2" data-sim="kippen" data-nr="5.2"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links ein Quader, um seine rechte untere Kante gekippt. Rechts die Höhe seines Schwerpunkts als Funktion des Kippwinkels; bis auf den Faktor \(mg\) ist das die potentielle Energie. <strong>Ausprobieren.</strong> Lass den Quader knapp unter und knapp über \(\theta_k\) los. Mach ihn breiter oder niedriger: \(\theta_k\) wächst, die Kurve wird flacher und das Maximum rückt nach rechts. Ein niedriger Schwerpunkt und eine breite Standfläche machen einen Körper standfest; darum stehen Rennwagen tief und breit.</p>
 
@@ -380,7 +380,7 @@ $$I_A = I_S + m\,a^2.$$
 <p>Es schwingt wie ein Fadenpendel der <strong>reduzierten Länge</strong> \(l_r = I_A/(ma)\). Die Periode hat ein Minimum: Bei kleinem \(a\) ist das rücktreibende Drehmoment klein, bei grossem \(a\) wird \(I_A\) gross. Ableiten nach \(a\) ergibt das Minimum bei \(a = \sqrt{I_S/m}\).</p>
 <aside class="randnotiz"><span class="etikett">Beispiel: Stab</span><p>Ein Stab der Länge \(l\), an einem Ende aufgehängt: \(I_A = \frac13ml^2\), \(a = \frac l2\), also \(l_r = \frac23l\). Er schwingt schneller als ein Fadenpendel der Länge \(l\), weil seine Masse im Mittel näher an der Achse liegt.</p></aside>
 
-<div class="sim" data-sim="steiner" data-nr="5.3"></div>
+<div class="sim" id="sim-5.3" data-sim="steiner" data-nr="5.3"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein Stab schwingt um eine Achse \(A\), die du verschieben kannst; rechts die Periode in Abhängigkeit vom Achsabstand. Die gemessene Periode (aus der Simulation) stimmt mit der Formel überein, solange die Amplitude klein ist. <strong>Ausprobieren.</strong> Schiebe die Achse zum Schwerpunkt: Die Periode wird sehr lang, bei \(a = 0\) gibt es kein rücktreibendes Drehmoment mehr. Am Ende des Stabs (\(a = 0.5\) m) ist \(l_r = \frac23l\). Suche das Minimum: Dort ändert sich die Periode bei kleinen Verschiebungen der Achse kaum, was Pendeluhren mit Stabpendeln ausnutzen.</p>
 
@@ -428,7 +428,7 @@ $$d\varphi = \frac{|d\vec L|}{L} = \frac{M\,dt}{L}\quad\Longrightarrow\quad\omeg
 <p>Das beantwortet die Ausgangsfrage, und zwar mit derselben Logik wie bei der gleichförmigen Kreisbewegung. Dort steht die Kraft senkrecht auf dem Impuls und ändert nur seine Richtung: Der Körper fällt nicht ins Zentrum, sondern läuft im Kreis. Hier steht das Drehmoment senkrecht auf dem Drehimpuls und ändert nur dessen Richtung: Die Achse kippt nicht, sondern läuft im Kreis. Je schneller der Kreisel rotiert, desto langsamer präzediert er; ohne Eigendrehung kippt er einfach. Ein Stoss gegen die Achse erzeugt zusätzlich eine Nickbewegung, die <strong>Nutation</strong>: Danach sind \(\vec L\) und \(\vec\omega\) nicht mehr parallel, und die momentane Drehachse läuft um \(\vec L\) um.</p>
 <aside class="randnotiz"><span class="etikett">Präzession der Erdachse</span><p>Sonne und Mond üben auf die abgeplattete Erde ein Drehmoment aus. Die Erdachse präzediert deshalb mit einer Periode von rund 26 000 Jahren um die Normale der Bahnebene; der Neigungswinkel von 23.4° bleibt dabei nahezu erhalten.</p></aside>
 
-<div class="sim" data-sim="kreisel" data-nr="5.4"></div>
+<div class="sim" id="sim-5.4" data-sim="kreisel" data-nr="5.4"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein Kreisel mit waagrechter Achse, links auf einer Säule unterstützt. Der Drehimpuls (violett) zeigt längs der Achse, das Drehmoment der Schwerkraft (orange) waagrecht und quer zur Achse; es zeigt dorthin, wohin sich die Spitze von \(\vec L\) im nächsten Augenblick bewegt. <strong>Ausprobieren.</strong> Halbiere die Eigendrehung: Die Präzession wird doppelt so schnell. Vergrössere den Abstand \(d\): Das Drehmoment und mit ihm \(\omega_P\) wachsen. Achte auf das Verhältnis \(\omega_P/\omega\): Die Formel gilt nur, solange es klein ist.</p>
 
@@ -506,7 +506,7 @@ $$v_S = \omega R,\qquad a_S = \alpha R,\qquad v_\mathrm{Kontakt} = 0,\qquad v_\m
 <p>Weil der Kontaktpunkt ruht, kann man das Rollen auch als <strong>reine Drehung um den momentanen Kontaktpunkt</strong> auffassen: Jeder Punkt bewegt sich senkrecht zu seiner Verbindungslinie mit dem Kontaktpunkt, mit einer Geschwindigkeit proportional zum Abstand. Beide Bilder liefern dieselbe Energie, wie der Satz von Steiner bestätigt: \(\frac12(I_S+mR^2)\omega^2 = \frac12I_S\omega^2 + \frac12mv_S^2\). Eine Raupenkette zeigt dasselbe: Das untere Stück ruht auf dem Boden, das obere läuft mit \(2v_S\).</p>
 <aside class="randnotiz"><span class="etikett">Geschwindigkeiten am Rad</span><p>Beim Rollen ohne Gleiten ist der Auflagepunkt momentan in Ruhe, die Achse bewegt sich mit \(v_S\), der höchste Punkt mit \(2v_S\). Allgemein ist die Geschwindigkeit jedes Punktes \(\vec\omega\times\vec r_P\), wobei \(\vec r_P\) vom Auflagepunkt aus gemessen wird.</p></aside>
 
-<div class="sim" data-sim="rad" data-nr="5.5"></div>
+<div class="sim" id="sim-5.5" data-sim="rad" data-nr="5.5"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Geschwindigkeiten von neun Punkten eines Rades und die Bahn eines markierten Randpunkts. <strong>Ausprobieren.</strong> Beim Rollen ruht der unterste Punkt, und der Randpunkt beschreibt eine Zykloide mit Spitzen am Boden. Beim Gleiten (blockierte Bremse auf Eis) haben alle Punkte dieselbe Geschwindigkeit. Beim Durchdrehen (Anfahren auf Eis) dreht sich das Rad am Ort. Bei Rollen mit Rutschen bewegt sich der Kontaktpunkt rückwärts, die Bahn bildet Schleifen. Schalte «zerlegen» ein, um die beiden Anteile zu sehen.</p>
 
@@ -544,7 +544,7 @@ $$\tan\theta\le\frac{1+k}{k}\,\mu_H.$$
 <p>Auf einer steileren Ebene rutscht der Körper. Ohne Reibung gibt es kein Drehmoment um \(S\), und der Körper gleitet, ohne zu rotieren.</p>
 </div></details>
 
-<div class="sim" data-sim="rollen" data-nr="5.6"></div>
+<div class="sim" id="sim-5.6" data-sim="rollen" data-nr="5.6"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Vier gleich grosse Körper rollen gleichzeitig los, dazu ein reibungsfrei gleitender Klotz als Vergleich. <strong>Ausprobieren.</strong> Die Reihenfolge ist bei jedem Winkel dieselbe, und sie würde sich auch bei anderen Massen und Radien nicht ändern: Nur \(k = I_S/(mR^2)\) zählt. Der Klotz ist immer am schnellsten, weil er keine Energie in Drehung stecken muss.</p>
 
@@ -748,10 +748,4 @@ $$I = \frac25M\,\frac{R_2^5 - R_1^5}{R_2^3 - R_1^3}.$$
 </nav>
 </main>
 </div>
-<footer><div class="innen">
-<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
-<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
-</div></footer>
-</body>
-</html>
+<footer class="fuss"><div class="innen"><div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, Simulationen und Kontrollfragen.</p></div><div><p class="fuss-kopf">Kapitel</p><ul><li><a href="einfuehrung.html">1&#8194;Einführung</a></li><li><a href="kinematik.html">2&#8194;Kinematik</a></li><li><a href="dynamik.html">3&#8194;Dynamik</a></li><li><a href="erhaltungsgroessen.html">4&#8194;Erhaltungsgrössen</a></li><li><a href="starre-koerper.html">5&#8194;Starre Körper</a></li><li><a href="schwingungen.html">6&#8194;Schwingungen</a></li><li><a href="thermodynamik.html">7&#8194;Thermodynamik</a></li></ul></div><div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li><li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div><p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p></div></footer>

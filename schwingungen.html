@@ -97,7 +97,7 @@ $$A = \frac{x_\mathrm{st}}{\sqrt{(1-\eta^2)^2 + (2\xi\eta)^2}} .$$
 <div class="erklaerung"><p>Wegen \(\ddot x = -\omega_0^2 x\) ist die Beschleunigung proportional zur Auslenkung, also in den Umkehrpunkten am grössten und in der Ruhelage null. Die Geschwindigkeit ist um \(\pi/2\) verschoben: maximal in der Ruhelage, null in den Umkehrpunkten. In der Simulation sieht man das daran, dass der grüne Zeiger senkrecht auf dem blauen steht.</p></div>
 </div>
 
-<div class="sim" data-sim="zeiger" data-nr="6.1"></div>
+<div class="sim" id="sim-6.1" data-sim="zeiger" data-nr="6.1"></div>
 
 <p class="aufgabe"><strong>Beobachten.</strong> Schalte Geschwindigkeit und Beschleunigung zu. Der grüne Zeiger erreicht seine grösste Projektion, wenn der blaue durch null geht; der orange ist stets genau entgegengesetzt zum blauen. Verändere \(\varphi_0\): Die ganze Figur dreht sich mit, an der Form der Kurven ändert sich nichts.</p>
 
@@ -137,7 +137,7 @@ $$\omega_0 = 2\pi f = \frac{2\pi}{T}$$
 <div class="erklaerung"><p>\(T = 2\pi\sqrt{m/D}\): Vervierfachte Masse ergibt die doppelte Periode. Probiere es aus: Stelle \(m = 0.5\) und \(m = 2\) kg ein und vergleiche die gemessenen Perioden.</p></div>
 </div>
 
-<div class="sim" data-sim="federpendel" data-nr="6.2"></div>
+<div class="sim" id="sim-6.2" data-sim="federpendel" data-nr="6.2"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Ziehe den Körper an eine andere Stelle und lasse los. Die gemessene Periode ändert sich nicht, nur die Energie. Rechts sieht man, wie sich die Gesamtenergie in jedem Augenblick aufteilt: Der Punkt auf der Parabel \(U(x)\) liegt so tief unter der Energielinie, wie gross die kinetische Energie ist.</p>
 
@@ -284,7 +284,7 @@ $$|\Delta x| \ll \frac{3U''(x_G)}{|U'''(x_G)|} .$$
 <div class="erklaerung"><p>Auf der flachen Seite zieht die Kraft schwächer zurück als die Parabel es täte; der Körper bleibt dort länger. Die Periode wächst mit der Amplitude. Beim quartischen Potential \(U\propto x^4\) ist es umgekehrt: Es ist am Rand steiler als jede Parabel, und die Periode wird mit wachsender Amplitude kürzer.</p></div>
 </div>
 
-<div class="sim" data-sim="potential" data-nr="6.3"></div>
+<div class="sim" id="sim-6.3" data-sim="potential" data-nr="6.3"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Beginne mit kleiner Auslenkung: Die exakte Bewegung (blau) und die harmonische Näherung (grau gestrichelt) sind kaum zu unterscheiden. Erhöhe die Auslenkung, bis die Kurven auseinanderlaufen, und vergleiche mit der Gültigkeitsgrenze. Beim quartischen Potential gibt es keine Parabel: Die Periode hängt bei jeder Amplitude von dieser ab.</p>
 
@@ -457,7 +457,7 @@ $$e^{-\delta t}\left(\delta^2t - 2\delta + 2\delta - 2\delta^2t + \delta^2t\righ
 <div class="erklaerung"><p>Im Grenzfall ist \(x = x_0(1+3)e^{-3}\approx0.20\,x_0\). Bei \(\delta = 5\omega_0\) ist die langsame Zeitkonstante \(1/(\delta-\kappa)\approx 2\delta/\omega_0^2 = 10/\omega_0\); der Körper ist nach \(3/\omega_0\) noch bei etwa \(0.75\,x_0\). Vergleiche die drei Fälle in der Simulation.</p></div>
 </div>
 
-<div class="sim" data-sim="gedaempft" data-nr="6.4"></div>
+<div class="sim" id="sim-6.4" data-sim="gedaempft" data-nr="6.4"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Wähle nacheinander die drei Fälle. Im Phasenraum wird aus der geschlossenen Ellipse des ungedämpften Oszillators eine Spirale zum Ursprung. Schalte auf die Energiedarstellung: Die Energie nimmt stufenweise ab, am schnellsten bei grosser Geschwindigkeit und gar nicht in den Umkehrpunkten, und folgt im Mittel \(e^{-2\delta t}\).</p>
 
@@ -584,7 +584,7 @@ $$\frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{\left(1-\eta^2\right)^2 +
 <div class="erklaerung"><p>Bei \(\eta = 1\) ist \(\varphi_0 = -\pi/2\). Die Kraft ist dann in Phase mit der Geschwindigkeit und verrichtet während der ganzen Periode positive Arbeit. Genau deshalb ist die Energiezufuhr in der Resonanz am grössten.</p></div>
 </div>
 
-<div class="sim" data-sim="erzwungen" data-nr="6.5"></div>
+<div class="sim" id="sim-6.5" data-sim="erzwungen" data-nr="6.5"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Fahre bei \(\xi = 0.1\) mehrere Werte von \(\eta\) an und warte, bis der Messpunkt erscheint: Er liegt auf der Resonanzkurve. Schalte rechts auf die Phase und auf die Leistung. Bei kleinem \(\xi\) sieht man im Einschwingvorgang eine Schwebung zwischen Eigen- und Anregungsfrequenz; sie verschwindet mit dem homogenen Anteil.</p>
 
@@ -705,7 +705,7 @@ $$T_S = \frac{2\pi}{|\omega_1-\omega_2|},\qquad f_S = |f_1-f_2|$$
 </div>
 <p>Bei ungleichen Amplituden schwankt die Einhüllende zwischen \(A_1+A_2\) und \(|A_1-A_2|\), und es gibt keine vollständige Auslöschung.</p>
 
-<div class="sim" data-sim="ueberlagerung" data-nr="6.6"></div>
+<div class="sim" id="sim-6.6" data-sim="ueberlagerung" data-nr="6.6"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Stelle bei gleicher Frequenz die Phasendifferenz auf \(180^\circ\) und das Amplitudenverhältnis auf 1: Die Summe verschwindet. Wechsle zur Schwebung und verkleinere den Frequenzunterschied: Die Schwebungsperiode wird länger, der Zwischenwinkel der Zeiger wächst langsamer.</p>
 
@@ -797,7 +797,7 @@ $$\ddot x_1 = -\omega_0^2x_1 - \frac Dm(x_1 - x_2),\qquad \ddot x_2 = -\omega_0^
 <div class="erklaerung"><p>Das ist eine reine Normalmode, \(z_1\equiv0\). Es ist nur eine Frequenz beteiligt, also gibt es keine Schwebung.</p></div>
 </div>
 
-<div class="sim" data-sim="gekoppelt" data-nr="6.7"></div>
+<div class="sim" id="sim-6.7" data-sim="gekoppelt" data-nr="6.7"></div>
 
 <p class="aufgabe"><strong>Ausprobieren.</strong> Starte nacheinander beide reinen Moden und dann die Auslenkung nur eines Pendels. Halbiere die Kopplung und beobachte, wie sich die Übertragszeit etwa verdoppelt.</p>
 
@@ -990,10 +990,4 @@ $$\ddot x_1 = -\omega_0^2x_1 - \frac Dm(x_1 - x_2),\qquad \ddot x_2 = -\omega_0^
 </nav>
 </main>
 </div>
-<footer><div class="innen">
-<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
-<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
-</div></footer>
-</body>
-</html>
+<footer class="fuss"><div class="innen"><div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, Simulationen und Kontrollfragen.</p></div><div><p class="fuss-kopf">Kapitel</p><ul><li><a href="einfuehrung.html">1&#8194;Einführung</a></li><li><a href="kinematik.html">2&#8194;Kinematik</a></li><li><a href="dynamik.html">3&#8194;Dynamik</a></li><li><a href="erhaltungsgroessen.html">4&#8194;Erhaltungsgrössen</a></li><li><a href="starre-koerper.html">5&#8194;Starre Körper</a></li><li><a href="schwingungen.html">6&#8194;Schwingungen</a></li><li><a href="thermodynamik.html">7&#8194;Thermodynamik</a></li></ul></div><div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li><li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div><p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p></div></footer>

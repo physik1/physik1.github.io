@@ -346,7 +346,7 @@ $$\begin{gathered}\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\\[4pt]\text{Gleitre
 <div class="erklaerung"><p>Ohne Anstoss haftet der Klotz, weil \(\tan\alpha = 0.36&lt;\mu_H\). Gleitet er aber erst einmal, gilt \(\mu_G = 0.3&lt;\tan\alpha\): Der Hangabtrieb überwiegt die Gleitreibung, \(a = g(\sin\alpha-\mu_G\cos\alpha) = 0.59\,\mathrm{m/s^2}\). Probiere es mit «Anstossen» aus.</p></div>
 </div>
 
-<div class="sim" data-sim="ebene" data-nr="3.1"></div>
+<div class="sim" id="sim-3.1" data-sim="ebene" data-nr="3.1"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Gewichtskraft (rot) ist in Hangabtrieb und Normalkomponente zerlegt. Die Normalkraft (blau) kompensiert die Normalkomponente; die Reibung (violett) wirkt hangaufwärts. Solange der Klotz haftet, ist der violette Pfeil genau so lang wie der Hangabtrieb. <strong>Ausprobieren.</strong> Erhöhe den Winkel langsam, bis der Klotz losrutscht, und vergleiche \(\tan\alpha\) mit \(\mu_H\). Stelle dann einen Winkel zwischen \(\arctan\mu_G\) und \(\arctan\mu_H\) ein: Der Klotz haftet, gleitet nach einem Anstoss aber beschleunigt weiter. Unterhalb von \(\arctan\mu_G\) bremst er nach dem Anstoss ab und bleibt liegen.</p>
 
@@ -383,7 +383,7 @@ $$v(t) = v_\infty\left(1-e^{-t/\tau}\right).$$
 $$v(t) = v_\infty\tanh\!\left(\frac{g\,t}{v_\infty}\right),\qquad v_\infty = \sqrt{\frac{mg}{c}}.$$
 </div></details>
 
-<div class="sim" data-sim="fallreibung" data-nr="3.2"></div>
+<div class="sim" id="sim-3.2" data-sim="fallreibung" data-nr="3.2"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links der fallende Körper mit Gewichtskraft (rot) und Reibungskraft (violett), rechts \(v(t)\). Anfangs folgt \(v\) dem freien Fall (gestrichelt), dann flacht die Kurve ab, bis Reibung und Gewicht gleich gross sind. <strong>Ausprobieren.</strong> Verdopple die Masse: Laminar verdoppelt sich \(v_\infty\), turbulent steigt sie nur um den Faktor \(\sqrt2\). Darum fallen schwere Körper in Luft schneller als leichte; erst im Vakuum fallen alle gleich.</p>
 
@@ -545,7 +545,7 @@ $$m\,\vec a^{\prime} = \vec F - m\vec A_0 = \vec F + \vec F_T,\qquad \vec F_T = 
 <aside class="randnotiz"><span class="etikett">Wann Trägheitskräfte?</span><p>Nur wer in einem beschleunigten System rechnet, braucht sie. Im Inertialsystem gibt es sie nicht, und man darf die beiden Beschreibungen nicht mischen. Rechnet man vom Strassenrand aus, gibt es keine «Zentrifugalkraft» auf den Fahrgast.</p></aside>
 <div class="formel">$$\tan\alpha = \frac{A_0}{g}.$$</div>
 
-<div class="sim" data-sim="wagen" data-nr="3.3"></div>
+<div class="sim" id="sim-3.3" data-sim="wagen" data-nr="3.3"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein gedämpftes Pendel hängt in einem Wagen, der mit \(A_0\) beschleunigt. Im <em>Inertialsystem</em> wirken nur Fadenkraft und Gewichtskraft; ihre Summe zeigt nach vorne und beschleunigt die Kugel zusammen mit dem Wagen. Im <em>Wagensystem</em> ruht die Kugel, also muss die Kraftsumme null sein; das gelingt nur mit der Trägheitskraft \(-mA_0\) (gestrichelt). Beide Beschreibungen ergeben denselben Winkel. <strong>Ausprobieren.</strong> Ändere \(A_0\) plötzlich: Das Pendel schwingt um die neue Gleichgewichtslage. Bei negativem \(A_0\) (Bremsen) neigt es sich nach vorne. Schalte die Dämpfung aus: Ein Beschleunigungsmesser im Auto muss gedämpft sein, sonst schwingt er.</p>
 
@@ -605,7 +605,7 @@ $$m\vec a^{\prime} = \vec F\;\underbrace{-\,m\vec A_0}_{\text{Translation}}\;\un
 <div class="erklaerung"><p>Während die Kugel nach aussen läuft, dreht sich die Scheibe unter ihr im Gegenuhrzeigersinn weiter. Relativ zur Scheibe bleibt die Kugel zurück, die Bahn krümmt sich im Uhrzeigersinn, also nach rechts. Die Simulation zeigt beide Bilder nebeneinander.</p></div>
 </div>
 
-<div class="sim" data-sim="coriolis" data-nr="3.4"></div>
+<div class="sim" id="sim-3.4" data-sim="coriolis" data-nr="3.4"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links die Bewegung im Inertialsystem: Ohne Kraft ist sie geradlinig. Rechts dieselbe Bewegung im mitrotierenden System: Die Bahn ist gekrümmt, und die Krümmung wird durch Corioliskraft (rot) und Zentrifugalkraft (orange) genau erklärt. Die Bahn rechts wird durch Integration der Bewegungsgleichung in \(S'\) berechnet, nicht durch Umrechnen; dass beide Bilder zusammenpassen, bestätigt die Formel. <strong>Ausprobieren.</strong> Starte in der Mitte mit verschiedenen Richtungen: Die Ablenkung ist immer nach rechts. Kehre den Drehsinn um, und sie wechselt die Seite. Starte am Rand mit kleiner Relativgeschwindigkeit: In \(S\) trägt die Kugel die Bahngeschwindigkeit \(\omega R\) des Randes und fliegt tangential davon.</p>
 
@@ -678,7 +678,7 @@ $$\begin{gathered}\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_
 </div>
 <p>Das beantwortet die Ausgangsfrage: Der Mond fällt ständig auf die Erde zu, bewegt sich aber so schnell seitwärts, dass er sie immer verfehlt. Seine Bahnbeschleunigung \(v^2/r\approx2.7\cdot10^{-3}\,\mathrm{m/s^2}\) ist genau \(g\cdot(r_E/r_\mathrm{Mond})^2\), mit \(r_\mathrm{Mond}\approx60\,r_E\). Mit diesem Vergleich prüfte Newton das \(1/r^2\)-Gesetz.</p>
 
-<div class="sim" data-sim="kanone" data-nr="3.5"></div>
+<div class="sim" id="sim-3.5" data-sim="kanone" data-nr="3.5"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein Körper wird aus 400 km Höhe waagrecht abgeworfen; die Gravitationskraft (rot) zeigt stets zum Erdmittelpunkt. <strong>Ausprobieren.</strong> Bei kleinen Geschwindigkeiten entsteht ein Wurf, der auf der Erde endet. Stelle \(v_0\) auf den angezeigten Wert \(v_K\): Die Bahn wird ein Kreis, und Geschwindigkeit und Kraft stehen überall senkrecht aufeinander. Darüber werden die Bahnen Ellipsen, und ab etwa \(\sqrt2\,v_K\) kehrt der Körper nicht mehr zurück (Fluchtgeschwindigkeit, <a href="erhaltungsgroessen.html">Kapitel 4</a>). Mit «Bahn behalten» lassen sich mehrere Bahnen vergleichen.</p>
 
@@ -961,10 +961,4 @@ $$a = \frac{m_2-m_1}{m_1+m_2}\,g .$$
 </nav>
 </main>
 </div>
-<footer><div class="innen">
-<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
-<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
-</div></footer>
-</body>
-</html>
+<footer class="fuss"><div class="innen"><div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, Simulationen und Kontrollfragen.</p></div><div><p class="fuss-kopf">Kapitel</p><ul><li><a href="einfuehrung.html">1&#8194;Einführung</a></li><li><a href="kinematik.html">2&#8194;Kinematik</a></li><li><a href="dynamik.html">3&#8194;Dynamik</a></li><li><a href="erhaltungsgroessen.html">4&#8194;Erhaltungsgrössen</a></li><li><a href="starre-koerper.html">5&#8194;Starre Körper</a></li><li><a href="schwingungen.html">6&#8194;Schwingungen</a></li><li><a href="thermodynamik.html">7&#8194;Thermodynamik</a></li></ul></div><div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li><li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div><p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p></div></footer>

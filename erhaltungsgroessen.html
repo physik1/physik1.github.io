@@ -377,7 +377,7 @@ $$\int_{\vec r_1}^{\vec r_2}\vec F_\mathrm{NK}\cdot d\vec r = \Delta T + \Delta 
 <div class="erklaerung"><p>Nach dem Energiesatz hängt die Endgeschwindigkeit nur vom Höhenunterschied ab. Die Kugel in der durchhängenden Rinne ist allerdings meist <em>früher</em> am Ziel, weil sie unterwegs schneller ist; die Zeit liefert der Energiesatz nicht.</p></div>
 </div>
 
-<div class="sim" data-sim="bahn" data-nr="4.1"></div>
+<div class="sim" id="sim-4.1" data-sim="bahn" data-nr="4.1"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein Körper gleitet auf einer Bahn. Rechts zeigen Balken die kinetische Energie, die potentielle Energie und die durch Reibung erzeugte Wärme; ihre Summe bleibt immer gleich (gestrichelte Linie). <strong>Ausprobieren.</strong> Ohne Reibung erreicht der Körper auf jeder Seite wieder genau die Starthöhe, und die Anzeige \(|v|\) stimmt stets mit \(\sqrt{2g(h_0-y)}\) überein, wie verschlungen die Bahn auch ist. Stelle eine Starthöhe unter der Stufe ein: Der Körper kommt nicht hinüber. Schalte Reibung zu: Die mechanische Energie nimmt ab, die Wärme zu, und der Körper kommt im Tal zur Ruhe.</p>
 
@@ -515,7 +515,7 @@ $$v_1' = \frac{(m_1 - m_2)v_1 + 2m_2v_2}{m_1+m_2},\qquad v_2' = \frac{(m_2 - m_1
 <div class="erklaerung"><p>\(v_{1,E} = \frac{1-2}{3}v_{1,A} = -\frac13v_{1,A}\): Er prallt mit einem Drittel seiner Geschwindigkeit zurück; der schwere Wagen fährt mit \(\frac23v_{1,A}\) weg. Prüfe es in der Simulation, auch im Schwerpunktsystem.</p></div>
 </div>
 
-<div class="sim" data-sim="stoss" data-nr="4.2"></div>
+<div class="sim" id="sim-4.2" data-sim="stoss" data-nr="4.2"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Zwei Wagen auf einer Schiene, darunter Impulse und Energien vor und nach dem Stoss. <strong>Ausprobieren.</strong> Stelle gleiche Massen und \(e = 1\) ein: Die Geschwindigkeiten werden getauscht. Setze \(e = 0\): Die Wagen fahren gemeinsam weiter, und genau die Energie \(\frac12\mu v_\mathrm{rel}^2\) geht verloren. Wechsle ins Schwerpunktsystem: Dort ist der Gesamtimpuls null, beim elastischen Stoss kehren beide Geschwindigkeiten einfach ihr Vorzeichen um.</p>
 
@@ -532,7 +532,7 @@ $$\vec v_{1,E}\cdot\vec v_{2,E} = 0.$$
 <p><span class="schritt">Deutung</span>Die Kugeln laufen unter einem <strong>rechten Winkel</strong> auseinander, für jeden Stossparameter. Ausnahme ist der zentrale Stoss: Dort bleibt die erste Kugel liegen.</p>
 </div></details>
 
-<div class="sim" data-sim="billard" data-nr="4.3"></div>
+<div class="sim" id="sim-4.3" data-sim="billard" data-nr="4.3"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Kugel 1 trifft mit dem Stossparameter \(b\) auf die ruhende Kugel 2. Die Kraft wirkt im Berührmoment längs der Verbindungslinie der Mittelpunkte; Kugel 2 fliegt deshalb in diese Richtung weg. Der Schwerpunkt (grau) läuft unbeirrt geradeaus. <strong>Ausprobieren.</strong> Bei gleichen Massen und \(e = 1\) zeigt die Anzeige für jeden Stossparameter 90°. Mach Kugel 2 schwerer: Der Winkel wird grösser als 90°, Kugel 1 kann zurückprallen. Mach sie leichter: Der Winkel wird kleiner. Mit \(e&lt;1\) verliert der Stoss Energie, und auch bei gleichen Massen ist der Winkel kleiner als 90°.</p>
 
@@ -605,7 +605,7 @@ $$dv_R = -v_\mathrm{rel}\,\frac{dm}{m}\qquad\Longrightarrow\qquad\Delta v_R = -v
 <p><strong>Deutung.</strong> Derselbe Impuls \(v_\mathrm{rel}\,|dm|\) verteilt sich anfangs auf die volle, später auf die fast leere Rakete. Ein bestimmter Geschwindigkeitszuwachs erfordert daher stets denselben <em>relativen</em> Massenverlust \(|dm|/m\), und das Integral relativer Änderungen ist ein Logarithmus. Wer \(\Delta v\) verdoppeln will, muss das Massenverhältnis quadrieren. Das Ergebnis hängt nicht vom zeitlichen Verlauf des Ausstosses ab, und der Rückstoss braucht keine Luft, an der er sich «abstösst». Mehrstufige Raketen werfen leere Tanks ab; dann addieren sich die Logarithmen der einzelnen Stufen.</p>
 <aside class="randnotiz"><span class="etikett">Warum mehrere Stufen?</span><p>Der Logarithmus wächst langsam: Für \(\Delta v = 3v_\mathrm{rel}\) muss das Massenverhältnis \(e^3\approx 20\) sein. Wirft man leere Tanks unterwegs ab, muss man sie nicht weiter beschleunigen, und die Massenverhältnisse der Stufen multiplizieren sich.</p></aside>
 
-<div class="sim" data-sim="rakete" data-nr="4.4"></div>
+<div class="sim" id="sim-4.4" data-sim="rakete" data-nr="4.4"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Eine Rakete verbrennt ihren Treibstoff mit konstantem Massenstrom. Im Diagramm steigt \(v(t)\) immer steiler, weil dieselbe Schubkraft auf eine immer kleinere Masse wirkt (blau: Masse). <strong>Ausprobieren.</strong> Verdopple das Massenverhältnis von 5 auf 10: \(\Delta v\) wächst nur um \(v_\mathrm{rel}\ln2\). Wähle «zweistufig»: Ein leerer Tank wird nach der Hälfte der Brennzeit abgeworfen. Bei gleicher Start- und Endmasse erreicht die Rakete eine höhere Endgeschwindigkeit als einstufig (gestrichelt), weil sie den Tank nicht bis zum Ende mitbeschleunigt.</p>
 
@@ -693,7 +693,7 @@ $$\frac{dA}{dt} = \frac12 r^2\dot\varphi = \frac{L}{2m} = \text{const}.$$
 <p>Das <strong>Trägheitsmoment</strong> \(I = \sum_im_ir_i^2\) (mit \(r_i\) als Abstand zur Achse) spielt für die Drehung die Rolle der Masse: \(M_z = I\ddot\varphi\) entspricht \(F_x = m\ddot x\). Anders als die Masse hängt es von der Lage der Achse ab, und zwar quadratisch: Masse im doppelten Abstand trägt vierfach bei.</p>
 <p>Damit ist die Ausgangsfrage beantwortet. Beim Anziehen der Arme wirkt kein äusseres Drehmoment, \(L = I\omega\) bleibt gleich. Das Trägheitsmoment wird kleiner, also wächst \(\omega\). Die Rotationsenergie \(L^2/(2I)\) nimmt dabei zu; die Energie stammt aus der Arbeit der Armmuskeln gegen die Zentrifugalwirkung.</p>
 
-<div class="sim" data-sim="drehimpuls" data-nr="4.5"></div>
+<div class="sim" id="sim-4.5" data-sim="drehimpuls" data-nr="4.5"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Ein Körper kreist auf einem reibungsfreien Tisch; ein Faden führt durch ein Loch in der Mitte nach unten. Die Fadenkraft ist eine Zentralkraft, \(L\) bleibt deshalb erhalten. <strong>Ausprobieren.</strong> Ziehe den Faden ein (kleineres \(r\)): \(\omega\) wächst wie \(1/r^2\), die Bahngeschwindigkeit wie \(1/r\), und die kinetische Energie steigt; du verrichtest Arbeit gegen die Fadenkraft. Die violetten Flächen, die in gleichen Zeiten überstrichen werden, bleiben gleich gross, auch während du ziehst: Das ist der Flächensatz.</p>
 
@@ -823,7 +823,7 @@ $$E = \tfrac12\mu\dot r^2 + V_\mathrm{eff}(r),\qquad V_\mathrm{eff}(r) = \frac{L
 <div class="erklaerung"><p>Am Zündpunkt ist \(v\) grösser als die Kreisbahngeschwindigkeit; der Satellit steigt, wird dabei langsamer und kehrt auf einer Ellipse zum Zündpunkt zurück, der nun das Perihel ist. Auf diese Weise (Hohmann-Übergang) wechseln Raumsonden die Bahn. Probiere es in der Simulation mit \(v_0/v_\mathrm{Kreis}\) etwas über 1.</p></div>
 </div>
 
-<div class="sim" data-sim="kepler" data-nr="4.6"></div>
+<div class="sim" id="sim-4.6" data-sim="kepler" data-nr="4.6"></div>
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links die Bahn eines Körpers um die Sonne, mit den in gleichen Zeiten überstrichenen Flächen. Rechts das effektive Potential mit der Energie des Körpers als waagrechter Linie; der Punkt zeigt den aktuellen Abstand. <strong>Ausprobieren.</strong> Bei \(v_0/v_\mathrm{Kreis} = 1\) und 90° liegt die Energie im Minimum von \(V_\mathrm{eff}\), die Bahn ist ein Kreis. Erhöhe \(v_0\): Die Energielinie steigt, \(r\) pendelt zwischen zwei Umkehrpunkten, die Bahn wird eine Ellipse. Ab \(\sqrt2\) ist \(E\ge0\), und der Körper entkommt. Ändere den Winkel: Der Drehimpuls ändert sich, und mit ihm die Form der Barriere.</p>
 
@@ -1068,10 +1068,4 @@ $$\vec F_1 = \begin{pmatrix}2xy\\ x^2\\ 0\end{pmatrix},\qquad \vec F_2 = \begin{
 </nav>
 </main>
 </div>
-<footer><div class="innen">
-<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
-<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
-</div></footer>
-</body>
-</html>
+<footer class="fuss"><div class="innen"><div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, Simulationen und Kontrollfragen.</p></div><div><p class="fuss-kopf">Kapitel</p><ul><li><a href="einfuehrung.html">1&#8194;Einführung</a></li><li><a href="kinematik.html">2&#8194;Kinematik</a></li><li><a href="dynamik.html">3&#8194;Dynamik</a></li><li><a href="erhaltungsgroessen.html">4&#8194;Erhaltungsgrössen</a></li><li><a href="starre-koerper.html">5&#8194;Starre Körper</a></li><li><a href="schwingungen.html">6&#8194;Schwingungen</a></li><li><a href="thermodynamik.html">7&#8194;Thermodynamik</a></li></ul></div><div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li><li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div><p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p></div></footer>
