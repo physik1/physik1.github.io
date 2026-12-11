@@ -85,7 +85,7 @@ $$\vec r = r\begin{pmatrix}\cos\omega t\\ \sin\omega t\end{pmatrix},\quad \dot{\
 <aside class="randnotiz"><span class="etikett">Koordinaten geschickt wählen</span><p>Die Physik hängt nicht vom Koordinatensystem ab, der Rechenaufwand sehr wohl. Faustregel: Eine Achse in Richtung der Beschleunigung oder der Bewegung, den Ursprung in den Startpunkt. Dann verschwinden möglichst viele Terme.</p></aside>
 
 <div class="kern"><span class="etikett">Ortsvektor und Bahnkurve</span>
-$$\begin{gathered}\vec r(t) = \begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = x(t)\,\hat x + y(t)\,\hat y + z(t)\,\hat z,\\[4pt]r = |\vec r| = \sqrt{x^2+y^2+z^2}\end{gathered}$$
+$$\begin{gathered}\vec r(t) = \begin{pmatrix}x(t)\\[16pt]y(t)\\[16pt]z(t)\end{pmatrix} = x(t)\,\hat x + y(t)\,\hat y + z(t)\,\hat z,\\[16pt]r = |\vec r| = \sqrt{x^2+y^2+z^2}\end{gathered}$$
 <p>Die <strong>Bahnkurve</strong> \(\Gamma\) ist die Menge aller Punkte, die der Körper durchläuft. Ein Vektor \(\vec b\) hat Betrag \(b = |\vec b|\) und Richtung \(\hat b = \vec b/b\).</p>
 </div>
 
@@ -99,7 +99,7 @@ $$\begin{gathered}\vec r(t) = \begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = x(t
 <figure class="abb rand" data-abb="k2/bogen" data-verh="0.72"><figcaption><b>Abbildung 2.2</b> Bogenmass: Der Winkel ist das Verhältnis von Bogenlänge zu Radius, \(\varphi = s/r\). Er ist dimensionslos; ein Radiant ist der Winkel, bei dem der Bogen so lang ist wie der Radius.</figcaption></figure>
 <p>Die Verschiebung gibt nur Anfang und Ende wieder, nicht den zurückgelegten Weg. Diesen erhält man, indem man die Bahn in kleine Stücke \(\Delta s_i\) zerlegt und diese beliebig klein werden lässt. Dabei bezeichnet \(\Delta\) eine endliche Differenz, \(d\) eine infinitesimale Grösse.</p>
 <div class="kern"><span class="etikett">Bogenlänge</span>
-$$\begin{gathered}\Delta s_{AB} = \lim_{n\to\infty}\sum_{i=1}^n\Delta s_i = \int_{A,\Gamma}^B ds = \int_{A,\Gamma}^B|d\vec r|,\\[4pt]ds = \sqrt{dx^2+dy^2+dz^2},\\[4pt]\Delta s_{AB}\ge|\Delta\vec r_{AB}|\end{gathered}$$
+$$\begin{gathered}\Delta s_{AB} = \lim_{n\to\infty}\sum_{i=1}^n\Delta s_i = \int_{A,\Gamma}^B ds = \int_{A,\Gamma}^B|d\vec r|,\\[16pt]ds = \sqrt{dx^2+dy^2+dz^2},\\[16pt]\Delta s_{AB}\ge|\Delta\vec r_{AB}|\end{gathered}$$
 </div>
 <p>Zum Auswerten parametrisiert man die Bahn, \(\vec r = \vec r(\lambda)\), und schreibt \(d\vec r = \frac{d\vec r}{d\lambda}d\lambda\). Als Parameter eignet sich die Zeit, für die Bahn allein aber jede Grösse.</p>
 <details class="herleitung"><summary>Beispiel: Umfang des Kreises</summary><div class="inhalt">
@@ -202,7 +202,7 @@ $$\vec a = \underbrace{\dot v\,\hat e_t}_{\text{Betrag ändert sich}} + \underbr
 <figure class="abb rand" data-abb="k2/dreidiagramme" data-verh="1.25"><figcaption><b>Abbildung 2.6</b> Senkrechter Wurf in drei Diagrammen. Die Beschleunigung ist konstant, die Geschwindigkeit fällt linear und wechselt im Umkehrpunkt das Vorzeichen, die Höhe ist eine nach unten geöffnete Parabel mit dem Scheitel genau dort, wo \(v_z = 0\).</figcaption></figure>
 <p>Dieser Fall ist physikalisch ausgezeichnet: Nahe der Erdoberfläche erfahren alle Körper ohne Luftreibung dieselbe konstante Beschleunigung \(g\) nach unten. Zweimalige Integration von \(\ddot z = a_0\) mit \(\dot z(0) = v_0\), \(z(0) = z_0\) ergibt</p>
 <div class="kern"><span class="etikett">Konstante Beschleunigung</span>
-$$\begin{gathered}v_z(t) = v_0 + a_0t,\\[4pt]z(t) = z_0 + v_0t + \tfrac12a_0t^2,\\[4pt]v_z^2 = v_0^2 + 2a_0(z-z_0)\end{gathered}$$
+$$\begin{gathered}v_z(t) = v_0 + a_0t,\\[16pt]z(t) = z_0 + v_0t + \tfrac12a_0t^2,\\[16pt]v_z^2 = v_0^2 + 2a_0(z-z_0)\end{gathered}$$
 </div>
 <p>Jeder Term hat eine eigene Bedeutung: \(z_0\) ist der Start, \(v_0t\) der Weg, den der Körper ohne Beschleunigung zurücklegen würde, und \(\frac12a_0t^2\) die Abweichung davon. Geometrisch ist \(z-z_0\) die <strong>Fläche unter der Geraden</strong> \(v_z(t)\), ein Trapez; daher der Faktor \(\frac12\). Die dritte Beziehung entsteht durch Elimination der Zeit und kehrt in Kapitel 4 als Energiesatz wieder.</p>
 <aside class="randnotiz"><span class="etikett">Nur bei konstanter Beschleunigung</span><p>Die Formeln \(z = z_0 + v_0t + \frac12a_0t^2\) und \(v^2 = v_0^2 + 2a_0\Delta z\) gelten ausschliesslich für \(a = \text{const}\). Bei Luftreibung oder Federkräften muss man die Bewegungsgleichung neu integrieren.</p></aside>
@@ -488,7 +488,7 @@ $$\vec v = \vec\omega\times\vec r,\qquad \vec a = \vec\omega\times\vec v\ \ (\om
 </div>
 <p>Bei einer Drehung wirkt «\(\vec\omega\times\)» wie die Zeitableitung. Das gilt allgemein:</p>
 <div class="kern"><span class="etikett">Rotierender Vektor</span>
-$$\begin{gathered}\dot{\vec A} = \vec\omega\times\vec A\\[4pt]\text{für jeden starr mitrotierenden Vektor, insbesondere }\dot{\hat e}_i = \vec\omega\times\hat e_i\end{gathered}$$
+$$\begin{gathered}\dot{\vec A} = \vec\omega\times\vec A\\[16pt]\text{für jeden starr mitrotierenden Vektor, insbesondere }\dot{\hat e}_i = \vec\omega\times\hat e_i\end{gathered}$$
 </div>
 <details class="herleitung"><summary>Herleitung<span class="zusatz">geometrisch</span></summary><div class="inhalt">
 <p><span class="schritt">1</span>Zerlege \(\vec A\) in eine Komponente längs der Drehachse und eine senkrecht dazu. Die Komponente längs der Achse ändert sich bei der Drehung nicht. Nur die senkrechte Komponente dreht sich; ihr Betrag ist</p>
@@ -741,18 +741,7 @@ $$\dot{\vec r}(t) = \begin{pmatrix}-R\omega\sin\omega t\\ R\omega\cos\omega t\\ 
 </section>
 
 <h2 id="zusammenfassung"><span class="nr">2.10</span>Zusammenfassung</h2>
-<div class="tabrahmen"><table class="tabelle">
-<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
-<tbody>
-<tr><td>Grundgrössen</td><td>\(\vec v = \dot{\vec r}\), \(\vec a = \ddot{\vec r}\), \(|\vec v| = ds/dt\); \(\vec v\) tangential zur Bahn.</td></tr>
-<tr><td>Bogenlänge</td><td>\(s = \int|\dot{\vec r}|\,dt\ge|\Delta\vec r|\); Bogenmass \(\varphi = s/R\).</td></tr>
-<tr><td>Konstante Beschleunigung</td><td>\(v = v_0+a_0t\), \(z = z_0+v_0t+\frac12a_0t^2\), \(v^2 = v_0^2+2a_0\Delta z\).</td></tr>
-<tr><td>Superposition</td><td>Komponenten unabhängig, solange \(a_x\) nicht von \(y,z,\vec v\) abhängt.</td></tr>
-<tr><td>Schiefer Wurf</td><td>\(x = v_0\cos\alpha\,t\), \(y = y_0+v_0\sin\alpha\,t-\frac12gt^2\); Weite \(\frac{v_0^2}g\sin2\alpha\) für \(y_0 = 0\).</td></tr>
-<tr><td>Kreisbewegung</td><td>\(v = \omega R\), \(a_\perp = \omega^2R = v^2/R\) zum Zentrum, \(a_\parallel = \alpha R\), \(T = 2\pi/\omega\).</td></tr>
-<tr><td>Polarkoordinaten</td><td>\(\dot{\hat r} = \dot\varphi\hat\varphi\), \(\dot{\hat\varphi} = -\dot\varphi\hat r\); \(\ddot{\vec r} = (\ddot r-r\dot\varphi^2)\hat r + (r\ddot\varphi+2\dot r\dot\varphi)\hat\varphi\).</td></tr>
-<tr><td>Rotierender Vektor</td><td>\(\dot{\vec A} = \vec\omega\times\vec A\), \(\vec v = \vec\omega\times\vec r\).</td></tr>
-</tbody></table></div>
+<ol class="zf-raster"><li class="zf-karte"><span class="zf-nr">01</span><h3 class="zf-thema">Grundgrössen</h3><p>\(\vec v = \dot{\vec r}\), \(\vec a = \ddot{\vec r}\), \(|\vec v| = ds/dt\); \(\vec v\) tangential zur Bahn.</p></li><li class="zf-karte"><span class="zf-nr">02</span><h3 class="zf-thema">Bogenlänge</h3><p>\(s = \int|\dot{\vec r}|\,dt\ge|\Delta\vec r|\); Bogenmass \(\varphi = s/R\).</p></li><li class="zf-karte"><span class="zf-nr">03</span><h3 class="zf-thema">Konstante Beschleunigung</h3><p>\(v = v_0+a_0t\), \(z = z_0+v_0t+\frac12a_0t^2\), \(v^2 = v_0^2+2a_0\Delta z\).</p></li><li class="zf-karte"><span class="zf-nr">04</span><h3 class="zf-thema">Superposition</h3><p>Komponenten unabhängig, solange \(a_x\) nicht von \(y,z,\vec v\) abhängt.</p></li><li class="zf-karte"><span class="zf-nr">05</span><h3 class="zf-thema">Schiefer Wurf</h3><p>\(x = v_0\cos\alpha\,t\), \(y = y_0+v_0\sin\alpha\,t-\frac12gt^2\); Weite \(\frac{v_0^2}g\sin2\alpha\) für \(y_0 = 0\).</p></li><li class="zf-karte"><span class="zf-nr">06</span><h3 class="zf-thema">Kreisbewegung</h3><p>\(v = \omega R\), \(a_\perp = \omega^2R = v^2/R\) zum Zentrum, \(a_\parallel = \alpha R\), \(T = 2\pi/\omega\).</p></li><li class="zf-karte"><span class="zf-nr">07</span><h3 class="zf-thema">Polarkoordinaten</h3><p>\(\dot{\hat r} = \dot\varphi\hat\varphi\), \(\dot{\hat\varphi} = -\dot\varphi\hat r\); \(\ddot{\vec r} = (\ddot r-r\dot\varphi^2)\hat r + (r\ddot\varphi+2\dot r\dot\varphi)\hat\varphi\).</p></li><li class="zf-karte"><span class="zf-nr">08</span><h3 class="zf-thema">Rotierender Vektor</h3><p>\(\dot{\vec A} = \vec\omega\times\vec A\), \(\vec v = \vec\omega\times\vec r\).</p></li></ol>
 <p>Offen bleibt, <em>welche</em> Beschleunigung ein Körper in einer gegebenen Situation tatsächlich erfährt. Die Antwort gibt die <a href="dynamik.html">Dynamik</a>: Die Beschleunigung ist durch die Kräfte bestimmt.</p>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">

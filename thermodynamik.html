@@ -340,7 +340,7 @@ $$v_\mathrm{rms} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\f
 
 <p>Bei einem einatomigen idealen Gas haben die Teilchen keine potentielle Energie und keine inneren Freiheitsgrade. Die innere Energie ist die Summe der kinetischen Energien der Translation:</p>
 <div class="kern"><span class="etikett">Kalorische Zustandsgleichung</span>
-$$\begin{gathered}U = \tfrac32Nk_BT = \tfrac32\nu RT\quad\text{(einatomig)},\\[4pt]U = \tfrac f2Nk_BT = \tfrac f2\nu RT\quad\text{(allgemein)}\end{gathered}$$
+$$\begin{gathered}U = \tfrac32Nk_BT = \tfrac32\nu RT\quad\text{(einatomig)},\\[16pt]U = \tfrac f2Nk_BT = \tfrac f2\nu RT\quad\text{(allgemein)}\end{gathered}$$
 <p>\(f\) ist die Zahl der verfügbaren Freiheitsgrade. In beiden Fällen hängt \(U\) nur von \(T\) ab, nicht von \(V\) oder \(p\).</p>
 </div>
 
@@ -545,7 +545,7 @@ $$\kappa = \frac{C_p}{C_V} = \frac{f+2}{f}$$
 <li><strong>adiabatisch:</strong> Es findet kein Wärmeaustausch statt, \(\delta Q = 0\).</li>
 </ul>
 <p><strong>Zeitskalen.</strong> Welcher Fall vorliegt, entscheiden drei Zeiten: die Zeit \(\tau_\mathrm{intern}\), in der sich im Gas Druck und Temperatur ausgleichen (bestimmt durch die Schallgeschwindigkeit), die Zeit \(\tau_\mathrm{Austausch}\) für den Temperaturausgleich mit der Umgebung und die Dauer \(\tau_\mathrm{Prozess}\) des Vorgangs. Für einen Zylinder von 20 cm Länge ist \(\tau_\mathrm{intern}\approx0.2\,\mathrm m/(340\,\mathrm{m/s})\approx1\,\mathrm{ms}\) und \(\tau_\mathrm{Austausch}\approx1\,\mathrm s\). Damit gilt</p>
-<div class="formel">$$\begin{gathered}\text{adiabatisch:}\ \ \tau_\mathrm{intern}\ll\tau_\mathrm{Prozess}\ll\tau_\mathrm{Austausch},\\[4pt]\text{isotherm:}\ \ \tau_\mathrm{intern},\,\tau_\mathrm{Austausch}\ll\tau_\mathrm{Prozess} .\end{gathered}$$</div>
+<div class="formel">$$\begin{gathered}\text{adiabatisch:}\ \ \tau_\mathrm{intern}\ll\tau_\mathrm{Prozess}\ll\tau_\mathrm{Austausch},\\[16pt]\text{isotherm:}\ \ \tau_\mathrm{intern},\,\tau_\mathrm{Austausch}\ll\tau_\mathrm{Prozess} .\end{gathered}$$</div>
 <p>Ein Kolbenhub in 0.1 s ist also adiabatisch, einer in 10 s isotherm. In beiden Fällen muss der Prozess langsam gegen \(\tau_\mathrm{intern}\) sein, damit er quasistatisch ist.</p>
 <aside class="randnotiz"><span class="etikett">Adiabatische Vorgänge</span><p>Adiabatisch ist ein Prozess, wenn er schneller abläuft als der Wärmeaustausch mit der Umgebung: schnelle Kompression in einer Pumpe, Schallwellen, aufsteigende Luftpakete in der Atmosphäre. Letztere kühlen sich beim Aufsteigen um etwa 1 K pro 100 m ab.</p></aside>
 
@@ -861,24 +861,7 @@ $$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{
 </section>
 
 <h2 id="zusammenfassung"><span class="nr">7.7</span>Zusammenfassung</h2>
-<div class="tabrahmen"><table class="tabelle">
-<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
-<tbody>
-<tr><td>Zustand, Prozess</td><td>Zustandsgrössen (\(p, V, T, U\)) hängen nur vom Zustand ab; Wärme \(Q\) und Arbeit \(W\) vom Weg. Extensiv: \(m, N, V, U\); intensiv: \(p, T, \rho\).</td></tr>
-<tr><td>Nullter Hauptsatz</td><td>Thermisches Gleichgewicht ist transitiv; die Temperatur ist universell vergleichbar.</td></tr>
-<tr><td>Absolute Temperatur</td><td>\(T/\mathrm K = \vartheta/{}^\circ\mathrm C + 273.15\); in Gesetzen stets \(T\) in Kelvin.</td></tr>
-<tr><td>Wärmekapazität</td><td>\(Q = C\Delta T = cm\Delta T = \nu C_\mathrm{mol}\Delta T\); hängt von den Bedingungen ab (\(C_p\), \(C_V\)).</td></tr>
-<tr><td>Ideales Gas</td><td>\(pV = Nk_BT = \nu RT\), \(R = 8.314\,\mathrm{J/(mol\,K)}\).</td></tr>
-<tr><td>Kinetische Gastheorie</td><td>\(pV = \frac23N\langle E_\mathrm{kin}\rangle\), \(\langle E_\mathrm{kin}\rangle = \frac32k_BT\), \(v_\mathrm{rms} = \sqrt{3k_BT/m}\).</td></tr>
-<tr><td>Gleichverteilung</td><td>\(\frac12k_BT\) je quadratischem Freiheitsgrad; \(U = \frac f2Nk_BT\), \(C_{V,\mathrm{mol}} = \frac f2R\); Festkörper \(3R\); eingefrorene Freiheitsgrade zählen nicht.</td></tr>
-<tr><td>Erster Hauptsatz</td><td>\(dU = \delta Q + \delta W\), Volumenarbeit \(\delta W = -p\,dV\); zugeführte Energie positiv.</td></tr>
-<tr><td>Wärmekapazitäten</td><td>\(C_{p,\mathrm{mol}} = C_{V,\mathrm{mol}} + R\), \(\kappa = (f+2)/f\); \(\Delta U = \nu C_{V,\mathrm{mol}}\Delta T\) für jeden Prozess.</td></tr>
-<tr><td>Isochor, isobar</td><td>\(W = 0\), \(Q = \nu C_{V,\mathrm{mol}}\Delta T\); \(W = -p\Delta V\), \(Q = \nu C_{p,\mathrm{mol}}\Delta T\).</td></tr>
-<tr><td>Isotherm</td><td>\(\Delta U = 0\), \(Q = -W = \nu RT\ln(V_2/V_1)\).</td></tr>
-<tr><td>Adiabatisch</td><td>\(pV^\kappa\), \(TV^{\kappa-1}\), \(T^\kappa p^{1-\kappa}\) konstant; \(W = \Delta U\); Adiabate steiler als Isotherme.</td></tr>
-<tr><td>Rüchardt</td><td>\(\omega_0^2 = \kappa p_0A^2/(mV_0)\); misst \(\kappa\) und damit \(f\).</td></tr>
-<tr><td>Kreisprozess</td><td>\(Q_\mathrm{zu} - Q_\mathrm{ab} = \oint p\,dV\) = Fläche; \(\eta = W/Q_\mathrm{zu} &lt; 1\), \(\varepsilon_\mathrm{WP} = Q_\mathrm{ab}/W = \varepsilon_\mathrm{KS} + 1\).</td></tr>
-</tbody></table></div>
+<ol class="zf-raster"><li class="zf-karte"><span class="zf-nr">01</span><h3 class="zf-thema">Zustand, Prozess</h3><p>Zustandsgrössen (\(p, V, T, U\)) hängen nur vom Zustand ab; Wärme \(Q\) und Arbeit \(W\) vom Weg. Extensiv: \(m, N, V, U\); intensiv: \(p, T, \rho\).</p></li><li class="zf-karte"><span class="zf-nr">02</span><h3 class="zf-thema">Nullter Hauptsatz</h3><p>Thermisches Gleichgewicht ist transitiv; die Temperatur ist universell vergleichbar.</p></li><li class="zf-karte"><span class="zf-nr">03</span><h3 class="zf-thema">Absolute Temperatur</h3><p>\(T/\mathrm K = \vartheta/{}^\circ\mathrm C + 273.15\); in Gesetzen stets \(T\) in Kelvin.</p></li><li class="zf-karte"><span class="zf-nr">04</span><h3 class="zf-thema">Wärmekapazität</h3><p>\(Q = C\Delta T = cm\Delta T = \nu C_\mathrm{mol}\Delta T\); hängt von den Bedingungen ab (\(C_p\), \(C_V\)).</p></li><li class="zf-karte"><span class="zf-nr">05</span><h3 class="zf-thema">Ideales Gas</h3><p>\(pV = Nk_BT = \nu RT\), \(R = 8.314\,\mathrm{J/(mol\,K)}\).</p></li><li class="zf-karte"><span class="zf-nr">06</span><h3 class="zf-thema">Kinetische Gastheorie</h3><p>\(pV = \frac23N\langle E_\mathrm{kin}\rangle\), \(\langle E_\mathrm{kin}\rangle = \frac32k_BT\), \(v_\mathrm{rms} = \sqrt{3k_BT/m}\).</p></li><li class="zf-karte"><span class="zf-nr">07</span><h3 class="zf-thema">Gleichverteilung</h3><p>\(\frac12k_BT\) je quadratischem Freiheitsgrad; \(U = \frac f2Nk_BT\), \(C_{V,\mathrm{mol}} = \frac f2R\); Festkörper \(3R\); eingefrorene Freiheitsgrade zählen nicht.</p></li><li class="zf-karte"><span class="zf-nr">08</span><h3 class="zf-thema">Erster Hauptsatz</h3><p>\(dU = \delta Q + \delta W\), Volumenarbeit \(\delta W = -p\,dV\); zugeführte Energie positiv.</p></li><li class="zf-karte"><span class="zf-nr">09</span><h3 class="zf-thema">Wärmekapazitäten</h3><p>\(C_{p,\mathrm{mol}} = C_{V,\mathrm{mol}} + R\), \(\kappa = (f+2)/f\); \(\Delta U = \nu C_{V,\mathrm{mol}}\Delta T\) für jeden Prozess.</p></li><li class="zf-karte"><span class="zf-nr">10</span><h3 class="zf-thema">Isochor, isobar</h3><p>\(W = 0\), \(Q = \nu C_{V,\mathrm{mol}}\Delta T\); \(W = -p\Delta V\), \(Q = \nu C_{p,\mathrm{mol}}\Delta T\).</p></li><li class="zf-karte"><span class="zf-nr">11</span><h3 class="zf-thema">Isotherm</h3><p>\(\Delta U = 0\), \(Q = -W = \nu RT\ln(V_2/V_1)\).</p></li><li class="zf-karte"><span class="zf-nr">12</span><h3 class="zf-thema">Adiabatisch</h3><p>\(pV^\kappa\), \(TV^{\kappa-1}\), \(T^\kappa p^{1-\kappa}\) konstant; \(W = \Delta U\); Adiabate steiler als Isotherme.</p></li><li class="zf-karte"><span class="zf-nr">13</span><h3 class="zf-thema">Rüchardt</h3><p>\(\omega_0^2 = \kappa p_0A^2/(mV_0)\); misst \(\kappa\) und damit \(f\).</p></li><li class="zf-karte"><span class="zf-nr">14</span><h3 class="zf-thema">Kreisprozess</h3><p>\(Q_\mathrm{zu} - Q_\mathrm{ab} = \oint p\,dV\) = Fläche; \(\eta = W/Q_\mathrm{zu} &lt; 1\), \(\varepsilon_\mathrm{WP} = Q_\mathrm{ab}/W = \varepsilon_\mathrm{KS} + 1\).</p></li></ol>
 <p>Offen bleiben zwei Fragen: Warum fliesst Wärme von selbst nur vom wärmeren zum kälteren Körper, und warum lässt sich die abgegebene Wärme einer Wärmekraftmaschine nicht beliebig klein machen? Die Antwort gibt der zweite Hauptsatz mit dem Begriff der Entropie.</p>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">

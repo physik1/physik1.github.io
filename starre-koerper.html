@@ -289,7 +289,7 @@ $$L_z = I_z\,\omega,\qquad M_z = \dot L_z = I_z\,\alpha = I_z\ddot\varphi$$
 </div>
 <p>Im Allgemeinen ist \(\vec L\) <em>nicht</em> parallel zu \(\vec\omega\); das gilt nur bei Drehung um eine Hauptträgheitsachse (Abschnitt 5.5). Ist die Achse in einem Lager fest, zählen nur die Komponenten längs der Achse; die anderen nimmt das Lager auf.</p>
 <aside class="randnotiz"><span class="etikett">Analogie Translation – Rotation</span>
-$$\begin{aligned} m &\leftrightarrow I, & \vec v &\leftrightarrow\vec\omega,\\ \vec p &\leftrightarrow\vec L, & \vec F &\leftrightarrow\vec M \end{aligned}$$
+$$\begin{aligned} m &\leftrightarrow I, & \vec v &\leftrightarrow\vec\omega,\\[16pt] \vec p &\leftrightarrow\vec L, & \vec F &\leftrightarrow\vec M \end{aligned}$$
 <p>Die Analogie trägt weit, mit einem Unterschied: \(\vec p\parallel\vec v\) gilt immer, \(\vec L\parallel\vec\omega\) nur bei Drehung um eine Hauptachse.</p></aside>
 <p>Mit \(L = I\omega\) wird die Drehimpulserhaltung zu \(I\omega = \text{const}\), auch wenn sich \(I\) durch innere Kräfte ändert. Zieht eine Person auf einem Drehstuhl die Hanteln an, sinkt \(I\) und \(\omega\) steigt. Die Energie \(L^2/(2I)\) wächst dabei um die Arbeit, die die Arme gegen die Zentripetalkraft verrichten.</p>
 
@@ -730,18 +730,7 @@ $$I = \frac25M\,\frac{R_2^5 - R_1^5}{R_2^3 - R_1^3}.$$
 </section>
 
 <h2 id="zusammenfassung"><span class="nr">5.8</span>Zusammenfassung</h2>
-<div class="tabrahmen"><table class="tabelle">
-<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
-<tbody>
-<tr><td>Schwerpunkt</td><td>\(\vec r_S = \frac1M\int\vec r\,dm\); Gewichtskraft greift dort an; Symmetrie nutzen.</td></tr>
-<tr><td>Statik</td><td>\(\sum\vec F_i = 0\) und \(\sum\vec M_i = 0\); Bezugspunkt frei wählbar; Kräftepaar: \(M = Fd\).</td></tr>
-<tr><td>Stabilität</td><td>stabil bei Minimum von \(U\), im Schwerefeld: Auslenkung hebt \(S\) an; Kippen, wenn \(S\) die Auflagefläche verlässt.</td></tr>
-<tr><td>Trägheitsmoment</td><td>\(I = \int r_\perp^2dm\); Zylinder \(\frac12mR^2\), Kugel \(\frac25mR^2\), Stab \(\frac1{12}ml^2\).</td></tr>
-<tr><td>Steiner</td><td>\(I_A = I_S + ma^2\); physikalisches Pendel \(T = 2\pi\sqrt{I_A/(mga)}\).</td></tr>
-<tr><td>Energie, Drallsatz</td><td>\(T = \frac12Mv_S^2 + \frac12I_S\omega^2\); feste Achse: \(L = I\omega\), \(M = I\alpha\).</td></tr>
-<tr><td>Kreisel</td><td>\(\vec L\parallel\vec\omega\) nur um Hauptachsen; freie Drehung stabil um \(I_\mathrm{max}\), \(I_\mathrm{min}\); Präzession \(\omega_P = mgd/(I\omega)\).</td></tr>
-<tr><td>Rollen</td><td>\(v_S = \omega R\), Kontaktpunkt ruht; \(a = g\sin\theta/(1+I_S/(mR^2))\); Rollreibung \(\mu_\mathrm{Roll}F_N\).</td></tr>
-</tbody></table></div>
+<ol class="zf-raster"><li class="zf-karte"><span class="zf-nr">01</span><h3 class="zf-thema">Schwerpunkt</h3><p>\(\vec r_S = \frac1M\int\vec r\,dm\); Gewichtskraft greift dort an; Symmetrie nutzen.</p></li><li class="zf-karte"><span class="zf-nr">02</span><h3 class="zf-thema">Statik</h3><p>\(\sum\vec F_i = 0\) und \(\sum\vec M_i = 0\); Bezugspunkt frei wählbar; Kräftepaar: \(M = Fd\).</p></li><li class="zf-karte"><span class="zf-nr">03</span><h3 class="zf-thema">Stabilität</h3><p>stabil bei Minimum von \(U\), im Schwerefeld: Auslenkung hebt \(S\) an; Kippen, wenn \(S\) die Auflagefläche verlässt.</p></li><li class="zf-karte"><span class="zf-nr">04</span><h3 class="zf-thema">Trägheitsmoment</h3><p>\(I = \int r_\perp^2dm\); Zylinder \(\frac12mR^2\), Kugel \(\frac25mR^2\), Stab \(\frac1{12}ml^2\).</p></li><li class="zf-karte"><span class="zf-nr">05</span><h3 class="zf-thema">Steiner</h3><p>\(I_A = I_S + ma^2\); physikalisches Pendel \(T = 2\pi\sqrt{I_A/(mga)}\).</p></li><li class="zf-karte"><span class="zf-nr">06</span><h3 class="zf-thema">Energie, Drallsatz</h3><p>\(T = \frac12Mv_S^2 + \frac12I_S\omega^2\); feste Achse: \(L = I\omega\), \(M = I\alpha\).</p></li><li class="zf-karte"><span class="zf-nr">07</span><h3 class="zf-thema">Kreisel</h3><p>\(\vec L\parallel\vec\omega\) nur um Hauptachsen; freie Drehung stabil um \(I_\mathrm{max}\), \(I_\mathrm{min}\); Präzession \(\omega_P = mgd/(I\omega)\).</p></li><li class="zf-karte"><span class="zf-nr">08</span><h3 class="zf-thema">Rollen</h3><p>\(v_S = \omega R\), Kontaktpunkt ruht; \(a = g\sin\theta/(1+I_S/(mR^2))\); Rollreibung \(\mu_\mathrm{Roll}F_N\).</p></li></ol>
 <p>Wird ein Körper aus einer stabilen Gleichgewichtslage ausgelenkt, entsteht eine rücktreibende Kraft, und er bewegt sich periodisch um diese Lage. Diese <a href="schwingungen.html">Schwingungen</a> sind das letzte Thema der Mechanik.</p>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">

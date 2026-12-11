@@ -261,7 +261,7 @@ $$\omega_0^2 = \frac{\text{Rückstellstärke}}{\text{Trägheit}}$$
 <h3 id="naeherung"><span class="nr">6.1.4</span>Warum alles harmonisch schwingt</h3>
 <figure class="abb rand" data-abb="k6/taylor" data-verh="0.8"><figcaption><b>Abbildung 6.3</b> Ein beliebiges Potential (grün) und seine Parabelnäherung um das Minimum (gestrichelt). Für kleine Auslenkungen fallen beide zusammen; die Krümmung \(U''(x_0)\) übernimmt die Rolle der Federkonstanten.</figcaption></figure>
 <p>Feder und Fadenpendel führen auf dieselbe Gleichung, das Pendel allerdings erst nach einer Näherung. Ist das Zufall? Nein. In einer stabilen Gleichgewichtslage \(x_G\) hat die potentielle Energie ein Minimum, \(U'(x_G) = 0\) und \(U''(x_G)>0\). Die Taylorentwicklung um dieses Minimum lautet</p>
-<div class="formel">$$\begin{aligned}U(x) = U(x_G) &+ \underbrace{U'(x_G)}_{=\,0}(x-x_G) + \tfrac12U''(x_G)(x-x_G)^2\\ &+ \tfrac16U'''(x_G)(x-x_G)^3 + \dots\end{aligned}$$</div>
+<div class="formel">$$\begin{aligned}U(x) = U(x_G) &+ \underbrace{U'(x_G)}_{=\,0}(x-x_G) + \tfrac12U''(x_G)(x-x_G)^2\\[16pt] &+ \tfrac16U'''(x_G)(x-x_G)^3 + \dots\end{aligned}$$</div>
 <p>Nahe dem Minimum ist \(U\) also eine Parabel, und die Kraft \(F = -U'(x)\approx -U''(x_G)(x-x_G)\) gehorcht dem Hookeschen Gesetz mit \(D = U''(x_G)\).</p>
 <div class="kern"><span class="etikett">Harmonische Näherung</span>
 $$\omega_0 = \sqrt{\frac{U''(x_G)}{m}}$$
@@ -340,7 +340,7 @@ $$A_0 = \sqrt{x_0^2 + \frac{v_0^2}{\omega_0^2}},\qquad \tan\varphi_0 = -\frac{v_
 <p>Die Federkraft ist konservativ, die mechanische Energie muss also erhalten sein. Man sieht das direkt an der Bewegungsgleichung: Multipliziert man sie mit \(m\dot x\) und benutzt \(\frac{d}{dt}\frac12\dot x^2 = \dot x\ddot x\), so entsteht links eine totale Zeitableitung.</p>
 <div class="formel">$$m\dot x\ddot x + m\omega_0^2\,x\dot x = 0\quad\Longleftrightarrow\quad \frac{d}{dt}\Bigl(\underbrace{\tfrac12m\dot x^2}_{E_\mathrm{kin}} + \underbrace{\tfrac12Dx^2}_{U}\Bigr) = 0 .$$</div>
 <p>Für die Lösung \(x = A_0\sin(\omega_0t+\varphi_0)\) ist mit \(D = m\omega_0^2\)</p>
-<div class="formel">$$\begin{gathered}E_\mathrm{kin} = \tfrac12 mA_0^2\omega_0^2\cos^2(\omega_0t+\varphi_0),\\[4pt]U = \tfrac12mA_0^2\omega_0^2\sin^2(\omega_0t+\varphi_0),\\[4pt]E = \tfrac12 mA_0^2\omega_0^2 .\end{gathered}$$</div>
+<div class="formel">$$\begin{gathered}E_\mathrm{kin} = \tfrac12 mA_0^2\omega_0^2\cos^2(\omega_0t+\varphi_0),\\[16pt]U = \tfrac12mA_0^2\omega_0^2\sin^2(\omega_0t+\varphi_0),\\[16pt]E = \tfrac12 mA_0^2\omega_0^2 .\end{gathered}$$</div>
 <p>Die Energie wächst mit dem <em>Quadrat</em> der Amplitude. Beide Anteile schwingen mit der doppelten Frequenz \(2\omega_0\) gegeneinander, und da \(\sin^2\) und \(\cos^2\) über eine Periode den Mittelwert \(\frac12\) haben, gilt</p>
 <div class="kern"><span class="etikett">Zeitmittel</span>$$\langle E_\mathrm{kin}\rangle = \langle U\rangle = \tfrac12 E$$</div>
 <p>Diese Gleichverteilung ist kein Zufall der Feder; sie gilt für jeden harmonischen Oszillator und wird in der Thermodynamik wichtig.</p>
@@ -543,7 +543,7 @@ $$\ddot x + 2\delta\,\dot x + \omega_0^2\,x = \frac{F_0}{m}\cos(\Omega t)$$
 <figure class="abb rand" data-abb="k6/phase" data-verh="0.8"><figcaption><b>Abbildung 6.8</b> Phasenverschiebung zwischen Antrieb und Antwort als Funktion von \(\eta=\Omega/\omega_0\). Bei \(\eta=1\) hinkt der Oszillator immer um \(\pi/2\) nach, unabhängig von der Dämpfung; je schwächer die Dämpfung, desto abrupter der Sprung.</figcaption></figure>
 <p>Mit den dimensionslosen Grössen \(\eta = \Omega/\omega_0\) (Anregung pro Eigenfrequenz) und \(\xi = \delta/\omega_0\) (Dämpfung pro Eigenfrequenz) und der statischen Auslenkung \(x_\mathrm{st} = F_0/D\) lautet das Ergebnis</p>
 <div class="kern"><span class="etikett">Stationäre Lösung</span>
-$$\begin{gathered}\frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{(1-\eta^2)^2 + 4\xi^2\eta^2}},\\[4pt]\tan\varphi_0 = -\frac{2\xi\eta}{1-\eta^2},\quad -\pi\le\varphi_0\le0\end{gathered}$$
+$$\begin{gathered}\frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{(1-\eta^2)^2 + 4\xi^2\eta^2}},\\[16pt]\tan\varphi_0 = -\frac{2\xi\eta}{1-\eta^2},\quad -\pi\le\varphi_0\le0\end{gathered}$$
 </div>
 
 <details class="herleitung"><summary>Herleitung mit komplexem Ansatz<span class="zusatz">Ableiten wird zu Multiplizieren</span></summary><div class="inhalt">
@@ -674,7 +674,7 @@ $$\Delta\Omega = 2\delta,\qquad Q\approx\frac{\omega_0}{\Delta\Omega},\qquad \De
 <figure class="abb rand" data-abb="k6/zeiger" data-verh="0.85"><figcaption><b>Abbildung 6.11</b> Zeigerdiagramm: Zwei Schwingungen gleicher Frequenz addieren sich wie Vektoren, die gemeinsam mit \(\omega\) rotieren. Länge und Winkel der Summe liefern Amplitude und Phase der resultierenden Schwingung.</figcaption></figure>
 <p>Zwei Schwingungen \(x_j = A_j\cos(\omega t+\varphi_j)\) derselben Frequenz werden addiert. Schreibt man jede als Realteil von \(A_je^{i\varphi_j}e^{i\omega t}\), so lässt sich der gemeinsame Faktor \(e^{i\omega t}\) ausklammern: Die Summe ist wieder eine harmonische Schwingung derselben Frequenz, mit der komplexen Amplitude \(A_1e^{i\varphi_1}+A_2e^{i\varphi_2}\).</p>
 <div class="kern"><span class="etikett">Überlagerung gleicher Frequenz</span>
-$$\begin{gathered}A = \sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2)},\\[4pt]\tan\varphi = \frac{A_1\sin\varphi_1 + A_2\sin\varphi_2}{A_1\cos\varphi_1 + A_2\cos\varphi_2}\end{gathered}$$
+$$\begin{gathered}A = \sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2)},\\[16pt]\tan\varphi = \frac{A_1\sin\varphi_1 + A_2\sin\varphi_2}{A_1\cos\varphi_1 + A_2\cos\varphi_2}\end{gathered}$$
 </div>
 <p>Geometrisch ist das die Addition zweier Zeiger. Da beide gleich schnell umlaufen, bleibt ihr Zwischenwinkel fest, und die Summe läuft als starres Dreieck mit; die Formel für \(A\) ist der Kosinussatz. Es zählt nur die <strong>Phasendifferenz</strong>:</p>
 <ul>
@@ -750,7 +750,7 @@ $$x = \underbrace{2A_0\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)}_{\text{langs
 
 <h3><span class="nr">6.5.1</span>Bewegungsgleichungen</h3>
 <p>Zwei gleiche Fadenpendel (Masse \(m\), Länge \(l\)) sind durch eine Feder mit Federkonstante \(D\) verbunden, die in der Ruhelage entspannt ist. Koordinaten sind die horizontalen Auslenkungen \(x_1\), \(x_2\). Auf jede Masse wirken die Rückstellkraft des Pendels, \(-\frac{mg}{l}x_j\), und die Federkraft: Die Feder ist um \(x_1-x_2\) gedehnt und zieht die erste Masse mit \(-D(x_1-x_2)\), die zweite nach dem Reaktionsprinzip mit \(+D(x_1-x_2)\).</p>
-<div class="formel">$$\begin{aligned} m\ddot x_1 + \frac{mg}{l}x_1 + D(x_1-x_2) &= 0 \qquad\text{(I)}\\ m\ddot x_2 + \frac{mg}{l}x_2 + D(x_2-x_1) &= 0\qquad\text{(II)}\end{aligned}$$</div>
+<div class="formel">$$\begin{aligned} m\ddot x_1 + \frac{mg}{l}x_1 + D(x_1-x_2) &= 0 \qquad\text{(I)}\\[16pt] m\ddot x_2 + \frac{mg}{l}x_2 + D(x_2-x_1) &= 0\qquad\text{(II)}\end{aligned}$$</div>
 <p>Die Gleichungen sind <strong>gekoppelt</strong>: Die Beschleunigung jeder Masse hängt auch von der Lage der anderen ab.</p>
 
 <h3><span class="nr">6.5.2</span>Normalmoden</h3>
@@ -758,7 +758,7 @@ $$x = \underbrace{2A_0\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)}_{\text{langs
 <p>Man sucht Koordinaten, in denen die Gleichungen entkoppeln. Weil beide Pendel gleich sind, ändern sich (I) und (II) nicht, wenn man sie vertauscht. Es liegt daher nahe, die symmetrische und die antisymmetrische Kombination zu verwenden, die <strong>Normalkoordinaten</strong> \(z_2 = x_1+x_2\) und \(z_1 = x_1-x_2\). Addition und Subtraktion von (I) und (II) ergeben zwei unabhängige Oszillatoren:</p>
 <div class="formel">$$\ddot z_2 + \omega_0^2 z_2 = 0,\qquad \ddot z_1 + \Bigl(\omega_0^2+\frac{2D}{m}\Bigr)z_1 = 0 .$$</div>
 <div class="kern"><span class="etikett">Normalfrequenzen</span>
-$$\begin{gathered}\omega_2 = \omega_0 = \sqrt{\frac gl}\quad\text{(gleichläufig)},\\[4pt]\omega_1 = \sqrt{\omega_0^2+\frac{2D}{m}}\quad\text{(gegenläufig)}\end{gathered}$$
+$$\begin{gathered}\omega_2 = \omega_0 = \sqrt{\frac gl}\quad\text{(gleichläufig)},\\[16pt]\omega_1 = \sqrt{\omega_0^2+\frac{2D}{m}}\quad\text{(gegenläufig)}\end{gathered}$$
 </div>
 <p>Eine <strong>Normalmode</strong> ist eine Bewegung, bei der alle Teile mit derselben Frequenz harmonisch schwingen. Beide Frequenzen versteht man ohne Rechnung:</p>
 <ul>
@@ -785,7 +785,7 @@ $$\ddot x_1 = -\omega_0^2x_1 - \frac Dm(x_1 - x_2),\qquad \ddot x_2 = -\omega_0^
 <p>In der gleichläufigen Mode wird die Feder nicht gedehnt, deshalb die ungestörte Frequenz. Wird nur ein Pendel ausgelenkt, sind beide Moden gleich stark angeregt, und ihre Überlagerung ist eine Schwebung: Die Energie wandert mit der Periode \(2\pi/(\omega_2 - \omega_1)\) zwischen den Pendeln hin und her.</p></div></div></dialog>
 <h3><span class="nr">6.5.3</span>Energieübertrag</h3>
 <p>Lenkt man nur das erste Pendel um \(x_0\) aus und lässt beide aus der Ruhe los, so sind beide Moden gleich stark angeregt, \(z_1 = x_0\cos\omega_1t\) und \(z_2 = x_0\cos\omega_2t\). Zurückgerechnet:</p>
-<div class="formel">$$\begin{gathered}x_1 = x_0\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)\cos\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr),\\[4pt]x_2 = x_0\sin\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)\sin\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr) .\end{gathered}$$</div>
+<div class="formel">$$\begin{gathered}x_1 = x_0\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)\cos\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr),\\[16pt]x_2 = x_0\sin\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)\sin\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr) .\end{gathered}$$</div>
 <p>Jedes Pendel führt eine Schwebung aus, und die Einhüllenden sind gegeneinander versetzt: Wenn das erste ruht, schwingt das zweite mit voller Amplitude. Die Energie wandert vollständig hin und her; ein Übertrag dauert \(\pi/(\omega_1-\omega_2)\). Bei schwacher Kopplung, \(2D/m\ll\omega_0^2\), ist \(\omega_1-\omega_2\approx D/(m\omega_0)\): Je schwächer die Kopplung, desto langsamer der Austausch. Der vollständige Übertrag setzt gleiche Pendel voraus.</p>
 <aside class="randnotiz"><span class="etikett">Dauer des Energieübertrags</span><p>Die Energie wandert in der Zeit \(\pi/|\omega_2-\omega_1|\) vom einen Pendel zum anderen. Je schwächer die Kopplung, desto näher liegen die Modenfrequenzen und desto länger dauert der Übertrag, aber er findet immer vollständig statt.</p></aside>
 
@@ -971,20 +971,7 @@ $$\ddot x_1 = -\omega_0^2x_1 - \frac Dm(x_1 - x_2),\qquad \ddot x_2 = -\omega_0^
 </section>
 
 <h2 id="zusammenfassung"><span class="nr">6.7</span>Zusammenfassung</h2>
-<div class="tabrahmen"><table class="tabelle">
-<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
-<tbody>
-<tr><td>Harmonischer Oszillator</td><td>\(\ddot x+\omega_0^2x=0\), \(\omega_0^2 = \)Rückstellstärke/Trägheit; Periode unabhängig von der Amplitude.</td></tr>
-<tr><td>Lösung</td><td>\(x = A_0\sin(\omega_0t+\varphi_0)\), \(A_0 = \sqrt{x_0^2+v_0^2/\omega_0^2}\); \(v\) eilt um \(\pi/2\) voraus, \(a = -\omega_0^2x\).</td></tr>
-<tr><td>Energie</td><td>\(E = \frac12mA_0^2\omega_0^2\) erhalten, \(\langle E_\mathrm{kin}\rangle = \langle U\rangle = E/2\).</td></tr>
-<tr><td>Harmonische Näherung</td><td>\(\omega_0 = \sqrt{U''(x_G)/m}\), gültig für \(|x-x_G|\ll3U''/|U'''|\).</td></tr>
-<tr><td>Dämpfung</td><td>\(\ddot x+2\delta\dot x+\omega_0^2x=0\); Schwingfall, Grenzfall (schnellste Rückkehr), Kriechfall; \(\omega = \sqrt{\omega_0^2-\delta^2}\).</td></tr>
-<tr><td>Güte</td><td>\(E\propto e^{-2\delta t}\), \(\tau_E = 1/(2\delta)\), \(Q = \omega_0/(2\delta) = 2\pi E/|\Delta E_T|\).</td></tr>
-<tr><td>Erzwungene Schwingung</td><td>Stationär mit \(\Omega\); \(A/x_\mathrm{st} = [(1-\eta^2)^2+4\xi^2\eta^2]^{-1/2}\); Phase von 0 über \(-\pi/2\) nach \(-\pi\).</td></tr>
-<tr><td>Resonanz</td><td>Amplitude maximal bei \(\eta = \sqrt{1-2\xi^2}\), Überhöhung \(\approx Q\); Leistung maximal exakt bei \(\omega_0\), \(\Delta\Omega = 2\delta\), \(\Delta\Omega\,\tau_E = 1\).</td></tr>
-<tr><td>Überlagerung</td><td>Gleiche Frequenz: Zeigeraddition, \(A^2 = A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi\). Schwebung: \(f_S = |f_1-f_2|\).</td></tr>
-<tr><td>Kopplung</td><td>Normalmoden \(\omega_0\) und \(\sqrt{\omega_0^2+2D/m}\); Energieübertrag in \(\pi/(\omega_1-\omega_2)\).</td></tr>
-</tbody></table></div>
+<ol class="zf-raster"><li class="zf-karte"><span class="zf-nr">01</span><h3 class="zf-thema">Harmonischer Oszillator</h3><p>\(\ddot x+\omega_0^2x=0\), \(\omega_0^2 = \)Rückstellstärke/Trägheit; Periode unabhängig von der Amplitude.</p></li><li class="zf-karte"><span class="zf-nr">02</span><h3 class="zf-thema">Lösung</h3><p>\(x = A_0\sin(\omega_0t+\varphi_0)\), \(A_0 = \sqrt{x_0^2+v_0^2/\omega_0^2}\); \(v\) eilt um \(\pi/2\) voraus, \(a = -\omega_0^2x\).</p></li><li class="zf-karte"><span class="zf-nr">03</span><h3 class="zf-thema">Energie</h3><p>\(E = \frac12mA_0^2\omega_0^2\) erhalten, \(\langle E_\mathrm{kin}\rangle = \langle U\rangle = E/2\).</p></li><li class="zf-karte"><span class="zf-nr">04</span><h3 class="zf-thema">Harmonische Näherung</h3><p>\(\omega_0 = \sqrt{U''(x_G)/m}\), gültig für \(|x-x_G|\ll3U''/|U'''|\).</p></li><li class="zf-karte"><span class="zf-nr">05</span><h3 class="zf-thema">Dämpfung</h3><p>\(\ddot x+2\delta\dot x+\omega_0^2x=0\); Schwingfall, Grenzfall (schnellste Rückkehr), Kriechfall; \(\omega = \sqrt{\omega_0^2-\delta^2}\).</p></li><li class="zf-karte"><span class="zf-nr">06</span><h3 class="zf-thema">Güte</h3><p>\(E\propto e^{-2\delta t}\), \(\tau_E = 1/(2\delta)\), \(Q = \omega_0/(2\delta) = 2\pi E/|\Delta E_T|\).</p></li><li class="zf-karte"><span class="zf-nr">07</span><h3 class="zf-thema">Erzwungene Schwingung</h3><p>Stationär mit \(\Omega\); \(A/x_\mathrm{st} = [(1-\eta^2)^2+4\xi^2\eta^2]^{-1/2}\); Phase von 0 über \(-\pi/2\) nach \(-\pi\).</p></li><li class="zf-karte"><span class="zf-nr">08</span><h3 class="zf-thema">Resonanz</h3><p>Amplitude maximal bei \(\eta = \sqrt{1-2\xi^2}\), Überhöhung \(\approx Q\); Leistung maximal exakt bei \(\omega_0\), \(\Delta\Omega = 2\delta\), \(\Delta\Omega\,\tau_E = 1\).</p></li><li class="zf-karte"><span class="zf-nr">09</span><h3 class="zf-thema">Überlagerung</h3><p>Gleiche Frequenz: Zeigeraddition, \(A^2 = A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi\). Schwebung: \(f_S = |f_1-f_2|\).</p></li><li class="zf-karte"><span class="zf-nr">10</span><h3 class="zf-thema">Kopplung</h3><p>Normalmoden \(\omega_0\) und \(\sqrt{\omega_0^2+2D/m}\); Energieübertrag in \(\pi/(\omega_1-\omega_2)\).</p></li></ol>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">
 <a href="starre-koerper.html"><small>Zurück zu Kapitel 5</small>Starre Körper</a>

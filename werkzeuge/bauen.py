@@ -104,6 +104,29 @@ RUECKMELDUNG = (
 )
 FUSS = _fuss() + RUECKMELDUNG
 
+# Rückmeldung zum Skript-PDF (Startseite, Bereich «Das Skript»), landet als Issue im Skript-Repo
+SKRIPT_RUECKMELDUNG = (
+    '<dialog class="ki-dialog rm-dialog skrm-dialog" id="rueckmeldung-skript" aria-label="Rückmeldung zum Skript"><div class="ki-dinnen">'
+    '<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
+    '<p class="ki-kat">Rückmeldung zum Skript</p><h3 class="ki-dtitel">Fehler im Skript gefunden?</h3>'
+    '<p class="skrm-einleitung">Je genauer die Stelle, desto schneller ist sie korrigiert. Die Meldung geht direkt an die Bearbeitung des Skripts.</p>'
+    '<form class="rm-form" novalidate>'
+    '<fieldset class="rm-arten skrm-arten"><legend>Art</legend>'
+    + "".join(f'<label><input type="radio" name="art" value="{a}"{" checked" if i == 0 else ""}><span>{t}</span></label>'
+              for i, (a, t) in enumerate([("Fehler", "Fehler"), ("Unklar", "Unklar"), ("Vorschlag", "Vorschlag")]))
+    + '</fieldset>'
+    '<div class="skrm-zwei"><label class="rm-feld"><span>Kapitel</span><select name="kapitel" required></select></label>'
+    '<label class="rm-feld"><span>Unterkapitel</span><select name="abschnitt"></select></label></div>'
+    '<div class="skrm-zwei skrm-ort"><label class="rm-feld"><span>Seite im PDF <i>(falls bekannt)</i></span><input type="number" name="seite" min="1" max="999" inputmode="numeric" placeholder="z. B. 175"></label>'
+    '<label class="rm-feld"><span>Genaue Stelle <i>(falls bekannt)</i></span><input type="text" name="stelle" maxlength="160" placeholder="z. B. Gleichung (6.30), Abbildung 6.11"></label></div>'
+    '<label class="rm-feld"><span>Was ist falsch oder unklar?</span><textarea name="text" rows="6" maxlength="4000" required '
+    'placeholder="Beschreibe den Fehler und, wenn möglich, wie es richtig wäre."></textarea></label>'
+    '<label class="rm-topf" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
+    '<p class="rm-hinweis">Die Meldung wird ohne Namen übermittelt. Bitte keine persönlichen Angaben machen.</p>'
+    '<div class="rm-fuss"><button type="submit" class="knopf primaer">Senden</button><p class="rm-status" role="status" aria-live="polite"></p></div>'
+    '</form></div></dialog>'
+)
+
 
 def abschnitte(inhalt: str):
     return [(i, nr, re.sub(r"<[^>]+>", "", t).strip()) for i, nr, t in H2.findall(inhalt)]
@@ -287,6 +310,7 @@ def startseite() -> str:
     inhalt = inhalt.replace("<!--SIMGALERIE-->", '<div class="reihe galerie-reihe"><ol class="gk-liste">' + "".join(karten) + '</ol></div>'
                             '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button><button class="rp" data-richtung="1" aria-label="Weiter"></button></div>'
                             f'<p class="galerie-fuss">Insgesamt {n_sims} Simulationen, jeweils direkt im zugehörigen Abschnitt.</p>')
+    inhalt = inhalt.replace("<!--SKRIPT-RM-->", SKRIPT_RUECKMELDUNG)
     inhalt = inhalt.replace("<!--GESAMTSTAND-->", '<div class="gesamtstand"><div><p class="gs-titel">Dein Stand über alle Kapitel</p>'
                             f'<p class="gs-text">{len(alle_fragen)} Kontrollfragen und Aufgabenteile, gespeichert nur in diesem Browser.</p></div>'
                             f'<div class="fortschritt gross" data-kapitel-fragen="{" ".join(alle_fragen)}"><div class="fb"><i></i></div><span class="ft"></span></div>'
@@ -443,11 +467,43 @@ def formelsammlung() -> str:
             + '<main class="startseite formelseite">\n' + inhalt + "\n</main>\n" + FUSS)
 
 
+# ---------- Nachbearbeitung aller Seiten ----------
+UMGEBUNG = re.compile(r"\\begin\{(gathered|aligned|alignat|alignedat|align\*?|gather\*?|split|cases)\}(.*?)\\end\{\1\}", re.S)
+ZEILENENDE = re.compile(r"\\\\(\[[^\]]*\])?")
+
+
+def _zeilenabstand(html_: str) -> str:
+    """Mehrzeilige Formeln luftiger: jeder Zeilenumbruch in gathered/aligned/... bekommt
+    einen festen Zusatzabstand (Fälle etwas weniger)."""
+    def umgebung(m):
+        abstand = "[6pt]" if m.group(1) == "cases" else "[16pt]"
+        return m.group(0).replace(m.group(2), ZEILENENDE.sub(lambda _z: "\\\\" + abstand, m.group(2)))
+    return UMGEBUNG.sub(umgebung, html_)
+
+
+ZF = re.compile(r'(<h2 id="zusammenfassung">.*?</h2>)\s*(?:<div class="tabrahmen">)?<table class="tabelle">\s*<thead>.*?</thead>\s*<tbody>(.*?)</tbody>\s*</table>(?:</div>)?', re.S)
+ZF_ZEILE = re.compile(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", re.S)
+
+
+def _zusammenfassung(html_: str) -> str:
+    """Zusammenfassung am Kapitelende als Kartenraster statt Tabelle."""
+    def ersetzen(m):
+        karten = "".join(
+            f'<li class="zf-karte"><span class="zf-nr">{k:02d}</span><h3 class="zf-thema">{thema}</h3><p>{aussage}</p></li>'
+            for k, (thema, aussage) in enumerate(ZF_ZEILE.findall(m.group(2)), 1))
+        return m.group(1) + '\n<ol class="zf-raster">' + karten + "</ol>"
+    return ZF.sub(ersetzen, html_)
+
+
+def nachbearbeiten(html_: str) -> str:
+    return _zusammenfassung(_zeilenabstand(html_))
+
+
 def main() -> None:
-    (WURZEL / "index.html").write_text(startseite(), encoding="utf-8")
+    (WURZEL / "index.html").write_text(nachbearbeiten(startseite()), encoding="utf-8")
     for i, (slug, *_r) in enumerate(KAPITEL):
-        (WURZEL / f"{slug}.html").write_text(kapitelseite(i), encoding="utf-8")
-    (WURZEL / "formelsammlung.html").write_text(formelsammlung(), encoding="utf-8")
+        (WURZEL / f"{slug}.html").write_text(nachbearbeiten(kapitelseite(i)), encoding="utf-8")
+    (WURZEL / "formelsammlung.html").write_text(nachbearbeiten(formelsammlung()), encoding="utf-8")
     print("Seiten erzeugt:", 2 + len(KAPITEL))
 
 

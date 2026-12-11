@@ -1,9 +1,13 @@
 // Cloudflare Worker: nimmt Rückmeldungen der Website entgegen und legt sie als
-// Issue im Website-Repo an. Der GitHub-Token liegt nur als Secret GITHUB_TOKEN im
-// Worker (Fine-grained Token, nur Issues: Read and write für dieses Repo).
+// Issue an: allgemeine Meldungen im Website-Repo, Meldungen zum Skript-PDF
+// (ziel: "skript") im privaten Skript-Repo.
+// Secrets im Worker: GITHUB_TOKEN (klassisch, public_repo, für das Website-Repo)
+// und SKRIPT_TOKEN (klassisch, Scope repo, für das private Skript-Repo).
 
 const ERLAUBT = ["https://physik1.github.io"];
 const REPO = "physik1/physik1.github.io";
+const SKRIPT_REPO = "physik1/Physik-Skript-HS26-Mitschrift";
+const SKRIPT_LABEL = { Fehler: "fehler", Vorschlag: "vorschlag", Unklar: "question" };
 const ARTEN = ["Fehler", "Unklar", "Vorschlag", "Lob"];
 
 function antwort(status, daten, cors) {
@@ -42,27 +46,52 @@ export default {
     if (ip && (await cache.match(schluessel))) return antwort(429, { ok: false, fehler: "Bitte kurz warten" }, cors);
     if (ip) await cache.put(schluessel, new Response("1", { headers: { "Cache-Control": "max-age=20" } }));
 
-    const titel = `${art}: ${abschnitt || seite || "Website"}`.slice(0, 120);
-    const koerper = [
-      `**Art:** ${art}`,
-      `**Seite:** ${seite || "–"}`,
-      `**Abschnitt:** ${abschnitt || "–"}`,
-      "",
-      text.split("\n").map((z) => "> " + z).join("\n"),
-      "",
-      "---",
-      "_Über das Rückmeldeformular der Website gesendet._",
-    ].join("\n");
+    let repo = REPO, token = env.GITHUB_TOKEN, titel, koerper, labels;
+    if (d.ziel === "skript") {
+      const kapitel = entschaerfen(d.kapitel).slice(0, 120);
+      const pdfseite = String(parseInt(d.pdfseite, 10) || "").slice(0, 4);
+      const stelle = entschaerfen(d.stelle).slice(0, 160);
+      const version = entschaerfen(d.version).slice(0, 60);
+      repo = SKRIPT_REPO; token = env.SKRIPT_TOKEN || env.GITHUB_TOKEN;
+      titel = `${art}: ${abschnitt || kapitel || "Skript"}${pdfseite ? ` (S. ${pdfseite})` : ""}`.slice(0, 120);
+      koerper = [
+        `**Art:** ${art}`,
+        `**Kapitel:** ${kapitel || "–"}`,
+        `**Unterkapitel:** ${abschnitt || "–"}`,
+        `**Seite im PDF:** ${pdfseite || "–"}`,
+        `**Stelle:** ${stelle || "–"}`,
+        `**PDF-Stand:** ${version || "–"}`,
+        "",
+        text.split("\n").map((z) => "> " + z).join("\n"),
+        "",
+        "---",
+        "_Über das Rückmeldeformular zum Skript auf der Website gesendet._",
+      ].join("\n");
+      labels = SKRIPT_LABEL[art] ? [SKRIPT_LABEL[art]] : [];
+    } else {
+      titel = `${art}: ${abschnitt || seite || "Website"}`.slice(0, 120);
+      koerper = [
+        `**Art:** ${art}`,
+        `**Seite:** ${seite || "–"}`,
+        `**Abschnitt:** ${abschnitt || "–"}`,
+        "",
+        text.split("\n").map((z) => "> " + z).join("\n"),
+        "",
+        "---",
+        "_Über das Rückmeldeformular der Website gesendet._",
+      ].join("\n");
+      labels = ["rückmeldung"];
+    }
 
-    const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+    const r = await fetch(`https://api.github.com/repos/${repo}/issues`, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
+        "Authorization": `Bearer ${token}`,
         "Accept": "application/vnd.github+json",
         "User-Agent": "physik1-rueckmeldung",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ title: titel, body: koerper, labels: ["rückmeldung"] }),
+      body: JSON.stringify({ title: titel, body: koerper, labels }),
     });
     if (!r.ok) {
       // GitHub-Status mitgeben (nie das Token): erleichtert die Fehlersuche

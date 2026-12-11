@@ -359,7 +359,7 @@ $$U(r_E+h) = -\frac{GMm}{r_E}\,\frac{1}{1+h/r_E}\approx-\frac{GMm}{r_E} + \frac{
 
 <p>Arbeitssatz und Potential lassen sich kombinieren. Die Arbeit einer konservativen Kraft ist einerseits \(T_2 - T_1\) (Arbeitssatz), andererseits \(U_1 - U_2\) (Definition von \(U\)). Gleichsetzen ergibt:</p>
 <div class="kern"><span class="etikett">Erhaltung der mechanischen Energie</span>
-$$\begin{gathered}T_1 + U_1 = T_2 + U_2\\[4pt]\text{wenn nur konservative Kräfte Arbeit verrichten.}\end{gathered}$$
+$$\begin{gathered}T_1 + U_1 = T_2 + U_2\\[16pt]\text{wenn nur konservative Kräfte Arbeit verrichten.}\end{gathered}$$
 <p>Wirken zusätzlich nicht-konservative Kräfte \(\vec F_\mathrm{NK}\), so ändert ihre Arbeit die mechanische Energie:</p>
 $$\int_{\vec r_1}^{\vec r_2}\vec F_\mathrm{NK}\cdot d\vec r = \Delta T + \Delta U = \Delta E_\mathrm{mech}.$$
 </div>
@@ -471,9 +471,9 @@ $$m_1\vec v_1 + m_2\vec v_2 = \vec 0\qquad\Longrightarrow\qquad\vec v_2 = -\frac
 <figure class="abb rand" data-abb="k4/stossfaelle" data-verh="1.05"><figcaption><b>Abbildung 4.10</b> Drei Grenzfälle des elastischen Stosses auf eine ruhende Kugel. Gleiche Massen tauschen ihre Geschwindigkeiten; eine leichte Kugel prallt von einer schweren zurück; eine schwere stösst eine leichte mit fast doppelter Geschwindigkeit weg.</figcaption></figure>
 <p>Zwei Unbekannte (die Endgeschwindigkeiten) und zwei Gleichungen (Impuls und Energie): Das Ergebnis ist eindeutig und hängt nicht von der Art der Wechselwirkung ab. Ein eleganter Zwischenschritt vermeidet die quadratische Gleichung:</p>
 <div class="kern"><span class="etikett">Elastischer gerader Stoss</span>
-$$\begin{gathered}v_{1,A} - v_{2,A} = -(v_{1,E} - v_{2,E}),\\[4pt]v_{i,E} = 2v_S - v_{i,A},\\[4pt]v_S = \frac{m_1v_{1,A}+m_2v_{2,A}}{m_1+m_2}\end{gathered}$$
+$$\begin{gathered}v_{1,A} - v_{2,A} = -(v_{1,E} - v_{2,E}),\\[16pt]v_{i,E} = 2v_S - v_{i,A},\\[16pt]v_S = \frac{m_1v_{1,A}+m_2v_{2,A}}{m_1+m_2}\end{gathered}$$
 <p>Die Relativgeschwindigkeit kehrt sich um. Ausgeschrieben:</p>
-$$\begin{gathered}v_{1,E} = \frac{(m_1-m_2)\,v_{1,A} + 2m_2v_{2,A}}{m_1+m_2},\\[4pt]v_{2,E} = \frac{(m_2-m_1)\,v_{2,A} + 2m_1v_{1,A}}{m_1+m_2}\end{gathered}$$
+$$\begin{gathered}v_{1,E} = \frac{(m_1-m_2)\,v_{1,A} + 2m_2v_{2,A}}{m_1+m_2},\\[16pt]v_{2,E} = \frac{(m_2-m_1)\,v_{2,A} + 2m_1v_{1,A}}{m_1+m_2}\end{gathered}$$
 </div>
 <details class="herleitung"><summary>Herleitung<span class="zusatz">nach Massen sortieren und dividieren</span></summary><div class="inhalt">
 <p><span class="schritt">1</span>Impulssatz, nach den Massen sortiert:</p>
@@ -635,7 +635,7 @@ $$dv_R = -v_\mathrm{rel}\,\frac{dm}{m}\qquad\Longrightarrow\qquad\Delta v_R = -v
 
 <p>Das zweite Axiom beschreibt die Translation. Greift eine Kraft nicht zentral an, kommt es auf den Hebelarm an. Für einen Massenpunkt am Ort \(\vec r\) (bezüglich eines Bezugspunkts \(O\)) definiert man:</p>
 <div class="kern"><span class="etikett">Drehmoment und Drehimpuls</span>
-$$\begin{gathered}\vec M = \vec r\times\vec F\quad[\mathrm{N\,m}],\\[4pt]\vec L = \vec r\times\vec p\quad[\mathrm{kg\,m^2/s}],\\[4pt]\dot{\vec L} = \vec M\ \ (\text{Drallsatz})\end{gathered}$$
+$$\begin{gathered}\vec M = \vec r\times\vec F\quad[\mathrm{N\,m}],\\[16pt]\vec L = \vec r\times\vec p\quad[\mathrm{kg\,m^2/s}],\\[16pt]\dot{\vec L} = \vec M\ \ (\text{Drallsatz})\end{gathered}$$
 </div>
 
 <figure class="abb">
@@ -1048,20 +1048,7 @@ $$\vec F_1 = \begin{pmatrix}2xy\\ x^2\\ 0\end{pmatrix},\qquad \vec F_2 = \begin{
 </section>
 
 <h2 id="zusammenfassung"><span class="nr">4.14</span>Zusammenfassung</h2>
-<div class="tabrahmen"><table class="tabelle">
-<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
-<tbody>
-<tr><td>Arbeit, Leistung</td><td>\(W = \int\vec F\cdot d\vec r\), nur \(F_\parallel\) zählt; \(P = \vec F\cdot\vec v\).</td></tr>
-<tr><td>Arbeitssatz</td><td>\(W_\mathrm{ges} = \Delta T\), \(T = \frac12mv^2 = p^2/(2m)\).</td></tr>
-<tr><td>Konservativ</td><td>\(\oint\vec F\cdot d\vec r = 0\Leftrightarrow\vec F = -\nabla U\); Feder \(\frac12Dx^2\), Schwere \(mgz\), Gravitation \(-GMm/r\).</td></tr>
-<tr><td>Energiesatz</td><td>\(T+U\) erhalten; mit Reibung \(W_\mathrm{NK} = \Delta E_\mathrm{mech}\); \(v_F = \sqrt{2gr_E} = 11.2\) km/s.</td></tr>
-<tr><td>Impuls</td><td>\(\Delta\vec p = \int\vec F\,dt\); \(M\ddot{\vec r}_S = \sum\vec F_\text{äussere}\); abgeschlossen: \(\vec p_\mathrm{ges}\) konstant.</td></tr>
-<tr><td>Stösse</td><td>Impuls immer erhalten, \(T\) nur elastisch; 1D elastisch \(v_{i,E} = 2v_S - v_{i,A}\); Verlust inelastisch \(\frac12\mu v_\mathrm{rel}^2\).</td></tr>
-<tr><td>Schwerpunktsystem</td><td>\(T = \frac12Mv_S^2 + T'\), nur \(T'\) umwandelbar.</td></tr>
-<tr><td>Rakete</td><td>\(\Delta v = v_\mathrm{rel}\ln(m_0/m_1)\).</td></tr>
-<tr><td>Drehimpuls</td><td>\(\vec L = \vec r\times\vec p\), \(\vec M = \vec r\times\vec F\), \(\dot{\vec L} = \vec M\); Zentralkraft: \(\vec L\) erhalten, ebene Bahn, Flächensatz; \(L = I\omega\), \(I = \sum m_ir_i^2\).</td></tr>
-<tr><td>Kepler</td><td>\(\mu = m_1m_2/(m_1+m_2)\); Ellipsen, Flächensatz, \(T^2/a^3 = 4\pi^2/(G(m_1+m_2))\); \(V_\mathrm{eff} = L^2/(2\mu r^2) + U\).</td></tr>
-</tbody></table></div>
+<ol class="zf-raster"><li class="zf-karte"><span class="zf-nr">01</span><h3 class="zf-thema">Arbeit, Leistung</h3><p>\(W = \int\vec F\cdot d\vec r\), nur \(F_\parallel\) zählt; \(P = \vec F\cdot\vec v\).</p></li><li class="zf-karte"><span class="zf-nr">02</span><h3 class="zf-thema">Arbeitssatz</h3><p>\(W_\mathrm{ges} = \Delta T\), \(T = \frac12mv^2 = p^2/(2m)\).</p></li><li class="zf-karte"><span class="zf-nr">03</span><h3 class="zf-thema">Konservativ</h3><p>\(\oint\vec F\cdot d\vec r = 0\Leftrightarrow\vec F = -\nabla U\); Feder \(\frac12Dx^2\), Schwere \(mgz\), Gravitation \(-GMm/r\).</p></li><li class="zf-karte"><span class="zf-nr">04</span><h3 class="zf-thema">Energiesatz</h3><p>\(T+U\) erhalten; mit Reibung \(W_\mathrm{NK} = \Delta E_\mathrm{mech}\); \(v_F = \sqrt{2gr_E} = 11.2\) km/s.</p></li><li class="zf-karte"><span class="zf-nr">05</span><h3 class="zf-thema">Impuls</h3><p>\(\Delta\vec p = \int\vec F\,dt\); \(M\ddot{\vec r}_S = \sum\vec F_\text{äussere}\); abgeschlossen: \(\vec p_\mathrm{ges}\) konstant.</p></li><li class="zf-karte"><span class="zf-nr">06</span><h3 class="zf-thema">Stösse</h3><p>Impuls immer erhalten, \(T\) nur elastisch; 1D elastisch \(v_{i,E} = 2v_S - v_{i,A}\); Verlust inelastisch \(\frac12\mu v_\mathrm{rel}^2\).</p></li><li class="zf-karte"><span class="zf-nr">07</span><h3 class="zf-thema">Schwerpunktsystem</h3><p>\(T = \frac12Mv_S^2 + T'\), nur \(T'\) umwandelbar.</p></li><li class="zf-karte"><span class="zf-nr">08</span><h3 class="zf-thema">Rakete</h3><p>\(\Delta v = v_\mathrm{rel}\ln(m_0/m_1)\).</p></li><li class="zf-karte"><span class="zf-nr">09</span><h3 class="zf-thema">Drehimpuls</h3><p>\(\vec L = \vec r\times\vec p\), \(\vec M = \vec r\times\vec F\), \(\dot{\vec L} = \vec M\); Zentralkraft: \(\vec L\) erhalten, ebene Bahn, Flächensatz; \(L = I\omega\), \(I = \sum m_ir_i^2\).</p></li><li class="zf-karte"><span class="zf-nr">10</span><h3 class="zf-thema">Kepler</h3><p>\(\mu = m_1m_2/(m_1+m_2)\); Ellipsen, Flächensatz, \(T^2/a^3 = 4\pi^2/(G(m_1+m_2))\); \(V_\mathrm{eff} = L^2/(2\mu r^2) + U\).</p></li></ol>
 <p>Bisher wurden Körper als Punkte oder als Systeme von Punkten behandelt. Ein ausgedehnter starrer Körper kann sich zusätzlich drehen, und seine Massenverteilung bestimmt, wie. Das ist das Thema der <a href="starre-koerper.html">starren Körper</a>.</p>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">

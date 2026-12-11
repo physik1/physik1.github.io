@@ -359,7 +359,7 @@ document.querySelectorAll(".inhalt.karten, .ki-liste, .gk-liste, .kf-liste").for
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {
@@ -791,6 +791,63 @@ const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
         if (!r.ok || !d.ok) throw new Error(d.fehler || "Fehler");
         status.textContent = "Danke, die Meldung ist angekommen."; status.className = "rm-status ok";
         form.elements.text.value = "";
+      } catch (err) {
+        status.textContent = err.message === "Bitte kurz warten" ? "Bitte einen Moment warten und nochmals senden." : "Senden hat nicht geklappt. Bitte später nochmals versuchen.";
+        status.className = "rm-status fehler";
+      } finally { knopf.disabled = false; }
+    });
+  }
+}
+
+// ---------- Rückmeldung zum Skript (Issue im Skript-Repo) ----------
+// Erst einschalten, wenn der Worker Skript-Meldungen annimmt.
+const RUECKMELDUNG_SKRIPT = false;
+{
+  const dlg = document.getElementById("rueckmeldung-skript");
+  if (dlg && RUECKMELDUNG_URL && RUECKMELDUNG_SKRIPT) {
+    document.documentElement.classList.add("skrm-an");
+    const form = dlg.querySelector("form"), kap = form.elements.kapitel, ab = form.elements.abschnitt, status = dlg.querySelector(".rm-status");
+    let gliederung = [], version = "";
+    const abschnitteFuellen = () => {
+      const k = gliederung.find((g) => g.nr === kap.value);
+      ab.textContent = "";
+      ab.append(new Option(k && k.abschnitte.length ? "Ganzes Kapitel / nicht sicher" : "–", ""));
+      (k ? k.abschnitte : []).forEach((a) => ab.append(new Option(a.nr + "  " + a.titel, a.nr + " " + a.titel)));
+      ab.disabled = !(k && k.abschnitte.length);
+    };
+    const laden = () => Promise.all([
+      fetch("skript/gliederung.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => []),
+      fetch("skript/stand.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({})),
+    ]).then(([g, st]) => {
+      gliederung = g; version = st.version ? `Vorlesung ${st.vorlesung}, ${st.version}` : "";
+      kap.textContent = "";
+      kap.append(new Option("Bitte wählen", ""));
+      g.forEach((k) => kap.append(new Option((/^\d/.test(k.nr) ? "Kapitel " : "Anhang ") + k.nr + "  " + k.titel, k.nr)));
+      abschnitteFuellen();
+    });
+    kap.addEventListener("change", abschnitteFuellen);
+    document.querySelectorAll(".sk-rm-oeffnen").forEach((b) => b.addEventListener("click", () => {
+      status.textContent = ""; status.className = "rm-status";
+      if (!gliederung.length) laden();
+    }));
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = form.elements.text.value.trim();
+      if (!kap.value) { status.textContent = "Bitte das Kapitel wählen."; status.className = "rm-status fehler"; kap.focus(); return; }
+      if (text.length < 5) { status.textContent = "Bitte beschreibe kurz, worum es geht."; status.className = "rm-status fehler"; return; }
+      const k = gliederung.find((g) => g.nr === kap.value);
+      const knopf = form.querySelector("button[type=submit]");
+      knopf.disabled = true; status.textContent = "Wird gesendet …"; status.className = "rm-status";
+      try {
+        const r = await fetch(RUECKMELDUNG_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ziel: "skript", art: form.elements.art.value,
+            kapitel: k ? k.nr + " " + k.titel : kap.value, abschnitt: ab.value,
+            pdfseite: form.elements.seite.value, stelle: form.elements.stelle.value.trim(),
+            text, version, website: form.elements.website.value }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.fehler || "Fehler");
+        status.textContent = "Danke, die Meldung ist angekommen."; status.className = "rm-status ok";
+        form.elements.text.value = ""; form.elements.stelle.value = ""; form.elements.seite.value = "";
       } catch (err) {
         status.textContent = err.message === "Bitte kurz warten" ? "Bitte einen Moment warten und nochmals senden." : "Senden hat nicht geklappt. Bitte später nochmals versuchen.";
         status.className = "rm-status fehler";

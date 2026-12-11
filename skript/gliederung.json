@@ -1,0 +1,258 @@
+[
+ {
+  "nr": "1",
+  "titel": "Einführung",
+  "abschnitte": [
+   {
+    "nr": "1.1",
+    "titel": "Methoden der Physik"
+   },
+   {
+    "nr": "1.2",
+    "titel": "Physikalische Grössen und Einheiten"
+   },
+   {
+    "nr": "1.3",
+    "titel": "Aufbau der klassischen Mechanik"
+   }
+  ]
+ },
+ {
+  "nr": "2",
+  "titel": "Kinematik",
+  "abschnitte": [
+   {
+    "nr": "2.1",
+    "titel": "Ort, Bahn und Verschiebung"
+   },
+   {
+    "nr": "2.2",
+    "titel": "Geschwindigkeit"
+   },
+   {
+    "nr": "2.3",
+    "titel": "Beschleunigung"
+   },
+   {
+    "nr": "2.4",
+    "titel": "Einfache Bewegungen"
+   }
+  ]
+ },
+ {
+  "nr": "3",
+  "titel": "Dynamik von Massenpunkten",
+  "abschnitte": [
+   {
+    "nr": "3.1",
+    "titel": "Erstes Newtonsches Axiom: Trägheitsgesetz"
+   },
+   {
+    "nr": "3.2",
+    "titel": "Zweites Newtonsches Axiom: Bewegungsgesetz"
+   },
+   {
+    "nr": "3.3",
+    "titel": "Drittes Newtonsches Axiom: Reaktionsprinzip"
+   },
+   {
+    "nr": "3.4",
+    "titel": "Beschleunigte Bezugssysteme"
+   },
+   {
+    "nr": "3.5",
+    "titel": "Gravitation"
+   }
+  ]
+ },
+ {
+  "nr": "4",
+  "titel": "Erhaltungsgrössen der Mechanik",
+  "abschnitte": [
+   {
+    "nr": "4.1",
+    "titel": "Energie"
+   },
+   {
+    "nr": "4.2",
+    "titel": "Impuls"
+   },
+   {
+    "nr": "4.3",
+    "titel": "Drehimpuls"
+   },
+   {
+    "nr": "4.4",
+    "titel": "Zweikörperproblem und Keplersche Gesetze"
+   }
+  ]
+ },
+ {
+  "nr": "5",
+  "titel": "Starre Körper",
+  "abschnitte": [
+   {
+    "nr": "5.1",
+    "titel": "Schwerpunkt"
+   },
+   {
+    "nr": "5.2",
+    "titel": "Statisches Gleichgewicht"
+   },
+   {
+    "nr": "5.3",
+    "titel": "Bewegung starrer Körper"
+   },
+   {
+    "nr": "5.4",
+    "titel": "Kreisel"
+   },
+   {
+    "nr": "5.5",
+    "titel": "Rollende Körper"
+   }
+  ]
+ },
+ {
+  "nr": "6",
+  "titel": "Schwingungen",
+  "abschnitte": [
+   {
+    "nr": "6.1",
+    "titel": "Harmonischer Oszillator ohne Dämpfung"
+   },
+   {
+    "nr": "6.2",
+    "titel": "Gedämpfter harmonischer Oszillator"
+   },
+   {
+    "nr": "6.3",
+    "titel": "Erzwungene Schwingungen"
+   },
+   {
+    "nr": "6.4",
+    "titel": "Überlagerung von Schwingungen"
+   },
+   {
+    "nr": "6.5",
+    "titel": "Gekoppelte Schwingungen"
+   }
+  ]
+ },
+ {
+  "nr": "7",
+  "titel": "Thermodynamik",
+  "abschnitte": [
+   {
+    "nr": "7.1",
+    "titel": "Thermodynamische Zustände und Prozesse"
+   },
+   {
+    "nr": "7.2",
+    "titel": "Temperatur und Wärme"
+   },
+   {
+    "nr": "7.3",
+    "titel": "Zustandsgleichung des idealen Gases"
+   },
+   {
+    "nr": "7.4",
+    "titel": "Energieerhaltung: erster Hauptsatz"
+   },
+   {
+    "nr": "7.5",
+    "titel": "Zustandsänderungen idealer Gase"
+   }
+  ]
+ },
+ {
+  "nr": "A",
+  "titel": "Mathematische Hilfsmittel",
+  "abschnitte": [
+   {
+    "nr": "A.1",
+    "titel": "Vektoren"
+   },
+   {
+    "nr": "A.2",
+    "titel": "Differential- und Integralrechnung"
+   },
+   {
+    "nr": "A.3",
+    "titel": "Taylorentwicklung"
+   },
+   {
+    "nr": "A.4",
+    "titel": "Koordinatentransformationen und Matrizen"
+   },
+   {
+    "nr": "A.5",
+    "titel": "Krummlinige Koordinaten"
+   },
+   {
+    "nr": "A.6",
+    "titel": "Mehrdimensionale Integration"
+   },
+   {
+    "nr": "A.7",
+    "titel": "Vektoranalysis"
+   },
+   {
+    "nr": "A.8",
+    "titel": "Kegelschnitte"
+   },
+   {
+    "nr": "A.9",
+    "titel": "Komplexe Zahlen"
+   },
+   {
+    "nr": "A.10",
+    "titel": "Differentialgleichungen"
+   }
+  ]
+ },
+ {
+  "nr": "B",
+  "titel": "Übersicht der Vorlesungen",
+  "abschnitte": []
+ },
+ {
+  "nr": "C",
+  "titel": "Bezeichnungen in der Formelsammlung",
+  "abschnitte": []
+ },
+ {
+  "nr": "D",
+  "titel": "Lösungen der Verständnisfragen",
+  "abschnitte": [
+   {
+    "nr": "D.1",
+    "titel": "Einführung"
+   },
+   {
+    "nr": "D.2",
+    "titel": "Kinematik"
+   },
+   {
+    "nr": "D.3",
+    "titel": "Dynamik von Massenpunkten"
+   },
+   {
+    "nr": "D.4",
+    "titel": "Erhaltungsgrössen der Mechanik"
+   },
+   {
+    "nr": "D.5",
+    "titel": "Starre Körper"
+   },
+   {
+    "nr": "D.6",
+    "titel": "Schwingungen"
+   },
+   {
+    "nr": "D.7",
+    "titel": "Thermodynamik"
+   }
+  ]
+ }
+]

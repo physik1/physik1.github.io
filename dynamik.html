@@ -327,7 +327,7 @@ $$v_\mathrm{max} = \sqrt{0.8\cdot9.81\ \mathrm{m/s^2}\cdot50\ \mathrm m} = 19.8\
 <figure class="abb rand" data-abb="k3/reibung" data-verh="0.8"><figcaption><b>Abbildung 3.8</b> Reibungskraft gegen die angreifende Kraft \(F\). Solange der Körper haftet, ist die Reibung genau so gross wie \(F\). Erreicht sie \(\mu_HF_N\), reisst der Körper los, und es wirkt nur noch die kleinere Gleitreibung \(\mu_GF_N\), unabhängig von \(F\).</figcaption></figure>
 <p>Liegen zwei Festkörper aufeinander, so wirkt längs der Berührfläche eine Kraft, die der Relativbewegung (oder ihrer Tendenz) entgegengesetzt ist. Man unterscheidet zwei Fälle:</p>
 <div class="kern"><span class="etikett">Haft- und Gleitreibung</span>
-$$\begin{gathered}\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\\[4pt]\text{Gleitreibung:}\quad F_R = \mu_G\,F_N,\\[4pt]\mu_G<\mu_H\end{gathered}$$
+$$\begin{gathered}\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\\[16pt]\text{Gleitreibung:}\quad F_R = \mu_G\,F_N,\\[16pt]\mu_G<\mu_H\end{gathered}$$
 <p>Die Reibungszahlen \(\mu_H\) und \(\mu_G\) sind dimensionslos und hängen von den Materialien und der Oberfläche ab, kaum aber von der Grösse der Berührfläche oder der Geschwindigkeit.</p>
 </div>
 <p>Die Haftreibung ist, wie die Normalkraft, eine Zwangskraft. Sie ist genau so gross, wie nötig ist, um das Gleiten zu verhindern, aber höchstens \(\mu_HF_N\). Wer mit 50 N gegen einen Schrank drückt, der sich nicht bewegt, erfährt 50 N Haftreibung, nicht \(\mu_HF_N\). Erst wenn die angreifende Kraft \(\mu_HF_N\) übersteigt, beginnt der Körper zu gleiten. Dann wirkt die kleinere Gleitreibung, und die überschüssige Kraft beschleunigt. Das beantwortet die Ausgangsfrage.</p>
@@ -676,7 +676,7 @@ $$\vec F_{12} = -G\,\frac{m_1m_2}{r^2}\,\hat r_{12},\qquad G = 6.674\cdot10^{-11
 <div class="formel">$$g = \frac{Gm_E}{r_E^2}\approx\frac{6.674\cdot10^{-11}\cdot5.97\cdot10^{24}}{(6.371\cdot10^6)^2}\,\mathrm{m/s^2} = 9.82\,\mathrm{m/s^2}.$$</div>
 <p>Wirft man einen Körper immer schneller waagrecht ab, so landet er immer weiter entfernt. Weil die Erde gekrümmt ist, gibt es eine Geschwindigkeit, bei der die Erdoberfläche genau so schnell «wegfällt» wie der Körper fällt: Die Gravitation liefert gerade die Zentripetalkraft für eine Kreisbahn.</p>
 <div class="kern"><span class="etikett">Kreisbahngeschwindigkeit</span>
-$$\begin{gathered}\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_K = \sqrt{\frac{Gm_E}{r}},\\[4pt]\text{an der Oberfläche } v_K = \sqrt{gr_E}\approx7.9\,\mathrm{km/s}\end{gathered}$$
+$$\begin{gathered}\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_K = \sqrt{\frac{Gm_E}{r}},\\[16pt]\text{an der Oberfläche } v_K = \sqrt{gr_E}\approx7.9\,\mathrm{km/s}\end{gathered}$$
 </div>
 <p>Das beantwortet die Ausgangsfrage: Der Mond fällt ständig auf die Erde zu, bewegt sich aber so schnell seitwärts, dass er sie immer verfehlt. Seine Bahnbeschleunigung \(v^2/r\approx2.7\cdot10^{-3}\,\mathrm{m/s^2}\) ist genau \(g\cdot(r_E/r_\mathrm{Mond})^2\), mit \(r_\mathrm{Mond}\approx60\,r_E\). Mit diesem Vergleich prüfte Newton das \(1/r^2\)-Gesetz.</p>
 
@@ -941,20 +941,7 @@ $$a = \frac{m_2-m_1}{m_1+m_2}\,g .$$
 </section>
 
 <h2 id="zusammenfassung"><span class="nr">3.10</span>Zusammenfassung</h2>
-<div class="tabrahmen"><table class="tabelle">
-<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
-<tbody>
-<tr><td>1. Axiom</td><td>Ohne resultierende Kraft \(\vec v\) konstant. Definiert Inertialsysteme; diese gehen durch Galilei-Transformationen auseinander hervor.</td></tr>
-<tr><td>2. Axiom</td><td>\(\vec F = \dot{\vec p} = m\vec a\); Kräfte addieren sich vektoriell; Masse misst Trägheit.</td></tr>
-<tr><td>3. Axiom</td><td>\(\vec F_{21} = -\vec F_{12}\), auf verschiedene Körper; innere Kräfte ändern die Gesamtbewegung nicht.</td></tr>
-<tr><td>Kraftgesetze</td><td>\(\vec F_G = m\vec g\); \(F = -D\Delta x\); \(F_N\), Seilkräfte als Zwangskräfte; \(F_Z = mv^2/R\) als Rolle, nicht als Kraftart.</td></tr>
-<tr><td>Schiefe Ebene</td><td>\(F_N = mg\cos\alpha\), Hangabtrieb \(mg\sin\alpha\); Haften bis \(\tan\alpha = \mu_H\); Gleiten \(a = g(\sin\alpha-\mu_G\cos\alpha)\).</td></tr>
-<tr><td>Reibung</td><td>Haft \(\le\mu_HF_N\), Gleit \(\mu_GF_N\); Stokes \(6\pi\eta Rv\), turbulent \(\frac12c_w\rho Av^2\); \(Re = \rho vR/\eta\); Grenzgeschwindigkeit.</td></tr>
-<tr><td>Auftrieb</td><td>\(F_A = \rho_\mathrm{Fl}Vg\).</td></tr>
-<tr><td>Beschleunigtes System</td><td>\(m\vec a^{\prime} = \vec F - m\vec A_0\); Trägheitskräfte ohne Reaktionspartner; freier Fall = Schwerelosigkeit.</td></tr>
-<tr><td>Rotierendes System</td><td>\([\dot{\vec A}]_S = [\dot{\vec A}]_{S'} + \vec\omega\times\vec A\); Coriolis \(-2m\vec\omega\times\vec v^{\prime}\), Zentrifugal \(-m\vec\omega\times(\vec\omega\times\vec r^{\prime})\), Euler \(-m\dot{\vec\omega}\times\vec r^{\prime}\).</td></tr>
-<tr><td>Gravitation</td><td>\(F = Gm_1m_2/r^2\); \(g = Gm_E/r_E^2\); \(v_K = \sqrt{GM/r}\); Gezeiten \(\propto2GM\Delta r/r^3\).</td></tr>
-</tbody></table></div>
+<ol class="zf-raster"><li class="zf-karte"><span class="zf-nr">01</span><h3 class="zf-thema">1. Axiom</h3><p>Ohne resultierende Kraft \(\vec v\) konstant. Definiert Inertialsysteme; diese gehen durch Galilei-Transformationen auseinander hervor.</p></li><li class="zf-karte"><span class="zf-nr">02</span><h3 class="zf-thema">2. Axiom</h3><p>\(\vec F = \dot{\vec p} = m\vec a\); Kräfte addieren sich vektoriell; Masse misst Trägheit.</p></li><li class="zf-karte"><span class="zf-nr">03</span><h3 class="zf-thema">3. Axiom</h3><p>\(\vec F_{21} = -\vec F_{12}\), auf verschiedene Körper; innere Kräfte ändern die Gesamtbewegung nicht.</p></li><li class="zf-karte"><span class="zf-nr">04</span><h3 class="zf-thema">Kraftgesetze</h3><p>\(\vec F_G = m\vec g\); \(F = -D\Delta x\); \(F_N\), Seilkräfte als Zwangskräfte; \(F_Z = mv^2/R\) als Rolle, nicht als Kraftart.</p></li><li class="zf-karte"><span class="zf-nr">05</span><h3 class="zf-thema">Schiefe Ebene</h3><p>\(F_N = mg\cos\alpha\), Hangabtrieb \(mg\sin\alpha\); Haften bis \(\tan\alpha = \mu_H\); Gleiten \(a = g(\sin\alpha-\mu_G\cos\alpha)\).</p></li><li class="zf-karte"><span class="zf-nr">06</span><h3 class="zf-thema">Reibung</h3><p>Haft \(\le\mu_HF_N\), Gleit \(\mu_GF_N\); Stokes \(6\pi\eta Rv\), turbulent \(\frac12c_w\rho Av^2\); \(Re = \rho vR/\eta\); Grenzgeschwindigkeit.</p></li><li class="zf-karte"><span class="zf-nr">07</span><h3 class="zf-thema">Auftrieb</h3><p>\(F_A = \rho_\mathrm{Fl}Vg\).</p></li><li class="zf-karte"><span class="zf-nr">08</span><h3 class="zf-thema">Beschleunigtes System</h3><p>\(m\vec a^{\prime} = \vec F - m\vec A_0\); Trägheitskräfte ohne Reaktionspartner; freier Fall = Schwerelosigkeit.</p></li><li class="zf-karte"><span class="zf-nr">09</span><h3 class="zf-thema">Rotierendes System</h3><p>\([\dot{\vec A}]_S = [\dot{\vec A}]_{S'} + \vec\omega\times\vec A\); Coriolis \(-2m\vec\omega\times\vec v^{\prime}\), Zentrifugal \(-m\vec\omega\times(\vec\omega\times\vec r^{\prime})\), Euler \(-m\dot{\vec\omega}\times\vec r^{\prime}\).</p></li><li class="zf-karte"><span class="zf-nr">10</span><h3 class="zf-thema">Gravitation</h3><p>\(F = Gm_1m_2/r^2\); \(g = Gm_E/r_E^2\); \(v_K = \sqrt{GM/r}\); Gezeiten \(\propto2GM\Delta r/r^3\).</p></li></ol>
 <p>Die Bewegungsgleichung zu lösen ist nicht immer nötig. Oft genügt es zu wissen, welche Grössen sich während der Bewegung nicht ändern. Diese <a href="erhaltungsgroessen.html">Erhaltungsgrössen</a> sind das Thema des nächsten Kapitels.</p>
 
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">
