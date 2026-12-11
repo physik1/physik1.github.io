@@ -1228,3 +1228,53 @@ html.anim .schau-bild.auf.da2 { opacity: 1; transform: none; }
   .schau-bild { min-height: 0; padding: 14px; border-radius: 22px; }
 }
 .abb-flaeche { max-width: 100%; overflow: hidden; } .abb-flaeche canvas { display: block; width: 100% !important; max-width: 100%; }
+
+/* ---------- Formelsammlung ---------- */
+.formelseite { max-width: 1080px; }
+.fs-held { text-align: center; padding: 72px 0 24px; }
+.fs-held h1 { font-size: clamp(44px, 7vw, 80px); font-weight: 700; letter-spacing: -0.045em; margin: 0 0 16px; line-height: 1.02; }
+.fs-held .ein-text { margin: 0 auto; }
+.fs-steuerung { position: sticky; top: 52px; z-index: 20; padding: 14px 0 12px; margin: 24px 0 40px;
+  background: color-mix(in srgb, var(--papier) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.fs-suche { display: block; }
+.fs-suche .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fs-suche input { width: 100%; font: inherit; font-size: 18px; padding: 14px 20px; border-radius: 14px; border: 0; background: var(--flaeche); color: var(--text); outline: none; }
+.fs-suche input:focus { box-shadow: 0 0 0 2px var(--akzent); }
+.fs-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 12px; padding-bottom: 2px; }
+.fs-chips::-webkit-scrollbar { display: none; }
+.fs-chip { flex: none; font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 980px; border: 0; background: var(--flaeche); color: var(--text-2); cursor: pointer; }
+.fs-chip:hover { color: var(--text); }
+.fs-chip.aktiv { background: var(--text); color: var(--papier); }
+.fs-gruppe { margin: 0 0 64px; }
+.fs-gruppe[hidden] { display: none; }
+.fs-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 20px; padding-bottom: 14px; border-bottom: 1px solid var(--text); margin-bottom: 4px; }
+.fs-marke { grid-column: 1; margin: 0; font-size: 14px; font-weight: 600; color: var(--akzent); }
+.fs-kopf h2 { grid-column: 1; margin: 0; padding: 0; border: 0; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.03em; text-align: left !important; }
+.fs-verweis { grid-column: 2; grid-row: 1 / span 2; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.fs-verweis::after { content: " ›"; }
+.fs-verweis.leer { color: var(--text-3); font-weight: 500; }
+.fs-verweis.leer::after { content: none; }
+.fs-liste { list-style: none; margin: 0; padding: 0; }
+.fs-z { display: grid; grid-template-columns: 220px minmax(0, 1fr) 260px; gap: 6px 28px; align-items: center; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--linie); }
+.fs-z[hidden] { display: none; }
+.fs-name { font-weight: 600; font-size: 15.5px; }
+.fs-formel { overflow-x: auto; overflow-y: hidden; }
+.fs-formel .katex-display { margin: 0 !important; text-align: left; }
+.fs-formel .katex-display > .katex { text-align: left; }
+.fs-bem { font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.fs-fs { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--a) 12%, transparent); color: var(--text); font-size: 13px; }
+.fs-bem .fs-fs:first-child { margin-top: 0; }
+.fs-leer { text-align: center; color: var(--text-3); font-size: 18px; padding: 40px 0; }
+mark.fs-treffer { background: color-mix(in srgb, var(--akzent) 18%, transparent); color: inherit; border-radius: 3px; }
+@media (max-width: 900px) {
+  .fs-z { grid-template-columns: 1fr; gap: 6px; }
+  .fs-kopf { grid-template-columns: 1fr; }
+  .fs-verweis { grid-column: 1; grid-row: auto; white-space: normal; }
+}
+.kapitelnav .nav-formeln { margin-left: 6px; padding-left: 14px; border-left: 1px solid var(--linie-2); }
+.startseite section.fs-gruppe { margin: 0 0 72px; }
+.kapitelnav .nav-formeln { margin-left: 4px; padding-left: 12px; border-left: 0; font-weight: 600; }
+.kk-meta .kk-formeln { color:#3451d1; background:#eef1fc; border-radius:999px; padding:3px 12px; font-weight:600; text-decoration:none; }
+.kk-meta .kk-formeln:hover { text-decoration:underline; }
+.seitenleiste .leiste-formeln { display:block; margin:18px 12px 8px; padding:10px 14px; border-radius:12px; background:#eef1fc; color:#3451d1; font-weight:600; font-size:14px; text-decoration:none; }
+.seitenleiste .leiste-formeln:hover { background:#e2e7fa; }

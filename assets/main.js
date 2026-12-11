@@ -58,7 +58,7 @@ async function abbLaden(fig) {
     const z = (await import(`./abb/${modul}.js`)).default[name];
     const fl = fig.querySelector(".abb-flaeche");
     const verh = +fig.dataset.verh || 0.62;
-    const lw = new Leinwand(fl, { verhaeltnis: verh, minHoehe: 60, maxHoehe: Math.max(280, Math.round(innerHeight * 0.62)) });
+    const lw = new Leinwand(fl, { verhaeltnis: verh, minHoehe: 60, maxHoehe: 2000 });
     fl.style.aspectRatio = "";
     const zeichne = () => { lw.leeren(); z(lw.ctx, lw.w, lw.h); };
     lw.beiGroesse = zeichne;
@@ -642,3 +642,31 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
   neu(); addEventListener("resize", neu);
   sichtbarSchleife(cv, (t) => zeichne(t));
 });
+
+// ---------- Formelsammlung: Suche und Filter ----------
+{
+  const feld = document.querySelector(".fs-suche input");
+  if (feld) {
+    const chips = document.querySelectorAll(".fs-chip"), gruppen = document.querySelectorAll(".fs-gruppe"), leer = document.querySelector(".fs-leer");
+    let kap = new URLSearchParams(location.search).get("kapitel") || "";
+    const anwenden = () => {
+      const woerter = feld.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let treffer = 0;
+      gruppen.forEach((g) => {
+        let n = 0;
+        const passtKap = !kap || g.dataset.kap === kap;
+        g.querySelectorAll(".fs-z").forEach((z) => {
+          const ok = passtKap && woerter.every((w) => z.dataset.such.includes(w));
+          z.hidden = !ok; if (ok) n++;
+        });
+        g.hidden = n === 0; treffer += n;
+      });
+      leer.hidden = treffer > 0;
+      chips.forEach((c) => c.classList.toggle("aktiv", c.dataset.kap === kap));
+    };
+    chips.forEach((c) => c.addEventListener("click", () => { kap = c.dataset.kap; anwenden(); }));
+    feld.addEventListener("input", anwenden);
+    addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== feld) { e.preventDefault(); feld.focus(); } });
+    anwenden();
+  }
+}

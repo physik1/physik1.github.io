@@ -42,7 +42,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
     nav = "\n".join(
         f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name}</a>'
         for slug, nr, name, _ in KAPITEL
-    )
+    ) + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>'
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -75,7 +75,7 @@ def _fuss() -> str:
             'Simulationen und Kontrollfragen.</p></div>'
             f'<div><p class="fuss-kopf">Kapitel</p><ul>{kap}</ul></div>'
             '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li>'
-            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li>'
+            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
             'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>'
@@ -145,12 +145,12 @@ def kapitelseite(i: int) -> str:
               '<div class="leiste-schleier" hidden></div>'
               '<nav class="seitenleiste" id="abschnitte" aria-label="Abschnitte"><button type="button" class="leiste-zu" aria-label="Inhalt schliessen"></button><div class="titel"><small>Kapitel ' + str(nr) + '</small>' + html.escape(name) + '</div>' + fbalken + '<ol>\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span>{html.escape(t)}</span><span class="haken">✓</span></a></li>'
-        for a, n, t in teile) + "\n</ol></nav>")
+        for a, n, t in teile) + f'\n</ol><a class="leiste-formeln" href="formelsammlung.html?kapitel={nr}">Formelsammlung Kapitel {nr}</a></nav>')
     kopfband = (f'<header class="kapitelkopf">\n'
                 f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> Kapitel {nr}</p>\n'
                 f'<h1><span class="knr">{nr}</span>{name}</h1>\n'
                 f'<p class="kk-lead">{lead}</p>\n'
-                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span></p>\n'
+                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu Kapitel {nr} ›</a></p>\n'
                 f'{fbalken}\n'
                 f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
                 f'</header>\n' + kernideen(nr))
@@ -279,11 +279,65 @@ def startseite() -> str:
             + '<main class="startseite">\n' + inhalt + "\n</main>\n" + FUSS)
 
 
+KAP_NAME = {str(nr): name for _, nr, name, _ in KAPITEL} | {"M": "Mathematik", "A": "Ausblick"}
+
+
+def formelsammlung() -> str:
+    """Interaktive Formelsammlung aus seiten/formeln.txt."""
+    gruppen, g = [], None
+    for zeile in (SEITEN / "formeln.txt").read_text(encoding="utf-8").splitlines():
+        if not zeile.strip() or (zeile.startswith("#") and not zeile.startswith("## ")):
+            continue
+        if zeile.startswith("## "):
+            titel, kap, link = [t.strip() for t in (zeile[3:].split("|") + ["", ""])[:3]]
+            g = {"titel": titel, "kap": kap, "link": link, "eintraege": []}
+            gruppen.append(g)
+            continue
+        teile = [t.strip() for t in re.split(r"\s*;;\s*", zeile)] + ["", "", ""]
+        g["eintraege"].append(teile[:4])
+    # Abschnittsnummern aus den Kapitelseiten
+    nummer = {}
+    for slug, nr, *_ in KAPITEL:
+        for a, n, t in abschnitte((SEITEN / f"{slug}.html").read_text(encoding="utf-8")):
+            nummer[f"{slug}#{a}"] = (n, t)
+    filter_ = "".join(f'<button type="button" class="fs-chip" data-kap="{k}">{html.escape(("Kapitel " + k + " · ") if k.isdigit() else "")}{html.escape(KAP_NAME[k])}</button>'
+                      for k in [str(n) for _, n, _, _ in KAPITEL] + ["M", "A"])
+    teile, anzahl = [], 0
+    for i, g in enumerate(gruppen):
+        kap = g["kap"]
+        marke = (f"Kapitel {kap} · {KAP_NAME[kap]}" if kap.isdigit() else KAP_NAME[kap])
+        verweis = ""
+        if g["link"] in nummer:
+            n, t = nummer[g["link"]]
+            verweis = f'<a class="fs-verweis" href="{g["link"].replace("#", ".html#")}">Im Kurs: {n} {html.escape(t)}</a>'
+        elif kap == "A":
+            verweis = '<span class="fs-verweis leer">Folgt mit den nächsten Vorlesungen</span>'
+        zeilen = []
+        for name, formel, bem, fs in g["eintraege"]:
+            anzahl += 1
+            such = html.escape(re.sub(r"\\[a-zA-Z]+|[{}^_\\]", " ", f"{name} {bem} {g['titel']} {formel}").lower(), quote=True)
+            zeilen.append(f'<li class="fs-z" data-such="{such}"><div class="fs-name">{html.escape(name)}</div>'
+                          f'<div class="fs-formel">$${formel}$$</div>'
+                          f'<div class="fs-bem">{bem}' + (f'<span class="fs-fs" title="Schreibweise der offiziellen Formelsammlung">Formelsammlung: {fs}</span>' if fs else "") + '</div></li>')
+        teile.append(f'<section class="fs-gruppe" data-kap="{kap}" id="fs-{i + 1}"><div class="fs-kopf"><p class="fs-marke">{marke}</p>'
+                     f'<h2>{html.escape(g["titel"])}</h2>{verweis}</div><ol class="fs-liste">{"".join(zeilen)}</ol></section>')
+    inhalt = (f'<header class="fs-held"><p class="ein-kz">Nachschlagen</p><h1>Formelsammlung</h1>'
+              f'<p class="ein-text">{anzahl} Formeln aus Mechanik, Thermodynamik und Mathematik, in der Notation dieses Kurses. '
+              'Wo die offizielle Formelsammlung andere Symbole verwendet, steht deren Schreibweise daneben.</p></header>'
+              '<div class="fs-steuerung"><label class="fs-suche"><span class="sr">Suchen</span>'
+              '<input type="search" placeholder="Formel oder Begriff suchen, z. B. Steiner, Resonanz, Adiabate" autocomplete="off"></label>'
+              f'<div class="fs-chips"><button type="button" class="fs-chip aktiv" data-kap="">Alle</button>{filter_}</div></div>'
+              '<p class="fs-leer" hidden>Keine Formel gefunden.</p>' + "\n".join(teile))
+    return (kopf("Formelsammlung · Physik I", "Formelsammlung zu Mechanik und Thermodynamik mit Suche und Verweisen in den Kurs.", "formelsammlung")
+            + '<main class="startseite formelseite">\n' + inhalt + "\n</main>\n" + FUSS)
+
+
 def main() -> None:
     (WURZEL / "index.html").write_text(startseite(), encoding="utf-8")
     for i, (slug, *_r) in enumerate(KAPITEL):
         (WURZEL / f"{slug}.html").write_text(kapitelseite(i), encoding="utf-8")
-    print("Seiten erzeugt:", 1 + len(KAPITEL))
+    (WURZEL / "formelsammlung.html").write_text(formelsammlung(), encoding="utf-8")
+    print("Seiten erzeugt:", 2 + len(KAPITEL))
 
 
 if __name__ == "__main__":
