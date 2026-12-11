@@ -364,7 +364,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     ".lesen > .merke", ".lesen > .gueltig", ".lesen > .randnotiz", ".lesen > .frage", ".lesen > figure",
     ".lesen > .sim", ".lesen > .kontrolle", ".lesen > .uebung", ".lesen > details", ".lesen > .tabrahmen",
     ".lesen > .katex-display", ".lesen > .gz", ".kapitelkopf > *", ".ki-titel", ".ki", ".kkarte", ".einstieg > *", ".startseite > h2", ".startseite > p",
-    ".startseite section > h2", ".kennzahlen li", ".gk", ".fk-raster > li", ".pr-raster > li", ".gesamtstand", ".hinweise > div", ".held-bahn",
+    ".startseite section > h2", ".kennzahlen li", ".schau-text > *", ".schau-bild", ".gk", ".fk-raster > li", ".pr-raster > li", ".gesamtstand", ".hinweise > div", ".held-bahn",
   ].join(","));
   const io = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da2"); io.unobserve(e.target); }
@@ -525,3 +525,120 @@ function sichtbarSchleife(el, zeichne) {
     neu();
   }
 }
+
+// ---------- Schaufenster: kleine Live-Szenen ----------
+const SZENEN = {
+  // Newtons Kanone: Abschuss von einem Berg mit wachsender Geschwindigkeit, Gravitation ~ 1/r²
+  kanone(c, w, h) {
+    const R = Math.min(w, h) * 0.25, cx = w / 2, cy = h / 2 - R * 0.35, GM = 1;
+    const faelle = [0.72, 0.84, 0.92, 1.0, 1.1].map((f) => f / Math.sqrt(1.3)); // v in Einheiten von sqrt(GM/r0)
+    const bahnen = faelle.map((f) => {
+      let x = 0, y = 1.3, vx = f, vy = 0; const pts = [[x, y]]; const dt = 0.004;
+      for (let k = 0; k < 6000; k++) {
+        let r = Math.hypot(x, y), ax = -GM * x / r ** 3, ay = -GM * y / r ** 3;
+        vx += ax * dt / 2; vy += ay * dt / 2; x += vx * dt; y += vy * dt;
+        r = Math.hypot(x, y); ax = -GM * x / r ** 3; ay = -GM * y / r ** 3; vx += ax * dt / 2; vy += ay * dt / 2;
+        if (k % 4 === 0) pts.push([x, y]);
+        if (r < 1) break;
+        if (k > 400 && Math.hypot(x, y - 1.3) < 0.01) break;
+      }
+      return pts;
+    });
+    return (t) => {
+      c.clearRect(0, 0, w, h);
+      const text = farbe("--text"), grau = farbe("--text-3"), akz = farbe("--akzent");
+      c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.fillStyle = farbe("--flaeche-2"); c.fill();
+      c.beginPath(); c.moveTo(cx - 9, cy - R + 2); c.lineTo(cx, cy - R * 1.3); c.lineTo(cx + 9, cy - R + 2); c.fillStyle = grau; c.fill();
+      const dauer = 2.6, n = Math.floor(t / dauer) % (bahnen.length + 1), u = (t % dauer) / dauer;
+      bahnen.forEach((pts, i) => {
+        if (i > n) return;
+        const bis = i < n ? pts.length : Math.max(2, Math.floor(pts.length * Math.min(u * 1.15, 1)));
+        c.beginPath(); pts.slice(0, bis).forEach(([x, y], k) => { const X = cx + x * R, Y = cy - y * R; k ? c.lineTo(X, Y) : c.moveTo(X, Y); });
+        const kreis = i === 3; c.strokeStyle = kreis ? akz : grau; c.lineWidth = kreis ? 2.4 : 1.3; c.stroke();
+        if (i === n) { const [x, y] = pts[bis - 1]; c.beginPath(); c.arc(cx + x * R, cy - y * R, 4.5, 0, 2 * Math.PI); c.fillStyle = kreis ? akz : text; c.fill(); }
+      });
+      c.font = "600 13px Inter Variable, Inter, system-ui, sans-serif"; c.fillStyle = akz; c.textAlign = "left";
+      if (n >= 3) c.fillText("Kreisbahn: v = √(GM/r)", cx + R * 0.72, cy - R * 1.22);
+    };
+  },
+  // Resonanzkurve, der Antrieb fährt langsam über die Eigenfrequenz
+  resonanz(c, w, h) {
+    const xi = 0.1, A = (eta) => 1 / Math.sqrt((1 - eta * eta) ** 2 + 4 * xi * xi * eta * eta);
+    return (t) => {
+      c.clearRect(0, 0, w, h);
+      const m = 30, gx = m + 70, gw = w - gx - m, gy = h - 40, gh = h - 80, amax = 5.4;
+      const X = (eta) => gx + (eta / 2) * gw, Y = (a) => gy - (a / amax) * gh;
+      c.strokeStyle = farbe("--linie-2"); c.lineWidth = 1; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + gw, gy); c.moveTo(gx, gy); c.lineTo(gx, gy - gh); c.stroke();
+      c.beginPath(); for (let k = 0; k <= 300; k++) { const e = 2 * k / 300; k ? c.lineTo(X(e), Y(A(e))) : c.moveTo(X(e), Y(A(e))); }
+      c.strokeStyle = farbe("--text"); c.lineWidth = 1.6; c.stroke();
+      const eta = 1 + 0.85 * Math.sin(t * 0.45), a = A(eta);
+      c.setLineDash([3, 4]); c.strokeStyle = farbe("--text-3"); c.beginPath(); c.moveTo(X(eta), gy); c.lineTo(X(eta), Y(a)); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.arc(X(eta), Y(a), 6, 0, 2 * Math.PI); c.fillStyle = farbe("--akzent"); c.fill();
+      // schwingender Körper links, Auslenkung proportional zur Amplitude
+      const bx = m + 22, y0 = gy - gh / 2, aus = (a / amax) * gh * 0.48 * Math.cos(2 * Math.PI * 1.6 * eta * t);
+      c.strokeStyle = farbe("--text-3"); c.lineWidth = 1.2; c.beginPath(); c.moveTo(bx, gy - gh); c.lineTo(bx, y0 + aus - 12); c.stroke();
+      c.fillStyle = farbe("--ort"); c.fillRect(bx - 14, y0 + aus - 12, 28, 24);
+      c.font = "500 12.5px Inter Variable, Inter, system-ui, sans-serif"; c.fillStyle = farbe("--text-3"); c.textAlign = "center";
+      c.fillText("Ω/ω₀", gx + gw - 18, gy + 22); c.fillText("1", X(1), gy + 22); c.textAlign = "left"; c.fillText("Amplitude", gx + 8, gy - gh + 4);
+    };
+  },
+  // Zwei gekoppelte Pendel: Schwebung der Energie
+  pendel(c, w, h) {
+    const w1 = 2 * Math.PI * 0.75, w2 = w1 * 1.1, phi0 = 0.32;
+    return (t) => {
+      c.clearRect(0, 0, w, h);
+      const L = h * 0.62, top = h * 0.12, d = Math.min(w * 0.32, 170), ax1 = w / 2 - d / 2, ax2 = w / 2 + d / 2;
+      const p1 = phi0 * Math.cos((w2 - w1) / 2 * t) * Math.cos((w1 + w2) / 2 * t);
+      const p2 = phi0 * Math.sin((w2 - w1) / 2 * t) * Math.sin((w1 + w2) / 2 * t);
+      c.strokeStyle = farbe("--text"); c.lineWidth = 2; c.beginPath(); c.moveTo(ax1 - 60, top); c.lineTo(ax2 + 60, top); c.stroke();
+      const k1 = [ax1 + L * Math.sin(p1), top + L * Math.cos(p1)], k2 = [ax2 + L * Math.sin(p2), top + L * Math.cos(p2)];
+      const s1 = [ax1 + L * 0.55 * Math.sin(p1), top + L * 0.55 * Math.cos(p1)], s2 = [ax2 + L * 0.55 * Math.sin(p2), top + L * 0.55 * Math.cos(p2)];
+      // Feder als Zickzack
+      c.beginPath(); c.moveTo(...s1); const n = 12;
+      for (let k = 1; k < n; k++) { const u = k / n, x = s1[0] + (s2[0] - s1[0]) * u, y = s1[1] + (s2[1] - s1[1]) * u; c.lineTo(x, y + (k % 2 ? -6 : 6)); }
+      c.lineTo(...s2); c.strokeStyle = farbe("--text-3"); c.lineWidth = 1.2; c.stroke();
+      [[ax1, k1, p1], [ax2, k2, p2]].forEach(([ax, k]) => {
+        c.beginPath(); c.moveTo(ax, top); c.lineTo(...k); c.strokeStyle = farbe("--text-2"); c.lineWidth = 1.4; c.stroke();
+        c.beginPath(); c.arc(...k, 15, 0, 2 * Math.PI); c.fillStyle = farbe("--ort"); c.fill();
+      });
+      // Energieanteile
+      const e1 = Math.cos((w2 - w1) / 2 * t) ** 2, bw = Math.min(w * 0.6, 300), bx = w / 2 - bw / 2, by = h - 26;
+      c.fillStyle = farbe("--flaeche-2"); c.fillRect(bx, by, bw, 8);
+      c.fillStyle = farbe("--energie"); c.fillRect(bx, by, bw * e1, 8);
+      c.font = "500 12px Inter Variable, Inter, system-ui, sans-serif"; c.fillStyle = farbe("--text-3");
+      c.textAlign = "left"; c.fillText("Energie links", bx, by - 8); c.textAlign = "right"; c.fillText("rechts", bx + bw, by - 8);
+    };
+  },
+  // Ideales Gas: elastische Wandstösse
+  gas(c, w, h) {
+    const N = 70, teil = [];
+    for (let i = 0; i < N; i++) {
+      const v = 60 + 120 * Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * 0.6, a = Math.random() * 2 * Math.PI;
+      teil.push({ x: Math.random(), y: Math.random(), vx: v * Math.cos(a), vy: v * Math.sin(a) });
+    }
+    let alt = 0, stoesse = [];
+    return (t) => {
+      const dt = Math.min(t - alt, 0.05); alt = t;
+      const m = 24, bx = m, by = m, bw = w - 2 * m, bh = h - 2 * m;
+      c.clearRect(0, 0, w, h);
+      c.strokeStyle = farbe("--text"); c.lineWidth = 2; c.strokeRect(bx, by, bw, bh);
+      for (const p of teil) {
+        p.x += p.vx * dt / bw; p.y += p.vy * dt / bh;
+        if (p.x < 0) { p.x = -p.x; p.vx *= -1; } if (p.x > 1) { p.x = 2 - p.x; p.vx *= -1; stoesse.push({ y: p.y, t }); }
+        if (p.y < 0) { p.y = -p.y; p.vy *= -1; } if (p.y > 1) { p.y = 2 - p.y; p.vy *= -1; }
+        const v = Math.hypot(p.vx, p.vy);
+        c.beginPath(); c.arc(bx + p.x * bw, by + p.y * bh, 3.6, 0, 2 * Math.PI); c.fillStyle = v > 160 ? farbe("--a") : farbe("--ort"); c.fill();
+      }
+      stoesse = stoesse.filter((s) => t - s.t < 0.35);
+      for (const s of stoesse) { const u = (t - s.t) / 0.35; c.beginPath(); c.arc(bx + bw, by + s.y * bh, 4 + 14 * u, Math.PI / 2, 1.5 * Math.PI);
+        c.strokeStyle = farbe("--F"); c.globalAlpha = 1 - u; c.lineWidth = 1.5; c.stroke(); c.globalAlpha = 1; }
+    };
+  },
+};
+document.querySelectorAll("canvas[data-live]").forEach((cv) => {
+  const bau = SZENEN[cv.dataset.live]; if (!bau) return;
+  let c, w, h, zeichne;
+  const neu = () => { [c, w, h] = leinwand(cv); zeichne = bau(c, w, h); };
+  neu(); addEventListener("resize", neu);
+  sichtbarSchleife(cv, (t) => zeichne(t));
+});

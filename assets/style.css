@@ -1198,3 +1198,32 @@ footer.fuss .innen { max-width: 1180px !important; margin: 0 auto !important; pa
 footer.fuss { padding-bottom: 110px; margin-top: 120px; }
 .startseite + footer.fuss { margin-top: 0; }
 .reihe-pfeile.unnoetig { display: none !important; }
+
+/* Schaufenster: grosse Themenflächen über die ganze Breite */
+.startseite .schaufenster { margin-bottom: 120px; }
+.schau { margin: 0 calc(50% - 50vw); padding: 120px 24px; }
+.schau.dunkel { background: #000; color: #f5f5f7; }
+.schau.hell { background: var(--flaeche); }
+.schau + .schau { margin-top: 0; }
+.schau-innen { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+.schau.rechts .schau-text { order: 2; }
+.schau-kz { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: var(--akzent); }
+.schau.dunkel .schau-kz { color: #8fb8ff; }
+.schau h3 { margin: 0 0 20px; font-size: clamp(32px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.04em; font-weight: 700; color: inherit; }
+.schau-text p:not(.schau-kz) { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--text-2); margin: 0 0 26px; max-width: 520px; }
+.schau.dunkel .schau-text p:not(.schau-kz) { color: #a1a1a6; }
+.schau-link { font-size: 17px; font-weight: 600; }
+.schau-link::after { content: " ›"; }
+.schau.dunkel .schau-link { color: #8fb8ff; }
+.schau-bild { background: var(--papier); border-radius: 28px; padding: 22px; min-height: 380px; display: flex; align-items: center; overflow: hidden; }
+.schau-bild figure { margin: 0; width: 100%; }
+.schau-live { display: block; width: 100%; height: 400px; }
+html.anim .schau-bild.auf { opacity: 0; transform: scale(.9); transition: opacity 1s ease, transform 1.4s cubic-bezier(.16,1,.3,1); }
+html.anim .schau-bild.auf.da2 { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+  .schau { padding: 72px 20px; }
+  .schau-innen { grid-template-columns: 1fr; gap: 36px; }
+  .schau.rechts .schau-text { order: 0; }
+  .schau-live { height: 300px; }
+  .schau-bild { min-height: 0; padding: 14px; border-radius: 22px; }
+}
