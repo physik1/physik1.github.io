@@ -157,7 +157,7 @@ canvas, svg, img { display: block; max-width: 100%; }
 .lesen { display: flow-root; padding-top: 96px; max-width: var(--lesebreite); }
 .lesen > * { max-width: var(--textbreite); }
 .lesen > .sim, .lesen > .kontrolle, .lesen > .kapitelwechsel, .lesen > .abb.breit, .lesen > .reihe { max-width: none; clear: both; }
-.lesen > h2 { clear: both; }
+.lesen > h2 { clear: both; max-width: none; }
 .lesen > :first-child { margin-top: 0; }
 .seitenleiste { display: none; }
 @media (max-width: 1099px) {
@@ -166,7 +166,7 @@ canvas, svg, img { display: block; max-width: 100%; }
 }
 @media (max-width: 760px) { .lesen { padding-top: 44px; } }
 @media (min-width: 1100px) {
-  .seite { display: grid; grid-template-columns: var(--leiste) minmax(0, 1fr); column-gap: var(--leistenspalt); }
+  .seite { display: grid; grid-template-columns: var(--leiste) minmax(0, 1fr); column-gap: var(--leistenspalt); max-width: calc(var(--seite) + 128px); padding: 0 64px; }
   .seitenleiste {
     display: block; position: sticky; top: 48px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: none;
     padding: 96px 0 40px; font-family: var(--sans); font-size: 13.5px; line-height: 1.4;
@@ -342,14 +342,14 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px 
 
 /* ---------- Abbildungen (SVG) ---------- */
 .abb { margin: 40px 0 34px; }
-.abb svg { width: 100%; height: auto; overflow: visible; }
-.abb svg text { font-family: var(--sans); font-size: 13px; fill: var(--text-2); }
-.abb svg .fm { font-family: var(--serif); font-style: italic; font-size: 16px; fill: var(--text); }
-.abb svg .strich { stroke: var(--text); stroke-width: 1.5; fill: none; }
-.abb svg .duenn { stroke: var(--text-3); stroke-width: 1; fill: none; }
-.abb svg .gestr { stroke: var(--text-3); stroke-width: 1; fill: none; stroke-dasharray: 4 4; }
-.abb svg .koerper { fill: var(--koerper); stroke: var(--koerper-rand); stroke-width: 1.4; }
-.abb svg .wand { fill: var(--flaeche-2); stroke: var(--text-3); stroke-width: 1; }
+.abb > svg { width: 100%; height: auto; overflow: visible; }
+.abb > svg text { font-family: var(--sans); font-size: 13px; fill: var(--text-2); }
+.abb > svg .fm { font-family: var(--serif); font-style: italic; font-size: 16px; fill: var(--text); }
+.abb > svg .strich { stroke: var(--text); stroke-width: 1.5; fill: none; }
+.abb > svg .duenn { stroke: var(--text-3); stroke-width: 1; fill: none; }
+.abb > svg .gestr { stroke: var(--text-3); stroke-width: 1; fill: none; stroke-dasharray: 4 4; }
+.abb > svg .koerper { fill: var(--koerper); stroke: var(--koerper-rand); stroke-width: 1.4; }
+.abb > svg .wand { fill: var(--flaeche-2); stroke: var(--text-3); stroke-width: 1; }
 
 /* ---------- Kapitelwechsel und Fuss ---------- */
 .kapitelwechsel { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 150px; font-family: var(--sans); }

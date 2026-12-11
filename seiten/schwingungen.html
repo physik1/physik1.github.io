@@ -14,6 +14,7 @@
 <p>Wir beginnen mit dem einfachsten Fall, einer Rückstellkraft proportional zur Auslenkung, ohne Reibung und ohne Antrieb. Er ist nicht nur der einfachste, sondern auch der wichtigste: In Abschnitt <a href="#naeherung">6.1.4</a> zeigt sich, dass jede Bewegung nahe einem stabilen Gleichgewicht auf ihn zurückführt. Ein schwingungsfähiges System heisst <strong>Oszillator</strong>; die Schwingung heisst <strong>harmonisch</strong>, wenn ihr Orts-Zeit-Gesetz eine Sinus- oder Kosinusfunktion ist.</p>
 
 <h3><span class="nr">6.1.1</span>Schwingung als projizierte Kreisbewegung</h3>
+<figure class="abb rand" data-abb="k6/xva" data-verh="0.85"><figcaption>Ort, Geschwindigkeit und Beschleunigung einer harmonischen Schwingung. Jede Kurve eilt der vorherigen um eine Viertelperiode voraus; \(a\) ist stets entgegengesetzt zu \(x\), denn \(a=-\omega_0^2x\).</figcaption></figure>
 <p>Läuft ein Punkt mit konstanter Winkelgeschwindigkeit \(\omega_0\) auf einem Kreis vom Radius \(A_0\), so ist sein Winkel \(\omega_0 t+\varphi_0\). Seine Projektion auf eine Achse führt eine harmonische Schwingung aus:</p>
 <div class="formel">$$x(t) = A_0\sin(\omega_0 t+\varphi_0) .$$</div>
 <p>Die <strong>Amplitude</strong> \(A_0\) ist die grösste Auslenkung, die <strong>Kreisfrequenz</strong> \(\omega_0\) gibt an, wie schnell der Winkel wächst, und die <strong>Phase</strong> \(\varphi_0\) legt fest, wo die Schwingung zur Zeit \(t=0\) steht. Nach einer <strong>Periode</strong> \(T\) hat der Zeiger einen vollen Umlauf zurückgelegt:</p>
@@ -182,6 +183,7 @@ $$\omega_0^2 = \frac{\text{Rückstellstärke}}{\text{Trägheit}}\qquad\Bigl(\fra
 </ol>
 
 <h3 id="naeherung"><span class="nr">6.1.4</span>Warum alles harmonisch schwingt</h3>
+<figure class="abb rand" data-abb="k6/taylor" data-verh="0.8"><figcaption>Ein beliebiges Potential (grün) und seine Parabelnäherung um das Minimum (gestrichelt). Für kleine Auslenkungen fallen beide zusammen; die Krümmung \(U''(x_0)\) übernimmt die Rolle der Federkonstanten.</figcaption></figure>
 <p>Feder und Fadenpendel führen auf dieselbe Gleichung, das Pendel allerdings erst nach einer Näherung. Ist das Zufall? Nein. In einer stabilen Gleichgewichtslage \(x_G\) hat die potentielle Energie ein Minimum, \(U'(x_G) = 0\) und \(U''(x_G)>0\). Die Taylorentwicklung um dieses Minimum lautet</p>
 <div class="formel">$$U(x) = U(x_G) + \underbrace{U'(x_G)}_{=\,0}(x-x_G) + \tfrac12U''(x_G)(x-x_G)^2 + \tfrac16U'''(x_G)(x-x_G)^3 + \dots$$</div>
 <p>Nahe dem Minimum ist \(U\) also eine Parabel, und die Kraft \(F = -U'(x)\approx -U''(x_G)(x-x_G)\) gehorcht dem Hookeschen Gesetz mit \(D = U''(x_G)\).</p>
@@ -213,6 +215,7 @@ $$\tfrac16|U'''|\,|x-x_G|^3 \ll \tfrac12 U''\,(x-x_G)^2 \quad\Longleftrightarrow
 <div class="merke"><span class="etikett">Antwort auf die Ausgangsfrage</span><p>Der harmonische Oszillator ist die universelle Näherung für kleine Schwingungen um eine stabile Gleichgewichtslage. Jedes glatte Potentialminimum sieht aus der Nähe wie eine Parabel aus.</p></div>
 
 <h3><span class="nr">6.1.5</span>Allgemeine Lösung und Anfangsbedingungen</h3>
+<figure class="abb rand" data-abb="k6/anfang" data-verh="0.8"><figcaption>Gleiche Kreisfrequenz, verschiedene Anfangsbedingungen: Amplitude \(A_0\) und Phase \(\varphi_0\) werden allein durch \(x_0\) und \(v_0\) festgelegt, die Periode nicht.</figcaption></figure>
 <p>Die Bewegungsgleichung ist von zweiter Ordnung; ihre allgemeine Lösung enthält deshalb zwei freie Konstanten. Physikalisch heisst das: Dieselbe Feder kann man auf viele Arten anstossen. Die Bewegungsgleichung legt nur die Frequenz fest; wie gross die Schwingung ist und wann sie ihren Höchstwert erreicht, bestimmt der Anfangszustand.</p>
 <div class="kern"><span class="etikett">Allgemeine Lösung</span>
 $$x(t) = x_0\cos(\omega_0 t) + \frac{v_0}{\omega_0}\sin(\omega_0 t) = A_0\sin(\omega_0 t+\varphi_0)$$
@@ -231,6 +234,7 @@ $$A_0 = \sqrt{C_1^2+C_2^2},\qquad \tan\varphi_0 = \frac{C_2}{C_1} = \frac{\omega
 </div></details>
 
 <h3><span class="nr">6.1.6</span>Energiebilanz</h3>
+<figure class="abb rand" data-abb="k6/energie" data-verh="0.8"><figcaption>Kinetische und potentielle Energie pendeln mit der doppelten Frequenz gegeneinander; ihre Summe bleibt konstant. Im Mittel trägt jede Form die Hälfte.</figcaption></figure>
 <p>Die Federkraft ist konservativ, die mechanische Energie muss also erhalten sein. Man sieht das direkt an der Bewegungsgleichung: Multipliziert man sie mit \(m\dot x\) und benutzt \(\frac{d}{dt}\frac12\dot x^2 = \dot x\ddot x\), so entsteht links eine totale Zeitableitung.</p>
 <div class="formel">$$m\dot x\ddot x + m\omega_0^2\,x\dot x = 0\quad\Longleftrightarrow\quad \frac{d}{dt}\Bigl(\underbrace{\tfrac12m\dot x^2}_{E_\mathrm{kin}} + \underbrace{\tfrac12Dx^2}_{U}\Bigr) = 0 .$$</div>
 <p>Für die Lösung \(x = A_0\sin(\omega_0t+\varphi_0)\) ist mit \(D = m\omega_0^2\)</p>
@@ -286,6 +290,7 @@ $$A_0 = \sqrt{C_1^2+C_2^2},\qquad \tan\varphi_0 = \frac{C_2}{C_1} = \frac{\omega
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Jeder reale Oszillator kommt zur Ruhe. Bringt mehr Reibung ihn schneller in die Ruhelage zurück?</p></div>
 
 <h3><span class="nr">6.2.1</span>Bewegungsgleichung</h3>
+<figure class="abb rand" data-abb="k6/huelle" data-verh="0.8"><figcaption>Schwach gedämpfte Schwingung: Die Ausschläge liegen zwischen den Hüllkurven \(\pm A_0e^{-\delta t}\). Nach der Zeit \(1/\delta\) ist die Amplitude auf \(1/e\) abgefallen.</figcaption></figure>
 <p>Wir nehmen eine geschwindigkeitsproportionale Reibung \(F_\mathrm R = -b\dot x\) an, wie sie bei langsamer Bewegung in einer zähen Flüssigkeit auftritt. Der Kräfteansatz ergibt</p>
 <div class="formel">$$m\ddot x = -Dx - b\dot x .$$</div>
 <div class="kern"><span class="etikett">Gedämpfter Oszillator</span>
@@ -294,6 +299,7 @@ $$\ddot x + 2\delta\,\dot x + \omega_0^2\,x = 0,\qquad \delta = \frac{b}{2m},\qu
 <p>Die <strong>Abklingkonstante</strong> \(\delta\) hat wie \(\omega_0\) die Einheit \(\mathrm{s^{-1}}\). Misst man die Zeit in Einheiten von \(1/\omega_0\), so wird die Gleichung zu \(x'' + 2(\delta/\omega_0)x' + x = 0\). Die Form der Lösung hängt also nur von der einen dimensionslosen Zahl \(\xi = \delta/\omega_0\) ab; \(\omega_0\) legt nur die Zeitskala fest.</p>
 
 <h3><span class="nr">6.2.2</span>Drei Fälle</h3>
+<figure class="abb rand" data-abb="k6/dreifaelle" data-verh="0.8"><figcaption>Schwingfall (\(\xi<1\)), aperiodischer Grenzfall (\(\xi=1\)) und Kriechfall (\(\xi>1\)) bei gleicher Anfangsauslenkung und \(v_0=0\). Der Grenzfall kehrt am schnellsten zur Ruhelage zurück, ohne überzuschwingen.</figcaption></figure>
 <p>Die Gleichung ist linear mit konstanten Koeffizienten. Der Exponentialansatz \(x = e^{\lambda t}\) macht aus jeder Ableitung einen Faktor \(\lambda\) und führt auf die <strong>charakteristische Gleichung</strong></p>
 <div class="formel">$$\lambda^2 + 2\delta\lambda + \omega_0^2 = 0\quad\Longrightarrow\quad \lambda_{1,2} = -\delta\pm\sqrt{\delta^2-\omega_0^2} .$$</div>
 <p>Das Vorzeichen des Radikanden entscheidet über das Verhalten:</p>
@@ -317,16 +323,26 @@ $$x(t) = \frac A2 e^{-\delta t}\bigl(e^{i(\omega t+\varphi_0)} + e^{-i(\omega t+
 <p><strong>Kriechfall.</strong> Beide Wurzeln sind reell und negativ; es gibt keine Schwingung. Der Körper kriecht mit der Zeitkonstante \(1/(\delta-\kappa)\) in die Ruhelage. Für \(\delta\gg\omega_0\) ist \(\delta-\kappa\approx\omega_0^2/(2\delta)\): Je stärker die Dämpfung, desto <em>langsamer</em> die Rückkehr. In diesem Grenzfall ist der Trägheitsterm vernachlässigbar, \(b\dot x\approx -Dx\); die Reibung begrenzt die Geschwindigkeit, mit der die Feder den Körper zurückziehen kann.</p>
 
 <details class="herleitung"><summary>Kriechfall mit \(x(0)=x_0\), \(\dot x(0)=0\)</summary><div class="inhalt">
-<p>Aus \(A_1+A_2 = x_0\) und \((-\delta+\kappa)A_1 + (-\delta-\kappa)A_2 = 0\) folgt</p>
-$$A_1 = \frac{\kappa+\delta}{2\kappa}\,x_0,\qquad A_2 = \frac{\kappa-\delta}{2\kappa}\,x_0 < 0 .$$
-<p>Der schnell abklingende Term korrigiert den langsamen gerade so, dass die Anfangsgeschwindigkeit verschwindet.</p>
+<p><span class="schritt">Ansatz</span>Im Kriechfall ist die Lösung eine Summe zweier abklingender Exponentialfunktionen mit \(\kappa = \sqrt{\delta^2-\omega_0^2}\):</p>
+$$x(t) = A_1\,e^{(-\delta+\kappa)t} + A_2\,e^{(-\delta-\kappa)t}.$$
+<p><span class="schritt">Anfangsort</span>Bei \(t = 0\) sind beide Exponentialfunktionen gleich 1:</p>
+$$A_1 + A_2 = x_0.$$
+<p><span class="schritt">Anfangsgeschwindigkeit</span>Ableiten und \(t = 0\) setzen:</p>
+$$(-\delta+\kappa)\,A_1 + (-\delta-\kappa)\,A_2 = 0.$$
+<p><span class="schritt">Lösen</span>Aus der ersten Gleichung \(A_2 = x_0 - A_1\) in die zweite einsetzen und nach \(A_1\) auflösen:</p>
+$$A_1 = \frac{\kappa+\delta}{2\kappa}\,x_0,\qquad A_2 = \frac{\kappa-\delta}{2\kappa}\,x_0 < 0.$$
+<p><span class="schritt">Deutung</span>\(A_2\) ist negativ, weil \(\kappa<\delta\). Der schnell abklingende Term korrigiert den langsamen gerade so, dass die Anfangsgeschwindigkeit verschwindet.</p>
 </div></details>
 
 <p><strong>Aperiodischer Grenzfall.</strong> Die charakteristische Gleichung hat die doppelte Nullstelle \(\lambda = -\delta\). Eine zweite unabhängige Lösung ist \(t\,e^{-\delta t}\), wie man durch Einsetzen prüft. Mit \(x(0) = x_0\), \(\dot x(0) = 0\) ist \(x = x_0(1+\delta t)e^{-\delta t}\). In diesem Fall kehrt das System am schnellsten in die Ruhelage zurück, ohne überzuschwingen. Stossdämpfer und Zeigerinstrumente werden deshalb nahe \(\delta\approx\omega_0\) ausgelegt.</p>
 
 <details class="herleitung"><summary>Nachweis der zweiten Lösung \(t e^{-\delta t}\)</summary><div class="inhalt">
-<p>Mit der Produktregel ist \(\dot x = e^{-\delta t}(1-\delta t)\) und \(\ddot x = e^{-\delta t}(\delta^2t - 2\delta)\). Eingesetzt mit \(\omega_0 = \delta\):</p>
-$$e^{-\delta t}\bigl(\delta^2t - 2\delta + 2\delta - 2\delta^2 t + \delta^2 t\bigr) = 0 .$$
+<p><span class="schritt">1</span>Erste Ableitung mit der Produktregel:</p>
+$$x = t\,e^{-\delta t}\qquad\Longrightarrow\qquad\dot x = e^{-\delta t} - \delta t\,e^{-\delta t} = e^{-\delta t}\left(1-\delta t\right).$$
+<p><span class="schritt">2</span>Zweite Ableitung, nochmals Produktregel:</p>
+$$\ddot x = -\delta\,e^{-\delta t}\left(1-\delta t\right) - \delta\,e^{-\delta t} = e^{-\delta t}\left(\delta^2t - 2\delta\right).$$
+<p><span class="schritt">3</span>Einsetzen in \(\ddot x + 2\delta\dot x + \omega_0^2x = 0\) mit \(\omega_0 = \delta\) (Grenzfall); der Faktor \(e^{-\delta t}\) wird ausgeklammert:</p>
+$$e^{-\delta t}\left(\delta^2t - 2\delta + 2\delta - 2\delta^2t + \delta^2t\right) = e^{-\delta t}\cdot0 = 0.$$
 </div></details>
 
 <div class="mc vorhersage" data-id="k6-v-daempfung">
@@ -406,18 +422,29 @@ $$\ddot x + 2\delta\,\dot x + \omega_0^2\,x = \frac{F_0}{m}\cos(\Omega t)$$
 </ul>
 
 <h3><span class="nr">6.3.2</span>Amplitude und Phase</h3>
+<figure class="abb rand" data-abb="k6/phase" data-verh="0.8"><figcaption>Phasenverschiebung zwischen Antrieb und Antwort als Funktion von \(\eta=\Omega/\omega_0\). Bei \(\eta=1\) hinkt der Oszillator immer um \(\pi/2\) nach, unabhängig von der Dämpfung; je schwächer die Dämpfung, desto abrupter der Sprung.</figcaption></figure>
 <p>Mit den dimensionslosen Grössen \(\eta = \Omega/\omega_0\) (Anregung pro Eigenfrequenz) und \(\xi = \delta/\omega_0\) (Dämpfung pro Eigenfrequenz) und der statischen Auslenkung \(x_\mathrm{st} = F_0/D\) lautet das Ergebnis</p>
 <div class="kern"><span class="etikett">Stationäre Lösung</span>
 $$\frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{(1-\eta^2)^2 + 4\xi^2\eta^2}},\qquad \tan\varphi_0 = -\frac{2\xi\eta}{1-\eta^2},\quad -\pi\le\varphi_0\le0$$
 </div>
 
 <details class="herleitung"><summary>Herleitung mit komplexem Ansatz<span class="zusatz">Ableiten wird zu Multiplizieren</span></summary><div class="inhalt">
-<p><span class="schritt">Idee</span>Man fasst den Antrieb als Realteil von \(\frac{F_0}{m}e^{i\Omega t}\) auf und macht den Ansatz \(x_p = \tilde C e^{i\Omega t}\) mit \(\tilde C = A_\mathrm{os}e^{i\varphi_0}\). Dann ist \(\dot x_p = i\Omega x_p\) und \(\ddot x_p = -\Omega^2x_p\).</p>
-<p><span class="schritt">Einsetzen</span>$$\tilde C e^{i\Omega t}\bigl(\omega_0^2-\Omega^2 + 2i\delta\Omega\bigr) = \frac{F_0}{m}e^{i\Omega t}\quad\Longrightarrow\quad \tilde C = \frac{F_0}{m}\,\frac{1}{(\omega_0^2-\Omega^2) + 2i\delta\Omega} .$$</p>
+<p><span class="schritt">Idee</span>Man fasst den Antrieb als Realteil von \(\frac{F_0}{m}e^{i\Omega t}\) auf und macht den Ansatz</p>
+$$x_p = \tilde C\,e^{i\Omega t},\qquad\tilde C = A_\mathrm{os}\,e^{i\varphi_0}.$$
+<p>Ableiten wird dann zur Multiplikation mit \(i\Omega\):</p>
+$$\dot x_p = i\Omega\,x_p,\qquad\ddot x_p = -\Omega^2\,x_p.$$
+<p><span class="schritt">Einsetzen</span>In \(\ddot x + 2\delta\dot x + \omega_0^2x = \frac{F_0}{m}e^{i\Omega t}\):</p>
+$$\tilde C\,e^{i\Omega t}\left(\omega_0^2-\Omega^2 + 2i\delta\Omega\right) = \frac{F_0}{m}\,e^{i\Omega t}.$$
+<p><span class="schritt">Auflösen</span>Der Faktor \(e^{i\Omega t}\) kürzt sich. Aus der Differentialgleichung ist eine algebraische Gleichung geworden:</p>
+$$\tilde C = \frac{F_0}{m}\,\frac{1}{\left(\omega_0^2-\Omega^2\right) + 2i\delta\Omega}.$$
 <p><span class="schritt">Betrag</span>Der Betrag eines Quotienten ist der Quotient der Beträge, \(|a+ib| = \sqrt{a^2+b^2}\):</p>
-$$A_\mathrm{os} = \frac{F_0}{m}\,\frac{1}{\sqrt{(\omega_0^2-\Omega^2)^2 + 4\delta^2\Omega^2}} .$$
-<p><span class="schritt">Phase</span>Erweitern mit dem konjugiert Komplexen des Nenners ergibt den Imaginärteil \(\propto -2\delta\Omega<0\) und den Realteil \(\propto\omega_0^2-\Omega^2\). Also \(\sin\varphi_0<0\) und \(\tan\varphi_0 = -2\delta\Omega/(\omega_0^2-\Omega^2)\): Die Schwingung hinkt dem Antrieb nach.</p>
-<p><span class="schritt">Dimensionslos</span>Ausklammern von \(\omega_0^4\) unter der Wurzel und \(F_0/(m\omega_0^2) = F_0/D = x_\mathrm{st}\) ergibt die Form im Kasten.</p>
+$$A_\mathrm{os} = |\tilde C| = \frac{F_0}{m}\,\frac{1}{\sqrt{\left(\omega_0^2-\Omega^2\right)^2 + 4\delta^2\Omega^2}}.$$
+<p><span class="schritt">Phase</span>Erweitern mit dem konjugiert Komplexen des Nenners:</p>
+$$\tilde C = \frac{F_0}{m}\,\frac{\left(\omega_0^2-\Omega^2\right) - 2i\delta\Omega}{\left(\omega_0^2-\Omega^2\right)^2 + 4\delta^2\Omega^2}.$$
+<p>Der Imaginärteil ist negativ, also \(\sin\varphi_0<0\): Die Schwingung hinkt dem Antrieb nach. Aus dem Verhältnis von Imaginär- zu Realteil folgt</p>
+$$\tan\varphi_0 = \frac{-2\delta\Omega}{\omega_0^2-\Omega^2}.$$
+<p><span class="schritt">Dimensionslos</span>Unter der Wurzel \(\omega_0^4\) ausklammern und \(F_0/(m\omega_0^2) = F_0/D = x_\mathrm{st}\) verwenden. Mit \(\eta = \Omega/\omega_0\) und \(\xi = \delta/\omega_0\) ergibt das die Form im Kasten:</p>
+$$\frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{\left(1-\eta^2\right)^2 + 4\xi^2\eta^2}}.$$
 </div></details>
 
 <p>Die Phase \(\varphi_0\) gibt an, um wie viel die Auslenkung dem Antrieb nachläuft. Sie wechselt bei \(\eta = 1\) unabhängig von der Dämpfung durch \(-\pi/2\). Die drei Bereiche versteht man, ohne zu rechnen, wenn man fragt, welcher Term der Bewegungsgleichung überwiegt:</p>
@@ -445,6 +472,7 @@ $$A_\mathrm{os} = \frac{F_0}{m}\,\frac{1}{\sqrt{(\omega_0^2-\Omega^2)^2 + 4\delt
 <p class="aufgabe"><strong>Ausprobieren.</strong> Fahre bei \(\xi = 0.1\) mehrere Werte von \(\eta\) an und warte, bis der Messpunkt erscheint: Er liegt auf der Resonanzkurve. Schalte rechts auf die Phase und auf die Leistung. Bei kleinem \(\xi\) sieht man im Einschwingvorgang eine Schwebung zwischen Eigen- und Anregungsfrequenz; sie verschwindet mit dem homogenen Anteil.</p>
 
 <h3><span class="nr">6.3.3</span>Amplitudenresonanz</h3>
+<figure class="abb rand" data-abb="k6/resonanz" data-verh="0.8"><figcaption>Resonanzkurven \(A_{os}/x_{st}\) für verschiedene Dämpfungsgrade \(\xi\). Bei kleiner Dämpfung wird die Spitze hoch und schmal und liegt fast bei \(\eta=1\); für \(\xi\geq 1/\sqrt{2}\approx 0.71\) gibt es kein Maximum mehr.</figcaption></figure>
 <p>Die Amplitude ist maximal, wo der Ausdruck unter der Wurzel minimal ist. Ableiten nach \(\eta\) ergibt \(-4\eta + 4\eta^3 + 8\xi^2\eta = 0\), also</p>
 <div class="kern"><span class="etikett">Amplitudenmaximum</span>
 $$\eta_\mathrm{res} = \sqrt{1-2\xi^2},\qquad \Omega_\mathrm{res} = \sqrt{\omega_0^2-2\delta^2},\qquad A_\mathrm{max} = \frac{F_0}{b\,\omega}$$
@@ -455,6 +483,7 @@ $$\eta_\mathrm{res} = \sqrt{1-2\xi^2},\qquad \Omega_\mathrm{res} = \sqrt{\omega_
 <p>Der Gütefaktor ist also zugleich die <strong>Resonanzüberhöhung</strong>: Ein Oszillator, der frei lange nachschwingt, reagiert auf einen passenden Antrieb entsprechend stark.</p>
 
 <h3><span class="nr">6.3.4</span>Energiebilanz und Leistungsresonanz</h3>
+<figure class="abb rand" data-abb="k6/leistung" data-verh="0.8"><figcaption>Mittlere aufgenommene Leistung in Abhängigkeit der Antriebsfrequenz. Das Maximum liegt exakt bei \(\Omega=\omega_0\); die volle Breite auf halber Höhe ist \(\Delta\Omega=2\delta\), also \(\omega_0/\Delta\Omega=Q\).</figcaption></figure>
 <p>Im stationären Zustand bleibt die Amplitude konstant, obwohl die Reibung dauernd Energie dissipiert. Multipliziert man die Bewegungsgleichung mit \(\dot x\), so erhält man</p>
 <div class="formel">$$\frac{dE_\mathrm{os}}{dt} = P_\mathrm{R} + P_\mathrm{ext},\qquad P_\mathrm{R} = -b\dot x^2\le0,\qquad P_\mathrm{ext} = F_\mathrm{ext}\,\dot x .$$</div>
 <p>Über eine Periode gemittelt ändert sich \(E_\mathrm{os}\) im stationären Zustand nicht; also liefert der Antrieb im Mittel genau, was die Reibung abführt, \(\langle P_\mathrm{ext}\rangle = -\langle P_\mathrm R\rangle = m\delta A_\mathrm{os}^2\Omega^2\). Direkt gerechnet ist</p>
@@ -514,6 +543,7 @@ $$\Delta\Omega = 2\delta,\qquad Q\approx\frac{\omega_0}{\Delta\Omega},\qquad \De
 <p>Für nichtlineare Gleichungen gilt das nicht: Beim Pendel mit grossem Ausschlag ist \(\sin(\varphi_1+\varphi_2)\neq\sin\varphi_1+\sin\varphi_2\). Das Superpositionsprinzip hat denselben Gültigkeitsbereich wie die harmonische Näherung.</p>
 
 <h3><span class="nr">6.4.1</span>Gleiche Frequenz</h3>
+<figure class="abb rand" data-abb="k6/zeiger" data-verh="0.85"><figcaption>Zeigerdiagramm: Zwei Schwingungen gleicher Frequenz addieren sich wie Vektoren, die gemeinsam mit \(\omega\) rotieren. Länge und Winkel der Summe liefern Amplitude und Phase der resultierenden Schwingung.</figcaption></figure>
 <p>Zwei Schwingungen \(x_j = A_j\cos(\omega t+\varphi_j)\) derselben Frequenz werden addiert. Schreibt man jede als Realteil von \(A_je^{i\varphi_j}e^{i\omega t}\), so lässt sich der gemeinsame Faktor \(e^{i\omega t}\) ausklammern: Die Summe ist wieder eine harmonische Schwingung derselben Frequenz, mit der komplexen Amplitude \(A_1e^{i\varphi_1}+A_2e^{i\varphi_2}\).</p>
 <div class="kern"><span class="etikett">Überlagerung gleicher Frequenz</span>
 $$A = \sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2)},\qquad \tan\varphi = \frac{A_1\sin\varphi_1 + A_2\sin\varphi_2}{A_1\cos\varphi_1 + A_2\cos\varphi_2}$$
@@ -527,6 +557,7 @@ $$A = \sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2)},\qquad \tan\varphi = \
 <p>Die Energie der Summe ist deshalb nicht die Summe der Energien. Der Term \(2A_1A_2\cos(\varphi_1-\varphi_2)\) beschreibt die <strong>Interferenz</strong>; erst im Mittel über alle Phasendifferenzen verschwindet er.</p>
 
 <h3><span class="nr">6.4.2</span>Verschiedene Frequenzen: Schwebung</h3>
+<figure class="abb breit" data-abb="k6/schwebung" data-verh="0.3"><figcaption>Schwebung: Die Summe zweier Schwingungen mit nahe beieinanderliegenden Frequenzen schwingt mit der mittleren Frequenz, ihre Amplitude wird von der langsamen Hüllkurve (gestrichelt) moduliert. Die Lautstärke pulsiert mit der Differenzfrequenz \(|\omega_1-\omega_2|\).</figcaption></figure>
 <p>Nun sei \(\omega_1\neq\omega_2\), der Einfachheit halber mit \(A_1 = A_2 = A\) und \(\varphi_1 = \varphi_2 = 0\). Mit \(\cos\alpha+\cos\beta = 2\cos\frac{\alpha-\beta}2\cos\frac{\alpha+\beta}2\) ist exakt</p>
 <div class="formel">$$x(t) = A(\cos\omega_1t + \cos\omega_2t) = \underbrace{2A\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)}_{\text{langsame Einhüllende}}\cos\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr) .$$</div>
 <p>Liegen die Frequenzen nahe beieinander, so schwingt \(x\) schnell mit der mittleren Frequenz, während sich die Amplitude langsam ändert: eine <strong>Schwebung</strong>. Im Zeigerbild wächst der Zwischenwinkel der beiden Zeiger gleichmässig, und die Summe pendelt zwischen konstruktiver und destruktiver Überlagerung.</p>
@@ -582,6 +613,7 @@ $$T_S = \frac{2\pi}{|\omega_1-\omega_2|},\qquad f_S = |f_1-f_2|$$
 <p>Die Gleichungen sind <strong>gekoppelt</strong>: Die Beschleunigung jeder Masse hängt auch von der Lage der anderen ab.</p>
 
 <h3><span class="nr">6.5.2</span>Normalmoden</h3>
+<figure class="abb rand" data-abb="k6/moden" data-verh="0.85"><figcaption>Die beiden Normalmoden zweier gekoppelter Pendel. Gleichphasig bleibt die Kopplungsfeder entspannt (\(\omega_1=\omega_0\)); gegenphasig wird sie gedehnt und gestaucht, die Frequenz steigt.</figcaption></figure>
 <p>Man sucht Koordinaten, in denen die Gleichungen entkoppeln. Weil beide Pendel gleich sind, ändern sich (I) und (II) nicht, wenn man sie vertauscht. Es liegt daher nahe, die symmetrische und die antisymmetrische Kombination zu verwenden, die <strong>Normalkoordinaten</strong> \(z_2 = x_1+x_2\) und \(z_1 = x_1-x_2\). Addition und Subtraktion von (I) und (II) ergeben zwei unabhängige Oszillatoren:</p>
 <div class="formel">$$\ddot z_2 + \omega_0^2 z_2 = 0,\qquad \ddot z_1 + \Bigl(\omega_0^2+\frac{2D}{m}\Bigr)z_1 = 0 .$$</div>
 <div class="kern"><span class="etikett">Normalfrequenzen</span>

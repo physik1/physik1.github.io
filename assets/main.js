@@ -292,3 +292,36 @@ const buehnenkopf = document.querySelector(".kapitelkopf, .held");
 if (buehnenkopf) {
   new IntersectionObserver(([e]) => document.body.classList.toggle("kopf-sichtbar", e.isIntersecting), { rootMargin: "-48px 0px 0px 0px" }).observe(buehnenkopf);
 }
+
+// Randspalte: Notizen und kleine Abbildungen auf breiten Bildschirmen auf die Höhe des
+// zugehörigen Absatzes heben, statt sie erst nach dem Absatz beginnen zu lassen.
+// In schmalen Ansichten bleibt die ursprüngliche Reihenfolge erhalten.
+const RAND = ".lesen > .merke, .lesen > .gueltig, .lesen > .randnotiz, .lesen > .abb.rand";
+const breitRand = matchMedia("(min-width: 1320px)");
+const randElemente = [...document.querySelectorAll(RAND)].map((el) => {
+  const marke = document.createComment("rand");
+  el.before(marke);
+  return { el, marke };
+});
+const schlicht = (n) => [...n.classList].every((k) => k === "einblenden" || k === "da");
+const hebbar = (n) => n && ((n.tagName === "P" && schlicht(n)) || (n.tagName === "DIV" && n.classList.contains("formel")) || n.tagName === "UL" || n.tagName === "OL");
+function randAusrichten() {
+  for (const { el, marke } of randElemente) marke.after(el);
+  if (!breitRand.matches) return;
+  for (const { el, marke } of randElemente) {
+    const hoehe = el.offsetHeight;
+    let ziel = null, summe = 0, n = marke.previousElementSibling, schritte = 0;
+    // höchstens drei Absätze nach oben, nie über eine Überschrift oder ein anderes Randelement
+    while (hebbar(n) && schritte < 3 && summe < hoehe - 60) {
+      summe += n.offsetHeight; ziel = n; n = n.previousElementSibling; schritte++;
+    }
+    if (!ziel) { const p = marke.previousElementSibling; if (hebbar(p)) ziel = p; }
+    if (ziel) ziel.before(el);
+  }
+}
+if (randElemente.length) {
+  document.fonts.ready.then(randAusrichten);
+  breitRand.addEventListener("change", randAusrichten);
+  let warte;
+  addEventListener("resize", () => { clearTimeout(warte); warte = setTimeout(randAusrichten, 200); });
+}
