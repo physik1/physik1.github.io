@@ -59,7 +59,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
-<a class="marke" href="index.html">Physik I</a>
+<a class="marke" href="index.html" aria-label="Physik I, Startseite"><svg class="signet" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" transform="rotate(-25 16 16)" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="25.93" cy="11.37" r="2.6" fill="currentColor"/><path d="M9.19 11.92 L15.25 7.50" stroke="var(--akzent,#1a66d9)" stroke-width="1.9" stroke-linecap="round"/><path d="M18.08 5.44 L15.31 10.30 L12.60 6.58 Z" fill="var(--akzent,#1a66d9)"/><circle cx="9.19" cy="11.92" r="3.1" fill="var(--akzent,#1a66d9)" stroke="#fff" stroke-width="1.4"/></svg><span class="marke-wort">Physik I</span></a>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
 {nav}

@@ -985,3 +985,9 @@ html.overlay-offen { overflow: hidden; }
 /* Abbildungen in Karten breiter zeichnen und verkleinert zeigen, damit Beschriftungen am Rand Platz haben */
 .kkarte .kbild figure, .ki-bild figure { width: 130% !important; flex: none; margin: 0 -15% !important; transform: scale(.77); transform-origin: center center; }
 .ki-bild { overflow: hidden; }
+
+/* Signet: Bahnellipse mit Zentralkörper, Körper und Geschwindigkeitsvektor */
+.marke, .marke:hover { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 17px; font-weight: 650; letter-spacing: -0.015em; }
+.marke::before { content: none !important; display: none !important; }
+.marke .signet { width: 30px; height: 30px; flex: none; color: var(--text); overflow: visible; }
+.marke-wort { line-height: 1; }
