@@ -249,9 +249,29 @@ if (leiste.length) {
     let aktiv = ueberschriften[0];
     for (const h of ueberschriften) if (h.getBoundingClientRect().top < 140) aktiv = h;
     leiste.forEach((a) => a.classList.toggle("aktiv", aktiv && a.getAttribute("href") === "#" + aktiv.id));
+    const ab = document.querySelector(".lk-ab"), a = document.querySelector(".seitenleiste a.aktiv");
+    if (ab && a) ab.textContent = a.querySelector(".nr").textContent + "  " + a.querySelector(".nr + span").textContent;
   };
   addEventListener("scroll", aktualisieren, { passive: true });
   aktualisieren();
+}
+
+// ---------- Einklappbares Inhaltsverzeichnis ----------
+{
+  const lk = document.querySelector(".leiste-knopf"), nav = document.querySelector(".seitenleiste"), schleier = document.querySelector(".leiste-schleier");
+  if (lk && nav) {
+    const setzen = (offen) => {
+      document.documentElement.classList.toggle("leiste-offen", offen);
+      lk.setAttribute("aria-expanded", offen);
+      if (schleier) schleier.hidden = !offen;
+      if (offen) nav.querySelector("a.aktiv, a")?.focus({ preventScroll: true });
+    };
+    lk.addEventListener("click", () => setzen(!document.documentElement.classList.contains("leiste-offen")));
+    nav.querySelector(".leiste-zu")?.addEventListener("click", () => { setzen(false); lk.focus(); });
+    schleier?.addEventListener("click", () => setzen(false));
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setzen(false)));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && document.documentElement.classList.contains("leiste-offen")) { setzen(false); lk.focus(); } });
+  }
 }
 
 // ---------- Formeln ----------
@@ -317,7 +337,7 @@ document.querySelectorAll(".reihe, .ki-reihe").forEach((reihe) => {
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {
@@ -341,7 +361,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     ".lesen > h2", ".lesen > h3", ".lesen > p", ".lesen > ul", ".lesen > ol", ".lesen > .formel", ".lesen > .kern",
     ".lesen > .merke", ".lesen > .gueltig", ".lesen > .randnotiz", ".lesen > .frage", ".lesen > figure",
     ".lesen > .sim", ".lesen > .kontrolle", ".lesen > .uebung", ".lesen > details", ".lesen > .tabrahmen",
-    ".lesen > .katex-display", ".kapitelkopf > *", ".ki-titel", ".ki", ".kkarte", ".einstieg > *", ".startseite > h2", ".startseite > p",
+    ".lesen > .katex-display", ".lesen > .gz", ".kapitelkopf > *", ".ki-titel", ".ki", ".kkarte", ".einstieg > *", ".startseite > h2", ".startseite > p",
   ].join(","));
   const io = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da2"); io.unobserve(e.target); }

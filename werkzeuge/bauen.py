@@ -82,9 +82,38 @@ def abschnitte(inhalt: str):
     return [(i, nr, re.sub(r"<[^>]+>", "", t).strip()) for i, nr, t in H2.findall(inhalt)]
 
 
+def genauer(inhalt: str, nr: str) -> str:
+    """Fügt «Genauer erklärt»-Overlays aus seiten/genauer/kN.txt am Ende des genannten Abschnitts ein."""
+    quelle = SEITEN / "genauer" / f"k{int(nr)}.txt"
+    if not quelle.exists():
+        return inhalt
+    bloecke = re.split(r"^=== ", quelle.read_text(encoding="utf-8"), flags=re.M)[1:]
+    for j, block in enumerate(bloecke, 1):
+        kopfzeile, _, koerper = block.partition("\n")
+        teile = [t.strip() for t in kopfzeile.split("|")]
+        anker, titel = teile[0], teile[1]
+        art = teile[2] if len(teile) > 2 else "Schritt für Schritt"
+        m = re.search(r"<h[23](?![^>]*ki-dtitel)[^>]*>(?:(?!</h[23]>).)*" + re.escape(anker) + r"(?:(?!</h[23]>).)*</h[23]>", inhalt, re.S)
+        if not m:
+            raise SystemExit(f"genauer k{nr}: Abschnitt «{anker}» nicht gefunden")
+        n = re.search(r"<h[23](?![^>]*ki-dtitel)[\s>]|<!--UEBUNGEN-->", inhalt[m.end():])
+        pos = m.end() + n.start() if n else len(inhalt)
+        did = f"gz-{int(nr)}-{j}"
+        stueck = (f'<div class="gz"><button type="button" class="gz-knopf" data-dialog="{did}" aria-haspopup="dialog">'
+                  f'<span class="gz-art">{html.escape(art)}</span><span class="gz-titel">{html.escape(titel)}</span>'
+                  f'<span class="gz-plus" aria-hidden="true"></span></button></div>\n'
+                  f'<dialog class="ki-dialog gz-dialog" id="{did}" aria-label="{html.escape(titel)}"><div class="ki-dinnen">'
+                  f'<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
+                  f'<p class="ki-kat">{html.escape(art)}</p><h3 class="ki-dtitel">{html.escape(titel)}</h3>'
+                  f'<div class="ki-text">{koerper.strip()}</div></div></dialog>\n')
+        inhalt = inhalt[:pos] + stueck + inhalt[pos:]
+    return inhalt
+
+
 def kapitelseite(i: int) -> str:
     slug, nr, name, beschreibung = KAPITEL[i]
     inhalt = (SEITEN / f"{slug}.html").read_text(encoding="utf-8")
+    inhalt = genauer(inhalt, nr)
     inhalt = uebungen.einsetzen(inhalt, int(nr), SEITEN / "uebungen")
     teile = abschnitte(inhalt)
     m = re.search(r'<p class="lead">(.*?)</p>\s*', inhalt, re.S)
@@ -102,9 +131,13 @@ def kapitelseite(i: int) -> str:
     fragen = re.findall(r'<div class="(?:mc(?![^"]*vorhersage)[^"]*|zahl)" data-id="([^"]+)"', inhalt)
     fbalken = f'<div class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><div class="fb"><i></i></div><span class="ft"></span></div>'
     sims = len(re.findall(r'class="sim"', inhalt))
-    leiste = '<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel"><small>Kapitel ' + str(nr) + '</small>' + html.escape(name) + '</div>' + fbalken + '<ol>\n' + "\n".join(
+    leiste = ('<button type="button" class="leiste-knopf" aria-controls="abschnitte" aria-expanded="false">'
+              '<span class="lk-symbol" aria-hidden="true"><i></i><i></i><i></i></span>'
+              '<span class="lk-text"><small>Kapitel ' + str(nr) + '</small><span class="lk-ab">Inhalt</span></span></button>'
+              '<div class="leiste-schleier" hidden></div>'
+              '<nav class="seitenleiste" id="abschnitte" aria-label="Abschnitte"><button type="button" class="leiste-zu" aria-label="Inhalt schliessen"></button><div class="titel"><small>Kapitel ' + str(nr) + '</small>' + html.escape(name) + '</div>' + fbalken + '<ol>\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span>{html.escape(t)}</span><span class="haken">✓</span></a></li>'
-        for a, n, t in teile) + "\n</ol></nav>"
+        for a, n, t in teile) + "\n</ol></nav>")
     kopfband = (f'<header class="kapitelkopf">\n'
                 f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> Kapitel {nr}</p>\n'
                 f'<h1><span class="knr">{nr}</span>{name}</h1>\n'
