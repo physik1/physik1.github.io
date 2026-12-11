@@ -1478,7 +1478,7 @@ html:not(.skrm-an) .skrm-nur { display: none !important; }
 @media (max-width: 600px) { .skrm-zwei, .skrm-ort { grid-template-columns: 1fr; } }
 
 /* ---------- Breite Bildschirme: Platz besser nutzen ---------- */
-@media (min-width: 1500px) { :root { --textbreite: 780px; --spalt: 56px; --randbreite: 440px; } }
+@media (min-width: 1500px) { :root { --textbreite: 740px; --spalt: 48px; --randbreite: 440px; } }
 @media (min-width: 1680px) { :root { --textbreite: 820px; --spalt: 60px; --randbreite: 500px; } }
 @media (min-width: 1900px) { :root { --textbreite: 860px; --spalt: 64px; --randbreite: 560px; } }
 @media (min-width: 1500px) { .seite { padding: 0 48px !important; max-width: calc(var(--lesebreite) + 96px) !important; } }
@@ -1503,3 +1503,29 @@ html:not(.skrm-an) .skrm-nur { display: none !important; }
   .zf-zeile { grid-template-columns: 1fr; gap: 16px; }
   .zf-eintrag { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* ---------- Haupttext mittig, Randspalte rechts daneben (ab 1240px) ---------- */
+@media (min-width: 1240px) {
+  :root {
+    --rest: calc((100vw - var(--textbreite)) / 2 - 40px);
+    --randw: min(var(--randbreite), calc(var(--rest) - var(--spalt)));
+    --aus: calc(var(--randw) + var(--spalt));
+    --breitaus: min(var(--aus), 200px);
+  }
+  .seite { max-width: none !important; padding: 0 !important; }
+  .lesen { max-width: var(--textbreite) !important; margin: 0 auto !important; }
+  .lesen > h2 { max-width: none; }
+  .lesen > .sim, .lesen > .abb.breit, .lesen > .reihe, .lesen > .kernideen, .lesen > .zf-liste, .lesen > .kapitelwechsel {
+    max-width: none !important; margin-left: calc(-1 * var(--breitaus)) !important; margin-right: calc(-1 * var(--breitaus)) !important;
+  }
+}
+@media (min-width: 1240px) and (max-width: 1499px) {
+  .lesen > .merke, .lesen > .gueltig, .lesen > .abb.rand, .lesen > .randnotiz { float: none !important; width: auto !important; max-width: none !important; margin: 26px 0 !important; transform: none !important; }
+}
+@media (min-width: 1500px) {
+  .lesen > .merke, .lesen > .gueltig, .lesen > .abb.rand, .lesen > .randnotiz {
+    width: var(--randw) !important; max-width: none !important; margin: 6px calc(-1 * var(--aus)) 28px var(--spalt) !important;
+  }
+  .lesen > .abb.rand { margin-top: 10px !important; }
+}
+@media (max-width: 1499px) { .lesen > .abb.rand { max-width: 440px !important; margin-left: auto !important; margin-right: auto !important; } }
