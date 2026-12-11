@@ -1,0 +1,14 @@
+=== Modell
+- Idealisierung mit Gültigkeitsbereich. Wie gut sie ist, zeigt ein kleiner dimensionsloser Parameter, etwa Körpergrösse durch Bahnradius.
+=== Physikalische Grösse
+$ X = \{X\}\,[X] ;; Zahlenwert mal Einheit. Physikalische Gesetze verknüpfen Grössen und gelten in jedem Einheitensystem.
+=== Konsistenz
+- Beide Seiten einer Gleichung und alle Summanden haben dieselbe Dimension.
+- Argumente von \(e^x\), \(\sin x\) und \(\ln x\) sind dimensionslos.
+=== Dimensionsanalyse
+$ X = C\,a^{\alpha} b^{\beta} c^{\gamma} ;; Ansatz als Potenzprodukt; Exponentenvergleich der Basisdimensionen bestimmt \(\alpha, \beta, \gamma\).
+$ T \propto \sqrt{l/g} ;; Beispiel Fadenpendel. Dimensionslose Faktoren wie \(2\pi\) bleiben unbestimmt.
+=== Kontrolle eines Ergebnisses
+- Dimension, Vorzeichen, Grenzfälle und Grössenordnung prüfen.
+=== Aufbau der Mechanik
+- Kinematik, Dynamik, Erhaltungsgrössen; behandelt für Massenpunkt, System von Massenpunkten und starren Körper.

@@ -1,0 +1,23 @@
+=== Geschwindigkeit und Beschleunigung
+$ \vec v = \dot{\vec r}, \qquad \vec a = \ddot{\vec r} ;; Zeitableitungen des Ortsvektors. \(\vec v\) liegt tangential zur Bahn, \(|\vec v| = ds/dt\).
+=== Bogenlänge
+$ s = \int |\dot{\vec r}|\,dt \;\ge\; |\Delta \vec r| ;; Zurückgelegter Weg; Gleichheit nur bei gerader Bahn ohne Umkehr.
+$ \varphi = s/R ;; Winkel im Bogenmass.
+=== Konstante Beschleunigung
+$ v = v_0 + a_0 t ;; Geschwindigkeit.
+$ z = z_0 + v_0 t + \tfrac12 a_0 t^2 ;; Ort.
+$ v^2 = v_0^2 + 2a_0\,\Delta z ;; Zeitfreie Form.
+=== Superposition
+- Die Komponenten einer Bewegung sind unabhängig, solange \(a_x\) nicht von \(y\), \(z\) oder \(\vec v\) abhängt.
+=== Schiefer Wurf
+$ x = v_0\cos\alpha\; t, \qquad y = y_0 + v_0 \sin\alpha\; t - \tfrac12 g t^2 ;; Gleichförmig in \(x\), gleichmässig beschleunigt in \(y\).
+$ x_W = \frac{v_0^2}{g}\sin 2\alpha ;; Wurfweite für \(y_0 = 0\), maximal bei \(\alpha = 45^\circ\).
+=== Kreisbewegung
+$ v = \omega R, \qquad T = \frac{2\pi}{\omega} ;; Bahngeschwindigkeit und Umlaufdauer.
+$ a_\perp = \omega^2 R = \frac{v^2}{R} ;; Zentripetalbeschleunigung, zum Zentrum gerichtet.
+$ a_\parallel = \alpha R ;; Tangentialbeschleunigung bei veränderlichem \(\omega\).
+=== Polarkoordinaten
+$ \dot{\hat r} = \dot\varphi\,\hat\varphi, \qquad \dot{\hat\varphi} = -\dot\varphi\,\hat r ;; Die Basisvektoren drehen sich mit.
+$ \ddot{\vec r} = (\ddot r - r\dot\varphi^2)\,\hat r + (r\ddot\varphi + 2\dot r\dot\varphi)\,\hat\varphi ;; Radial- und Azimutalbeschleunigung.
+=== Rotierender Vektor
+$ \dot{\vec A} = \vec\omega \times \vec A, \qquad \vec v = \vec\omega\times\vec r ;; Für einen Vektor konstanter Länge, der mit \(\vec\omega\) rotiert.

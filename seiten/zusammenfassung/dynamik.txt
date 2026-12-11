@@ -1,0 +1,31 @@
+=== Erstes Axiom
+- Ohne resultierende Kraft bleibt \(\vec v\) konstant. Das definiert Inertialsysteme; diese gehen durch Galilei-Transformationen auseinander hervor.
+=== Zweites Axiom
+$ \vec F = \dot{\vec p} = m\vec a ;; Kräfte addieren sich vektoriell; die Masse misst die Trägheit.
+=== Drittes Axiom
+$ \vec F_{21} = -\vec F_{12} ;; Kraft und Gegenkraft wirken auf verschiedene Körper. Innere Kräfte ändern die Gesamtbewegung nicht.
+=== Kraftgesetze
+$ \vec F_G = m\vec g ;; Gewichtskraft.
+$ F = -D\,\Delta x ;; Federkraft (Hooke).
+$ F_Z = \frac{mv^2}{R} ;; Zentripetalkraft: eine Rolle, die eine reale Kraft übernimmt, keine eigene Kraftart. Normal- und Seilkräfte sind Zwangskräfte.
+=== Schiefe Ebene
+$ F_N = mg\cos\alpha, \qquad F_H = mg\sin\alpha ;; Normalkraft und Hangabtrieb.
+$ \tan\alpha \le \mu_H ;; Bedingung für Haften.
+$ a = g\,(\sin\alpha - \mu_G\cos\alpha) ;; Beschleunigung beim Gleiten.
+=== Reibung
+$ F_R \le \mu_H F_N, \qquad F_R = \mu_G F_N ;; Haft- und Gleitreibung.
+$ F_R = 6\pi\eta R v ;; Stokes-Reibung einer Kugel, laminar.
+$ F_R = \tfrac12 c_w \rho A v^2 ;; Turbulente Reibung. Die Reynolds-Zahl \(Re = \rho v R/\eta\) entscheidet zwischen beiden; Gleichgewicht mit der Schwerkraft ergibt die Grenzgeschwindigkeit.
+=== Auftrieb
+$ F_A = \rho_\mathrm{Fl}\,V g ;; Gewicht der verdrängten Flüssigkeit.
+=== Beschleunigtes Bezugssystem
+$ m\vec a^{\,\prime} = \vec F - m\vec A_0 ;; Die Trägheitskraft \(-m\vec A_0\) hat keinen Reaktionspartner. Im frei fallenden System herrscht Schwerelosigkeit.
+=== Rotierendes Bezugssystem
+$ [\dot{\vec A}]_S = [\dot{\vec A}]_{S'} + \vec\omega\times\vec A ;; Zeitableitung im Inertialsystem \(S\) und im rotierenden System \(S'\).
+$ \vec F_C = -2m\,\vec\omega\times\vec v^{\,\prime} ;; Corioliskraft.
+$ \vec F_Z = -m\,\vec\omega\times(\vec\omega\times\vec r^{\,\prime}) ;; Zentrifugalkraft.
+$ \vec F_E = -m\,\dot{\vec\omega}\times\vec r^{\,\prime} ;; Eulerkraft bei veränderlicher Drehrate.
+=== Gravitation
+$ F = G\,\frac{m_1 m_2}{r^2} ;; Gravitationsgesetz.
+$ g = \frac{G m_E}{r_E^2}, \qquad v_K = \sqrt{\frac{GM}{r}} ;; Fallbeschleunigung an der Erdoberfläche und Kreisbahngeschwindigkeit.
+$ \Delta F \approx \frac{2GMm\,\Delta r}{r^3} ;; Gezeitenkraft über die Ausdehnung \(\Delta r\).

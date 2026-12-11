@@ -1,0 +1,34 @@
+=== Zustand und Prozess
+- Zustandsgrössen wie \(p, V, T, U\) hängen nur vom Zustand ab, Wärme \(Q\) und Arbeit \(W\) vom Weg. Extensiv: \(m, N, V, U\); intensiv: \(p, T, \rho\).
+=== Nullter Hauptsatz
+- Thermisches Gleichgewicht ist transitiv; Temperaturen lassen sich deshalb universell vergleichen.
+=== Absolute Temperatur
+$ T/\mathrm K = \vartheta/{}^\circ\mathrm C + 273.15 ;; In allen Gesetzen steht \(T\) in Kelvin.
+=== Wärmekapazität
+$ Q = C\,\Delta T = c\,m\,\Delta T = \nu\,C_\mathrm{mol}\,\Delta T ;; Hängt von den Bedingungen ab, etwa konstantes Volumen oder konstanter Druck.
+=== Ideales Gas
+$ pV = N k_B T = \nu R T ;; \(R = 8.314\ \mathrm{J/(mol\,K)}\).
+=== Kinetische Gastheorie
+$ pV = \tfrac23 N \langle E_\mathrm{kin}\rangle ;; Druck aus dem Impulsübertrag der Moleküle.
+$ \langle E_\mathrm{kin}\rangle = \tfrac32 k_B T, \qquad v_\mathrm{rms} = \sqrt{\frac{3k_BT}{m}} ;; Mittlere Translationsenergie und quadratisch gemittelte Geschwindigkeit.
+=== Gleichverteilungssatz
+$ U = \tfrac f2 N k_B T, \qquad C_{V,\mathrm{mol}} = \tfrac f2 R ;; \(\tfrac12 k_BT\) je quadratischem Freiheitsgrad; eingefrorene Freiheitsgrade zählen nicht. Festkörper: \(3R\).
+=== Erster Hauptsatz
+$ dU = \delta Q + \delta W, \qquad \delta W = -p\,dV ;; Dem System zugeführte Energie zählt positiv.
+=== Wärmekapazitäten des idealen Gases
+$ C_{p,\mathrm{mol}} = C_{V,\mathrm{mol}} + R, \qquad \kappa = \frac{f+2}{f} ;; Adiabatenexponent \(\kappa = C_p/C_V\).
+$ \Delta U = \nu\,C_{V,\mathrm{mol}}\,\Delta T ;; Gilt für jeden Prozess.
+=== Isochor und isobar
+$ W = 0, \qquad Q = \nu\,C_{V,\mathrm{mol}}\,\Delta T ;; Isochor.
+$ W = -p\,\Delta V, \qquad Q = \nu\,C_{p,\mathrm{mol}}\,\Delta T ;; Isobar.
+=== Isotherm
+$ \Delta U = 0, \qquad Q = -W = \nu RT \ln\frac{V_2}{V_1} ;; Die zugeführte Wärme wird vollständig als Arbeit abgegeben.
+=== Adiabatisch
+$ pV^\kappa = \text{const}, \qquad TV^{\kappa-1} = \text{const} ;; Poisson-Gleichungen; die Adiabate ist im pV-Diagramm steiler als die Isotherme.
+$ W = \Delta U ;; Ohne Wärmeaustausch.
+=== Rüchardt-Experiment
+$ \omega_0^2 = \frac{\kappa\, p_0 A^2}{m V_0} ;; Die Schwingungsfrequenz liefert \(\kappa\) und damit \(f\).
+=== Kreisprozess
+$ Q_\mathrm{zu} - Q_\mathrm{ab} = \oint p\,dV ;; Die eingeschlossene Fläche ist die abgegebene Arbeit.
+$ \eta = \frac{W}{Q_\mathrm{zu}} < 1 ;; Wirkungsgrad der Wärmekraftmaschine.
+$ \varepsilon_\mathrm{WP} = \frac{Q_\mathrm{ab}}{W} = \varepsilon_\mathrm{KS} + 1 ;; Leistungszahlen von Wärmepumpe und Kältemaschine.

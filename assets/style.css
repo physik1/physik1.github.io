@@ -1476,3 +1476,30 @@ html:not(.skrm-an) .skrm-nur { display: none !important; }
 .rm-feld input[type=number], .rm-feld input[type=text] { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; }
 .rm-feld select:disabled { opacity: .55; }
 @media (max-width: 600px) { .skrm-zwei, .skrm-ort { grid-template-columns: 1fr; } }
+
+/* ---------- Breite Bildschirme: Platz besser nutzen ---------- */
+@media (min-width: 1500px) { :root { --textbreite: 780px; --spalt: 56px; --randbreite: 440px; } }
+@media (min-width: 1680px) { :root { --textbreite: 820px; --spalt: 60px; --randbreite: 500px; } }
+@media (min-width: 1900px) { :root { --textbreite: 860px; --spalt: 64px; --randbreite: 560px; } }
+@media (min-width: 1500px) { .seite { padding: 0 48px !important; max-width: calc(var(--lesebreite) + 96px) !important; } }
+
+/* ---------- Zusammenfassung als Liste mit Formelspalte ---------- */
+.lesen > .zf-liste { clear: both; max-width: none; }
+.zf-liste { list-style: none; margin: 32px 0 64px; padding: 0; border-bottom: 1px solid var(--linie); }
+.zf-zeile { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; margin: 0 !important; padding: 30px 0 32px; border-top: 1px solid var(--linie); }
+.zf-kopf { display: flex; flex-direction: column; gap: 6px; }
+.zf-kopf .zf-nr { font: 700 12px var(--sans); letter-spacing: .08em; color: #3451d1; }
+.zf-kopf .zf-thema { margin: 0 !important; font: 700 19px/1.3 var(--sans); letter-spacing: -.01em; }
+.zf-inhalt { display: flex; flex-direction: column; gap: 22px; }
+.zf-eintrag { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.zf-eintrag.nur-text { grid-template-columns: 1fr; }
+.zf-eintrag p { margin: 0 !important; font-size: 15.5px; line-height: 1.6; color: var(--text-2); }
+.zf-eintrag.nur-text p { font-size: 16.5px; color: var(--text); max-width: 760px; }
+.zf-eintrag p .katex { color: var(--text); }
+.zf-f { overflow-x: auto; overflow-y: hidden; }
+.zf-f .katex-display { margin: 0 !important; text-align: left; }
+.zf-f .katex-display > .katex { text-align: left; font-size: 1.12em; }
+@media (max-width: 980px) {
+  .zf-zeile { grid-template-columns: 1fr; gap: 16px; }
+  .zf-eintrag { grid-template-columns: 1fr; gap: 6px; }
+}

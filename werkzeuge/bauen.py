@@ -485,8 +485,40 @@ ZF = re.compile(r'(<h2 id="zusammenfassung">.*?</h2>)\s*(?:<div class="tabrahmen
 ZF_ZEILE = re.compile(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", re.S)
 
 
-def _zusammenfassung(html_: str) -> str:
-    """Zusammenfassung am Kapitelende als Kartenraster statt Tabelle."""
+def _zf_datei(slug: str) -> str | None:
+    """Zusammenfassung aus seiten/zusammenfassung/<slug>.txt: Liste mit Formelspalte.
+    Format: '=== Thema', dann Zeilen '$ LaTeX ;; Erläuterung' oder '- Text'."""
+    pfad = WURZEL / "seiten" / "zusammenfassung" / f"{slug}.txt"
+    if not pfad.exists():
+        return None
+    themen = []
+    for zeile in pfad.read_text(encoding="utf-8").splitlines():
+        zeile = zeile.strip()
+        if not zeile:
+            continue
+        if zeile.startswith("==="):
+            themen.append((zeile[3:].strip(), []))
+        elif zeile.startswith("$"):
+            formel, _, text = zeile[1:].partition(";;")
+            themen[-1][1].append((formel.strip(), text.strip()))
+        elif zeile.startswith("-"):
+            themen[-1][1].append((None, zeile[1:].strip()))
+    teile = []
+    for k, (thema, eintraege) in enumerate(themen, 1):
+        inhalt = "".join(
+            (f'<div class="zf-eintrag"><div class="zf-f">$${formel}$$</div><p>{text}</p></div>' if formel
+             else f'<div class="zf-eintrag nur-text"><p>{text}</p></div>')
+            for formel, text in eintraege)
+        teile.append(f'<li class="zf-zeile"><div class="zf-kopf"><span class="zf-nr">{k:02d}</span>'
+                     f'<h3 class="zf-thema">{html.escape(thema)}</h3></div><div class="zf-inhalt">{inhalt}</div></li>')
+    return '<ol class="zf-liste">' + "".join(teile) + "</ol>"
+
+
+def _zusammenfassung(html_: str, slug: str | None = None) -> str:
+    """Zusammenfassung am Kapitelende: aus der Textdatei als Liste, sonst Kartenraster statt Tabelle."""
+    liste = _zf_datei(slug) if slug else None
+    if liste:
+        return ZF.sub(lambda m: m.group(1) + "\n" + liste, html_)
     def ersetzen(m):
         karten = "".join(
             f'<li class="zf-karte"><span class="zf-nr">{k:02d}</span><h3 class="zf-thema">{thema}</h3><p>{aussage}</p></li>'
@@ -495,14 +527,14 @@ def _zusammenfassung(html_: str) -> str:
     return ZF.sub(ersetzen, html_)
 
 
-def nachbearbeiten(html_: str) -> str:
-    return _zusammenfassung(_zeilenabstand(html_))
+def nachbearbeiten(html_: str, slug: str | None = None) -> str:
+    return _zeilenabstand(_zusammenfassung(html_, slug))
 
 
 def main() -> None:
     (WURZEL / "index.html").write_text(nachbearbeiten(startseite()), encoding="utf-8")
     for i, (slug, *_r) in enumerate(KAPITEL):
-        (WURZEL / f"{slug}.html").write_text(nachbearbeiten(kapitelseite(i)), encoding="utf-8")
+        (WURZEL / f"{slug}.html").write_text(nachbearbeiten(kapitelseite(i), slug), encoding="utf-8")
     (WURZEL / "formelsammlung.html").write_text(nachbearbeiten(formelsammlung()), encoding="utf-8")
     print("Seiten erzeugt:", 2 + len(KAPITEL))
 

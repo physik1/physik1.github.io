@@ -1,0 +1,23 @@
+=== Schwerpunkt
+$ \vec r_S = \frac1M \int \vec r\,dm ;; Die Gewichtskraft greift im Schwerpunkt an; Symmetrien vereinfachen die Rechnung.
+=== Statik
+$ \sum \vec F_i = 0, \qquad \sum \vec M_i = 0 ;; Gleichgewichtsbedingungen; der Bezugspunkt der Momente ist frei wählbar.
+$ M = F d ;; Moment eines Kräftepaars.
+=== Stabilität
+- Stabil im Minimum von \(U\); im Schwerefeld hebt eine Auslenkung den Schwerpunkt an. Ein Körper kippt, wenn das Lot durch \(S\) die Auflagefläche verlässt.
+=== Trägheitsmoment
+$ I = \int r_\perp^2\,dm ;; Abstand senkrecht zur Drehachse.
+$ I_\mathrm{Zyl} = \tfrac12 mR^2, \qquad I_\mathrm{Kugel} = \tfrac25 mR^2, \qquad I_\mathrm{Stab} = \tfrac1{12} ml^2 ;; Jeweils um eine Achse durch den Schwerpunkt.
+=== Satz von Steiner
+$ I_A = I_S + m a^2 ;; Achse im Abstand \(a\) parallel zur Schwerpunktachse.
+$ T = 2\pi\sqrt{\frac{I_A}{mga}} ;; Physikalisches Pendel.
+=== Energie und Drallsatz
+$ T = \tfrac12 M v_S^2 + \tfrac12 I_S\,\omega^2 ;; Translation des Schwerpunkts plus Rotation um ihn.
+$ L = I\omega, \qquad M = I\alpha ;; Drehung um eine feste Achse.
+=== Kreisel
+- \(\vec L\parallel\vec\omega\) nur bei Drehung um eine Hauptachse. Freie Drehung ist stabil um die Achsen mit grösstem und kleinstem Trägheitsmoment.
+$ \omega_P = \frac{mgd}{I\omega} ;; Präzessionsfrequenz des schweren Kreisels.
+=== Rollen
+$ v_S = \omega R ;; Rollbedingung; der Kontaktpunkt ruht.
+$ a = \frac{g\sin\theta}{1 + I_S/(mR^2)} ;; Beschleunigung auf der schiefen Ebene.
+$ F_R = \mu_\mathrm{Roll} F_N ;; Rollreibung.

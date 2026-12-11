@@ -1,0 +1,26 @@
+=== Harmonischer Oszillator
+$ \ddot x + \omega_0^2 x = 0 ;; \(\omega_0^2\) ist Rückstellstärke durch Trägheit; die Periode hängt nicht von der Amplitude ab.
+=== Lösung
+$ x = A_0 \sin(\omega_0 t + \varphi_0) ;; Allgemeine Lösung.
+$ A_0 = \sqrt{x_0^2 + v_0^2/\omega_0^2} ;; Amplitude aus den Anfangsbedingungen. \(v\) eilt \(x\) um \(\pi/2\) voraus, \(a = -\omega_0^2 x\).
+=== Energie
+$ E = \tfrac12 m A_0^2\,\omega_0^2 ;; Erhalten; im Mittel \(\langle E_\mathrm{kin}\rangle = \langle U\rangle = E/2\).
+=== Harmonische Näherung
+$ \omega_0 = \sqrt{\frac{U''(x_G)}{m}} ;; Gültig für \(|x - x_G| \ll 3U''/|U'''|\).
+=== Gedämpfte Schwingung
+$ \ddot x + 2\delta\dot x + \omega_0^2 x = 0 ;; Schwingfall, aperiodischer Grenzfall (schnellste Rückkehr) und Kriechfall.
+$ \omega = \sqrt{\omega_0^2 - \delta^2} ;; Kreisfrequenz im Schwingfall.
+=== Güte
+$ E \propto e^{-2\delta t}, \qquad \tau_E = \frac1{2\delta} ;; Energieabfall und Abklingzeit.
+$ Q = \frac{\omega_0}{2\delta} = \frac{2\pi E}{|\Delta E_T|} ;; Gütefaktor; \(\Delta E_T\) ist der Energieverlust pro Periode.
+=== Erzwungene Schwingung
+$ \frac{A}{x_\mathrm{st}} = \frac{1}{\sqrt{(1-\eta^2)^2 + 4\xi^2\eta^2}} ;; Stationäre Amplitude bei Anregung mit \(\Omega\); die Phase läuft von \(0\) über \(-\pi/2\) nach \(-\pi\).
+=== Resonanz
+$ \eta_\mathrm{max} = \sqrt{1 - 2\xi^2} ;; Amplitudenmaximum; die Überhöhung beträgt etwa \(Q\).
+$ \Delta\Omega = 2\delta, \qquad \Delta\Omega\,\tau_E = 1 ;; Die Leistung ist genau bei \(\omega_0\) maximal; Halbwertsbreite.
+=== Überlagerung
+$ A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\Delta\varphi ;; Gleiche Frequenz: Addition der Zeiger.
+$ f_S = |f_1 - f_2| ;; Schwebungsfrequenz bei leicht verschiedenen Frequenzen.
+=== Gekoppelte Schwingungen
+$ \omega_1 = \omega_0, \qquad \omega_2 = \sqrt{\omega_0^2 + 2D/m} ;; Normalmoden zweier gleicher, gekoppelter Pendel.
+$ t_\mathrm{ü} = \frac{\pi}{\omega_2 - \omega_1} ;; Zeit für den vollständigen Energieübertrag.

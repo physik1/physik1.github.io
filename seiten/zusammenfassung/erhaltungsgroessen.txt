@@ -1,0 +1,29 @@
+=== Arbeit und Leistung
+$ W = \int \vec F\cdot d\vec r, \qquad P = \vec F\cdot\vec v ;; Nur die Kraftkomponente längs des Weges leistet Arbeit.
+=== Arbeitssatz
+$ W_\mathrm{ges} = \Delta T, \qquad T = \tfrac12 mv^2 = \frac{p^2}{2m} ;; Die Arbeit aller Kräfte ändert die kinetische Energie.
+=== Konservative Kräfte
+$ \oint \vec F\cdot d\vec r = 0 \;\Leftrightarrow\; \vec F = -\nabla U ;; Wegunabhängige Arbeit, Kraft als Gradient eines Potentials.
+$ U = \tfrac12 Dx^2, \qquad U = mgz, \qquad U = -\frac{GMm}{r} ;; Feder, homogenes Schwerefeld, Gravitation.
+=== Energiesatz
+$ T + U = \text{const} ;; Für konservative Kräfte.
+$ W_\mathrm{NK} = \Delta E_\mathrm{mech} ;; Nichtkonservative Kräfte wie Reibung ändern die mechanische Energie.
+$ v_F = \sqrt{2 g r_E} = 11.2\ \mathrm{km/s} ;; Fluchtgeschwindigkeit der Erde.
+=== Impuls
+$ \Delta\vec p = \int \vec F\,dt ;; Kraftstoss.
+$ M\ddot{\vec r}_S = \sum \vec F_\text{äussere} ;; Schwerpunktsatz. Im abgeschlossenen System ist \(\vec p_\mathrm{ges}\) konstant.
+=== Stösse
+- Der Impuls ist bei jedem Stoss erhalten, die kinetische Energie nur beim elastischen.
+$ v_{i,E} = 2v_S - v_{i,A} ;; Elastischer Stoss in einer Dimension.
+$ \Delta T = \tfrac12\,\mu\,v_\mathrm{rel}^2 ;; Energieverlust beim vollständig inelastischen Stoss.
+=== Schwerpunktsystem
+$ T = \tfrac12 M v_S^2 + T' ;; Nur der Anteil \(T'\) im Schwerpunktsystem kann umgewandelt werden.
+=== Rakete
+$ \Delta v = v_\mathrm{rel}\,\ln\frac{m_0}{m_1} ;; Raketengleichung ohne äussere Kräfte.
+=== Drehimpuls
+$ \vec L = \vec r\times\vec p, \qquad \vec M = \vec r\times\vec F, \qquad \dot{\vec L} = \vec M ;; Drallsatz.
+$ L = I\omega, \qquad I = \sum m_i r_i^2 ;; Bei Zentralkräften ist \(\vec L\) erhalten: ebene Bahn und Flächensatz.
+=== Zweikörperproblem und Kepler
+$ \mu = \frac{m_1 m_2}{m_1+m_2} ;; Reduzierte Masse.
+$ \frac{T^2}{a^3} = \frac{4\pi^2}{G(m_1+m_2)} ;; Drittes Keplersches Gesetz; die Bahnen sind Ellipsen, der Fahrstrahl erfüllt den Flächensatz.
+$ V_\mathrm{eff} = \frac{L^2}{2\mu r^2} + U(r) ;; Effektives Potential der Radialbewegung.
