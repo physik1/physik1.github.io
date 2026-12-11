@@ -21,13 +21,13 @@ WURZEL = Path(__file__).resolve().parent.parent
 SEITEN = WURZEL / "seiten"
 
 KAPITEL = [
-    ("einfuehrung", 1, "Einführung", "Was Physik misst und wie man ihre Gleichungen prüft: Grössen, Einheiten, Dimensionen und der Aufbau der Mechanik."),
-    ("kinematik", 2, "Kinematik", "Die Beschreibung von Bewegungen: Ort, Geschwindigkeit und Beschleunigung als Vektoren, Würfe, Kreisbewegungen."),
-    ("dynamik", 3, "Dynamik", "Warum sich Körper bewegen: die Newtonschen Axiome, Kräfte, Reibung, beschleunigte Bezugssysteme und Gravitation."),
+    ("einfuehrung", 1, "Einführung", "Methoden der Physik, Grössen und Einheiten, Dimensionsanalyse und Aufbau der Mechanik."),
+    ("kinematik", 2, "Kinematik", "Ort, Geschwindigkeit und Beschleunigung als Vektoren, Würfe, Kreisbewegungen."),
+    ("dynamik", 3, "Dynamik", "Newtonsche Axiome, Kräfte, Reibung, beschleunigte Bezugssysteme und Gravitation."),
     ("erhaltungsgroessen", 4, "Erhaltungsgrössen", "Energie, Impuls und Drehimpuls, Stösse, Raketen und das Zweikörperproblem mit den Keplerschen Gesetzen."),
     ("starre-koerper", 5, "Starre Körper", "Schwerpunkt, Gleichgewicht, Trägheitsmoment, Drehimpuls, Kreisel und rollende Körper."),
-    ("schwingungen", 6, "Schwingungen", "Der harmonische Oszillator mit Dämpfung und Antrieb, Resonanz, Überlagerung und gekoppelte Schwingungen."),
-    ("thermodynamik", 7, "Thermodynamik", "Temperatur und Wärme, das ideale Gas, kinetische Gastheorie, der erste Hauptsatz und Kreisprozesse."),
+    ("schwingungen", 6, "Schwingungen", "Harmonischer Oszillator, Dämpfung, erzwungene Schwingungen, Resonanz, Überlagerung und gekoppelte Schwingungen."),
+    ("thermodynamik", 7, "Thermodynamik", "Temperatur und Wärme, ideales Gas, kinetische Gastheorie, erster Hauptsatz und Kreisprozesse."),
 ]
 
 EMBLEM = {"einfuehrung": "groessen", "kinematik": "wurf", "dynamik": "kanone", "erhaltungsgroessen": "kepler",
@@ -71,11 +71,11 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 def _fuss() -> str:
     kap = "".join(f'<li><a href="{sl}.html">{n}&#8194;{html.escape(t)}</a></li>' for sl, n, t, _ in KAPITEL)
     return ('<footer class="fuss"><div class="innen">'
-            '<div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik als Kurs mit Herleitungen, '
+            '<div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik mit Herleitungen, '
             'Simulationen und Kontrollfragen.</p></div>'
             f'<div><p class="fuss-kopf">Kapitel</p><ul>{kap}</ul></div>'
-            '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li>'
-            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
+            '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">Aufbau eines Abschnitts</a></li>'
+            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Grundgleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
             'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>'
@@ -239,7 +239,7 @@ def kernideen(nr: str) -> str:
             f'<p class="ki-kat">{html.escape(kat)}</p><h3 class="ki-dtitel">{html.escape(aussage)}</h3>'
             f'{dvisual}<div class="ki-text">{koerper.strip()}</div></div></dialog>')
     return ('<section class="kernideen" aria-label="Das Wichtigste">'
-            '<p class="ki-titel"><b>Das Wichtigste.</b> Vier Ideen, die das Kapitel tragen.</p>'
+            '<p class="ki-titel"><b>Kernideen des Kapitels</b></p>'
             '<div class="ki-reihe"><ol class="ki-liste">' + "".join(karten) + '</ol></div>'
             '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button>'
             '<button class="rp" data-richtung="1" aria-label="Weiter"></button></div></section>\n'
@@ -292,10 +292,10 @@ def startseite() -> str:
             f'<span class="kfuss"><span class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><span class="fb"><i></i></span><span class="ft"></span></span>'
             f'<span class="kpfeil" aria-hidden="true"></span></span></a></li>')
     inhalt = (SEITEN / "index.html").read_text(encoding="utf-8")
-    zahlen = [(n_sims, "Simulationen", "lösen die Bewegungsgleichungen live im Browser"),
-              (n_abb, "Abbildungen", "gezeichnet im einheitlichen Farbcode"),
-              (len(alle_fragen), "Fragen", "mit sofortiger, begründeter Rückmeldung"),
-              (n_gz + n_ki, "Vertiefungen", "Kernideen und Herleitungen im Overlay")]
+    zahlen = [(n_sims, "Simulationen", "lösen die Bewegungsgleichungen numerisch"),
+              (n_abb, "Abbildungen", "in einheitlichem Farbcode"),
+              (len(alle_fragen), "Fragen", "mit begründeter Rückmeldung"),
+              (n_gz + n_ki, "Vertiefungen", "Kernideen und ausführliche Herleitungen")]
     inhalt = inhalt.replace("<!--KENNZAHLEN-->", '<section class="kennzahlen" aria-label="Der Kurs in Zahlen"><ul>' + "".join(
         f'<li><b data-zahl="{z}">{z}</b><span class="kz-name">{t}</span><span class="kz-text">{u}</span></li>' for z, t, u in zahlen) + "</ul></section>")
     karten = []
@@ -311,7 +311,7 @@ def startseite() -> str:
                             '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button><button class="rp" data-richtung="1" aria-label="Weiter"></button></div>'
                             f'<p class="galerie-fuss">Insgesamt {n_sims} Simulationen, jeweils direkt im zugehörigen Abschnitt.</p>')
     inhalt = inhalt.replace("<!--SKRIPT-RM-->", SKRIPT_RUECKMELDUNG)
-    inhalt = inhalt.replace("<!--GESAMTSTAND-->", '<div class="gesamtstand"><div><p class="gs-titel">Dein Stand über alle Kapitel</p>'
+    inhalt = inhalt.replace("<!--GESAMTSTAND-->", '<div class="gesamtstand"><div><p class="gs-titel">Fortschritt über alle Kapitel</p>'
                             f'<p class="gs-text">{len(alle_fragen)} Kontrollfragen und Aufgabenteile, gespeichert nur in diesem Browser.</p></div>'
                             f'<div class="fortschritt gross" data-kapitel-fragen="{" ".join(alle_fragen)}"><div class="fb"><i></i></div><span class="ft"></span></div>'
                             '<a class="knopf primaer" href="einfuehrung.html">Weiterlernen</a></div>')
@@ -449,7 +449,7 @@ def formelsammlung() -> str:
         teile.append(f'<section class="fs-gruppe" data-kap="{kap}" id="fs-{i + 1}"><div class="fs-kopf"><p class="fs-marke">{marke}</p>'
                      f'<h2>{html.escape(g["titel"])}</h2>' + (f'<p class="fs-intro">{verweise(g["intro"])}</p>' if g["intro"] else "")
                      + f'{bild}{verweis}</div><ol class="fs-liste">{"".join(zeilen)}</ol></section>')
-    inhalt = (f'<header class="fs-held"><p class="ein-kz">Nachschlagen und verstehen</p><h1>Formelsammlung</h1>'
+    inhalt = (f'<header class="fs-held"><p class="ein-kz">Physik I</p><h1>Formelsammlung</h1>'
               f'<p class="ein-text">{anzahl} Formeln aus Mechanik, Thermodynamik und Mathematik in der Notation dieses Kurses. '
               f'{len(kerne)} Kernformeln sind hervorgehoben. Ein Klick auf eine Formel zeigt Bedeutung, Gültigkeit, Einheiten und Zusammenhänge, '
               f'bei {n_rechner} Formeln auch einen Rechner zum Nachrechnen. Wo die offizielle Formelsammlung andere Symbole verwendet, steht deren Schreibweise daneben.</p></header>'
