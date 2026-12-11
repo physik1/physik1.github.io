@@ -74,6 +74,7 @@ $$\sum_i\vec F_i = \vec 0\quad\Longleftrightarrow\quad\vec v = \text{konstant}.$
 </div>
 
 <p>Die Aussage ist weniger selbstverständlich, als sie klingt, denn «geradlinig gleichförmig» hängt vom Bezugssystem ab. Auf einem drehenden Karussell beschreibt ein kräftefreier Körper eine gekrümmte Bahn. Das erste Axiom ist deshalb zugleich eine Definition: Ein <strong>Inertialsystem</strong> ist ein Bezugssystem, in dem das Trägheitsgesetz gilt. Dass es solche Systeme gibt, ist die eigentliche physikalische Aussage. Ein Labor auf der Erde ist näherungsweise ein Inertialsystem; die Drehung der Erde erzeugt kleine Abweichungen, die man in <a href="#rotierend">Abschnitt 3.7</a> berechnet.</p>
+<aside class="randnotiz"><span class="etikett">Ist die Erde ein Inertialsystem?</span><p>Nur näherungsweise. Die Erddrehung erzeugt am Äquator eine Zentripetalbeschleunigung von etwa \(0.034\,\mathrm{m/s^2}\), rund 0.3 % von \(g\). Für Würfe im Hörsaal ist das bedeutungslos, für Wettersysteme und das Foucault-Pendel nicht.</p></aside>
 
 <h3><span class="nr">3.1.1</span>Galilei-Transformation und Relativitätsprinzip</h3>
 <figure class="abb rand" data-abb="k3/galilei" data-verh="0.78"><figcaption><b>Abbildung 3.1</b> Das System \(S'\) bewegt sich mit der konstanten Geschwindigkeit \(\vec u\) gegenüber \(S\). Für denselben Punkt \(P\) gilt \(\vec r = \vec r^{\,\prime} + \vec u\,t\). Ableiten zeigt: Geschwindigkeiten unterscheiden sich um \(\vec u\), Beschleunigungen sind in beiden Systemen gleich.</figcaption></figure>
@@ -118,6 +119,7 @@ $$\vec r^{\prime} = \vec r - \vec u\,t,\qquad t' = t,\qquad \vec v^{\prime} = \v
 $$\vec F = \frac{d\vec p}{dt},\qquad \vec p = m\vec v\qquad\Longrightarrow\qquad \vec F = m\vec a\quad\text{für konstantes }m$$
 <p>\(\vec F\) ist die Summe aller Kräfte, die auf den Körper wirken. Einheit: \(1\,\mathrm N = 1\,\mathrm{kg\,m\,s^{-2}}\).</p>
 </div>
+<aside class="randnotiz"><span class="etikett">Kräftebilanz in drei Schritten</span><p>1. Den Körper gedanklich freischneiden. 2. Alle Kräfte einzeichnen, die von <em>aussen</em> auf ihn wirken, jede mit ihrem Verursacher. 3. Erst dann komponentenweise \(m\vec a = \sum\vec F\) aufschreiben. Eine Kraft ohne Verursacher, etwa «die Kraft der Bewegung», gibt es nicht.</p></aside>
 
 <p>Die Gleichung enthält mehr, als ihre Kürze verrät:</p>
 <ul>
@@ -180,6 +182,10 @@ $$a = \frac{F_\mathrm{res}}{m} = \frac{86.6\ \mathrm N}{20\ \mathrm{kg}} = 4.33\
 <p>Eine Feder, die um \(\Delta x\) aus ihrer entspannten Länge gedehnt oder gestaucht wird, zieht bzw. drückt zurück. Für kleine Verformungen gilt das <strong>Hookesche Gesetz</strong></p>
 <div class="formel">$$F_x = -D\,\Delta x ,$$</div>
 <p>mit der Federkonstante \(D\) in N/m. Das Minuszeichen macht die Kraft zur <em>Rückstellkraft</em>. Mit einer geeichten Feder lassen sich Kräfte messen (Federwaage). Das lineare Gesetz ist kein Naturgesetz, sondern die erste Näherung jeder Kraft um eine stabile Gleichgewichtslage; deshalb ist es so allgegenwärtig (vgl. <a href="schwingungen.html">Kapitel 6</a>).</p>
+<aside class="randnotiz"><span class="etikett">Federn kombinieren</span>
+<p>Parallel: \(D = D_1 + D_2\). In Serie:</p>
+$$\frac1D = \frac1{D_1} + \frac1{D_2}$$
+<p>Parallel teilen sich die Federn die Kraft, in Serie die Dehnung. Eine halbierte Feder ist doppelt so steif.</p></aside>
 
 <h3><span class="nr">3.3.3</span>Normalkraft und Zwangskräfte</h3>
 <p>Ein Buch liegt auf dem Tisch und fällt nicht hindurch. Die Unterlage verformt sich minimal und übt eine Kraft senkrecht zur Berührfläche aus, die <strong>Normalkraft</strong> \(\vec F_N\). Ihr Betrag folgt keinem eigenen Gesetz: Sie stellt sich gerade so ein, dass der Körper die Unterlage nicht durchdringt. Kräfte dieser Art, die eine Bewegung auf eine Fläche oder Bahn zwingen, heissen <strong>Zwangskräfte</strong>; dazu gehören auch Seil- und Stangenkräfte. Man bestimmt sie aus der Bewegungsgleichung, nachdem man die Zwangsbedingung eingesetzt hat.</p>
@@ -235,6 +241,7 @@ $$F_N = m\,(g+a).$$
 $$F_N = mg\cos\alpha,\qquad m a = mg\sin\alpha\quad\Longrightarrow\quad a = g\sin\alpha$$
 </div>
 <p>Die Grenzfälle bestätigen das Ergebnis: Bei \(\alpha = 0\) bleibt der Klotz liegen, bei \(\alpha = 90^\circ\) fällt er frei. Die Masse kürzt sich heraus, wie beim freien Fall. Die schiefe Ebene «verdünnt» die Schwerkraft; Galilei nutzte das, um den Fall messbar zu verlangsamen. Mit Reibung kommt eine Kraft längs der Ebene hinzu; das behandelt <a href="#reibung">Abschnitt 3.4</a> und die Simulation dort.</p>
+<aside class="randnotiz"><span class="etikett">Grenzfälle als Werkzeug</span><p>Bevor man einem Ergebnis traut, setzt man extreme Werte ein: Winkel 0° und 90°, Masse null oder unendlich, Reibung null. Eine Formel, die dort Unsinn liefert, ist falsch, auch wenn sie dimensionell stimmt.</p></aside>
 
 <h3><span class="nr">3.3.5</span>Zentripetalkraft</h3>
 <p>Ein Körper auf einer Kreisbahn ist beschleunigt, auch bei konstantem Tempo: Die Beschleunigung \(\omega^2R = v^2/R\) zeigt zum Zentrum (<a href="kinematik.html#kreis">Abschnitt 2.6</a>). Nach dem zweiten Axiom muss also eine resultierende Kraft zum Zentrum wirken:</p>
@@ -242,6 +249,7 @@ $$F_N = mg\cos\alpha,\qquad m a = mg\sin\alpha\quad\Longrightarrow\quad a = g\si
 $$F_Z = m\omega^2R = \frac{mv^2}{R}\quad\text{zum Kreismittelpunkt}$$
 </div>
 <p>Die Zentripetalkraft ist <em>keine neue Kraftart</em>, sondern der Name für die Rolle, die eine oder mehrere der bekannten Kräfte spielen: die Seilkraft beim geschleuderten Stein, die Gravitation beim Mond, die Haftreibung beim Auto in der Kurve. Fehlt sie, fliegt der Körper tangential weiter (Simulation 2.3).</p>
+<aside class="randnotiz"><span class="etikett">Wer liefert die Zentripetalkraft?</span><p>Kurvenfahrt: Haftreibung der Reifen. Kettenkarussell: Seilkraft. Mond: Gravitation. Looping im höchsten Punkt: Gewicht plus Normalkraft. Im Kräftediagramm erscheint die Zentripetalkraft nie zusätzlich zu diesen Kräften.</p></aside>
 <p><strong>Zentralkräfte</strong> sind Kräfte, die stets längs der Verbindungslinie zu einem festen Zentrum zeigen und deren Betrag nur vom Abstand abhängt, \(\vec F = F(r)\,\hat r\). Gravitation und Coulombkraft sind Zentralkräfte; in <a href="erhaltungsgroessen.html">Kapitel 4</a> folgt daraus die Erhaltung des Drehimpulses.</p>
 
 <details class="loesung"><summary>Beispiel: Auto in der Kurve<span class="zusatz">Haftreibung als Zentripetalkraft</span></summary><div class="inhalt">
@@ -285,10 +293,11 @@ $$v_\mathrm{max} = \sqrt{0.8\cdot9.81\ \mathrm{m/s^2}\cdot50\ \mathrm m} = 19.8\
 <figure class="abb rand" data-abb="k3/reibung" data-verh="0.8"><figcaption><b>Abbildung 3.8</b> Reibungskraft gegen die angreifende Kraft \(F\). Solange der Körper haftet, ist die Reibung genau so gross wie \(F\). Erreicht sie \(\mu_HF_N\), reisst der Körper los, und es wirkt nur noch die kleinere Gleitreibung \(\mu_GF_N\), unabhängig von \(F\).</figcaption></figure>
 <p>Liegen zwei Festkörper aufeinander, so wirkt längs der Berührfläche eine Kraft, die der Relativbewegung (oder ihrer Tendenz) entgegengesetzt ist. Man unterscheidet zwei Fälle:</p>
 <div class="kern"><span class="etikett">Haft- und Gleitreibung</span>
-$$\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\qquad\qquad \text{Gleitreibung:}\quad F_R = \mu_G\,F_N,\qquad \mu_G<\mu_H$$
+$$\begin{gathered}\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\\[4pt]\text{Gleitreibung:}\quad F_R = \mu_G\,F_N,\\[4pt]\mu_G<\mu_H\end{gathered}$$
 <p>Die Reibungszahlen \(\mu_H\) und \(\mu_G\) sind dimensionslos und hängen von den Materialien und der Oberfläche ab, kaum aber von der Grösse der Berührfläche oder der Geschwindigkeit.</p>
 </div>
 <p>Die Haftreibung ist, wie die Normalkraft, eine Zwangskraft. Sie ist genau so gross, wie nötig ist, um das Gleiten zu verhindern, aber höchstens \(\mu_HF_N\). Wer mit 50 N gegen einen Schrank drückt, der sich nicht bewegt, erfährt 50 N Haftreibung, nicht \(\mu_HF_N\). Erst wenn die angreifende Kraft \(\mu_HF_N\) übersteigt, beginnt der Körper zu gleiten. Dann wirkt die kleinere Gleitreibung, und die überschüssige Kraft beschleunigt. Das beantwortet die Ausgangsfrage.</p>
+<aside class="randnotiz"><span class="etikett">Häufige Verwechslung</span><p>\(F_H = \mu_HF_N\) ist der <em>Höchstwert</em> der Haftreibung, nicht ihr Wert. Ein Klotz, der auf einem flachen Tisch ruht, erfährt gar keine Haftreibung. Wer sie mit \(\mu_HF_N\) ansetzt, erhält eine Kraft, die ihn ohne Grund beschleunigen würde.</p></aside>
 <p><strong>Mikroskopische Deutung.</strong> Auch glatte Oberflächen sind rau. Sie berühren sich nur an wenigen Spitzen, deren gesamte Fläche proportional zur Anpresskraft ist und nicht zur scheinbaren Kontaktfläche. Dort bilden sich Mikroverbindungen, die beim Gleiten fortwährend aufgerissen werden. In Ruhe haben sie Zeit, sich zu verfestigen, darum ist \(\mu_H>\mu_G\). Die Reibungsarbeit wird in innere Energie umgesetzt: Die Flächen erwärmen sich.</p>
 
 <p>Auf der schiefen Ebene bestimmt die Haftreibung, ab welchem Winkel ein Klotz zu rutschen beginnt. Er haftet, solange \(mg\sin\alpha\le\mu_Hmg\cos\alpha\), also bis zum Grenzwinkel \(\tan\alpha_\mathrm{max} = \mu_H\). Gleitet er, so ist</p>
@@ -319,6 +328,7 @@ $$\text{Haftreibung:}\quad F_R\le\mu_H\,F_N,\qquad\qquad \text{Gleitreibung:}\qu
 <p>Welcher Fall vorliegt, entscheidet die dimensionslose <strong>Reynolds-Zahl</strong></p>
 <div class="formel">$$Re = \frac{\rho vR}{\eta},$$</div>
 <p>das Verhältnis von Trägheits- zu Zähigkeitskräften im Fluid. Für \(Re\ll1\) ist die Strömung laminar, für grosse \(Re\) (etwa ab \(10^3\)) turbulent. Ein Bakterium lebt bei \(Re\sim10^{-5}\), ein Schwimmer bei \(Re\sim10^6\).</p>
+<aside class="randnotiz"><span class="etikett">Typische Reynolds-Zahlen</span><p>Bakterium im Wasser: \(10^{-5}\), Regentropfen: \(10^{2}\) bis \(10^{3}\), Fussball: \(10^{5}\), Flugzeug: \(10^{7}\). Bei Alltagsgegenständen in Luft ist die Reibung fast immer quadratisch in \(v\).</p></aside>
 
 <p>Beim Fall mit Reibung wächst die Reibungskraft mit der Geschwindigkeit, bis sie die Gewichtskraft (abzüglich Auftrieb) aufhebt. Danach fällt der Körper mit der konstanten <strong>Grenzgeschwindigkeit</strong> \(v_\infty\):</p>
 <div class="kern"><span class="etikett">Grenzgeschwindigkeit</span>
@@ -389,6 +399,7 @@ $$v_\mathrm{sink} = \frac{(\rho_K-\rho_\mathrm{Öl})\,\tfrac43\pi R^3 g}{6\pi\et
 $$\vec F_{21} = -\vec F_{12}$$
 <p>aus. Kräfte treten immer paarweise auf, gleich gross, entgegengesetzt, und sie wirken auf <em>verschiedene</em> Körper.</p>
 </div>
+<aside class="randnotiz"><span class="etikett">Prüffrage für Kräftepaare</span><p>Zu «Kraft von A auf B» gehört immer «Kraft von B auf A». Gewicht und Normalkraft eines Buches sind <em>kein</em> solches Paar: Beide wirken auf das Buch. Das Gegenstück zum Gewicht ist die Anziehung, die das Buch auf die Erde ausübt.</p></aside>
 
 <p>Der letzte Satz löst die Ausgangsfrage. Für die Bewegung des Wagens zählen nur die Kräfte <em>auf den Wagen</em>: der Zug des Pferdes nach vorne und die Reibung nach hinten. Für das Pferd zählen der Zug des Wagens nach hinten und die Haftreibung des Bodens an den Hufen nach vorne. Drückt das Pferd stärker gegen den Boden, als der Wagen zurückzieht, beschleunigt das Gespann. Das Kräftepaar zwischen Pferd und Wagen kann sich gar nicht aufheben, weil seine beiden Kräfte an verschiedenen Körpern angreifen.</p>
 
@@ -431,6 +442,7 @@ $$\vec F_{21} = -\vec F_{12}$$
 $$F_A = \rho_\mathrm{Fl}\,V_\mathrm{verdrängt}\,g\qquad\text{(nach oben)}$$
 <p>Der Auftrieb ist gleich dem Gewicht der verdrängten Flüssigkeit. Ein Körper schwimmt, wenn er so tief eintaucht, dass dieses Gewicht sein eigenes aufwiegt.</p>
 </div>
+<aside class="randnotiz"><span class="etikett">Eisberg</span><p>Eis hat \(\rho = 917\,\mathrm{kg/m^3}\), Meerwasser \(1025\,\mathrm{kg/m^3}\). Im Gleichgewicht ist der eingetauchte Anteil \(\rho_\mathrm{Eis}/\rho_\mathrm{Wasser}\approx 0.89\): Neun Zehntel liegen unter der Oberfläche.</p></aside>
 <p>Nach dem dritten Axiom drückt der Körper mit derselben Kraft auf die Flüssigkeit. Eine Waage unter einem Wasserglas zeigt deshalb mehr an, wenn man einen Finger ins Wasser taucht, ohne den Boden zu berühren.</p>
 
 <div class="mc vorhersage" data-id="k3-v-boot">
@@ -478,6 +490,7 @@ $$m\,\vec a^{\prime} = \vec F - m\vec A_0 = \vec F + \vec F_T,\qquad \vec F_T = 
 <p>Die <strong>Trägheitskraft</strong> \(\vec F_T\) (auch Scheinkraft) verhält sich in \(S'\) wie eine echte Kraft: Sie ist proportional zur Masse und lässt sich mit einer Federwaage messen. Sie unterscheidet sich aber grundsätzlich von den Kräften in 3.3: Sie beruht auf keiner Wechselwirkung, es gibt keinen Körper, der sie ausübt, und deshalb auch kein Reaktionspaar. In einem Inertialsystem verschwindet sie.</p>
 
 <p>Weil die Trägheitskraft wie die Schwerkraft proportional zur Masse ist, wirkt sie im beschleunigten System wie eine zusätzliche Schwerkraft. Die <strong>effektive Schwerebeschleunigung</strong> ist \(\vec g_\mathrm{eff} = \vec g - \vec A_0\). Ein Pendel im Wagen stellt sich längs \(\vec g_\mathrm{eff}\) ein:</p>
+<aside class="randnotiz"><span class="etikett">Wann Trägheitskräfte?</span><p>Nur wer in einem beschleunigten System rechnet, braucht sie. Im Inertialsystem gibt es sie nicht, und man darf die beiden Beschreibungen nicht mischen. Rechnet man vom Strassenrand aus, gibt es keine «Zentrifugalkraft» auf den Fahrgast.</p></aside>
 <div class="formel">$$\tan\alpha = \frac{A_0}{g}.$$</div>
 
 <div class="sim" data-sim="wagen" data-nr="3.3"></div>
@@ -547,6 +560,7 @@ $$m\vec a^{\prime} = \vec F\;\underbrace{-\,m\vec A_0}_{\text{Translation}}\;\un
 <h3><span class="nr">3.7.3</span>Die Erde als rotierendes System</h3>
 <figure class="abb rand" data-abb="k3/coriolis" data-verh="0.8"><figcaption><b>Abbildung 3.14</b> Corioliskraft auf der Erde. Waagrechte Bewegungen werden auf der Nordhalbkugel nach rechts, auf der Südhalbkugel nach links abgelenkt. Am Äquator verschwindet die waagrechte Ablenkung, weil dort \(\sin\varphi = 0\).</figcaption></figure>
 <p>Die Erde dreht sich einmal pro Sterntag (23.93 h) um ihre Achse, \(\omega_E = 7.29\cdot10^{-5}\,\mathrm{s^{-1}}\). Beide Trägheitskräfte sind klein, aber messbar:</p>
+<aside class="randnotiz"><span class="etikett">Warum 23.93 h und nicht 24 h?</span><p>In 24 h dreht sich die Erde um etwas mehr als 360°, weil sie auf ihrer Bahn um die Sonne weitergewandert ist und sich zusätzlich etwa ein Grad drehen muss, bis die Sonne wieder im Süden steht. Gegenüber den Fixsternen dauert eine Umdrehung 23 h 56 min.</p></aside>
 <ul>
 <li><strong>Zentrifugalbeschleunigung</strong> am Äquator: \(\omega_E^2R_E = 0.034\,\mathrm{m/s^2}\), etwa 0.3 % von \(g\). Die gemessene Fallbeschleunigung ist die Summe aus Gravitation und Zentrifugalbeschleunigung; sie ist am Äquator kleiner als an den Polen, und die Erde ist dadurch leicht abgeplattet.</li>
 <li><strong>Coriolisbeschleunigung</strong> für eine waagrechte Bewegung auf der geografischen Breite \(\varphi\): \(2\omega_Ev\sin\varphi\). Auf der Nordhalbkugel lenkt sie nach rechts ab, auf der Südhalbkugel nach links. Sie bestimmt den Drehsinn grosser Tiefdruckgebiete, die Drehung der Schwingungsebene des Foucault-Pendels und die Ostablenkung frei fallender Körper. Auf den Abfluss einer Badewanne hat sie dagegen keinen merklichen Einfluss; dort überwiegen kleinste Restströmungen.</li>
@@ -600,7 +614,7 @@ $$\vec F_{12} = -G\,\frac{m_1m_2}{r^2}\,\hat r_{12},\qquad G = 6.674\cdot10^{-11
 <div class="formel">$$g = \frac{Gm_E}{r_E^2}\approx\frac{6.674\cdot10^{-11}\cdot5.97\cdot10^{24}}{(6.371\cdot10^6)^2}\,\mathrm{m/s^2} = 9.82\,\mathrm{m/s^2}.$$</div>
 <p>Wirft man einen Körper immer schneller waagrecht ab, so landet er immer weiter entfernt. Weil die Erde gekrümmt ist, gibt es eine Geschwindigkeit, bei der die Erdoberfläche genau so schnell «wegfällt» wie der Körper fällt: Die Gravitation liefert gerade die Zentripetalkraft für eine Kreisbahn.</p>
 <div class="kern"><span class="etikett">Kreisbahngeschwindigkeit</span>
-$$\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_K = \sqrt{\frac{Gm_E}{r}},\qquad \text{an der Oberfläche } v_K = \sqrt{gr_E}\approx7.9\,\mathrm{km/s}$$
+$$\begin{gathered}\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_K = \sqrt{\frac{Gm_E}{r}},\\[4pt]\text{an der Oberfläche } v_K = \sqrt{gr_E}\approx7.9\,\mathrm{km/s}\end{gathered}$$
 </div>
 <p>Das beantwortet die Ausgangsfrage: Der Mond fällt ständig auf die Erde zu, bewegt sich aber so schnell seitwärts, dass er sie immer verfehlt. Seine Bahnbeschleunigung \(v^2/r\approx2.7\cdot10^{-3}\,\mathrm{m/s^2}\) ist genau \(g\cdot(r_E/r_\mathrm{Mond})^2\), mit \(r_\mathrm{Mond}\approx60\,r_E\). Mit diesem Vergleich prüfte Newton das \(1/r^2\)-Gesetz.</p>
 
@@ -612,6 +626,7 @@ $$\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_K = \sqrt{\frac{
 <figure class="abb rand" data-abb="k3/feld" data-verh="0.8"><figcaption><b>Abbildung 3.16</b> Gravitationsfeld einer Kugel. Die Feldlinien zeigen radial zum Mittelpunkt. Durch jede Kugelschale tritt dieselbe Zahl von Linien; weil ihre Oberfläche wie \(r^2\) wächst, nimmt die Feldstärke wie \(1/r^2\) ab.</figcaption></figure>
 <figure class="abb rand" data-abb="k3/gvonr" data-verh="0.75"><figcaption><b>Abbildung 3.17</b> Betrag der Schwerebeschleunigung einer homogenen Kugel vom Radius \(R\). Innen wirkt nur die Masse innerhalb des Radius \(r\), deshalb wächst \(g\) linear; aussen fällt es wie \(1/r^2\).</figcaption></figure>
 <p>Die Kraft auf einen Probekörper ist proportional zu seiner Masse. Teilt man sie durch \(m\), bleibt eine Grösse, die nur von den felderzeugenden Massen und vom Ort abhängt, das <strong>Gravitationsfeld</strong></p>
+<aside class="randnotiz"><span class="etikett">Kugelsymmetrische Massen</span><p>Ausserhalb einer kugelsymmetrischen Masse ist das Feld dasselbe, als wäre die ganze Masse im Mittelpunkt vereint. Deshalb darf man mit dem Erdradius als Abstand rechnen, obwohl die Erdmasse über ein riesiges Volumen verteilt ist.</p></aside>
 <div class="formel">$$\vec g(\vec r) = \frac{\vec F}{m} = -\frac{GM}{r^2}\,\hat r,\qquad\vec F = m\,\vec g(\vec r).$$</div>
 <p>Für mehrere Massen addieren sich die Felder vektoriell. Das Feldkonzept trennt die Frage «welches Feld erzeugen die Massen?» von der Frage «wie bewegt sich ein Körper im Feld?». In der Elektrodynamik wird es zentral.</p>
 

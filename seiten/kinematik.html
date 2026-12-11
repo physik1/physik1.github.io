@@ -12,7 +12,7 @@
 <aside class="randnotiz"><span class="etikett">Koordinaten geschickt wählen</span><p>Die Physik hängt nicht vom Koordinatensystem ab, der Rechenaufwand sehr wohl. Faustregel: Eine Achse in Richtung der Beschleunigung oder der Bewegung, den Ursprung in den Startpunkt. Dann verschwinden möglichst viele Terme.</p></aside>
 
 <div class="kern"><span class="etikett">Ortsvektor und Bahnkurve</span>
-$$\vec r(t) = \begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = x(t)\,\hat x + y(t)\,\hat y + z(t)\,\hat z,\qquad r = |\vec r| = \sqrt{x^2+y^2+z^2}$$
+$$\begin{gathered}\vec r(t) = \begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = x(t)\,\hat x + y(t)\,\hat y + z(t)\,\hat z,\\[4pt]r = |\vec r| = \sqrt{x^2+y^2+z^2}\end{gathered}$$
 <p>Die <strong>Bahnkurve</strong> \(\Gamma\) ist die Menge aller Punkte, die der Körper durchläuft. Ein Vektor \(\vec b\) hat Betrag \(b = |\vec b|\) und Richtung \(\hat b = \vec b/b\).</p>
 </div>
 
@@ -26,7 +26,7 @@ $$\vec r(t) = \begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = x(t)\,\hat x + y(t)
 <figure class="abb rand" data-abb="k2/bogen" data-verh="0.72"><figcaption>Bogenmass: Der Winkel ist das Verhältnis von Bogenlänge zu Radius, \(\varphi = s/r\). Er ist dimensionslos; ein Radiant ist der Winkel, bei dem der Bogen so lang ist wie der Radius.</figcaption></figure>
 <p>Die Verschiebung gibt nur Anfang und Ende wieder, nicht den zurückgelegten Weg. Diesen erhält man, indem man die Bahn in kleine Stücke \(\Delta s_i\) zerlegt und diese beliebig klein werden lässt. Dabei bezeichnet \(\Delta\) eine endliche Differenz, \(d\) eine infinitesimale Grösse.</p>
 <div class="kern"><span class="etikett">Bogenlänge</span>
-$$\Delta s_{AB} = \lim_{n\to\infty}\sum_{i=1}^n\Delta s_i = \int_{A,\Gamma}^B ds = \int_{A,\Gamma}^B|d\vec r|,\qquad ds = \sqrt{dx^2+dy^2+dz^2},\qquad \Delta s_{AB}\ge|\Delta\vec r_{AB}|$$
+$$\begin{gathered}\Delta s_{AB} = \lim_{n\to\infty}\sum_{i=1}^n\Delta s_i = \int_{A,\Gamma}^B ds = \int_{A,\Gamma}^B|d\vec r|,\\[4pt]ds = \sqrt{dx^2+dy^2+dz^2},\\[4pt]\Delta s_{AB}\ge|\Delta\vec r_{AB}|\end{gathered}$$
 </div>
 <p>Zum Auswerten parametrisiert man die Bahn, \(\vec r = \vec r(\lambda)\), und schreibt \(d\vec r = \frac{d\vec r}{d\lambda}d\lambda\). Als Parameter eignet sich die Zeit, für die Bahn allein aber jede Grösse.</p>
 <details class="herleitung"><summary>Beispiel: Umfang des Kreises</summary><div class="inhalt">
@@ -75,8 +75,8 @@ $$\vec a(t) = \frac{d\vec v}{dt} = \dot{\vec v} = \ddot{\vec r} = \begin{pmatrix
 </ul>
 <div class="merke"><span class="etikett">Vorsicht mit Vorzeichen</span>
 <p>\(a_x<0\) bedeutet nicht «Bremsen», sondern nur, dass \(v_x\) abnimmt. Bewegt sich der Körper in \(-x\)-Richtung, wird er dabei schneller. Ob ein Körper schneller oder langsamer wird, sagt das Vorzeichen von \(\vec v\cdot\vec a\): positiv heisst schneller, negativ langsamer.</p>
-<aside class="randnotiz"><span class="etikett">Bremsen oder nicht?</span><p>Ob ein Körper schneller oder langsamer wird, entscheidet das Vorzeichen von \(\vec v\cdot\vec a\), nicht das von \(a_x\) allein. Positiv: Der Betrag der Geschwindigkeit wächst. Negativ: Er nimmt ab. Null: Nur die Richtung ändert sich.</p></aside>
 </div>
+<aside class="randnotiz"><span class="etikett">Bremsen oder nicht?</span><p>Ob ein Körper schneller oder langsamer wird, entscheidet das Vorzeichen von \(\vec v\cdot\vec a\), nicht das von \(a_x\) allein. Positiv: Der Betrag der Geschwindigkeit wächst. Negativ: Er nimmt ab. Null: Nur die Richtung ändert sich.</p></aside>
 <p>Ort, Geschwindigkeit und Beschleunigung sind zu einem festen Zeitpunkt unabhängige Angaben. Im höchsten Punkt eines senkrechten Wurfs ist \(\vec v = \vec 0\), aber \(\vec a = \vec g\neq\vec 0\); wäre auch \(\vec a = \vec 0\), bliebe der Körper für immer dort stehen.</p>
 
 <div class="kontrolle"><h4>Kontrollfragen zu 2.3</h4>
@@ -114,7 +114,7 @@ $$\vec a(t) = \frac{d\vec v}{dt} = \dot{\vec v} = \ddot{\vec r} = \begin{pmatrix
 <figure class="abb rand" data-abb="k2/dreidiagramme" data-verh="1.25"><figcaption>Senkrechter Wurf in drei Diagrammen. Die Beschleunigung ist konstant, die Geschwindigkeit fällt linear und wechselt im Umkehrpunkt das Vorzeichen, die Höhe ist eine nach unten geöffnete Parabel mit dem Scheitel genau dort, wo \(v_z = 0\).</figcaption></figure>
 <p>Dieser Fall ist physikalisch ausgezeichnet: Nahe der Erdoberfläche erfahren alle Körper ohne Luftreibung dieselbe konstante Beschleunigung \(g\) nach unten. Zweimalige Integration von \(\ddot z = a_0\) mit \(\dot z(0) = v_0\), \(z(0) = z_0\) ergibt</p>
 <div class="kern"><span class="etikett">Konstante Beschleunigung</span>
-$$v_z(t) = v_0 + a_0t,\qquad z(t) = z_0 + v_0t + \tfrac12a_0t^2,\qquad v_z^2 = v_0^2 + 2a_0(z-z_0)$$
+$$\begin{gathered}v_z(t) = v_0 + a_0t,\\[4pt]z(t) = z_0 + v_0t + \tfrac12a_0t^2,\\[4pt]v_z^2 = v_0^2 + 2a_0(z-z_0)\end{gathered}$$
 </div>
 <p>Jeder Term hat eine eigene Bedeutung: \(z_0\) ist der Start, \(v_0t\) der Weg, den der Körper ohne Beschleunigung zurücklegen würde, und \(\frac12a_0t^2\) die Abweichung davon. Geometrisch ist \(z-z_0\) die <strong>Fläche unter der Geraden</strong> \(v_z(t)\), ein Trapez; daher der Faktor \(\frac12\). Die dritte Beziehung entsteht durch Elimination der Zeit und kehrt in Kapitel 4 als Energiesatz wieder.</p>
 <aside class="randnotiz"><span class="etikett">Nur bei konstanter Beschleunigung</span><p>Die Formeln \(z = z_0 + v_0t + \frac12a_0t^2\) und \(v^2 = v_0^2 + 2a_0\Delta z\) gelten ausschliesslich für \(a = \text{const}\). Bei Luftreibung oder Federkräften muss man die Bewegungsgleichung neu integrieren.</p></aside>
@@ -152,8 +152,8 @@ $$2a_0(z-z_0) = 2v_0v_z - 2v_0^2 + v_z^2 - 2v_0v_z + v_0^2 = v_z^2 - v_0^2.$$
 <p>Mit \(z\) nach oben ist \(a_0 = -g\): \(v_z = v_0 - gt\), \(z = v_0t - \frac12gt^2\). Im höchsten Punkt ist \(v_z = 0\):</p>
 $$t_\mathrm{max} = \frac{v_0}g,\qquad h_\mathrm{max} = \frac{v_0^2}{2g} .$$
 <p>Kontrolle: \([v_0^2/g] = \mathrm m\); doppelte Abwurfgeschwindigkeit, vierfache Höhe. Auf- und Abstieg sind spiegelsymmetrisch: In jeder Höhe ist der Körper auf dem Rückweg gleich schnell wie auf dem Hinweg. Für \(v_0 = 0\) folgt der <strong>freie Fall</strong> \(t_\mathrm{Fall} = \sqrt{2h/g}\).</p>
-<aside class="randnotiz"><span class="etikett">Zahlengefühl</span><p>Mit \(g\approx 10\,\mathrm{m/s^2}\) fällt ein Körper in der ersten Sekunde 5 m, nach 2 s sind es 20 m, nach 3 s schon 45 m. Wer mit 10 m/s senkrecht hochwirft, erreicht 5 m Höhe und ist nach 2 s wieder unten.</p></aside>
 </div>
+<aside class="randnotiz"><span class="etikett">Zahlengefühl</span><p>Mit \(g\approx 10\,\mathrm{m/s^2}\) fällt ein Körper in der ersten Sekunde 5 m, nach 2 s sind es 20 m, nach 3 s schon 45 m. Wer mit 10 m/s senkrecht hochwirft, erreicht 5 m Höhe und ist nach 2 s wieder unten.</p></aside>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 2.4</h4>
 <div class="zahl" data-id="k2-z2" data-wert="20.4" data-tol="0.02" data-einheit="m">
@@ -362,7 +362,7 @@ $$\vec v = \vec\omega\times\vec r,\qquad \vec a = \vec\omega\times\vec v\ \ (\om
 </div>
 <p>Bei einer Drehung wirkt «\(\vec\omega\times\)» wie die Zeitableitung. Das gilt allgemein:</p>
 <div class="kern"><span class="etikett">Rotierender Vektor</span>
-$$\dot{\vec A} = \vec\omega\times\vec A\qquad\text{für jeden starr mitrotierenden Vektor, insbesondere }\dot{\hat e}_i = \vec\omega\times\hat e_i$$
+$$\begin{gathered}\dot{\vec A} = \vec\omega\times\vec A\\[4pt]\text{für jeden starr mitrotierenden Vektor, insbesondere }\dot{\hat e}_i = \vec\omega\times\hat e_i\end{gathered}$$
 </div>
 <details class="herleitung"><summary>Herleitung<span class="zusatz">geometrisch</span></summary><div class="inhalt">
 <p><span class="schritt">1</span>Zerlege \(\vec A\) in eine Komponente längs der Drehachse und eine senkrecht dazu. Die Komponente längs der Achse ändert sich bei der Drehung nicht. Nur die senkrechte Komponente dreht sich; ihr Betrag ist</p>
