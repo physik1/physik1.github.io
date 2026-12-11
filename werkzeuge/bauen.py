@@ -27,6 +27,9 @@ KAPITEL = [
     ("thermodynamik", 7, "Thermodynamik", "Temperatur und Wärme, das ideale Gas, kinetische Gastheorie, der erste Hauptsatz und Kreisprozesse."),
 ]
 
+EMBLEM = {"einfuehrung": "groessen", "kinematik": "wurf", "dynamik": "kanone", "erhaltungsgroessen": "kepler",
+          "starre-koerper": "rad", "schwingungen": "schwingung", "thermodynamik": "kreisprozess"}
+
 KATEX = "assets/katex"  # KaTeX 0.16.11, lokal (MIT-Lizenz)
 
 H2 = re.compile(r'<h2 id="([^"]+)"><span class="nr">([^<]*)</span>(.*?)</h2>', re.S)
@@ -82,27 +85,33 @@ def kapitelseite(i: int) -> str:
     slug, nr, name, beschreibung = KAPITEL[i]
     inhalt = (SEITEN / f"{slug}.html").read_text(encoding="utf-8")
     teile = abschnitte(inhalt)
-    uebersicht = '<ol class="uebersicht">\n' + "\n".join(
-        f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span class="t">{html.escape(t)}</span><span class="haken">✓</span></a></li>'
+    m = re.search(r'<p class="lead">(.*?)</p>\s*', inhalt, re.S)
+    lead = m.group(1) if m else html.escape(beschreibung)
+    if m:
+        inhalt = inhalt[:m.start()] + inhalt[m.end():]
+    inhalt = inhalt.replace("<!--UEBERSICHT-->", "")
+    liste = '<ol class="kk-abschnitte">\n' + "\n".join(
+        f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span class="t">{html.escape(t)}</span><span class="haken" aria-label="gelöst">✓</span></a></li>'
         for a, n, t in teile) + "\n</ol>"
-    leiste = '<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">Kapitel ' + str(nr) + '</div><ol>\n' + "\n".join(
+    leiste = '<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">' + html.escape(name) + '</div><ol>\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span>{html.escape(t)}</span><span class="haken">✓</span></a></li>'
         for a, n, t in teile) + "\n</ol></nav>"
-    if "<!--UEBERSICHT-->" in inhalt:
-        inhalt = inhalt.replace("<!--UEBERSICHT-->", uebersicht)
-    else:
-        inhalt = uebersicht + inhalt
+    kopfband = (f'<header class="kapitelkopf"><div class="kk-innen">\n'
+                f'<h1><span class="knr">{nr}</span>{name}</h1>\n'
+                f'<div class="emblem" data-emblem="{EMBLEM[slug]}" data-ton="dunkel" aria-hidden="true"></div>\n'
+                f'<div class="kk-unten"><p class="kk-lead">{lead}</p>{liste}</div>\n'
+                f'</div></header>\n')
     wechsel = ['<nav class="kapitelwechsel" aria-label="Kapitelwechsel">']
     if i > 0:
-        s, n, t, _ = KAPITEL[i - 1]
-        wechsel.append(f'<a href="{s}.html"><small>Kapitel {n}</small>{t}</a>')
+        s_, n, t, _ = KAPITEL[i - 1]
+        wechsel.append(f'<a href="{s_}.html"><small>Zurück zu Kapitel {n}</small>{t}</a>')
     if i < len(KAPITEL) - 1:
-        s, n, t, _ = KAPITEL[i + 1]
-        wechsel.append(f'<a class="weiter" href="{s}.html"><small>Kapitel {n}</small>{t}</a>')
+        s_, n, t, _ = KAPITEL[i + 1]
+        wechsel.append(f'<a class="weiter" href="{s_}.html"><small>Weiter mit Kapitel {n}</small>{t}</a>')
     wechsel.append("</nav>")
     return (kopf(f"{nr} {name} · Physik I", beschreibung, slug)
             + leiste
-            + f'<main class="raster">\n<div class="titelblock"><p class="ueberzeile">Kapitel {nr}</p><h1>{name}</h1></div>\n'
+            + '<main class="raster">\n' + kopfband
             + inhalt + "\n" + "\n".join(wechsel) + "\n</main>\n" + FUSS)
 
 
@@ -113,17 +122,21 @@ def startseite() -> str:
         inhalt = datei.read_text(encoding="utf-8") if datei.exists() else ""
         teile = abschnitte(inhalt)
         fragen = re.findall(r'<div class="(?:mc(?![^"]*vorhersage)[^"]*|zahl)" data-id="([^"]+)"', inhalt)
-        liste = " · ".join(f"{n} {html.escape(t)}" for _, n, t in teile)
+        sims = len(re.findall(r'class="sim"', inhalt))
+        liste = "".join(f"<li>{html.escape(t)}</li>" for _, n, t in teile if t not in ("Übungsaufgaben", "Zusammenfassung"))
         eintraege.append(
-            f'<li><span class="knr">{nr}</span><div><h3><a href="{slug}.html">{name}</a></h3>'
-            f'<p>{html.escape(beschreibung)}</p><div class="abschnitte">{liste}</div>'
-            f'<div class="stand" data-kapitel-fragen="{" ".join(fragen)}"></div></div></li>')
+            f'<li><a class="kap" href="{slug}.html">'
+            f'<span class="knr">{nr}</span>'
+            f'<span class="ktext"><span class="ktitel">{name}</span><span class="kbeschr">{html.escape(beschreibung)}</span>'
+            f'<span class="kzahlen">{len(teile)} Abschnitte, {sims} Simulationen, <span data-kapitel-fragen="{" ".join(fragen)}"></span></span></span>'
+            f'<span class="emblem" data-emblem="{EMBLEM[slug]}" data-ton="hell" aria-hidden="true"></span>'
+            f'</a><ul class="kthemen">{liste}</ul></li>')
     inhalt = (SEITEN / "index.html").read_text(encoding="utf-8")
     inhalt = inhalt.replace("<!--INHALT-->", '<ol class="inhalt">\n' + "\n".join(eintraege) + "\n</ol>")
     return (kopf("Physik I: Klassische Mechanik und Thermodynamik",
                  "Ein Kurs zur klassischen Mechanik und Thermodynamik mit Herleitungen, Simulationen und Kontrollfragen.",
                  None)
-            + '<main class="raster">\n' + inhalt + "\n</main>\n" + FUSS)
+            + '<main class="raster start">\n' + inhalt + "\n</main>\n" + FUSS)
 
 
 def main() -> None:

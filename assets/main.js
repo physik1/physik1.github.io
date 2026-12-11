@@ -1,6 +1,8 @@
 // Seitenlogik: Simulationen bei Bedarf laden, Formeln setzen, Auswahlfragen
 // auswerten, Lernfortschritt speichern (nur lokal im Browser) und anzeigen.
 
+import { emblemeStarten } from "./embleme.js";
+
 const SPEICHER = "physik1-fortschritt-v1";
 
 function fortschrittLesen() {
@@ -44,6 +46,12 @@ if (knopf && nav) knopf.addEventListener("click", () => knopf.setAttribute("aria
 //   <div class="erklaerung">…</div></div>
 const BUCHSTABEN = "ABCDEFG";
 
+function nummerIn(box) {
+  const k = box.closest(".kontrolle");
+  if (!k) return "";
+  return " " + ([...k.querySelectorAll(":scope > .mc, :scope > .zahl")].indexOf(box) + 1);
+}
+
 function abschnittVon(el) {
   let n = el;
   while (n && n.parentElement && !n.parentElement.classList.contains("raster")) n = n.parentElement;
@@ -60,7 +68,7 @@ function mcEinrichten(box) {
 
   const kopf = document.createElement("div");
   kopf.className = "etikett";
-  kopf.innerHTML = vorhersage ? "<b>Vorhersage</b><span class=\"status\">zuerst überlegen, dann prüfen</span>" : "<span>Kontrollfrage</span><span class=\"status\"></span>";
+  kopf.innerHTML = vorhersage ? "<b>Vorhersage</b><span class=\"status\">zuerst überlegen, dann prüfen</span>" : `<span>${nummerIn(box) ? "Frage" + nummerIn(box) : "Kontrollfrage"}</span><span class="status">Auswahl</span>`;
   box.prepend(kopf);
 
   const rueck = document.createElement("div");
@@ -134,7 +142,7 @@ function zahlEinrichten(box) {
   if (erklaerung) erklaerung.remove();
   const kopf = document.createElement("div");
   kopf.className = "etikett";
-  kopf.innerHTML = "<span>Rechenaufgabe</span><span class=\"status\"></span>";
+  kopf.innerHTML = `<span>${nummerIn(box) ? "Frage" + nummerIn(box) : "Rechenaufgabe"}</span><span class="status">Rechnung</span>`;
   box.prepend(kopf);
   const form = document.createElement("form");
   form.className = "eingabe";
@@ -234,7 +242,7 @@ if (balken) {
   setzen();
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const ziele = document.querySelectorAll(".raster > :not(.titelblock):not(.held)");
+  const ziele = document.querySelectorAll(".raster > :not(.kapitelkopf):not(.held)");
   const einblenden = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da"); einblenden.unobserve(e.target); }
   }, { rootMargin: "0px 0px -6% 0px" });
@@ -243,4 +251,11 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     z.classList.add("einblenden");
     einblenden.observe(z);
   });
+}
+
+// ---------- Leitbilder und Kapitelkopf ----------
+emblemeStarten();
+const buehnenkopf = document.querySelector(".kapitelkopf, .held");
+if (buehnenkopf) {
+  new IntersectionObserver(([e]) => document.body.classList.toggle("kopf-sichtbar", e.isIntersecting), { rootMargin: "-48px 0px 0px 0px" }).observe(buehnenkopf);
 }
