@@ -1,0 +1,173 @@
+=== Konservativ oder nicht?
+ziel: Mit der Rotation prüfen, ob ein Kraftfeld ein Potential besitzt, und Arbeiten berechnen.
+Gegeben sind die ebenen Kraftfelder (Kräfte in N, Koordinaten in m)
+$$\vec F_1 = \begin{pmatrix}2xy\\ x^2\\ 0\end{pmatrix},\qquad \vec F_2 = \begin{pmatrix}y\\ -x\\ 0\end{pmatrix}.$$
+--- Welches der beiden Felder ist konservativ?
+tipp: Ein Feld auf einem einfach zusammenhängenden Gebiet ist genau dann konservativ, wenn \(\nabla\times\vec F = \vec 0\). Hier genügt die \(z\)-Komponente \(\partial_xF_y - \partial_yF_x\).
+wahl: *Nur \(\vec F_1\)
+wahl: Nur \(\vec F_2\) || Für \(\vec F_2\) ist \(\partial_xF_y - \partial_yF_x = -1 - 1 = -2 \neq 0\).
+wahl: Beide || Prüfe \(\vec F_2\): Die Rotation verschwindet nicht.
+wahl: Keines || Für \(\vec F_1\) ist \(\partial_xF_y - \partial_yF_x = 2x - 2x = 0\).
+loesung:
+\(\vec F_1\) | \(\partial_x(x^2) - \partial_y(2xy) = 2x - 2x = 0\): konservativ.
+\(\vec F_2\) | \(\partial_x(-x) - \partial_y(y) = -2\): nicht konservativ. Das Feld umläuft den Ursprung im Uhrzeigersinn.
+--- Bestimme ein Potential \(U\) zu \(\vec F_1\) und die Arbeit, die \(\vec F_1\) auf einem beliebigen Weg von \((0,0)\) nach \((2,3)\) verrichtet.
+tipp: Aus \(\vec F = -\nabla U\) folgt \(\partial_xU = -2xy\). Integriere nach \(x\) und prüfe die \(y\)-Ableitung.
+zahl: 12 | J | 0.01
+loesung:
+Potential | \(U = -x^2y + \text{const}\); Kontrolle: \(-\partial_yU = x^2 = F_{1,y}\).
+Arbeit | \(W = -\Delta U = U(0,0) - U(2,3) = 0 + 2^2\cdot3\,\mathrm J = 12\,\mathrm J\), unabhängig vom Weg.
+--- Welche Arbeit verrichtet \(\vec F_2\) auf einem Umlauf um den Einheitskreis im Gegenuhrzeigersinn?
+tipp: Parametrisiere \(x = \cos\varphi\), \(y = \sin\varphi\) und berechne \(\oint(F_x\,dx + F_y\,dy)\).
+zahl: -6.28 | J | 0.01
+loesung:
+Parametrisierung | \(dx = -\sin\varphi\,d\varphi\), \(dy = \cos\varphi\,d\varphi\).
+Integral | \(\oint(y\,dx - x\,dy) = \int_0^{2\pi}(-\sin^2\varphi - \cos^2\varphi)\,d\varphi = -2\pi\,\mathrm J\).
+Deutung | Die Arbeit auf einem geschlossenen Weg ist nicht null; ein Potential kann es nicht geben. Nach dem Satz von Stokes ist sie gleich \((\nabla\times\vec F_2)_z = -2\) mal der Kreisfläche \(\pi\).
+
+=== Kraftstoss beim Tennis
+ziel: Aus der Impulsänderung eine mittlere Kraft gewinnen.
+Ein Tennisball \((m = 58\,\mathrm g)\) fliegt mit 30 m/s senkrecht auf den Schläger und verlässt ihn mit 25 m/s in Gegenrichtung. Der Kontakt dauert 4.0 ms.
+--- Wie gross ist der Betrag des Kraftstosses auf den Ball?
+tipp: Vorzeichen beachten: Die Geschwindigkeit kehrt sich um.
+zahl: 3.19 | N s | 0.02
+loesung:
+Impulsänderung | \(\Delta p = m\,(v_2 - v_1) = 0.058\,\mathrm{kg}\,(25 - (-30))\,\mathrm{m/s} = 3.19\,\mathrm{N\,s}\).
+--- Wie gross ist die mittlere Kraft während des Kontakts?
+zahl: 798 | N | 0.02
+loesung:
+Mittelwert | \(\bar F = \Delta p/\Delta t = 3.19/0.0040\,\mathrm N = 798\,\mathrm N\), mehr als das Tausendfache des Ballgewichts. Die Spitzenkraft ist noch grösser, weil die Kraft während des Kontakts von null auf ein Maximum und zurück läuft.
+
+=== Abfahrt mit Reibung
+ziel: Den Energiesatz mit nicht konservativen Kräften bilanzieren.
+Eine Skifahrerin (mit Ausrüstung 90 kg) fährt eine Abfahrt mit 800 m Höhenunterschied und 3.2 km Streckenlänge. Sie startet aus der Ruhe und erreicht das Ziel mit 30 m/s.
+--- Welche Geschwindigkeit hätte sie ohne Reibung und Luftwiderstand?
+zahl: 125 | m/s | 0.02
+loesung:
+Energiesatz | \(mgh = \tfrac12mv^2\), \(v = \sqrt{2gh} = \sqrt{2\cdot9.81\cdot800}\,\mathrm{m/s} = 125\,\mathrm{m/s}\), rund 450 km/h.
+--- Wie viel mechanische Energie wird unterwegs umgewandelt (in kJ)?
+zahl: 666 | kJ | 0.02
+loesung:
+Bilanz | \(\Delta E = mgh - \tfrac12mv^2 = 706\,\mathrm{kJ} - 40.5\,\mathrm{kJ} = 666\,\mathrm{kJ}\). Über 94 % der potentiellen Energie gehen an Luft und Schnee.
+--- Wie gross ist die mittlere Widerstandskraft längs der Strecke?
+tipp: Die Arbeit der Widerstandskräfte ist \(-\bar F\,s\).
+zahl: 208 | N | 0.02
+loesung:
+Arbeit | \(\bar F = \Delta E/s = 666\,\mathrm{kJ}/3200\,\mathrm m = 208\,\mathrm N\), knapp ein Viertel des Gewichts.
+
+=== Zwei Gleiter auf der Luftkissenbahn
+ziel: Elastischen und vollständig inelastischen Stoss vergleichen.
+Ein Gleiter mit \(m_1 = 0.40\,\mathrm{kg}\) und \(v_1 = 0.50\,\mathrm{m/s}\) stösst zentral auf einen ruhenden Gleiter mit \(m_2 = 0.20\,\mathrm{kg}\).
+abb: k4/stossfaelle 0.5 | Elastischer und vollständig inelastischer Stoss in einer Dimension.
+--- Der Stoss ist elastisch. Wie schnell ist der zweite Gleiter danach?
+tipp: Impuls- und Energiesatz ergeben \(v_2^{\,\prime} = \frac{2m_1}{m_1+m_2}\,v_1\).
+zahl: 0.667 | m/s | 0.02
+loesung:
+Formel | \(v_1^{\,\prime} = \frac{m_1-m_2}{m_1+m_2}v_1 = 0.167\,\mathrm{m/s}\), \(v_2^{\,\prime} = \frac{2m_1}{m_1+m_2}v_1 = 0.667\,\mathrm{m/s}\).
+Kontrolle | Impuls \(0.40\cdot0.167 + 0.20\cdot0.667 = 0.200\,\mathrm{kg\,m/s}\) wie vorher; die Relativgeschwindigkeit kehrt sich um: \(0.667 - 0.167 = 0.50\).
+--- Nun bleiben die Gleiter aneinander haften. Welcher Bruchteil der kinetischen Energie geht verloren?
+zahl: 0.333 | | 0.02
+loesung:
+Geschwindigkeit | \(v^{\,\prime} = \frac{m_1v_1}{m_1+m_2} = 0.333\,\mathrm{m/s}\).
+Verlust | \(\frac{\Delta T}{T} = 1 - \frac{m_1}{m_1+m_2} = \frac{m_2}{m_1+m_2} = \frac13\). Verloren geht genau die kinetische Energie der Relativbewegung; die des Schwerpunkts bleibt.
+
+=== Ablenkung eines Asteroiden
+ziel: Den Impulssatz auf einen Stoss sehr ungleicher Massen anwenden.
+Eine Sonde von 600 kg trifft mit 6.0 km/s frontal auf einen Asteroiden von \(5.0\cdot10^9\,\mathrm{kg}\) und bleibt stecken.
+--- Um wie viel ändert sich die Geschwindigkeit des Asteroiden (in mm/s)?
+zahl: 0.72 | mm/s | 0.02
+loesung:
+Impulssatz | \(\Delta v = \frac{m\,v}{M + m} \approx \frac{600\cdot6000}{5.0\cdot10^9}\,\mathrm{m/s} = 7.2\cdot10^{-4}\,\mathrm{m/s}\).
+--- Beim Einschlag wird Gestein entgegen der Flugrichtung der Sonde ausgeworfen. Wie wirkt sich das aus?
+wahl: Die Ablenkung wird kleiner, weil Masse verloren geht. || Der Massenverlust ist vernachlässigbar; entscheidend ist der Impuls des Auswurfs.
+wahl: *Die Ablenkung wird grösser, weil der Auswurf zusätzlichen Impuls in Gegenrichtung mitnimmt. ||
+wahl: Keine Änderung, der Impuls ist ja erhalten. || Erhalten ist der Gesamtimpuls; der Asteroid allein erhält mehr, wenn der Auswurf Impuls in Gegenrichtung trägt.
+loesung:
+Bilanz | \(mv = M\Delta v + p_\mathrm{Auswurf}\) mit \(p_\mathrm{Auswurf} < 0\). Man schreibt \(M\Delta v = \beta\,mv\) mit \(\beta > 1\); bei \(\beta = 3\) wäre \(\Delta v = 2.2\,\mathrm{mm/s}\).
+
+=== Schwebende Rakete
+ziel: Schub und Raketengleichung anwenden.
+Eine Modellrakete mit \(m = 0.10\,\mathrm{kg}\) stösst Gas mit \(u = 2.0\,\mathrm{km/s}\) relativ zu sich aus. Die Masse sei für die ersten beiden Teile näherungsweise konstant.
+abb: k4/rakete 0.5 | Impulsbilanz der Rakete im Zeitintervall \(dt\).
+--- Welcher Massenstrom \(|dm/dt|\) ist nötig, damit sie über dem Startplatz schwebt (in g/s)?
+tipp: Der Schub ist \(u\,|dm/dt|\).
+zahl: 0.49 | g/s | 0.02
+loesung:
+Gleichgewicht | \(u\,|\dot m| = mg\), \(|\dot m| = \frac{0.10\cdot9.81}{2000}\,\mathrm{kg/s} = 4.9\cdot10^{-4}\,\mathrm{kg/s}\).
+--- Mit welcher Beschleunigung steigt sie beim dreifachen Massenstrom?
+zahl: 19.6 | m/s² | 0.02
+loesung:
+Bewegungsgleichung | \(ma = 3mg - mg\), also \(a = 2g = 19.6\,\mathrm{m/s^2}\).
+--- Ohne Schwerkraft: Welche Geschwindigkeit erreicht eine Rakete, deren Masse beim Brennschluss ein Drittel der Startmasse ist (in km/s)?
+tipp: Raketengleichung \(\Delta v = u\ln(m_0/m_1)\).
+zahl: 2.20 | km/s | 0.02
+loesung:
+Einsetzen | \(\Delta v = 2.0\,\mathrm{km/s}\cdot\ln 3 = 2.20\,\mathrm{km/s}\). Die Endgeschwindigkeit kann die Ausströmgeschwindigkeit übersteigen, aber nur logarithmisch langsam.
+
+=== Gang im Boot
+ziel: Ohne äussere Kräfte bleibt der Schwerpunkt in Ruhe.
+Eine Person (60 kg) steht am Heck eines ruhenden Boots (120 kg, Länge 3.0 m) und geht zum Bug. Der Wasserwiderstand wird vernachlässigt.
+--- Um wie viel verschiebt sich das Boot gegenüber dem Ufer?
+tipp: Horizontal wirkt keine äussere Kraft. Der Schwerpunkt des Systems bleibt am Ort.
+zahl: 1.0 | m | 0.02
+loesung:
+Schwerpunkt | Die Person bewegt sich relativ zum Boot um \(L\); das Boot verschiebt sich um \(d\) in Gegenrichtung. Gegenüber dem Ufer geht die Person \(L - d\).
+Bedingung | \(m\,(L - d) = M\,d\), also \(d = \frac{m}{m+M}\,L = \frac{60}{180}\cdot3.0\,\mathrm m = 1.0\,\mathrm m\).
+
+=== Looping
+ziel: Energiesatz und Bewegungsgleichung kombinieren.
+Ein Wagen rollt reibungsfrei eine Bahn hinunter und durchfährt einen kreisförmigen Looping mit Radius \(R = 0.40\,\mathrm m\).
+--- Aus welcher Höhe über dem tiefsten Punkt muss er mindestens starten?
+tipp: Im höchsten Punkt muss die Schwerkraft allein mindestens die Zentripetalkraft liefern: \(mv^2/R \ge mg\).
+zahl: 1.0 | m | 0.02
+loesung:
+Dynamik | Im Scheitel \(v^2 \ge gR\).
+Energiesatz | \(mgh = mg\,2R + \tfrac12mv^2 \ge mg\,2R + \tfrac12mgR\), also \(h \ge \tfrac52R = 1.0\,\mathrm m\).
+Deutung | Der Energiesatz liefert den Betrag der Geschwindigkeit, die Bewegungsgleichung die Bedingung dafür.
+
+=== Leistung am Berg
+ziel: Leistung als Skalarprodukt von Kraft und Geschwindigkeit.
+Ein Velofahrer (mit Velo 80 kg) fährt mit 18 km/h eine Steigung von 8 % hinauf. Roll- und Luftwiderstand werden vernachlässigt.
+--- Welche Leistung muss er mindestens aufbringen?
+tipp: 8 % Steigung heisst \(\tan\alpha = 0.08\). Er muss die Hangabtriebskraft kompensieren.
+zahl: 313 | W | 0.02
+loesung:
+Leistung | \(P = F\,v = mg\sin\alpha\,v = 80\cdot9.81\cdot0.0797\cdot5.0\,\mathrm W = 313\,\mathrm W\).
+Gleichwertig | \(P = mg\,\dot h\): Pro Sekunde gewinnt er \(0.40\,\mathrm m\) Höhe.
+
+=== Satellit anheben
+ziel: Energie auf Kreisbahnen im Gravitationsfeld.
+Ein Satellit (1000 kg) soll von einer Kreisbahn in 400 km Höhe auf eine in 800 km Höhe gebracht werden. \(GM_E = 3.986\cdot10^{14}\,\mathrm{m^3/s^2}\), \(R_E = 6371\,\mathrm{km}\).
+--- Zeige, dass auf einer Kreisbahn \(E = \tfrac12U = -T\) gilt.
+tipp: Aus der Bewegungsgleichung \(mv^2/r = GMm/r^2\) folgt \(T\) als Funktion von \(r\).
+loesung:
+Kinetisch | \(T = \tfrac12mv^2 = \frac{GMm}{2r} = -\tfrac12U\).
+Gesamt | \(E = T + U = \tfrac12U = -\frac{GMm}{2r}\).
+--- Welche Energie ist mindestens nötig (in GJ)?
+zahl: 1.64 | GJ | 0.02
+loesung:
+Differenz | \(\Delta E = \frac{GMm}{2}\Bigl(\frac1{r_1} - \frac1{r_2}\Bigr)\) mit \(r_1 = 6771\,\mathrm{km}\), \(r_2 = 7171\,\mathrm{km}\).
+Einsetzen | \(\Delta E = 1.993\cdot10^{17}\cdot8.24\cdot10^{-9}\,\mathrm J = 1.64\,\mathrm{GJ}\).
+--- Was geschieht mit der Bahngeschwindigkeit, wenn der Satellit durch Restluft langsam Energie verliert?
+wahl: Er wird langsamer. || Er sinkt tiefer, und dort ist nach \(T = -E\) die kinetische Energie grösser.
+wahl: *Er wird schneller und sinkt tiefer.
+wahl: Die Geschwindigkeit bleibt gleich, nur die Höhe sinkt. || Auf einer Kreisbahn ist \(v\) durch \(r\) festgelegt.
+loesung:
+Deutung | \(E\) wird negativer, also wird \(T = -E\) grösser. Die potentielle Energie nimmt doppelt so schnell ab, wie die kinetische zunimmt; die Differenz geht an die Reibung.
+
+=== Komet auf Ellipsenbahn
+ziel: Die Keplerschen Gesetze quantitativ anwenden.
+Ein Komet hat seinen sonnennächsten Punkt bei 0.60 AE und seinen sonnenfernsten bei 34.0 AE.
+abb: k4/flaechensatz 0.5 | Flächensatz: In gleichen Zeiten überstreicht der Fahrstrahl gleiche Flächen.
+--- Wie lang ist seine Umlaufdauer (in Jahren)?
+tipp: Die grosse Halbachse ist der Mittelwert von Perihel- und Apheldistanz. Für Bahnen um die Sonne gilt \(T/\mathrm a = (a/\mathrm{AE})^{3/2}\).
+zahl: 72.0 | a | 0.02
+loesung:
+Halbachse | \(a = (0.60 + 34.0)/2\,\mathrm{AE} = 17.3\,\mathrm{AE}\).
+Drittes Gesetz | \(T = 17.3^{3/2}\,\mathrm a = 72.0\,\mathrm a\).
+--- Um welchen Faktor ist er im Perihel schneller als im Aphel?
+tipp: In beiden Scheitelpunkten steht \(\vec v\) senkrecht auf \(\vec r\); der Drehimpuls ist erhalten.
+zahl: 56.7 | | 0.02
+loesung:
+Drehimpuls | \(m\,r_Pv_P = m\,r_Av_A\), also \(v_P/v_A = r_A/r_P = 34.0/0.60 = 56.7\).
+Exzentrizität | \(e = \frac{r_A - r_P}{r_A + r_P} = 0.965\): eine sehr gestreckte Ellipse.

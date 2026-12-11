@@ -775,38 +775,197 @@ $$E = \tfrac12\mu\dot r^2 + V_\mathrm{eff}(r),\qquad V_\mathrm{eff}(r) = \frac{L
 
 <!-- ================================================================ -->
 <h2 id="uebungen"><span class="nr">4.13</span>Übungsaufgaben</h2>
+<p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
+<section class="uebung" id="ue-4-1">
+<h3><span class="nr">Aufgabe 4.1</span>Konservativ oder nicht?</h3>
+<p class="ziel">Mit der Rotation prüfen, ob ein Kraftfeld ein Potential besitzt, und Arbeiten berechnen.</p>
+<p>Gegeben sind die ebenen Kraftfelder (Kräfte in N, Koordinaten in m)</p>
+$$\vec F_1 = \begin{pmatrix}2xy\\ x^2\\ 0\end{pmatrix},\qquad \vec F_2 = \begin{pmatrix}y\\ -x\\ 0\end{pmatrix}.$$
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welches der beiden Felder ist konservativ?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Ein Feld auf einem einfach zusammenhängenden Gebiet ist genau dann konservativ, wenn \(\nabla\times\vec F = \vec 0\). Hier genügt die \(z\)-Komponente \(\partial_xF_y - \partial_yF_x\).</p></div></details>
+<div class="mc" data-id="ue4-1a" data-titel="Auswahl (a)"><ul><li data-richtig>Nur \(\vec F_1\)</li><li data-hinweis="Für \(\vec F_2\) ist \(\partial_xF_y - \partial_yF_x = -1 - 1 = -2 \neq 0\).">Nur \(\vec F_2\)</li><li data-hinweis="Prüfe \(\vec F_2\): Die Rotation verschwindet nicht.">Beide</li><li data-hinweis="Für \(\vec F_1\) ist \(\partial_xF_y - \partial_yF_x = 2x - 2x = 0\).">Keines</li></ul><div class="erklaerung"><p><span class="schritt">\(\vec F_1\)</span>\(\partial_x(x^2) - \partial_y(2xy) = 2x - 2x = 0\): konservativ.</p>
+<p><span class="schritt">\(\vec F_2\)</span>\(\partial_x(-x) - \partial_y(y) = -2\): nicht konservativ. Das Feld umläuft den Ursprung im Uhrzeigersinn.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Bestimme ein Potential \(U\) zu \(\vec F_1\) und die Arbeit, die \(\vec F_1\) auf einem beliebigen Weg von \((0,0)\) nach \((2,3)\) verrichtet.</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Aus \(\vec F = -\nabla U\) folgt \(\partial_xU = -2xy\). Integriere nach \(x\) und prüfe die \(y\)-Ableitung.</p></div></details>
+<div class="zahl" data-id="ue4-1b" data-wert="12" data-tol="0.01" data-einheit="J" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Potential</span>\(U = -x^2y + \text{const}\); Kontrolle: \(-\partial_yU = x^2 = F_{1,y}\).</p>
+<p><span class="schritt">Arbeit</span>\(W = -\Delta U = U(0,0) - U(2,3) = 0 + 2^2\cdot3\,\mathrm J = 12\,\mathrm J\), unabhängig vom Weg.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Welche Arbeit verrichtet \(\vec F_2\) auf einem Umlauf um den Einheitskreis im Gegenuhrzeigersinn?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Parametrisiere \(x = \cos\varphi\), \(y = \sin\varphi\) und berechne \(\oint(F_x\,dx + F_y\,dy)\).</p></div></details>
+<div class="zahl" data-id="ue4-1c" data-wert="-6.28" data-tol="0.01" data-einheit="J" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Parametrisierung</span>\(dx = -\sin\varphi\,d\varphi\), \(dy = \cos\varphi\,d\varphi\).</p>
+<p><span class="schritt">Integral</span>\(\oint(y\,dx - x\,dy) = \int_0^{2\pi}(-\sin^2\varphi - \cos^2\varphi)\,d\varphi = -2\pi\,\mathrm J\).</p>
+<p><span class="schritt">Deutung</span>Die Arbeit auf einem geschlossenen Weg ist nicht null; ein Potential kann es nicht geben. Nach dem Satz von Stokes ist sie gleich \((\nabla\times\vec F_2)_z = -2\) mal der Kreisfläche \(\pi\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 1 · Looping mit Energiesatz</h3>
-<p>Aus welcher Höhe \(h\) muss ein Wagen reibungsfrei starten, damit er einen Looping vom Radius \(R\) gerade durchfährt?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Im höchsten Punkt (Höhe \(2R\)) muss \(v^2\ge gR\) sein (Kapitel 3, Aufgabe 3). Energiesatz: \(mgh = mg\,2R + \frac12mv^2\ge mg\,2R + \frac12mgR\), also \(h\ge\frac52R\). Die Energie liefert hier den Betrag der Geschwindigkeit, die Dynamik die Bedingung dafür.</p>
-</div></details>
+<section class="uebung" id="ue-4-2">
+<h3><span class="nr">Aufgabe 4.2</span>Kraftstoss beim Tennis</h3>
+<p class="ziel">Aus der Impulsänderung eine mittlere Kraft gewinnen.</p>
+<p>Ein Tennisball \((m = 58\,\mathrm g)\) fliegt mit 30 m/s senkrecht auf den Schläger und verlässt ihn mit 25 m/s in Gegenrichtung. Der Kontakt dauert 4.0 ms.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist der Betrag des Kraftstosses auf den Ball?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Vorzeichen beachten: Die Geschwindigkeit kehrt sich um.</p></div></details>
+<div class="zahl" data-id="ue4-2a" data-wert="3.19" data-tol="0.02" data-einheit="N s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Impulsänderung</span>\(\Delta p = m\,(v_2 - v_1) = 0.058\,\mathrm{kg}\,(25 - (-30))\,\mathrm{m/s} = 3.19\,\mathrm{N\,s}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie gross ist die mittlere Kraft während des Kontakts?</p>
+<div class="zahl" data-id="ue4-2b" data-wert="798" data-tol="0.02" data-einheit="N" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Mittelwert</span>\(\bar F = \Delta p/\Delta t = 3.19/0.0040\,\mathrm N = 798\,\mathrm N\), mehr als das Tausendfache des Ballgewichts. Die Spitzenkraft ist noch grösser, weil die Kraft während des Kontakts von null auf ein Maximum und zurück läuft.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 2 · Leistung beim Bergauffahren</h3>
-<p>Ein Velofahrer (zusammen 80 kg) fährt mit 18 km/h eine Steigung von 8 % hinauf. Welche Leistung braucht er mindestens (ohne Luft- und Rollwiderstand)?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(P = \vec F\cdot\vec v = mg\sin\alpha\,v\) mit \(\sin\alpha\approx0.08\): \(P = 80\cdot9.81\cdot0.08\cdot5\,\mathrm W = 314\) W. Für trainierte Fahrer ist das eine Dauerleistung.</p>
-</div></details>
+<section class="uebung" id="ue-4-3">
+<h3><span class="nr">Aufgabe 4.3</span>Abfahrt mit Reibung</h3>
+<p class="ziel">Den Energiesatz mit nicht konservativen Kräften bilanzieren.</p>
+<p>Eine Skifahrerin (mit Ausrüstung 90 kg) fährt eine Abfahrt mit 800 m Höhenunterschied und 3.2 km Streckenlänge. Sie startet aus der Ruhe und erreicht das Ziel mit 30 m/s.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welche Geschwindigkeit hätte sie ohne Reibung und Luftwiderstand?</p>
+<div class="zahl" data-id="ue4-3a" data-wert="125" data-tol="0.02" data-einheit="m/s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Energiesatz</span>\(mgh = \tfrac12mv^2\), \(v = \sqrt{2gh} = \sqrt{2\cdot9.81\cdot800}\,\mathrm{m/s} = 125\,\mathrm{m/s}\), rund 450 km/h.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie viel mechanische Energie wird unterwegs umgewandelt (in kJ)?</p>
+<div class="zahl" data-id="ue4-3b" data-wert="666" data-tol="0.02" data-einheit="kJ" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Bilanz</span>\(\Delta E = mgh - \tfrac12mv^2 = 706\,\mathrm{kJ} - 40.5\,\mathrm{kJ} = 666\,\mathrm{kJ}\). Über 94 % der potentiellen Energie gehen an Luft und Schnee.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie gross ist die mittlere Widerstandskraft längs der Strecke?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Die Arbeit der Widerstandskräfte ist \(-\bar F\,s\).</p></div></details>
+<div class="zahl" data-id="ue4-3c" data-wert="208" data-tol="0.02" data-einheit="N" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Arbeit</span>\(\bar F = \Delta E/s = 666\,\mathrm{kJ}/3200\,\mathrm m = 208\,\mathrm N\), knapp ein Viertel des Gewichts.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 3 · Newtonpendel</h3>
-<p>Zeige, dass beim Newtonpendel (gleiche Kugeln, elastisch) eine aufprallende Kugel nicht zwei Kugeln mit halber Geschwindigkeit wegstossen kann.</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Impuls: \(mv = 2m\cdot\frac v2\) wäre erfüllt. Energie: \(\frac12mv^2\ne2\cdot\frac12m\frac{v^2}{4} = \frac14mv^2\). Die Hälfte der Energie fehlte; ein elastischer Stoss kann das nicht. Nur eine Kugel mit \(v\) erfüllt beide Sätze.</p>
-</div></details>
+<section class="uebung" id="ue-4-4">
+<h3><span class="nr">Aufgabe 4.4</span>Zwei Gleiter auf der Luftkissenbahn</h3>
+<p class="ziel">Elastischen und vollständig inelastischen Stoss vergleichen.</p>
+<p>Ein Gleiter mit \(m_1 = 0.40\,\mathrm{kg}\) und \(v_1 = 0.50\,\mathrm{m/s}\) stösst zentral auf einen ruhenden Gleiter mit \(m_2 = 0.20\,\mathrm{kg}\).</p>
+<figure class="abb im" data-abb="k4/stossfaelle" data-verh="0.5"><figcaption><b>Abbildung 4.20</b> Elastischer und vollständig inelastischer Stoss in einer Dimension.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Der Stoss ist elastisch. Wie schnell ist der zweite Gleiter danach?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Impuls- und Energiesatz ergeben \(v_2^{\,\prime} = \frac{2m_1}{m_1+m_2}\,v_1\).</p></div></details>
+<div class="zahl" data-id="ue4-4a" data-wert="0.667" data-tol="0.02" data-einheit="m/s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Formel</span>\(v_1^{\,\prime} = \frac{m_1-m_2}{m_1+m_2}v_1 = 0.167\,\mathrm{m/s}\), \(v_2^{\,\prime} = \frac{2m_1}{m_1+m_2}v_1 = 0.667\,\mathrm{m/s}\).</p>
+<p><span class="schritt">Kontrolle</span>Impuls \(0.40\cdot0.167 + 0.20\cdot0.667 = 0.200\,\mathrm{kg\,m/s}\) wie vorher; die Relativgeschwindigkeit kehrt sich um: \(0.667 - 0.167 = 0.50\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Nun bleiben die Gleiter aneinander haften. Welcher Bruchteil der kinetischen Energie geht verloren?</p>
+<div class="zahl" data-id="ue4-4b" data-wert="0.333" data-tol="0.02" data-einheit="" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Geschwindigkeit</span>\(v^{\,\prime} = \frac{m_1v_1}{m_1+m_2} = 0.333\,\mathrm{m/s}\).</p>
+<p><span class="schritt">Verlust</span>\(\frac{\Delta T}{T} = 1 - \frac{m_1}{m_1+m_2} = \frac{m_2}{m_1+m_2} = \frac13\). Verloren geht genau die kinetische Energie der Relativbewegung; die des Schwerpunkts bleibt.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 4 · Mond und Erdmasse</h3>
-<p>Der Mond umläuft die Erde in 27.3 Tagen im mittleren Abstand 384 400 km. Bestimme daraus die Erdmasse.</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(m_E\approx\frac{4\pi^2a^3}{GT^2} = \frac{4\pi^2(3.844\cdot10^8)^3}{6.674\cdot10^{-11}\,(2.36\cdot10^6)^2}\,\mathrm{kg} = 6.0\cdot10^{24}\) kg. Genauer erhält man \(m_E + m_M\); der Mond trägt gut 1 % bei.</p>
-</div></details>
+<section class="uebung" id="ue-4-5">
+<h3><span class="nr">Aufgabe 4.5</span>Ablenkung eines Asteroiden</h3>
+<p class="ziel">Den Impulssatz auf einen Stoss sehr ungleicher Massen anwenden.</p>
+<p>Eine Sonde von 600 kg trifft mit 6.0 km/s frontal auf einen Asteroiden von \(5.0\cdot10^9\,\mathrm{kg}\) und bleibt stecken.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Um wie viel ändert sich die Geschwindigkeit des Asteroiden (in mm/s)?</p>
+<div class="zahl" data-id="ue4-5a" data-wert="0.72" data-tol="0.02" data-einheit="mm/s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Impulssatz</span>\(\Delta v = \frac{m\,v}{M + m} \approx \frac{600\cdot6000}{5.0\cdot10^9}\,\mathrm{m/s} = 7.2\cdot10^{-4}\,\mathrm{m/s}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Beim Einschlag wird Gestein entgegen der Flugrichtung der Sonde ausgeworfen. Wie wirkt sich das aus?</p>
+<div class="mc" data-id="ue4-5b" data-titel="Auswahl (b)"><ul><li data-hinweis="Der Massenverlust ist vernachlässigbar; entscheidend ist der Impuls des Auswurfs.">Die Ablenkung wird kleiner, weil Masse verloren geht.</li><li data-richtig>Die Ablenkung wird grösser, weil der Auswurf zusätzlichen Impuls in Gegenrichtung mitnimmt. ||</li><li data-hinweis="Erhalten ist der Gesamtimpuls; der Asteroid allein erhält mehr, wenn der Auswurf Impuls in Gegenrichtung trägt.">Keine Änderung, der Impuls ist ja erhalten.</li></ul><div class="erklaerung"><p><span class="schritt">Bilanz</span>\(mv = M\Delta v + p_\mathrm{Auswurf}\) mit \(p_\mathrm{Auswurf} < 0\). Man schreibt \(M\Delta v = \beta\,mv\) mit \(\beta > 1\); bei \(\beta = 3\) wäre \(\Delta v = 2.2\,\mathrm{mm/s}\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 5 · Energie einer Kreisbahn</h3>
-<p>Zeige, dass auf einer Kreisbahn im Gravitationsfeld \(T = -\frac12U\) gilt, und folgere \(E = \frac12U\). Was geschieht mit der Geschwindigkeit eines Satelliten, der durch Luftreibung Energie verliert?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Aus \(mv^2/r = GMm/r^2\) folgt \(T = \frac12mv^2 = \frac{GMm}{2r} = -\frac12U\) und \(E = T+U = \frac12U = -T\). Verliert der Satellit Energie, wird \(E\) negativer, also \(T = -E\) grösser: Er sinkt auf eine tiefere Bahn und wird dabei <em>schneller</em>. Die Reibung beschleunigt ihn paradoxerweise; die Energie dafür liefert die potentielle Energie, die doppelt so schnell abnimmt.</p>
-</div></details>
+<section class="uebung" id="ue-4-6">
+<h3><span class="nr">Aufgabe 4.6</span>Schwebende Rakete</h3>
+<p class="ziel">Schub und Raketengleichung anwenden.</p>
+<p>Eine Modellrakete mit \(m = 0.10\,\mathrm{kg}\) stösst Gas mit \(u = 2.0\,\mathrm{km/s}\) relativ zu sich aus. Die Masse sei für die ersten beiden Teile näherungsweise konstant.</p>
+<figure class="abb im" data-abb="k4/rakete" data-verh="0.5"><figcaption><b>Abbildung 4.21</b> Impulsbilanz der Rakete im Zeitintervall \(dt\).</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welcher Massenstrom \(|dm/dt|\) ist nötig, damit sie über dem Startplatz schwebt (in g/s)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Der Schub ist \(u\,|dm/dt|\).</p></div></details>
+<div class="zahl" data-id="ue4-6a" data-wert="0.49" data-tol="0.02" data-einheit="g/s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Gleichgewicht</span>\(u\,|\dot m| = mg\), \(|\dot m| = \frac{0.10\cdot9.81}{2000}\,\mathrm{kg/s} = 4.9\cdot10^{-4}\,\mathrm{kg/s}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Mit welcher Beschleunigung steigt sie beim dreifachen Massenstrom?</p>
+<div class="zahl" data-id="ue4-6b" data-wert="19.6" data-tol="0.02" data-einheit="m/s²" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Bewegungsgleichung</span>\(ma = 3mg - mg\), also \(a = 2g = 19.6\,\mathrm{m/s^2}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Ohne Schwerkraft: Welche Geschwindigkeit erreicht eine Rakete, deren Masse beim Brennschluss ein Drittel der Startmasse ist (in km/s)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Raketengleichung \(\Delta v = u\ln(m_0/m_1)\).</p></div></details>
+<div class="zahl" data-id="ue4-6c" data-wert="2.20" data-tol="0.02" data-einheit="km/s" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(\Delta v = 2.0\,\mathrm{km/s}\cdot\ln 3 = 2.20\,\mathrm{km/s}\). Die Endgeschwindigkeit kann die Ausströmgeschwindigkeit übersteigen, aber nur logarithmisch langsam.</p></div></div>
+</div>
+</section>
 
-<!-- ================================================================ -->
+<section class="uebung" id="ue-4-7">
+<h3><span class="nr">Aufgabe 4.7</span>Gang im Boot</h3>
+<p class="ziel">Ohne äussere Kräfte bleibt der Schwerpunkt in Ruhe.</p>
+<p>Eine Person (60 kg) steht am Heck eines ruhenden Boots (120 kg, Länge 3.0 m) und geht zum Bug. Der Wasserwiderstand wird vernachlässigt.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Um wie viel verschiebt sich das Boot gegenüber dem Ufer?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Horizontal wirkt keine äussere Kraft. Der Schwerpunkt des Systems bleibt am Ort.</p></div></details>
+<div class="zahl" data-id="ue4-7a" data-wert="1.0" data-tol="0.02" data-einheit="m" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Schwerpunkt</span>Die Person bewegt sich relativ zum Boot um \(L\); das Boot verschiebt sich um \(d\) in Gegenrichtung. Gegenüber dem Ufer geht die Person \(L - d\).</p>
+<p><span class="schritt">Bedingung</span>\(m\,(L - d) = M\,d\), also \(d = \frac{m}{m+M}\,L = \frac{60}{180}\cdot3.0\,\mathrm m = 1.0\,\mathrm m\).</p></div></div>
+</div>
+</section>
+
+<section class="uebung" id="ue-4-8">
+<h3><span class="nr">Aufgabe 4.8</span>Looping</h3>
+<p class="ziel">Energiesatz und Bewegungsgleichung kombinieren.</p>
+<p>Ein Wagen rollt reibungsfrei eine Bahn hinunter und durchfährt einen kreisförmigen Looping mit Radius \(R = 0.40\,\mathrm m\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Aus welcher Höhe über dem tiefsten Punkt muss er mindestens starten?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Im höchsten Punkt muss die Schwerkraft allein mindestens die Zentripetalkraft liefern: \(mv^2/R \ge mg\).</p></div></details>
+<div class="zahl" data-id="ue4-8a" data-wert="1.0" data-tol="0.02" data-einheit="m" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Dynamik</span>Im Scheitel \(v^2 \ge gR\).</p>
+<p><span class="schritt">Energiesatz</span>\(mgh = mg\,2R + \tfrac12mv^2 \ge mg\,2R + \tfrac12mgR\), also \(h \ge \tfrac52R = 1.0\,\mathrm m\).</p>
+<p><span class="schritt">Deutung</span>Der Energiesatz liefert den Betrag der Geschwindigkeit, die Bewegungsgleichung die Bedingung dafür.</p></div></div>
+</div>
+</section>
+
+<section class="uebung" id="ue-4-9">
+<h3><span class="nr">Aufgabe 4.9</span>Leistung am Berg</h3>
+<p class="ziel">Leistung als Skalarprodukt von Kraft und Geschwindigkeit.</p>
+<p>Ein Velofahrer (mit Velo 80 kg) fährt mit 18 km/h eine Steigung von 8 % hinauf. Roll- und Luftwiderstand werden vernachlässigt.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welche Leistung muss er mindestens aufbringen?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>8 % Steigung heisst \(\tan\alpha = 0.08\). Er muss die Hangabtriebskraft kompensieren.</p></div></details>
+<div class="zahl" data-id="ue4-9a" data-wert="313" data-tol="0.02" data-einheit="W" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Leistung</span>\(P = F\,v = mg\sin\alpha\,v = 80\cdot9.81\cdot0.0797\cdot5.0\,\mathrm W = 313\,\mathrm W\).</p>
+<p><span class="schritt">Gleichwertig</span>\(P = mg\,\dot h\): Pro Sekunde gewinnt er \(0.40\,\mathrm m\) Höhe.</p></div></div>
+</div>
+</section>
+
+<section class="uebung" id="ue-4-10">
+<h3><span class="nr">Aufgabe 4.10</span>Satellit anheben</h3>
+<p class="ziel">Energie auf Kreisbahnen im Gravitationsfeld.</p>
+<p>Ein Satellit (1000 kg) soll von einer Kreisbahn in 400 km Höhe auf eine in 800 km Höhe gebracht werden. \(GM_E = 3.986\cdot10^{14}\,\mathrm{m^3/s^2}\), \(R_E = 6371\,\mathrm{km}\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Zeige, dass auf einer Kreisbahn \(E = \tfrac12U = -T\) gilt.</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Aus der Bewegungsgleichung \(mv^2/r = GMm/r^2\) folgt \(T\) als Funktion von \(r\).</p></div></details>
+<details class="loesung"><summary>Lösungsweg (a)</summary><div class="inhalt"><p><span class="schritt">Kinetisch</span>\(T = \tfrac12mv^2 = \frac{GMm}{2r} = -\tfrac12U\).</p>
+<p><span class="schritt">Gesamt</span>\(E = T + U = \tfrac12U = -\frac{GMm}{2r}\).</p></div></details>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Welche Energie ist mindestens nötig (in GJ)?</p>
+<div class="zahl" data-id="ue4-10b" data-wert="1.64" data-tol="0.02" data-einheit="GJ" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Differenz</span>\(\Delta E = \frac{GMm}{2}\Bigl(\frac1{r_1} - \frac1{r_2}\Bigr)\) mit \(r_1 = 6771\,\mathrm{km}\), \(r_2 = 7171\,\mathrm{km}\).</p>
+<p><span class="schritt">Einsetzen</span>\(\Delta E = 1.993\cdot10^{17}\cdot8.24\cdot10^{-9}\,\mathrm J = 1.64\,\mathrm{GJ}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Was geschieht mit der Bahngeschwindigkeit, wenn der Satellit durch Restluft langsam Energie verliert?</p>
+<div class="mc" data-id="ue4-10c" data-titel="Auswahl (c)"><ul><li data-hinweis="Er sinkt tiefer, und dort ist nach \(T = -E\) die kinetische Energie grösser.">Er wird langsamer.</li><li data-richtig>Er wird schneller und sinkt tiefer.</li><li data-hinweis="Auf einer Kreisbahn ist \(v\) durch \(r\) festgelegt.">Die Geschwindigkeit bleibt gleich, nur die Höhe sinkt.</li></ul><div class="erklaerung"><p><span class="schritt">Deutung</span>\(E\) wird negativer, also wird \(T = -E\) grösser. Die potentielle Energie nimmt doppelt so schnell ab, wie die kinetische zunimmt; die Differenz geht an die Reibung.</p></div></div>
+</div>
+</section>
+
+<section class="uebung" id="ue-4-11">
+<h3><span class="nr">Aufgabe 4.11</span>Komet auf Ellipsenbahn</h3>
+<p class="ziel">Die Keplerschen Gesetze quantitativ anwenden.</p>
+<p>Ein Komet hat seinen sonnennächsten Punkt bei 0.60 AE und seinen sonnenfernsten bei 34.0 AE.</p>
+<figure class="abb im" data-abb="k4/flaechensatz" data-verh="0.5"><figcaption><b>Abbildung 4.22</b> Flächensatz: In gleichen Zeiten überstreicht der Fahrstrahl gleiche Flächen.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie lang ist seine Umlaufdauer (in Jahren)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Die grosse Halbachse ist der Mittelwert von Perihel- und Apheldistanz. Für Bahnen um die Sonne gilt \(T/\mathrm a = (a/\mathrm{AE})^{3/2}\).</p></div></details>
+<div class="zahl" data-id="ue4-11a" data-wert="72.0" data-tol="0.02" data-einheit="a" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Halbachse</span>\(a = (0.60 + 34.0)/2\,\mathrm{AE} = 17.3\,\mathrm{AE}\).</p>
+<p><span class="schritt">Drittes Gesetz</span>\(T = 17.3^{3/2}\,\mathrm a = 72.0\,\mathrm a\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Um welchen Faktor ist er im Perihel schneller als im Aphel?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>In beiden Scheitelpunkten steht \(\vec v\) senkrecht auf \(\vec r\); der Drehimpuls ist erhalten.</p></div></details>
+<div class="zahl" data-id="ue4-11b" data-wert="56.7" data-tol="0.02" data-einheit="" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Drehimpuls</span>\(m\,r_Pv_P = m\,r_Av_A\), also \(v_P/v_A = r_A/r_P = 34.0/0.60 = 56.7\).</p>
+<p><span class="schritt">Exzentrizität</span>\(e = \frac{r_A - r_P}{r_A + r_P} = 0.965\): eine sehr gestreckte Ellipse.</p></div></div>
+</div>
+</section>
+
 <h2 id="zusammenfassung"><span class="nr">4.14</span>Zusammenfassung</h2>
 <div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
