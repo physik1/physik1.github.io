@@ -83,7 +83,9 @@ export default function (root) {
       c.strokeStyle = C.v; c.lineWidth = 3;
       c.beginPath(); c.moveTo(d.X(x), d.Y(U)); c.lineTo(d.X(x), d.Y(E)); c.stroke();
       d.punkt(x, U, C.ort, 6);
-      formelText(c, "E_{kin}", d.X(x) + 8, (d.Y(U) + d.Y(E)) / 2, { farbe: C.v, groesse: 12 });
+      // Beschriftung auf der Seite, wo die Parabel unterhalb liegt (keine Überlappung)
+      if (d.Y(U) - d.Y(E) > 16) formelText(c, "E_{kin}", d.X(x) + (x >= 0 ? -9 : 9), (d.Y(U) + d.Y(E)) / 2,
+        { farbe: C.v, groesse: 12, ausrichtung: x >= 0 ? "right" : "left" });
       formelText(c, "−A_0", d.X(-A), d.y0 - 10, { farbe: C.text_3, ausrichtung: "center", groesse: 11 });
       formelText(c, "A_0", d.X(A), d.y0 - 10, { farbe: C.text_3, ausrichtung: "center", groesse: 11 });
       energieBalken(c, lwE.w - breiteBalken - 6, 30, breiteBalken - 10, lwE.h - 80,

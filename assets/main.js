@@ -393,7 +393,7 @@ function leinwand(cv) {
 }
 function sichtbarSchleife(el, zeichne) {
   let laeuft = false, t0 = performance.now();
-  const schritt = (t) => { if (!laeuft) return; zeichne((t - t0) / 1000); requestAnimationFrame(schritt); };
+  const schritt = (t) => { if (!laeuft) return; zeichne((t - t0) / 1000 * 0.6); requestAnimationFrame(schritt); };
   new IntersectionObserver(([e]) => {
     const vorher = laeuft; laeuft = e.isIntersecting && !ruhig;
     if (laeuft && !vorher) requestAnimationFrame(schritt);

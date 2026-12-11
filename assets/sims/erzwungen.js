@@ -44,7 +44,7 @@ export default function (root) {
     onChange: (k) => { ansicht = k; zeichnen(); } });
   steuer.auswahl({ label: "Zeitraffer", optionen: [["1", "1× (Echtzeit)"], ["3", "3×"], ["8", "8×"]], wert: "1",
     onChange: (v) => { p.tempo = +v; } });
-  const schleife = new Schleife(root, schritt, zeichnen);
+  const schleife = new Schleife(root, schritt, zeichnen, { tempo: 1, eigenesTempo: true });
   steuer.laufKnoepfe(schleife, reset);
   const anz = steuer.anzeige([
     ["theo", "A<sub>os</sub>/x<sub>st</sub> Theorie"],

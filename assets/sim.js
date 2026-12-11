@@ -144,7 +144,17 @@ export class Steuerung {
       { text: "Zurücksetzen", onClick: () => { zuruecksetzen(); } },
     ]);
     schleife.beiStatus((laeuft) => { start.textContent = laeuft ? "Pause" : "Start"; });
+    if (!schleife.eigenesTempo) this.tempoWahl(schleife);
     return start;
+  }
+
+  // Wiedergabegeschwindigkeit (Zeitlupe); Messwerte bleiben in echter Zeit
+  tempoWahl(schleife) {
+    const opt = [[0.25, "0.25×"], [0.5, "0.5×"], [1, "1× Echtzeit"]];
+    const seg = this.segment({ label: "Wiedergabe", optionen: opt, wert: schleife.tempo,
+      onChange: (w) => { schleife.tempo = w; } });
+    this.feld.lastElementChild.classList.add("tempo-wahl");
+    return seg;
   }
 
   // Tabelle mit Messwerten; liefert Setter je Zeile
@@ -499,9 +509,13 @@ export function rk4(f, t, y, h) {
 // ---------- Animationsschleife ----------
 // schritt(dt) wird mit der verstrichenen Echtzeit in s aufgerufen (begrenzt),
 // zeichnen() danach. Läuft nur, solange die Simulation sichtbar ist.
+// tempo: Wiedergabefaktor (Standard ruhige Zeitlupe). Die Simulation rechnet
+// in Simulationszeit, gemessene Zeiten (z. B. Perioden) bleiben physikalisch.
 export class Schleife {
-  constructor(root, schritt, zeichnen) {
+  static STANDARD = 0.5;
+  constructor(root, schritt, zeichnen, { tempo = Schleife.STANDARD, eigenesTempo = false } = {}) {
     this.schritt = schritt; this.zeichnen = zeichnen;
+    this.tempo = tempo; this.eigenesTempo = eigenesTempo;
     this.laeuft = true; this.sichtbar = false; this.tAlt = null;
     this.statusBeobachter = [];
     this.raf = null;
@@ -523,7 +537,7 @@ export class Schleife {
     if (!(this.laeuft && this.sichtbar && !document.hidden)) return;
     const dt = this.tAlt == null ? 0 : Math.min(0.05, (t - this.tAlt) / 1000);
     this.tAlt = t;
-    this.schritt(dt);
+    this.schritt(dt * this.tempo);
     this.zeichnen();
     this.raf = requestAnimationFrame((tt) => this.bild(tt));
   }

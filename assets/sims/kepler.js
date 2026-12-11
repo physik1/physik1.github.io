@@ -44,7 +44,7 @@ export default function (root) {
   steuer.auswahl({ label: "Zeitraffer", wert: "0.25", optionen: [["0.1", "0.1 Jahr/s"], ["0.25", "0.25 Jahr/s"], ["0.5", "0.5 Jahr/s"], ["1", "1 Jahr/s"]],
     onChange: (v) => { p.tempo = +v; } });
   steuer.schalter({ label: "Flächensatz anzeigen", wert: true, onChange: (v) => { p.flaeche = v; } });
-  const schleife = new Schleife(root, schritt, zeichnen);
+  const schleife = new Schleife(root, schritt, zeichnen, { tempo: 1, eigenesTempo: true });
   steuer.laufKnoepfe(schleife, reset);
   const anz = steuer.anzeige([
     ["v0", "v<sub>0</sub>"],
