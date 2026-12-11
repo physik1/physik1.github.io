@@ -42,7 +42,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
     nav = "\n".join(
         f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name}</a>'
         for slug, nr, name, _ in KAPITEL
-    ) + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>'
+    ) + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>' + '\n<a class="nav-skript" href="index.html#skript-titel">Skript</a>'
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -75,7 +75,7 @@ def _fuss() -> str:
             'Simulationen und Kontrollfragen.</p></div>'
             f'<div><p class="fuss-kopf">Kapitel</p><ul>{kap}</ul></div>'
             '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">So lernst du hier</a></li>'
-            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
+            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Zwölf Gleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
             'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>'

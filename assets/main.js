@@ -738,6 +738,20 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
   }
 }
 
+// ---------- Skript: aktueller Stand aus skript/stand.json ----------
+{
+  const felder = document.querySelectorAll("[data-skript]"), links = document.querySelectorAll("a.sk-pdf");
+  if (felder.length || links.length) {
+    const basis = location.pathname.includes("/skript/") ? "" : "skript/";
+    fetch(basis + "stand.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+      if (!d) return;
+      felder.forEach((el) => { if (d[el.dataset.skript] !== undefined) el.textContent = String(d[el.dataset.skript]); });
+      // neue Fassung nicht aus dem Browser-Cache laden
+      if (d.version) links.forEach((a) => { a.href = a.getAttribute("href").split("?")[0] + "?v=" + encodeURIComponent(d.version); });
+    }).catch(() => {});
+  }
+}
+
 // ---------- Rückmeldung ----------
 // Adresse des Cloudflare Workers; leer = Rückmeldefunktion ausgeblendet
 const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
