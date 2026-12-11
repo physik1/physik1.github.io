@@ -85,6 +85,7 @@ body {
 a { color: var(--akzent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 canvas, svg, img { display: block; max-width: 100%; }
+.katex svg { max-width: none; }
 ::selection { background: color-mix(in srgb, var(--akzent) 22%, transparent); }
 
 /* ---------- Kopfzeile ---------- */
@@ -427,3 +428,9 @@ details > .inhalt .schritt { display: inline-block; min-width: 0; }
 .tabrahmen { overflow-x: auto; margin: 16px 0 24px; }
 .tabrahmen > table.tabelle { margin: 0; }
 .katex { position: relative; }
+
+/* Randnotizen: kurze Verständnishilfen neben dem Text */
+.randnotiz { margin: 24px 0 28px; padding: 16px 22px 6px; border-radius: 14px; background: var(--flaeche); font-size: 16px; line-height: 1.55; color: var(--text); }
+.randnotiz .etikett { font-size: 13.5px; color: var(--text-2); margin-bottom: 6px; }
+.randnotiz p { font-size: inherit; margin: 0 0 10px; }
+.randnotiz .katex-display { margin: 8px 0 10px; }

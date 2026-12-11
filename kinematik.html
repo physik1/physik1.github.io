@@ -66,6 +66,7 @@
 
 <p>Die erste Frage jeder Bewegungsbeschreibung lautet: Wo befindet sich der Körper zu einer gegebenen Zeit? «Wo» ist nur relativ zu einem Bezugspunkt und zu vereinbarten Richtungen definiert. Man wählt ein <strong>Koordinatensystem</strong> mit Ursprung \(O\) und kartesischen Achsen mit den Einheitsvektoren \(\hat x\), \(\hat y\), \(\hat z\). In drei Dimensionen zeigt \(\hat z\) nach oben, in zwei Dimensionen \(\hat y\).</p>
 <p>Die Wahl ist frei: Wo der Ursprung liegt und wie die Achsen zeigen, ändert nichts an der Bewegung, nur an den Zahlen. Man wählt es so, dass die Rechnung einfach wird. Ein Vorzeichen im Ergebnis hat erst Bedeutung, wenn man weiss, wohin die Achse zeigt; ein häufiger Fehler ist, die Richtung unterwegs stillschweigend zu wechseln.</p>
+<aside class="randnotiz"><span class="etikett">Koordinaten geschickt wählen</span><p>Die Physik hängt nicht vom Koordinatensystem ab, der Rechenaufwand sehr wohl. Faustregel: Eine Achse in Richtung der Beschleunigung oder der Bewegung, den Ursprung in den Startpunkt. Dann verschwinden möglichst viele Terme.</p></aside>
 
 <div class="kern"><span class="etikett">Ortsvektor und Bahnkurve</span>
 $$\vec r(t) = \begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = x(t)\,\hat x + y(t)\,\hat y + z(t)\,\hat z,\qquad r = |\vec r| = \sqrt{x^2+y^2+z^2}$$
@@ -100,6 +101,7 @@ $$d\vec r = R\begin{pmatrix}-\sin\varphi\\\cos\varphi\end{pmatrix}d\varphi,\qqua
 <p>Die Bahn legt fest, welche Punkte ein Körper durchläuft, aber nicht, wie schnell. Der erste Ansatz ist die Verschiebung pro Zeit:</p>
 <div class="formel">$$\langle\vec v\rangle = \frac{\Delta\vec r}{\Delta t} = \frac{\vec r(t+\Delta t)-\vec r(t)}{\Delta t},\qquad \bar v = \frac{\Delta s}{\Delta t} .$$</div>
 <p>\(\langle\vec v\rangle\) ist die <strong>mittlere Geschwindigkeit</strong> (ein Vektor), \(\bar v\) der <strong>mittlere Geschwindigkeitsbetrag</strong>. Wegen \(\Delta s\ge|\Delta\vec r|\) gilt \(\bar v\ge|\langle\vec v\rangle|\). Beide gehören zu einem <em>Intervall</em> und hängen von dessen Wahl ab. Eine Grösse, die zu einem Zeitpunkt gehört, liefert erst der Grenzübergang:</p>
+<aside class="randnotiz"><span class="etikett">Was ein Tachometer anzeigt</span><p>Der Tacho zeigt den Betrag der Momentangeschwindigkeit \(|\vec v|\). Eine Durchschnittsanzeige über eine Fahrt liefert \(\bar v\) = Weg durch Zeit. Die Luftlinie zum Ziel geteilt durch die Fahrzeit ergäbe \(|\langle\vec v\rangle|\); sie ist nie grösser als \(\bar v\).</p></aside>
 <div class="kern"><span class="etikett">Momentangeschwindigkeit</span>
 $$\vec v(t) = \lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t} = \frac{d\vec r}{dt} = \dot{\vec r} = \begin{pmatrix}\dot x\\\dot y\\\dot z\end{pmatrix},\qquad |\vec v| = \frac{ds}{dt}$$
 <p>Die Ableitung erfolgt komponentenweise. \(\vec v\) ist stets <strong>tangential</strong> zur Bahn.</p>
@@ -130,6 +132,7 @@ $$\vec a(t) = \frac{d\vec v}{dt} = \dot{\vec v} = \ddot{\vec r} = \begin{pmatrix
 </ul>
 <div class="merke"><span class="etikett">Vorsicht mit Vorzeichen</span>
 <p>\(a_x<0\) bedeutet nicht «Bremsen», sondern nur, dass \(v_x\) abnimmt. Bewegt sich der Körper in \(-x\)-Richtung, wird er dabei schneller. Ob ein Körper schneller oder langsamer wird, sagt das Vorzeichen von \(\vec v\cdot\vec a\): positiv heisst schneller, negativ langsamer.</p>
+<aside class="randnotiz"><span class="etikett">Bremsen oder nicht?</span><p>Ob ein Körper schneller oder langsamer wird, entscheidet das Vorzeichen von \(\vec v\cdot\vec a\), nicht das von \(a_x\) allein. Positiv: Der Betrag der Geschwindigkeit wächst. Negativ: Er nimmt ab. Null: Nur die Richtung ändert sich.</p></aside>
 </div>
 <p>Ort, Geschwindigkeit und Beschleunigung sind zu einem festen Zeitpunkt unabhängige Angaben. Im höchsten Punkt eines senkrechten Wurfs ist \(\vec v = \vec 0\), aber \(\vec a = \vec g\neq\vec 0\); wäre auch \(\vec a = \vec 0\), bliebe der Körper für immer dort stehen.</p>
 
@@ -171,6 +174,7 @@ $$\vec a(t) = \frac{d\vec v}{dt} = \dot{\vec v} = \ddot{\vec r} = \begin{pmatrix
 $$v_z(t) = v_0 + a_0t,\qquad z(t) = z_0 + v_0t + \tfrac12a_0t^2,\qquad v_z^2 = v_0^2 + 2a_0(z-z_0)$$
 </div>
 <p>Jeder Term hat eine eigene Bedeutung: \(z_0\) ist der Start, \(v_0t\) der Weg, den der Körper ohne Beschleunigung zurücklegen würde, und \(\frac12a_0t^2\) die Abweichung davon. Geometrisch ist \(z-z_0\) die <strong>Fläche unter der Geraden</strong> \(v_z(t)\), ein Trapez; daher der Faktor \(\frac12\). Die dritte Beziehung entsteht durch Elimination der Zeit und kehrt in Kapitel 4 als Energiesatz wieder.</p>
+<aside class="randnotiz"><span class="etikett">Nur bei konstanter Beschleunigung</span><p>Die Formeln \(z = z_0 + v_0t + \frac12a_0t^2\) und \(v^2 = v_0^2 + 2a_0\Delta z\) gelten ausschliesslich für \(a = \text{const}\). Bei Luftreibung oder Federkräften muss man die Bewegungsgleichung neu integrieren.</p></aside>
 
 <details class="herleitung"><summary>Herleitung<span class="zusatz">zweimal integrieren</span></summary><div class="inhalt">
 <p><span class="schritt">1</span>Ausgangspunkt ist \(\dot v_z = a_0\). Integration von \(0\) bis \(t\):</p>
@@ -205,6 +209,7 @@ $$2a_0(z-z_0) = 2v_0v_z - 2v_0^2 + v_z^2 - 2v_0v_z + v_0^2 = v_z^2 - v_0^2.$$
 <p>Mit \(z\) nach oben ist \(a_0 = -g\): \(v_z = v_0 - gt\), \(z = v_0t - \frac12gt^2\). Im höchsten Punkt ist \(v_z = 0\):</p>
 $$t_\mathrm{max} = \frac{v_0}g,\qquad h_\mathrm{max} = \frac{v_0^2}{2g} .$$
 <p>Kontrolle: \([v_0^2/g] = \mathrm m\); doppelte Abwurfgeschwindigkeit, vierfache Höhe. Auf- und Abstieg sind spiegelsymmetrisch: In jeder Höhe ist der Körper auf dem Rückweg gleich schnell wie auf dem Hinweg. Für \(v_0 = 0\) folgt der <strong>freie Fall</strong> \(t_\mathrm{Fall} = \sqrt{2h/g}\).</p>
+<aside class="randnotiz"><span class="etikett">Zahlengefühl</span><p>Mit \(g\approx 10\,\mathrm{m/s^2}\) fällt ein Körper in der ersten Sekunde 5 m, nach 2 s sind es 20 m, nach 3 s schon 45 m. Wer mit 10 m/s senkrecht hochwirft, erreicht 5 m Höhe und ist nach 2 s wieder unten.</p></aside>
 </div>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 2.4</h4>
@@ -241,6 +246,7 @@ $$x(t) = v_0\cos\alpha\;t,\qquad y(t) = y_0 + v_0\sin\alpha\;t - \tfrac12gt^2$$
 $$x_W = \frac{v_0^2}{g}\sin(2\alpha),\qquad \text{maximal bei }\alpha = 45^\circ .$$
 </div>
 <p>Das Ergebnis zeigt den Wettstreit zweier Effekte: Ein steiler Wurf fliegt lange, kommt aber horizontal langsam voran; ein flacher ist horizontal schnell, landet aber bald. Bei 45° ist das Produkt am grössten. Wegen \(\sin2\alpha = \sin(180^\circ-2\alpha)\) ergeben \(\alpha\) und \(90^\circ-\alpha\) dieselbe Weite. Liegt der Abwurf höher als die Landung, ist der optimale Winkel kleiner als 45°, weil der Körper ohnehin länger in der Luft ist.</p>
+<aside class="randnotiz"><span class="etikett">Symmetrie der Wurfweite</span><p>Wegen \(\sin 2\alpha = \sin(180^\circ - 2\alpha)\) fliegen Würfe unter \(\alpha\) und \(90^\circ-\alpha\) gleich weit, etwa 30° und 60°. Der flachere ist schneller am Ziel, der steilere fliegt höher. Mit Luftreibung liegt der beste Winkel unter 45°.</p></aside>
 
 <div class="mc vorhersage" data-id="k2-v-schief">
 <p class="f">Ein Körper wird aus 2 m Höhe abgeworfen. Ist der Winkel für die grösste Weite grösser oder kleiner als 45°?</p>
@@ -325,6 +331,9 @@ $$v = \omega R,\qquad a = \omega^2R = \frac{v^2}{R}\quad\text{zum Mittelpunkt}$$
 $$\vec a = \underbrace{-R\omega^2\,\hat r}_{\vec a_\perp\text{ (zentripetal)}} + \underbrace{R\alpha\,\hat\varphi}_{\vec a_\parallel\text{ (tangential)}},\qquad |\vec a| = R\sqrt{\omega^4+\alpha^2}$$
 </div>
 <p>Die Zentripetalbeschleunigung tritt bei <em>jeder</em> Kreisbewegung auf und ändert die Richtung; die Tangentialbeschleunigung tritt nur auf, wenn sich das Tempo ändert. Die Zerlegung gilt lokal für jede Bahn: An jeden Punkt lässt sich ein <strong>Krümmungskreis</strong> mit Radius \(\varrho\) anschmiegen, und die Normalkomponente ist \(v^2/\varrho\).</p>
+<aside class="randnotiz"><span class="etikett">Drei Formen derselben Grösse</span>
+$$a_\perp = \frac{v^2}{R} = \omega^2R = \omega v$$
+<p>Welche Form die bequemste ist, hängt davon ab, was gegeben ist. Bei fester Drehzahl wächst \(a_\perp\) linear mit \(R\), bei fester Bahngeschwindigkeit fällt sie mit \(1/R\).</p></aside>
 
 <div class="mc vorhersage" data-id="k2-v-hammer">
 <p class="f">Eine Hammerwerferin lässt den Hammer los. In welche Richtung fliegt er im ersten Moment?</p>
@@ -381,6 +390,7 @@ $$\ddot{\vec r} = \left(\ddot r - r\dot\varphi^2\right)\hat r + \left(r\ddot\var
 <li>\(2\dot r\dot\varphi\): tritt nur auf, wenn sich Abstand und Winkel gleichzeitig ändern.</li>
 </ul>
 <p>Der Faktor 2 hat zwei Ursachen: Ein Beitrag stammt aus der Zunahme des Betrags der Tangentialgeschwindigkeit \(r\dot\varphi\) mit wachsendem \(r\), der andere aus der Drehung der Radialgeschwindigkeit \(\dot r\hat r\). In Kapitel 3 kehrt derselbe Term als <strong>Corioliskraft</strong> wieder, in Kapitel 4 dient der Satz zur Herleitung der Planetenbahnen.</p>
+<aside class="randnotiz"><span class="etikett">Vorschau</span><p>Der Term \(2\dot r\dot\varphi\) taucht in Kapitel 3 als Corioliskraft wieder auf, \(r\dot\varphi^2\) als Zentrifugalkraft. Beide sind nichts anderes als diese kinematischen Terme, auf die andere Seite der Bewegungsgleichung gebracht.</p></aside>
 
 <div class="sim" data-sim="perle" data-nr="2.4"></div>
 
