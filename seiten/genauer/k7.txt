@@ -1,0 +1,59 @@
+=== Wärmekapazität | Mischungstemperatur Schritt für Schritt | Schritt für Schritt
+<p>Zwei Körper mit Wärmekapazitäten \(C_1 = m_1c_1\), \(C_2 = m_2c_2\) und Temperaturen \(T_1 > T_2\) werden in Kontakt gebracht, ohne Austausch mit der Umgebung.</p>
+<ol>
+<li>Der heisse Körper gibt Wärme ab: \(\Delta Q_1 = C_1(T_m - T_1) < 0\).</li>
+<li>Der kalte nimmt sie auf: \(\Delta Q_2 = C_2(T_m - T_2) > 0\).</li>
+<li>Abgeschlossenes System: \(\Delta Q_1 + \Delta Q_2 = 0\).</li>
+<li>Auflösen:</li>
+</ol>
+$$T_m = \frac{C_1T_1 + C_2T_2}{C_1 + C_2}.$$
+<p>Die Mischtemperatur ist das mit den Wärmekapazitäten gewichtete Mittel. Beispiel: 1 kg Wasser bei 80 °C und 0.5 kg Eisen (\(c = 450\ \mathrm{J/(kg\,K)}\)) bei 20 °C ergeben \(T_m = 77\ ^\circ\mathrm C\), weil die Wärmekapazität des Wassers (4190 J/K) die des Eisens (225 J/K) weit übertrifft. Gilt nur ohne Phasenübergang.</p>
+=== Kinetische Gastheorie | Druck aus Molekülstössen herleiten | Schritt für Schritt
+<p>\(N\) Teilchen der Masse \(m\) in einem Würfel der Kantenlänge \(L\). Stösse mit den Wänden sind elastisch.</p>
+<ol>
+<li><b>Ein Stoss</b> auf die rechte Wand kehrt \(v_x\) um: Impulsübertrag \(2mv_x\).</li>
+<li><b>Stosshäufigkeit:</b> Hin und zurück dauert \(2L/v_x\). Pro Zeit also \(v_x/(2L)\) Stösse.</li>
+<li><b>Mittlere Kraft eines Teilchens:</b> \(2mv_x\cdot v_x/(2L) = mv_x^2/L\).</li>
+<li><b>Alle Teilchen, Druck:</b> \(p = \dfrac{F}{L^2} = \dfrac{Nm\langle v_x^2\rangle}{L^3} = \dfrac{Nm\langle v_x^2\rangle}{V}\).</li>
+<li><b>Isotropie:</b> \(\langle v_x^2\rangle = \langle v_y^2\rangle = \langle v_z^2\rangle = \tfrac13\langle v^2\rangle\).</li>
+</ol>
+$$pV = \tfrac13Nm\langle v^2\rangle = \tfrac23N\langle E_\mathrm{kin}\rangle .$$
+<p>Vergleich mit \(pV = Nk_BT\) ergibt \(\langle E_\mathrm{kin}\rangle = \tfrac32k_BT\): Temperatur misst die mittlere kinetische Energie der Translation. Stickstoff bei 300 K: \(\sqrt{\langle v^2\rangle} = \sqrt{3k_BT/m}\approx 520\ \mathrm{m/s}\).</p>
+=== Gleichverteilungssatz | Wie man Freiheitsgrade zählt | Genauer betrachtet
+<p>Jeder Freiheitsgrad, der quadratisch in die Energie eingeht, trägt im Mittel \(\tfrac12k_BT\) bei. Gezählt werden also quadratische Terme:</p>
+<ul>
+<li><b>Einatomiges Gas</b> (He, Ar): drei Translationen, \(f = 3\).</li>
+<li><b>Zweiatomiges Gas</b> (N₂, O₂) bei Raumtemperatur: drei Translationen und zwei Rotationen senkrecht zur Bindungsachse, \(f = 5\). Die Rotation um die Achse selbst zählt nicht: Ihr Trägheitsmoment ist so klein, dass schon der erste Quantenzustand zu viel Energie braucht.</li>
+<li><b>Schwingung</b> der Bindung: kinetische und potentielle Energie, also zwei Terme. Sie wird erst ab einigen hundert bis tausend Kelvin angeregt (\(f = 7\)).</li>
+</ul>
+<p>Damit folgt \(U = \frac f2\nu RT\) und \(C_{V,\mathrm{mol}} = \frac f2R\). Messwert Luft bei Raumtemperatur: \(20.8\ \mathrm{J/(mol\,K)} = 2.50\,R\), passend zu \(f = 5\).</p>
+=== Volumenarbeit | Vorzeichen der Volumenarbeit | Schritt für Schritt
+<p>Ein Gas im Zylinder drückt mit \(F = pA\) auf einen Kolben. Der Kolben wird um \(dx\) verschoben.</p>
+<ol>
+<li>Volumenänderung: \(dV = A\,dx\).</li>
+<li>Arbeit, die das <b>Gas</b> am Kolben verrichtet: \(F\,dx = p\,dV\).</li>
+<li>Die am Gas verrichtete Arbeit hat das umgekehrte Vorzeichen: \(dW = -p\,dV\).</li>
+<li>Für einen endlichen, quasistatischen Prozess: \(\Delta W = -\displaystyle\int_{V_1}^{V_2}p\,dV\).</li>
+</ol>
+<p>Merkregel mit \(\Delta U = \Delta Q + \Delta W\): Kompression (\(dV < 0\)) führt dem Gas Energie zu, \(\Delta W > 0\). Expansion entzieht ihm Energie. Im \(pV\)-Diagramm ist \(|\Delta W|\) die Fläche unter der Kurve; sie hängt vom Weg ab, deshalb ist \(W\) keine Zustandsgrösse.</p>
+=== Isotherme und adiabatische Prozesse | Poisson-Gleichung herleiten | Schritt für Schritt
+<p>Ziel: den Zusammenhang zwischen \(p\) und \(V\) bei einer reversiblen adiabatischen Zustandsänderung eines idealen Gases.</p>
+<ol>
+<li>Adiabatisch heisst \(dQ = 0\), also \(dU = dW\): \(\nu C_{V,\mathrm{mol}}\,dT = -p\,dV\).</li>
+<li>Zustandsgleichung differenzieren: \(p\,dV + V\,dp = \nu R\,dT\). Daraus \(dT = (p\,dV + V\,dp)/(\nu R)\).</li>
+<li>Einsetzen: \(C_{V,\mathrm{mol}}(p\,dV + V\,dp) = -R\,p\,dV\).</li>
+<li>Mit \(C_{V,\mathrm{mol}} + R = C_{p,\mathrm{mol}}\) ordnen: \(C_{V,\mathrm{mol}}V\,dp = -C_{p,\mathrm{mol}}\,p\,dV\).</li>
+<li>Durch \(C_{V,\mathrm{mol}}\,pV\) teilen, \(\kappa = C_p/C_V\): \(\dfrac{dp}{p} = -\kappa\,\dfrac{dV}{V}\).</li>
+<li>Integrieren: \(\ln p = -\kappa\ln V + \text{const}\).</li>
+</ol>
+$$pV^\kappa = \text{const},\qquad TV^{\kappa-1} = \text{const}.$$
+<p>Weil \(\kappa > 1\), fällt die Adiabate steiler ab als die Isotherme. Beispiel: Luft (\(\kappa = 1.4\)) von 300 K auf ein Zehntel komprimiert erreicht \(300\ \mathrm K\cdot10^{0.4} = 750\ \mathrm K\), das Prinzip des Dieselmotors.</p>
+=== Kreisprozesse | Wirkungsgrad eines Kreisprozesses bestimmen | Schritt für Schritt
+<ol>
+<li><b>Teilprozesse</b> einzeln betrachten und für jeden \(\Delta Q\), \(\Delta W\), \(\Delta U\) bestimmen (Tabelle anlegen).</li>
+<li><b>Kontrolle:</b> Über den ganzen Zyklus ist \(\sum\Delta U = 0\), denn \(U\) ist eine Zustandsgrösse.</li>
+<li><b>Nutzarbeit:</b> \(|W| = -\sum\Delta W = \sum\Delta Q\). Sie entspricht der eingeschlossenen Fläche im \(pV\)-Diagramm.</li>
+<li><b>Zugeführte Wärme</b> \(Q_\mathrm{zu}\): nur die positiven \(\Delta Q\) addieren. Abgegebene Wärme zählt nicht dazu.</li>
+<li><b>Wirkungsgrad:</b> \(\eta = |W|/Q_\mathrm{zu} = 1 - |Q_\mathrm{ab}|/Q_\mathrm{zu}\).</li>
+</ol>
+<p>Läuft der Zyklus im Diagramm im Uhrzeigersinn, gibt er Arbeit ab (Wärmekraftmaschine). Gegen den Uhrzeigersinn nimmt er Arbeit auf (Wärmepumpe, Kältemaschine); dann beschreibt die Leistungszahl \(\varepsilon\) das Verhältnis von Nutzwärme zu aufgewendeter Arbeit.</p>

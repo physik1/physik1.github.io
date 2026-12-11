@@ -1,0 +1,51 @@
+=== Galilei-Transformation und Relativitätsprinzip | Warum Beschleunigungen in allen Inertialsystemen gleich sind | Schritt für Schritt
+<p>Zwei Systeme \(S\) und \(S'\); \(S'\) bewegt sich mit konstanter Geschwindigkeit \(\vec u\) relativ zu \(S\).</p>
+<ol>
+<li>Orte: \(\vec r^{\,\prime} = \vec r - \vec u\,t\) (gemeinsamer Ursprung bei \(t = 0\), gleiche Zeit \(t' = t\)).</li>
+<li>Einmal ableiten: \(\vec v^{\,\prime} = \vec v - \vec u\). Geschwindigkeiten addieren sich vektoriell.</li>
+<li>Nochmals ableiten, \(\vec u\) ist konstant: \(\vec a^{\,\prime} = \vec a\).</li>
+</ol>
+<p>Weil Kräfte und Massen nicht vom Bezugssystem abhängen, hat \(\vec F = m\vec a\) in beiden Systemen dieselbe Form. Kein mechanisches Experiment kann deshalb eine absolute gleichförmige Bewegung nachweisen. Bei Geschwindigkeiten nahe der Lichtgeschwindigkeit ersetzt die Lorentz-Transformation diese Regeln.</p>
+=== Schiefe Ebene | Kräfte auf der schiefen Ebene zerlegen | Schritt für Schritt
+<p>Ein Klotz der Masse \(m\) liegt auf einer Ebene mit Neigungswinkel \(\alpha\), zunächst ohne Reibung.</p>
+<ol>
+<li><b>Koordinaten anpassen:</b> \(x\) längs der Ebene nach unten, \(y\) senkrecht dazu. Dann liegt die Beschleunigung ganz in \(x\).</li>
+<li><b>Gewichtskraft zerlegen:</b> Der Winkel zwischen \(m\vec g\) und der \(y\)-Achse ist \(\alpha\). Also
+$$F_{G,x} = mg\sin\alpha,\qquad F_{G,y} = -mg\cos\alpha .$$</li>
+<li><b>Senkrecht zur Ebene</b> gibt es keine Bewegung: \(F_N = mg\cos\alpha\).</li>
+<li><b>Längs der Ebene:</b> \(ma = mg\sin\alpha\), also \(a = g\sin\alpha\).</li>
+</ol>
+<p>Kontrolle mit Grenzfällen: \(\alpha = 0\) ergibt \(a = 0\), \(\alpha = 90^\circ\) den freien Fall. Mit Gleitreibung kommt \(-\mu_G F_N\) dazu: \(a = g(\sin\alpha - \mu_G\cos\alpha)\). Der Klotz bleibt liegen, solange \(\tan\alpha \le \mu_H\).</p>
+=== Reibung in Flüssigkeiten und Gasen | Wie schnell die Grenzgeschwindigkeit erreicht wird | Schritt für Schritt
+<p>Ziel: den zeitlichen Verlauf \(v(t)\) beim Fall mit turbulenter Reibung \(F_R = c\,v^2\), Start aus der Ruhe.</p>
+<ol>
+<li>Bewegungsgleichung, nach unten positiv: \(m\dot v = mg - c v^2\). Mit \(v_\infty = \sqrt{mg/c}\) wird daraus
+$$\dot v = g\Bigl(1 - \frac{v^2}{v_\infty^2}\Bigr).$$</li>
+<li>Variablen trennen: \(\dfrac{dv}{1 - v^2/v_\infty^2} = g\,dt\).</li>
+<li>Integrieren mit \(\int\frac{dx}{1-x^2} = \operatorname{artanh} x\) und \(x = v/v_\infty\):
+$$v_\infty\operatorname{artanh}\frac{v}{v_\infty} = g\,t .$$</li>
+<li>Auflösen:
+$$v(t) = v_\infty\tanh\frac{t}{\tau},\qquad \tau = \frac{v_\infty}{g}.$$</li>
+</ol>
+<p>Deutung: Für \(t\ll\tau\) ist \(\tanh x\approx x\), also \(v\approx gt\), der freie Fall. Nach \(t = 2\tau\) sind 96 % von \(v_\infty\) erreicht, nach \(3\tau\) 99.5 %. Mit \(v_\infty\approx 45\ \mathrm{m/s}\) ist \(\tau\approx 4.6\ \mathrm s\): Nach rund 10 s Fall ist die Grenzgeschwindigkeit praktisch erreicht.</p>
+=== Das Reaktionsprinzip | Welche Kräfte sind ein Kräftepaar nach Newton III? | Genauer betrachtet
+<p>Ein Buch liegt auf einem Tisch. Gewichtskraft und Normalkraft sind gleich gross und entgegengesetzt, sie bilden aber <b>kein</b> Paar im Sinn des dritten Gesetzes. Ein Reaktionspaar erfüllt drei Bedingungen:</p>
+<ol>
+<li>Die beiden Kräfte wirken auf <b>verschiedene</b> Körper (A auf B und B auf A).</li>
+<li>Sie sind von <b>derselben Art</b> (beide Gravitation, beide Kontaktkraft, …).</li>
+<li>Sie sind betragsgleich und entgegengesetzt, und zwar zu jedem Zeitpunkt, auch während Beschleunigungen.</li>
+</ol>
+<p>Für das Buch heisst das: Partner der Gewichtskraft (Erde zieht Buch) ist die Kraft, mit der das Buch die Erde anzieht. Partner der Normalkraft (Tisch drückt Buch) ist die Kraft, mit der das Buch auf den Tisch drückt. Dass Gewicht und Normalkraft gleich gross sind, folgt aus dem zweiten Gesetz für das ruhende Buch, nicht aus dem dritten.</p>
+=== Bewegungsgleichung | Zentrifugal- und Corioliskraft einordnen | Genauer betrachtet
+<p>Im rotierenden System mit Winkelgeschwindigkeit \(\vec\omega\) lautet die Bewegungsgleichung</p>
+$$m\vec a^{\,\prime} = \vec F - m\,\vec\omega\times(\vec\omega\times\vec r^{\,\prime}) - 2m\,\vec\omega\times\vec v^{\,\prime}.$$
+<ul>
+<li><b>Zentrifugalterm:</b> hängt nur vom Ort ab, zeigt von der Drehachse weg, Betrag \(m\omega^2 r_\perp\). Er wirkt auch auf ruhende Körper.</li>
+<li><b>Coriolisterm:</b> wirkt nur auf Körper, die sich im rotierenden System bewegen, steht senkrecht auf \(\vec v^{\,\prime}\) und leistet deshalb keine Arbeit.</li>
+</ul>
+<p>Beide sind Scheinkräfte: Sie haben keinen Reaktionspartner, und im Inertialsystem verschwinden sie. Grössenordnung auf der Erde (\(\omega = 7.3\cdot10^{-5}\ \mathrm{s^{-1}}\)): Die Zentrifugalbeschleunigung am Äquator ist \(0.034\ \mathrm{m/s^2}\), die Coriolisbeschleunigung eines Körpers mit 100 m/s höchstens \(0.015\ \mathrm{m/s^2}\).</p>
+=== Gravitationsfeld | Warum die Erde wie ein Massenpunkt anzieht | Hintergrund
+<p>Für eine kugelsymmetrische Massenverteilung gilt ausserhalb der Kugel exakt dasselbe Feld wie für einen Massenpunkt mit der Gesamtmasse im Zentrum (Schalensatz):</p>
+$$\vec g(\vec r) = -\frac{GM}{r^2}\,\hat e_r\qquad (r \ge R).$$
+<p>Begründung in Kurzform: Man zerlegt die Kugel in dünne Schalen. Integriert man die Beiträge aller Flächenelemente einer Schale, heben sich die Querkomponenten aus Symmetriegründen auf, und die Längskomponenten summieren sich genau zu \(Gm_{\text{Schale}}/r^2\). Im Inneren einer Hohlschale heben sich alle Beiträge auf, das Feld ist dort null.</p>
+<p>Folge für das Erdinnere bei konstanter Dichte: Nur die Masse innerhalb des Radius \(r\) zieht, \(M(r) = M\,r^3/R^3\), also \(g(r) = g_0\,r/R\). Die Schwerebeschleunigung wächst linear vom Zentrum bis zur Oberfläche.</p>

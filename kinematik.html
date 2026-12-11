@@ -107,6 +107,11 @@ $$d\vec r = R\begin{pmatrix}-\sin\varphi\\\cos\varphi\end{pmatrix}d\varphi,\qqua
 <p>Daraus folgt die physikalische Definition des Winkels. Im <strong>Bogenmass</strong> ist \(\varphi = s/R\) das Verhältnis von Bogenlänge zu Radius, also dimensionslos; ein voller Umlauf ist \(2\pi\), und \(1\,\mathrm{rad}\approx57.3^\circ\). Nur im Bogenmass gilt \(s = R\varphi\) ohne Umrechnungsfaktor, und nur dort ist \(\frac{d}{d\varphi}\sin\varphi = \cos\varphi\). Daraus folgen später \(v = R\omega\) und \(a = R\alpha\).</p>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-2-1" aria-haspopup="dialog"><span class="gz-art">Genauer betrachtet</span><span class="gz-titel">Warum der Radiant die natürliche Winkeleinheit ist</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-2-1" aria-label="Warum der Radiant die natürliche Winkeleinheit ist"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Genauer betrachtet</p><h3 class="ki-dtitel">Warum der Radiant die natürliche Winkeleinheit ist</h3><div class="ki-text"><p>Der Winkel im Bogenmass ist definiert als Verhältnis von Bogenlänge zu Radius, \(\varphi = s/r\). Er ist damit ein Verhältnis zweier Längen und dimensionslos; «rad» ist nur eine Erinnerung an diese Definition.</p>
+<p>Nur in dieser Einheit gelten die einfachen Beziehungen, die in der ganzen Mechanik gebraucht werden:</p>
+$$s = r\varphi,\qquad v = r\omega,\qquad \frac{d}{d\varphi}\sin\varphi = \cos\varphi,\qquad \sin\varphi\approx\varphi\ \ (\varphi\ll1).$$
+<p>Rechnete man in Grad, erschiene überall der Faktor \(\pi/180\). Zum Beispiel wäre \(\frac{d}{d\alpha}\sin\alpha = \frac{\pi}{180}\cos\alpha\) mit \(\alpha\) in Grad. Grössenordnung der Kleinwinkelnäherung: bei \(10^\circ = 0.1745\) rad ist \(\sin\varphi = 0.1736\), der Fehler beträgt also nur 0.5 %.</p></div></div></dialog>
 <h2 id="geschwindigkeit"><span class="nr">2.2</span>Geschwindigkeit</h2>
 <figure class="abb rand" data-abb="k2/sekante" data-verh="0.8"><figcaption><b>Abbildung 2.3</b> Die Steigung der Sekante ist die mittlere Geschwindigkeit \(\Delta x/\Delta t\) im Intervall. Lässt man \(t_2\to t_1\) gehen, dreht die Sekante in die Tangente; deren Steigung ist die Momentangeschwindigkeit \(v(t_1)=\dot x(t_1)\).</figcaption></figure>
 
@@ -172,6 +177,16 @@ $$\vec a(t) = \frac{d\vec v}{dt} = \dot{\vec v} = \ddot{\vec r} = \begin{pmatrix
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-2-2" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Tangential- und Normalbeschleunigung herleiten</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-2-2" aria-label="Tangential- und Normalbeschleunigung herleiten"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Tangential- und Normalbeschleunigung herleiten</h3><div class="ki-text"><p>Ziel: die Beschleunigung in einen Anteil längs der Bahn und einen senkrecht dazu zerlegen.</p>
+<ol>
+<li>Geschwindigkeit als Betrag mal Richtung schreiben: \(\vec v = v\,\hat e_t\), mit dem Tangenteneinheitsvektor \(\hat e_t\).</li>
+<li>Produktregel anwenden: \(\vec a = \dot v\,\hat e_t + v\,\dot{\hat e}_t\).</li>
+<li>Da \(\hat e_t\cdot\hat e_t = 1\) konstant ist, folgt durch Ableiten \(2\,\hat e_t\cdot\dot{\hat e}_t = 0\): Die Änderung \(\dot{\hat e}_t\) steht senkrecht auf \(\hat e_t\), zeigt also zur Krümmungsmitte \(\hat e_n\).</li>
+<li>Auf einem Bahnstück mit Krümmungsradius \(\rho\) dreht sich \(\hat e_t\) um \(d\varphi = ds/\rho\). Also \(|\dot{\hat e}_t| = \dot\varphi = v/\rho\).</li>
+</ol>
+$$\vec a = \underbrace{\dot v\,\hat e_t}_{\text{Betrag ändert sich}} + \underbrace{\frac{v^2}{\rho}\,\hat e_n}_{\text{Richtung ändert sich}}$$
+<p>Ein Körper, der mit konstantem Tempo eine Kurve fährt, ist also beschleunigt. Umgekehrt: Steht \(\vec a\) stets senkrecht auf \(\vec v\), bleibt der Betrag der Geschwindigkeit konstant.</p></div></div></dialog>
 <h2 id="geradlinig"><span class="nr">2.4</span>Geradlinige Bewegungen</h2>
 
 <p>Bisher ging der Weg von \(\vec r(t)\) durch Ableiten zu \(\vec v\) und \(\vec a\). Die eigentliche Aufgabe der Mechanik ist die Umkehrung: Aus einer bekannten Beschleunigung, die später aus den Kräften folgt, soll die Bahn rekonstruiert werden. Das ist eine Integration, und jede Integration bringt eine Konstante, die eine <strong>Anfangsbedingung</strong> festlegt.</p>
@@ -238,6 +253,15 @@ $$t_\mathrm{max} = \frac{v_0}g,\qquad h_\mathrm{max} = \frac{v_0^2}{2g} .$$
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-2-3" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Die zeitfreie Gleichung v² = v₀² + 2a s</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-2-3" aria-label="Die zeitfreie Gleichung v² = v₀² + 2a s"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Die zeitfreie Gleichung v² = v₀² + 2a s</h3><div class="ki-text"><p>Oft ist die Zeit nicht gefragt, etwa beim Bremsweg. Dann eliminiert man sie:</p>
+<ol>
+<li>Aus \(v = v_0 + a t\) folgt \(t = (v - v_0)/a\).</li>
+<li>Einsetzen in \(s = v_0 t + \tfrac12 a t^2\):
+$$s = v_0\frac{v-v_0}{a} + \frac12 a\frac{(v-v_0)^2}{a^2} = \frac{2v_0v - 2v_0^2 + v^2 - 2vv_0 + v_0^2}{2a} = \frac{v^2-v_0^2}{2a}.$$</li>
+<li>Umgestellt: \(v^2 = v_0^2 + 2as\).</li>
+</ol>
+<p><b>Anwendung Bremsweg:</b> Mit \(v = 0\) folgt \(s_B = v_0^2/(2|a|)\). Der Bremsweg wächst quadratisch mit der Geschwindigkeit: Bei \(|a| = 8\ \mathrm{m/s^2}\) sind es aus 50 km/h (13.9 m/s) 12 m, aus 100 km/h 48 m.</p></div></div></dialog>
 <h2 id="wurf"><span class="nr">2.5</span>Würfe: Superposition von Bewegungen</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Eine Kugel wird waagrecht abgeschossen, eine zweite gleichzeitig aus derselben Höhe fallen gelassen. Welche landet zuerst?</p></div>
@@ -316,6 +340,15 @@ $$x = v_0\cos\alpha\;t_L = 9.06\ \mathrm{m/s}\cdot1.00\ \mathrm s\approx9.1\ \ma
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-2-4" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Flugzeit, Steighöhe und Wurfweite herleiten</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-2-4" aria-label="Flugzeit, Steighöhe und Wurfweite herleiten"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Flugzeit, Steighöhe und Wurfweite herleiten</h3><div class="ki-text"><p>Ausgangspunkt: \(x(t) = v_0\cos\alpha\,t\), \(y(t) = v_0\sin\alpha\,t - \tfrac12 g t^2\), Abwurf und Landung auf gleicher Höhe.</p>
+<ol>
+<li><b>Scheitel:</b> Dort ist \(\dot y = 0\): \(v_0\sin\alpha - g t_S = 0\), also \(t_S = v_0\sin\alpha/g\).</li>
+<li><b>Steighöhe:</b> \(h = y(t_S) = \dfrac{v_0^2\sin^2\alpha}{g} - \dfrac{v_0^2\sin^2\alpha}{2g} = \dfrac{v_0^2\sin^2\alpha}{2g}\).</li>
+<li><b>Flugzeit:</b> \(y(t_L) = 0\) mit \(t_L \neq 0\) ergibt \(t_L = 2v_0\sin\alpha/g = 2t_S\). Der Flug ist symmetrisch.</li>
+<li><b>Weite:</b> \(x_W = v_0\cos\alpha\cdot t_L = \dfrac{2v_0^2\sin\alpha\cos\alpha}{g} = \dfrac{v_0^2\sin 2\alpha}{g}\).</li>
+</ol>
+<p>Da \(\sin2\alpha\) bei \(2\alpha = 90^\circ\) maximal ist, fliegt der 45°-Wurf am weitesten. Wegen \(\sin(180^\circ - 2\alpha) = \sin2\alpha\) liefern \(\alpha\) und \(90^\circ-\alpha\) dieselbe Weite. Mit Luftwiderstand liegt der optimale Winkel unter 45°.</p></div></div></dialog>
 <h2 id="kreis"><span class="nr">2.6</span>Kreisbewegungen</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Auto fährt mit konstantem Tempo durch eine Kurve. Ist es beschleunigt? Wenn ja, wohin zeigt die Beschleunigung, und wie gross ist sie?</p></div>
@@ -330,6 +363,16 @@ $$v = \omega R,\qquad a = \omega^2R = \frac{v^2}{R}\quad\text{zum Mittelpunkt}$$
 <p>Die Beschleunigung zeigt stets zum Mittelpunkt und steht senkrecht auf \(\vec v\): Obwohl \(|\vec v|\) konstant ist, ist \(\vec a\neq\vec 0\), denn \(\vec v\) ändert seine Richtung.</p>
 <p><strong>Geometrisch:</strong> In der Zeit \(dt\) dreht sich \(\vec v\) um \(d\varphi = \omega\,dt\). Die Pfeilspitze von \(\vec v\) bewegt sich dabei auf einem Kreis vom Radius \(v\), also ist \(|d\vec v| = v\,d\varphi\) und \(a = v\omega = v^2/R\). Die Abhängigkeit \(v^2\) setzt sich aus zwei Faktoren zusammen: der Drehrate \(\omega = v/R\) der Richtung und der Länge \(v\) des sich drehenden Vektors. Auch die Dimensionsanalyse bestätigt die Form: Aus \(v\) und \(R\) ist \(v^2/R\) die einzige Kombination mit der Einheit m/s².</p>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-2-5" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Zentripetalbeschleunigung aus dem Ortsvektor</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-2-5" aria-label="Zentripetalbeschleunigung aus dem Ortsvektor"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Zentripetalbeschleunigung aus dem Ortsvektor</h3><div class="ki-text"><p>Ziel: zeigen, dass die gleichförmige Kreisbewegung die Beschleunigung \(\omega^2 r\) zur Mitte hat.</p>
+<ol>
+<li>Ort: \(\vec r(t) = r\begin{pmatrix}\cos\omega t\\ \sin\omega t\end{pmatrix}\).</li>
+<li>Einmal ableiten: \(\vec v(t) = r\omega\begin{pmatrix}-\sin\omega t\\ \cos\omega t\end{pmatrix}\). Es gilt \(\vec v\cdot\vec r = 0\): tangential, Betrag \(v = r\omega\).</li>
+<li>Nochmals ableiten: \(\vec a(t) = -r\omega^2\begin{pmatrix}\cos\omega t\\ \sin\omega t\end{pmatrix} = -\omega^2\,\vec r(t)\).</li>
+</ol>
+<p>Das Minuszeichen heisst: \(\vec a\) zeigt zum Zentrum. Der Betrag lässt sich auf drei gleichwertige Arten schreiben:</p>
+$$a_Z = \omega^2 r = \frac{v^2}{r} = v\,\omega .$$
+<p>Grössenordnung: Die Erde umläuft die Sonne mit \(v\approx 30\ \mathrm{km/s}\) im Abstand \(1.5\cdot10^{11}\ \mathrm m\), also \(a_Z\approx 6\ \mathrm{mm/s^2}\).</p></div></div></dialog>
 <h3><span class="nr">2.6.2</span>Polarkoordinaten</h3>
 <figure class="abb rand" data-abb="k2/polar" data-verh="0.8"><figcaption><b>Abbildung 2.11</b> Polarkoordinaten \((r,\varphi)\) und die zugehörigen Einheitsvektoren. Anders als \(\vec e_x, \vec e_y\) hängen \(\vec e_r\) und \(\vec e_\varphi\) vom Ort ab: Sie drehen sich mit dem Punkt. Genau daraus entstehen die zusätzlichen Terme beim Ableiten.</figcaption></figure>
 <p>Übersichtlicher wird die Rechnung mit Einheitsvektoren, die der Bewegung folgen:</p>
@@ -423,6 +466,16 @@ $$\ddot{\vec r} = \left(\ddot r - r\dot\varphi^2\right)\hat r + \left(r\ddot\var
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-2-6" aria-haspopup="dialog"><span class="gz-art">Genauer betrachtet</span><span class="gz-titel">Warum die Einheitsvektoren mitgedreht werden</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-2-6" aria-label="Warum die Einheitsvektoren mitgedreht werden"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Genauer betrachtet</p><h3 class="ki-dtitel">Warum die Einheitsvektoren mitgedreht werden</h3><div class="ki-text"><p>In kartesischen Koordinaten sind \(\hat e_x\), \(\hat e_y\) fest. In Polarkoordinaten hängen \(\hat e_r\) und \(\hat e_\varphi\) vom Ort ab:</p>
+$$\hat e_r = \begin{pmatrix}\cos\varphi\\ \sin\varphi\end{pmatrix},\qquad \hat e_\varphi = \begin{pmatrix}-\sin\varphi\\ \cos\varphi\end{pmatrix}.$$
+<ol>
+<li>Ableiten nach der Zeit mit der Kettenregel: \(\dot{\hat e}_r = \dot\varphi\,\hat e_\varphi\) und \(\dot{\hat e}_\varphi = -\dot\varphi\,\hat e_r\).</li>
+<li>Ort: \(\vec r = r\,\hat e_r\). Geschwindigkeit: \(\vec v = \dot r\,\hat e_r + r\dot\varphi\,\hat e_\varphi\).</li>
+<li>Beschleunigung: nochmals ableiten und beide Regeln aus Schritt 1 verwenden:</li>
+</ol>
+$$\vec a = (\ddot r - r\dot\varphi^2)\,\hat e_r + (r\ddot\varphi + 2\dot r\dot\varphi)\,\hat e_\varphi .$$
+<p>Deutung der Terme: \(\ddot r\) radiale Beschleunigung, \(-r\dot\varphi^2\) Zentripetalterm, \(r\ddot\varphi\) Winkelbeschleunigung, \(2\dot r\dot\varphi\) Coriolis-Term. Er entsteht, weil sich bei wachsendem \(r\) die Bahngeschwindigkeit \(r\dot\varphi\) auch ohne Änderung von \(\dot\varphi\) ändert.</p></div></div></dialog>
 <h2 id="omega"><span class="nr">2.8</span>Winkelgeschwindigkeit als Vektor</h2>
 <figure class="abb rand" data-abb="k2/omega" data-verh="0.9"><figcaption><b>Abbildung 2.13</b> Der Vektor \(\vec\omega\) liegt auf der Drehachse; die gekrümmten Finger der rechten Hand zeigen den Drehsinn. Für jeden Punkt des Körpers gilt \(\vec v = \vec\omega\times\vec r\), unabhängig davon, wo auf der Achse der Ursprung liegt.</figcaption></figure>
 

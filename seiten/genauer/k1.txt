@@ -1,0 +1,40 @@
+=== Grössen hängen nicht von der Einheit ab | Umrechnen ohne Fehler | Schritt für Schritt
+<p>Eine physikalische Grösse ist das Produkt aus Zahlenwert und Einheit, \(G = \{G\}\,[G]\). Beim Umrechnen ändert sich nur die Aufteilung, nicht die Grösse selbst. Am sichersten multipliziert man deshalb mit einer passend geschriebenen Eins.</p>
+<p><b>Beispiel:</b> \(v = 72\ \mathrm{km/h}\) in m/s.</p>
+<ol>
+<li>Einheiten als Faktoren schreiben: \(v = 72\cdot\dfrac{\mathrm{km}}{\mathrm h}\).</li>
+<li>Mit Einsen multiplizieren, deren Zähler und Nenner gleich gross sind: \(\dfrac{1000\ \mathrm m}{1\ \mathrm{km}} = 1\) und \(\dfrac{1\ \mathrm h}{3600\ \mathrm s} = 1\).</li>
+<li>Kürzen wie bei Zahlen:</li>
+</ol>
+$$v = 72\,\frac{\mathrm{km}}{\mathrm h}\cdot\frac{1000\ \mathrm m}{1\ \mathrm{km}}\cdot\frac{1\ \mathrm h}{3600\ \mathrm s} = \frac{72\,000}{3600}\,\frac{\mathrm m}{\mathrm s} = 20\ \frac{\mathrm m}{\mathrm s}.$$
+<p>Bei Potenzen wird der Faktor mitpotenziert: \(1\ \mathrm{cm}^3 = (10^{-2}\ \mathrm m)^3 = 10^{-6}\ \mathrm m^3\), nicht \(10^{-2}\ \mathrm m^3\).</p>
+=== Drei Regeln | Warum man nur gleiche Dimensionen addieren darf | Genauer betrachtet
+<p>Eine Gleichung zwischen Grössen muss in jedem Einheitensystem gelten. Wechselt man etwa von Metern zu Zentimetern, multipliziert sich jede Länge mit 100.</p>
+<p>Stünde in einer Gleichung \(a = b + c\) eine Länge \(b\) neben einer Zeit \(c\), so würde sich \(b\) beim Wechsel mit 100 multiplizieren, \(c\) aber nicht. Die Gleichung wäre danach falsch. Daraus folgen die Regeln:</p>
+<ul>
+<li>Summanden und beide Seiten einer Gleichung haben dieselbe Dimension.</li>
+<li>Argumente von \(\sin\), \(\exp\), \(\ln\) sind dimensionslos, denn ihre Potenzreihen addieren \(x\), \(x^2\), \(x^3\), …, die sonst verschiedene Dimensionen hätten.</li>
+<li>Produkte und Quotienten verschiedener Dimensionen sind erlaubt und erzeugen neue Dimensionen.</li>
+</ul>
+<p>Die Prüfung ersetzt keine Rechnung: Ein fehlender Faktor \(2\) oder \(\pi\) bleibt unentdeckt. Eine falsche Dimension beweist aber sicher einen Fehler.</p>
+=== Die Form eines Ergebnisses erraten | Pendelperiode aus Dimensionen | Schritt für Schritt
+<p>Ziel: die Schwingungsdauer \(T\) eines Fadenpendels, ohne die Bewegungsgleichung zu lösen.</p>
+<ol>
+<li><b>Mögliche Einflussgrössen</b> sammeln: Länge \(\ell\) in m, Masse \(m\) in kg, Fallbeschleunigung \(g\) in m/s².</li>
+<li><b>Ansatz</b> als Potenzprodukt: \(T = C\,\ell^{\alpha} m^{\beta} g^{\gamma}\) mit dimensionsloser Konstante \(C\).</li>
+<li><b>Dimensionen vergleichen</b>: \(\mathrm s = \mathrm m^{\alpha}\,\mathrm{kg}^{\beta}\,(\mathrm m\,\mathrm s^{-2})^{\gamma}\).</li>
+<li><b>Exponenten je Basiseinheit</b> gleichsetzen:
+$$\mathrm{kg}:\ \beta = 0,\qquad \mathrm s:\ -2\gamma = 1,\qquad \mathrm m:\ \alpha + \gamma = 0 .$$</li>
+<li><b>Lösen</b>: \(\gamma = -\tfrac12\), \(\alpha = \tfrac12\), \(\beta = 0\), also \(T = C\sqrt{\ell/g}\).</li>
+</ol>
+<p>Die Masse fällt heraus, und die Periode wächst mit der Wurzel der Länge. Die volle Rechnung in Kapitel 6 liefert \(C = 2\pi\) für kleine Auslenkungen. Die Methode versagt, wenn eine dimensionslose Grösse mitspielt, hier der Amplitudenwinkel: Von ihm kann \(C\) abhängen.</p>
+=== Grössenordnungen abschätzen | Wie man sinnvoll abschätzt | Schritt für Schritt
+<p>Eine Abschätzung zerlegt eine unbekannte Grösse in Faktoren, die man auf eine Zehnerpotenz genau kennt.</p>
+<p><b>Beispiel:</b> Wie viele Luftmoleküle enthält ein Hörsaal?</p>
+<ol>
+<li>Volumen: \(20\ \mathrm m\times 15\ \mathrm m\times 6\ \mathrm m\approx 2\cdot10^3\ \mathrm m^3\).</li>
+<li>Ein Mol Gas nimmt bei Raumbedingungen etwa \(24\ \mathrm L = 2.4\cdot10^{-2}\ \mathrm m^3\) ein.</li>
+<li>Stoffmenge: \(\nu \approx 2\cdot10^3/2.4\cdot10^{-2}\approx 8\cdot10^4\ \mathrm{mol}\).</li>
+<li>Teilchenzahl: \(N = \nu N_A \approx 8\cdot10^4\cdot6\cdot10^{23}\approx 5\cdot10^{28}\).</li>
+</ol>
+<p>Die Fehler der einzelnen Faktoren sind teils zu gross, teils zu klein und heben sich deshalb oft teilweise auf. Das Ergebnis ist auf einen Faktor 2 bis 3 verlässlich, und das genügt, um zu entscheiden, ob ein Effekt eine Rolle spielt.</p>

@@ -159,6 +159,16 @@ $$F_W > \mu_HF_N = \mu_Hmg\qquad\Longleftrightarrow\qquad\tan\alpha < \frac{1}{2
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Kräfte auf die Leiter, massstäblich. Die violette Haftreibung ist jene, die für das Gleichgewicht <em>nötig</em> wäre; die graue Marke zeigt, wie viel der Boden höchstens liefern kann. <strong>Ausprobieren.</strong> Lass die Person hinaufsteigen und beobachte, wie \(F_W\) wächst, bis die Leiter rutscht. Wie steil muss sie stehen, damit man bei \(\mu_H = 0.4\) bis ganz oben steigen kann? Der angezeigte Grenzwinkel beantwortet es.</p>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-5-1" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Gleichgewichtsaufgaben systematisch lösen</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-5-1" aria-label="Gleichgewichtsaufgaben systematisch lösen"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Gleichgewichtsaufgaben systematisch lösen</h3><div class="ki-text"><p>Ein starrer Körper ruht, wenn die Summe der Kräfte und die Summe der Drehmomente verschwinden:</p>
+$$\sum_i\vec F_i = 0,\qquad \sum_i\vec M_i = \sum_i\vec r_i\times\vec F_i = 0 .$$
+<ol>
+<li><b>Körper freischneiden:</b> alle Kräfte einzeichnen, die von aussen angreifen, mit Angriffspunkt. Unbekannte Lagerkräfte mit beliebiger Richtung ansetzen.</li>
+<li><b>Bezugspunkt geschickt wählen:</b> Im Gleichgewicht ist das Drehmoment bezüglich jedes Punktes null. Wählt man den Punkt, an dem die meisten Unbekannten angreifen, fallen diese aus der Momentengleichung heraus.</li>
+<li><b>Momente mit Hebelarm:</b> In der Ebene \(M = F\,d\), \(d\) senkrechter Abstand der Wirkungslinie vom Bezugspunkt, Vorzeichen nach Drehsinn.</li>
+<li><b>Kräftebilanz</b> in \(x\) und \(y\) liefert die übrigen Unbekannten.</li>
+</ol>
+<p>In der Ebene erhält man so drei Gleichungen. Mehr als drei unbekannte Lagergrössen lassen sich damit nicht bestimmen; das System heisst dann statisch unbestimmt.</p></div></div></dialog>
 <h3><span class="nr">5.2.2</span>Stabilität</h3>
 <figure class="abb rand" data-abb="k5/gleichgewicht" data-verh="0.5"><figcaption><b>Abbildung 5.4</b> Drei Arten des Gleichgewichts. Entscheidend ist, wie sich die potentielle Energie bei einer kleinen Auslenkung ändert: Steigt sie (Minimum), ist das Gleichgewicht stabil; fällt sie (Maximum), ist es labil.</figcaption></figure>
 <p>Die Gleichgewichtsbedingungen sagen nur, ob ein Körper in einer Lage ruhen <em>kann</em>. Ob er nach einer kleinen Störung zurückkehrt, ist eine zweite Frage:</p>
@@ -185,6 +195,14 @@ $$F_W > \mu_HF_N = \mu_Hmg\qquad\Longleftrightarrow\qquad\tan\alpha < \frac{1}{2
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links ein Quader, um seine rechte untere Kante gekippt. Rechts die Höhe seines Schwerpunkts als Funktion des Kippwinkels; bis auf den Faktor \(mg\) ist das die potentielle Energie. <strong>Ausprobieren.</strong> Lass den Quader knapp unter und knapp über \(\theta_k\) los. Mach ihn breiter oder niedriger: \(\theta_k\) wächst, die Kurve wird flacher und das Maximum rückt nach rechts. Ein niedriger Schwerpunkt und eine breite Standfläche machen einen Körper standfest; darum stehen Rennwagen tief und breit.</p>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-5-2" aria-haspopup="dialog"><span class="gz-art">Genauer betrachtet</span><span class="gz-titel">Stabil, labil, indifferent über die potentielle Energie</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-5-2" aria-label="Stabil, labil, indifferent über die potentielle Energie"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Genauer betrachtet</p><h3 class="ki-dtitel">Stabil, labil, indifferent über die potentielle Energie</h3><div class="ki-text"><p>Gleichgewicht heisst: Die potentielle Energie ist stationär, \(dU/dq = 0\) für jede Lagekoordinate \(q\). Über die Art entscheidet die zweite Ableitung:</p>
+<ul>
+<li>\(U''(q_0) > 0\), Minimum: <b>stabil</b>. Eine kleine Auslenkung erzeugt eine rücktreibende verallgemeinerte Kraft \(-U'(q)\approx -U''(q_0)(q - q_0)\).</li>
+<li>\(U''(q_0) < 0\), Maximum: <b>labil</b>. Die Kraft treibt weiter weg.</li>
+<li>\(U\) konstant in der Umgebung: <b>indifferent</b>.</li>
+</ul>
+<p>Im Schwerefeld ist \(U = mg\,z_S\), es zählt also allein die Höhe des Schwerpunkts. Ein Körper, der an einem Punkt oberhalb seines Schwerpunkts aufgehängt ist, hängt stabil, weil jede Drehung den Schwerpunkt anhebt. Aus \(U''(q_0)\) folgt ausserdem die Frequenz kleiner Schwingungen um die stabile Lage (Kapitel 6).</p></div></div></dialog>
 <h3><span class="nr">5.2.3</span>Schwimmende Körper</h3>
 <p>Bei einem schwimmenden Körper greift die Gewichtskraft im Schwerpunkt \(S\) des Körpers an, der Auftrieb im Schwerpunkt \(B\) des verdrängten Wassers, dem <strong>Verdrängungsschwerpunkt</strong>. Kippt der Körper, taucht eine Seite tiefer ein, und \(B\) wandert zu dieser Seite. Wandert er weiter als die Projektion von \(S\), entsteht ein aufrichtendes Kräftepaar (stabil), sonst ein kippendes.</p>
 
@@ -251,6 +269,15 @@ $$T = \tfrac12Mv_S^2 + \tfrac12I_S\,\omega^2$$
 <p>\(I_S\): Trägheitsmoment bezüglich der Achse durch den Schwerpunkt. Das ist die Zerlegung \(T = \frac12Mv_S^2 + T'\) aus Abschnitt 4.9, angewandt auf eine reine Drehung um \(S\).</p>
 </div>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-5-3" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Trägheitsmoment eines Stabes integrieren</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-5-3" aria-label="Trägheitsmoment eines Stabes integrieren"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Trägheitsmoment eines Stabes integrieren</h3><div class="ki-text"><p>Homogener Stab, Masse \(m\), Länge \(\ell\), Drehachse senkrecht durch den Mittelpunkt.</p>
+<ol>
+<li><b>Massenelement:</b> Lineare Dichte \(\lambda = m/\ell\), ein Stück der Länge \(dx\) hat \(dm = \lambda\,dx\).</li>
+<li><b>Abstand zur Achse:</b> \(|x|\), mit \(x\) von \(-\ell/2\) bis \(\ell/2\).</li>
+<li><b>Integral aufstellen:</b> \(I_S = \displaystyle\int r_\perp^2\,dm = \lambda\int_{-\ell/2}^{\ell/2}x^2\,dx\).</li>
+<li><b>Auswerten:</b> \(\lambda\Bigl[\dfrac{x^3}{3}\Bigr]_{-\ell/2}^{\ell/2} = \lambda\,\dfrac{2}{3}\,\dfrac{\ell^3}{8} = \dfrac{m}{\ell}\,\dfrac{\ell^3}{12} = \dfrac{1}{12}m\ell^2.\)</li>
+</ol>
+<p>Kontrolle: Säße die ganze Masse in den Enden, wäre \(I = m(\ell/2)^2 = \tfrac14 m\ell^2\); säße sie in der Mitte, wäre \(I = 0\). Der Wert \(\tfrac1{12}m\ell^2\) liegt dazwischen. Für die Achse durch ein Ende folgt mit Steiner \(I_A = \tfrac1{12}m\ell^2 + m(\ell/2)^2 = \tfrac13 m\ell^2\).</p></div></div></dialog>
 <h3><span class="nr">5.3.2</span>Drehimpuls und Drallsatz</h3>
 <figure class="abb rand" data-abb="k5/unwucht" data-verh="0.9"><figcaption><b>Abbildung 5.6</b> Eine schräg auf der Achse montierte Hantel: Der Drehimpuls steht senkrecht zur Hantel und damit nicht parallel zu \(\vec\omega\). Er läuft mit der Drehung um die Achse; dafür braucht es ein Drehmoment, das die Lager aufbringen müssen.</figcaption></figure>
 <p>Für die Drehung um eine Symmetrieachse \(z\) trägt jedes Massenelement \(L_{i,z} = m_ir_{i\perp}^2\omega\) bei. Summiert:</p>
@@ -318,6 +345,16 @@ $$I_z = \rho\,c\left(\frac{a^3b}{12} + \frac{ab^3}{12}\right) = \frac{\rho abc}{
 </tbody></table></div>
 <p>Trägheitsmomente bezüglich derselben Achse addieren sich, so dass man zusammengesetzte Körper stückweise behandeln kann.</p>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-5-4" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Warum der Satz von Steiner gilt</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-5-4" aria-label="Warum der Satz von Steiner gilt"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Warum der Satz von Steiner gilt</h3><div class="ki-text"><ol>
+<li>Ort jedes Massenelements relativ zur Achse A: \(\vec r_\perp = \vec a + \vec r_\perp^{\,\prime}\), wobei \(\vec a\) der senkrechte Abstand zwischen Achse A und Schwerpunktachse ist und \(\vec r_\perp^{\,\prime}\) der Abstand zur Schwerpunktachse.</li>
+<li>Quadrieren: \(r_\perp^2 = a^2 + 2\,\vec a\cdot\vec r_\perp^{\,\prime} + r_\perp^{\prime\,2}\).</li>
+<li>Über alle Massenelemente integrieren:
+$$I_A = a^2\!\int dm + 2\,\vec a\cdot\!\int\vec r_\perp^{\,\prime}\,dm + \int r_\perp^{\prime\,2}\,dm .$$</li>
+<li>Der mittlere Term ist null, denn \(\int\vec r^{\,\prime}\,dm = 0\) ist gerade die Definition des Schwerpunkts.</li>
+</ol>
+$$I_A = I_S + m a^2 .$$
+<p>Folge: Unter allen parallelen Achsen hat die Schwerpunktachse das kleinste Trägheitsmoment.</p></div></div></dialog>
 <h3><span class="nr">5.4.1</span>Satz von Steiner</h3>
 <figure class="abb rand" data-abb="k5/steiner" data-verh="0.72"><figcaption><b>Abbildung 5.8</b> Satz von Steiner: Für eine Achse im Abstand \(a\) parallel zur Schwerpunktachse kommt zum Trägheitsmoment \(I_S\) der Anteil \(ma^2\) hinzu. Um die Schwerpunktachse ist das Trägheitsmoment deshalb unter allen parallelen Achsen am kleinsten.</figcaption></figure>
 <p>Die Tabelle gilt für Achsen durch den Schwerpunkt. Eine Tür oder ein Pendel dreht sich aber um eine Achse am Rand. Man muss das Integral nicht neu berechnen:</p>
@@ -364,6 +401,11 @@ $$I_A = I_S + m\,a^2.$$
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-5-5" aria-haspopup="dialog"><span class="gz-art">Genauer betrachtet</span><span class="gz-titel">Reduzierte Pendellänge</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-5-5" aria-label="Reduzierte Pendellänge"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Genauer betrachtet</p><h3 class="ki-dtitel">Reduzierte Pendellänge</h3><div class="ki-text"><p>Ein starrer Körper schwingt um eine Achse A im Abstand \(s\) vom Schwerpunkt. Für kleine Ausschläge gilt \(I_A\ddot\varphi = -mgs\,\varphi\), also</p>
+$$T = 2\pi\sqrt{\frac{I_A}{mgs}} = 2\pi\sqrt{\frac{\ell_r}{g}},\qquad \ell_r = \frac{I_A}{ms} = s + \frac{I_S}{ms}.$$
+<p>Das Fadenpendel mit der Länge \(\ell_r\) schwingt gleich schnell. Weil \(I_S/(ms) > 0\), ist \(\ell_r\) stets grösser als \(s\): Der Körper schwingt langsamer, als es seine Schwerpunktslage allein vermuten liesse.</p>
+<p><b>Beispiel Stab, aufgehängt am Ende:</b> \(s = \ell/2\), \(I_A = \tfrac13 m\ell^2\), also \(\ell_r = \tfrac23\ell\). Ein 1 m langer Stab schwingt wie ein Fadenpendel von 67 cm, mit \(T = 1.64\ \mathrm s\).</p></div></div></dialog>
 <h2 id="kreisel"><span class="nr">5.5</span>Kreisel</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein rotierender Kreisel, dessen Achse waagrecht an einem Ende aufliegt, fällt nicht herunter. Stattdessen dreht sich seine Achse langsam im Kreis. Warum?</p></div>
@@ -407,6 +449,16 @@ $$d\varphi = \frac{|d\vec L|}{L} = \frac{M\,dt}{L}\quad\Longrightarrow\quad\omeg
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-5-6" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Präzessionsfrequenz herleiten</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-5-6" aria-label="Präzessionsfrequenz herleiten"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Präzessionsfrequenz herleiten</h3><div class="ki-text"><p>Ein schnell rotierender Kreisel mit Drehimpuls \(L = I\omega\) ist im Abstand \(s\) vom Schwerpunkt unterstützt, die Figurenachse liegt waagrecht.</p>
+<ol>
+<li>Das Gewicht erzeugt ein Drehmoment vom Betrag \(M = mgs\), waagrecht und senkrecht zu \(\vec L\).</li>
+<li>Drallsatz: \(d\vec L = \vec M\,dt\). Die Änderung steht senkrecht auf \(\vec L\), also ändert sich nur die Richtung, nicht der Betrag.</li>
+<li>In \(dt\) dreht sich \(\vec L\) um den Winkel \(d\phi = |d\vec L|/L = mgs\,dt/L\).</li>
+<li>Präzessionsfrequenz:</li>
+</ol>
+$$\omega_P = \frac{d\phi}{dt} = \frac{mgs}{I\omega}.$$
+<p>Je schneller der Kreisel rotiert, desto langsamer präzediert er. Die Herleitung setzt \(\omega_P\ll\omega\) voraus (Näherung des schnellen Kreisels); sonst kommen Nutationsbewegungen hinzu.</p></div></div></dialog>
 <h2 id="rollen"><span class="nr">5.6</span>Rollende Körper</h2>
 <figure class="abb rand" data-abb="k5/zykloide" data-verh="0.55"><figcaption><b>Abbildung 5.11</b> Ein Punkt auf dem Rand eines rollenden Rades beschreibt eine Zykloide. Im Moment der Berührung steht er still; der Auflagepunkt ist das momentane Drehzentrum.</figcaption></figure>
 
@@ -496,6 +548,16 @@ $$\tan\theta\le\frac{1+k}{k}\,\mu_H.$$
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Vier gleich grosse Körper rollen gleichzeitig los, dazu ein reibungsfrei gleitender Klotz als Vergleich. <strong>Ausprobieren.</strong> Die Reihenfolge ist bei jedem Winkel dieselbe, und sie würde sich auch bei anderen Massen und Radien nicht ändern: Nur \(k = I_S/(mR^2)\) zählt. Der Klotz ist immer am schnellsten, weil er keine Energie in Drehung stecken muss.</p>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-5-7" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Rollbeschleunigung über die Energie</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-5-7" aria-label="Rollbeschleunigung über die Energie"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Rollbeschleunigung über die Energie</h3><div class="ki-text"><p>Ein Körper mit \(I_S = k\,mR^2\) rollt ohne Schlupf eine Ebene mit Winkel \(\alpha\) hinunter.</p>
+<ol>
+<li>Rollbedingung: \(v = \omega R\).</li>
+<li>Kinetische Energie: \(\tfrac12 mv^2 + \tfrac12 I_S\omega^2 = \tfrac12 m v^2(1 + k)\).</li>
+<li>Haftreibung leistet beim reinen Rollen keine Arbeit (der Kontaktpunkt ruht). Energieerhaltung nach Weg \(s\): \(\tfrac12 m v^2(1 + k) = mgs\sin\alpha\).</li>
+<li>Vergleich mit \(v^2 = 2as\):</li>
+</ol>
+$$a = \frac{g\sin\alpha}{1 + k}.$$
+<p>Vollkugel \(k = 2/5\): \(a = \tfrac57 g\sin\alpha\). Vollzylinder \(k = 1/2\): \(\tfrac23 g\sin\alpha\). Dünner Ring \(k = 1\): \(\tfrac12 g\sin\alpha\). Masse und Radius fallen heraus; es zählt nur, wie die Masse verteilt ist.</p></div></div></dialog>
 <h3><span class="nr">5.6.2</span>Rollreibung</h3>
 <figure class="abb rand" data-abb="k5/rollreibung" data-verh="0.75"><figcaption><b>Abbildung 5.14</b> Rollreibung: Die Unterlage wird vor dem Rad eingedrückt, die Normalkraft greift deshalb um \(e\) vor dem Mittelpunkt an. Ihr Drehmoment bremst die Rotation.</figcaption></figure>
 <p>Nach der Rollbedingung ruht der Kontaktpunkt, und die Haftreibung verrichtet keine Arbeit. Trotzdem kommt ein rollendes Rad zur Ruhe. Die Haftreibung ist nicht die Rollreibung: Ihr Grenzwert \(\mu_HF_N\) mit \(\mu_H\approx0.8\) bis 1 entspricht etwa der Gewichtskraft. Ein Auto mit blockierten Rädern lässt sich nicht schieben, im Leerlauf rollt es aus 5 km/h dagegen noch etwa 10 m weit.</p>

@@ -1,0 +1,67 @@
+=== Das Federpendel | Warum die Periode nicht von der Amplitude abhängt | Genauer betrachtet
+<p>Die Gleichung \(\ddot x + \omega_0^2x = 0\) ist <b>linear</b>: Ist \(x(t)\) eine Lösung, dann auch \(c\,x(t)\) für jede Zahl \(c\). Verdoppelt man die Anfangsauslenkung, verdoppelt sich die ganze Kurve, ihr zeitlicher Verlauf bleibt gleich.</p>
+<p>Physikalisch: Bei doppelter Auslenkung ist die Rückstellkraft doppelt so gross. Der Körper legt den doppelten Weg mit doppelter Geschwindigkeit zurück und braucht dafür dieselbe Zeit.</p>
+<p>Dimensionsanalyse bestätigt das: Aus \(m\) (kg) und \(D\) (N/m = kg/s²) lässt sich nur eine Zeit bilden, \(\sqrt{m/D}\). Die Amplitude, eine Länge, kann darin nicht vorkommen, weil keine andere Grösse die Einheit Meter wegkürzt. Beim Fadenpendel ist die Gleichung nur näherungsweise linear; dort wächst die Periode bei grossen Ausschlägen (bei 30° um 1.7 %).</p>
+=== Warum alles harmonisch schwingt | Kleine Schwingungen aus der Taylor-Entwicklung | Schritt für Schritt
+<p>Ziel: zeigen, dass fast jedes System nahe einer stabilen Ruhelage harmonisch schwingt.</p>
+<ol>
+<li>Potential um das Minimum \(x_0\) entwickeln:
+$$U(x) = U(x_0) + U'(x_0)(x - x_0) + \tfrac12 U''(x_0)(x - x_0)^2 + \dots$$</li>
+<li>Im Minimum ist \(U'(x_0) = 0\). Die Konstante \(U(x_0)\) ändert keine Kraft.</li>
+<li>Für kleine Auslenkungen \(\xi = x - x_0\) bleibt \(U\approx\tfrac12U''(x_0)\,\xi^2\): ein Federpotential mit \(D_\text{eff} = U''(x_0)\).</li>
+<li>Kraft \(F = -D_\text{eff}\,\xi\), also harmonische Schwingung mit</li>
+</ol>
+$$\omega_0 = \sqrt{\frac{U''(x_0)}{m}} .$$
+<p>Beispiel Fadenpendel: \(U = mg\ell(1-\cos\varphi)\), \(U''(0) = mg\ell\), Trägheit \(m\ell^2\), also \(\omega_0 = \sqrt{g/\ell}\). Die Näherung ist gut, solange der kubische und quartische Term klein gegen den quadratischen bleiben.</p>
+=== Allgemeine Lösung und Anfangsbedingungen | Amplitude und Phase aus x₀ und v₀ | Schritt für Schritt
+<p>Gegeben: Auslenkung \(x_0\) und Geschwindigkeit \(v_0\) zur Zeit \(t = 0\).</p>
+<ol>
+<li>Lösung in der Form \(x(t) = a\cos\omega_0t + b\sin\omega_0t\) ansetzen; sie hat zwei freie Konstanten.</li>
+<li>\(t = 0\) einsetzen: \(x(0) = a = x_0\).</li>
+<li>Ableiten: \(\dot x(0) = b\,\omega_0 = v_0\), also \(b = v_0/\omega_0\).</li>
+<li>Umschreiben in \(x = A_0\cos(\omega_0t + \varphi_0)\) mit dem Additionstheorem \(\cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta\): Koeffizientenvergleich gibt \(A_0\cos\varphi_0 = x_0\), \(A_0\sin\varphi_0 = -v_0/\omega_0\).</li>
+</ol>
+$$A_0 = \sqrt{x_0^2 + \frac{v_0^2}{\omega_0^2}},\qquad \tan\varphi_0 = -\frac{v_0}{\omega_0x_0}.$$
+<p>Kontrolle über die Energie: \(\tfrac12DA_0^2 = \tfrac12Dx_0^2 + \tfrac12mv_0^2\) ergibt mit \(D = m\omega_0^2\) genau denselben Ausdruck für \(A_0\). Beim Arcustangens den Quadranten über die Vorzeichen von \(\cos\varphi_0\) und \(\sin\varphi_0\) wählen.</p>
+=== Drei Fälle | Woran man die drei Dämpfungsfälle erkennt | Genauer betrachtet
+<p>Entscheidend ist das Verhältnis \(\xi = \delta/\omega_0\), also wie schnell die Dämpfung im Vergleich zur Eigenschwingung wirkt.</p>
+<ul>
+<li><b>\(\xi < 1\), Schwingfall:</b> Die Lösung oszilliert mit \(\omega = \omega_0\sqrt{1-\xi^2}\) unter einer Hüllkurve \(e^{-\delta t}\). Für \(\xi = 0.1\) ist \(\omega\) nur 0.5 % kleiner als \(\omega_0\).</li>
+<li><b>\(\xi = 1\), aperiodischer Grenzfall:</b> kein Überschwingen, schnellstmögliche Rückkehr zur Ruhelage. Messgeräte und Türschliesser werden darauf ausgelegt.</li>
+<li><b>\(\xi > 1\), Kriechfall:</b> Die Lösung ist eine Summe zweier Exponentialfunktionen. Die langsamere bestimmt das Verhalten; ihre Abklingrate \(\delta - \kappa\approx\omega_0^2/(2\delta)\) wird bei starker Dämpfung immer kleiner.</li>
+</ul>
+<p>Paradox nur auf den ersten Blick: Mehr Dämpfung bringt den Körper im Kriechfall langsamer zur Ruhe, weil die Reibung auch die Rückbewegung bremst.</p>
+=== Energieverlust und Gütefaktor | Was der Gütefaktor zählt | Genauer betrachtet
+<p>Im schwach gedämpften Fall gilt \(E\propto e^{-2\delta t}\), denn die Energie geht mit dem Quadrat der Amplitude. Pro Periode \(T\) geht deshalb der Bruchteil \(2\delta T\) verloren, und</p>
+$$Q = 2\pi\,\frac{E}{|\Delta E|_\text{Periode}} = 2\pi\frac{1}{2\delta T} = \frac{\omega_0}{2\delta}.$$
+<p>Lesart: Nach etwa \(Q/\pi\) Schwingungen ist die Amplitude auf \(1/e\) gefallen. Daraus lässt sich \(Q\) direkt an einer Messkurve ablesen.</p>
+<p>Grössenordnungen: Autofederung \(Q\approx1\), Gitarrensaite \(10^3\), Stimmgabel \(10^4\), Quarz einer Uhr \(10^5\) bis \(10^6\). Hohe Güte bedeutet zugleich eine schmale Resonanzkurve: Ihre Halbwertsbreite ist \(\Delta\Omega\approx\omega_0/Q\).</p>
+=== Amplitude und Phase | Resonanzkurve in drei Bereichen | Genauer betrachtet
+<p>Die Formel für \(A_\mathrm{os}/x_\mathrm{st}\) wird übersichtlich, wenn man sie in drei Bereichen nähert (\(\eta = \Omega/\omega_0\)):</p>
+<ol>
+<li><b>\(\eta\ll1\), langsamer Antrieb:</b> \(A_\mathrm{os}\approx x_\mathrm{st}\), \(\varphi_0\approx0\). Die Feder bestimmt alles; der Körper folgt der Kraft wie im statischen Fall.</li>
+<li><b>\(\eta = 1\), Resonanz:</b> \(A_\mathrm{os} = x_\mathrm{st}/(2\xi) = Q\,x_\mathrm{st}\), \(\varphi_0 = -\pi/2\). Federkraft und Trägheit heben sich auf; die Antriebskraft arbeitet allein gegen die Dämpfung und ist mit der Geschwindigkeit in Phase.</li>
+<li><b>\(\eta\gg1\), schneller Antrieb:</b> \(A_\mathrm{os}\approx x_\mathrm{st}/\eta^2\), \(\varphi_0\approx-\pi\). Die Trägheit bestimmt alles; der Körper bewegt sich gegenphasig zur Kraft.</li>
+</ol>
+<p>Der Phasensprung von 0 auf \(-\pi\) ist umso steiler, je kleiner die Dämpfung. Er ist oft das schärfere Kennzeichen der Resonanz als das Amplitudenmaximum.</p>
+=== Verschiedene Frequenzen: Schwebung | Schwebung aus dem Additionstheorem | Schritt für Schritt
+<ol>
+<li>Zwei Schwingungen gleicher Amplitude: \(x = A_0\cos\omega_1t + A_0\cos\omega_2t\).</li>
+<li>Additionstheorem \(\cos\alpha + \cos\beta = 2\cos\frac{\alpha-\beta}{2}\cos\frac{\alpha+\beta}{2}\) anwenden:</li>
+</ol>
+$$x = \underbrace{2A_0\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)}_{\text{langsame Hüllkurve}}\;\cos\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr).$$
+<ol start="3">
+<li>Die schnelle Schwingung hat die mittlere Frequenz, ihre Amplitude ändert sich langsam.</li>
+<li>Die Lautstärke hängt vom Betrag der Hüllkurve ab. Dieser hat die halbe Periode des Kosinus, also die Schwebungsperiode \(T_S = 2\pi/|\omega_1-\omega_2|\).</li>
+</ol>
+<p>Zahlen: Zwei Stimmgabeln mit 440 Hz und 443 Hz ergeben drei Schwebungen pro Sekunde. Beim Stimmen eines Instruments dreht man, bis die Schwebung verschwindet.</p>
+=== Normalmoden | Normalmoden zweier gekoppelter Pendel finden | Schritt für Schritt
+<p>Zwei gleiche Pendel (\(\omega_0\)) sind durch eine Feder gekoppelt. Für kleine Ausschläge gilt mit der Federkonstanten \(D\) der Kopplungsfeder:</p>
+$$\ddot x_1 = -\omega_0^2x_1 - \frac Dm(x_1 - x_2),\qquad \ddot x_2 = -\omega_0^2x_2 - \frac Dm(x_2 - x_1).$$
+<ol>
+<li><b>Summe</b> bilden, \(q_+ = x_1 + x_2\): Die Kopplungsterme heben sich auf, \(\ddot q_+ = -\omega_0^2q_+\).</li>
+<li><b>Differenz</b> bilden, \(q_- = x_1 - x_2\): \(\ddot q_- = -\Bigl(\omega_0^2 + \frac{2D}{m}\Bigr)\,q_-\).</li>
+<li>Beide Gleichungen sind entkoppelte harmonische Oszillatoren: gleichläufige Mode mit \(\omega_1 = \omega_0\), gegenläufige mit \(\omega_2 = \sqrt{\omega_0^2 + 2D/m}\).</li>
+<li>Die allgemeine Bewegung ist eine Überlagerung beider Moden: \(x_{1,2} = \tfrac12(q_+\pm q_-)\).</li>
+</ol>
+<p>In der gleichläufigen Mode wird die Feder nicht gedehnt, deshalb die ungestörte Frequenz. Wird nur ein Pendel ausgelenkt, sind beide Moden gleich stark angeregt, und ihre Überlagerung ist eine Schwebung: Die Energie wandert mit der Periode \(2\pi/(\omega_2 - \omega_1)\) zwischen den Pendeln hin und her.</p>

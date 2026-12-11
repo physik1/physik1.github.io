@@ -124,6 +124,14 @@ $$\vec r^{\prime} = \vec r - \vec u\,t,\qquad t' = t,\qquad \vec v^{\prime} = \v
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-3-1" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Warum Beschleunigungen in allen Inertialsystemen gleich sind</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-3-1" aria-label="Warum Beschleunigungen in allen Inertialsystemen gleich sind"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Warum Beschleunigungen in allen Inertialsystemen gleich sind</h3><div class="ki-text"><p>Zwei Systeme \(S\) und \(S'\); \(S'\) bewegt sich mit konstanter Geschwindigkeit \(\vec u\) relativ zu \(S\).</p>
+<ol>
+<li>Orte: \(\vec r^{\,\prime} = \vec r - \vec u\,t\) (gemeinsamer Ursprung bei \(t = 0\), gleiche Zeit \(t' = t\)).</li>
+<li>Einmal ableiten: \(\vec v^{\,\prime} = \vec v - \vec u\). Geschwindigkeiten addieren sich vektoriell.</li>
+<li>Nochmals ableiten, \(\vec u\) ist konstant: \(\vec a^{\,\prime} = \vec a\).</li>
+</ol>
+<p>Weil Kräfte und Massen nicht vom Bezugssystem abhängen, hat \(\vec F = m\vec a\) in beiden Systemen dieselbe Form. Kein mechanisches Experiment kann deshalb eine absolute gleichförmige Bewegung nachweisen. Bei Geschwindigkeiten nahe der Lichtgeschwindigkeit ersetzt die Lorentz-Transformation diese Regeln.</p></div></div></dialog>
 <h2 id="aktion"><span class="nr">3.2</span>Kraft, Masse und Impuls</h2>
 <figure class="abb rand" data-abb="k3/kraftstoss" data-verh="0.78"><figcaption><b>Abbildung 3.2</b> Kraftstoss: Die Impulsänderung ist die Fläche unter \(F(t)\). Ein kurzer, starker Stoss und eine lange, schwache Kraft mit gleicher Fläche bewirken dieselbe Impulsänderung. Die gestrichelte Linie ist die mittlere Kraft mit derselben Fläche.</figcaption></figure>
 
@@ -257,6 +265,16 @@ $$F_N = mg\cos\alpha,\qquad m a = mg\sin\alpha\quad\Longrightarrow\quad a = g\si
 <p>Die Grenzfälle bestätigen das Ergebnis: Bei \(\alpha = 0\) bleibt der Klotz liegen, bei \(\alpha = 90^\circ\) fällt er frei. Die Masse kürzt sich heraus, wie beim freien Fall. Die schiefe Ebene «verdünnt» die Schwerkraft; Galilei nutzte das, um den Fall messbar zu verlangsamen. Mit Reibung kommt eine Kraft längs der Ebene hinzu; das behandelt <a href="#reibung">Abschnitt 3.4</a> und die Simulation dort.</p>
 <aside class="randnotiz"><span class="etikett">Grenzfälle als Werkzeug</span><p>Bevor man einem Ergebnis traut, setzt man extreme Werte ein: Winkel 0° und 90°, Masse null oder unendlich, Reibung null. Eine Formel, die dort Unsinn liefert, ist falsch, auch wenn sie dimensionell stimmt.</p></aside>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-3-2" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Kräfte auf der schiefen Ebene zerlegen</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-3-2" aria-label="Kräfte auf der schiefen Ebene zerlegen"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Kräfte auf der schiefen Ebene zerlegen</h3><div class="ki-text"><p>Ein Klotz der Masse \(m\) liegt auf einer Ebene mit Neigungswinkel \(\alpha\), zunächst ohne Reibung.</p>
+<ol>
+<li><b>Koordinaten anpassen:</b> \(x\) längs der Ebene nach unten, \(y\) senkrecht dazu. Dann liegt die Beschleunigung ganz in \(x\).</li>
+<li><b>Gewichtskraft zerlegen:</b> Der Winkel zwischen \(m\vec g\) und der \(y\)-Achse ist \(\alpha\). Also
+$$F_{G,x} = mg\sin\alpha,\qquad F_{G,y} = -mg\cos\alpha .$$</li>
+<li><b>Senkrecht zur Ebene</b> gibt es keine Bewegung: \(F_N = mg\cos\alpha\).</li>
+<li><b>Längs der Ebene:</b> \(ma = mg\sin\alpha\), also \(a = g\sin\alpha\).</li>
+</ol>
+<p>Kontrolle mit Grenzfällen: \(\alpha = 0\) ergibt \(a = 0\), \(\alpha = 90^\circ\) den freien Fall. Mit Gleitreibung kommt \(-\mu_G F_N\) dazu: \(a = g(\sin\alpha - \mu_G\cos\alpha)\). Der Klotz bleibt liegen, solange \(\tan\alpha \le \mu_H\).</p></div></div></dialog>
 <h3><span class="nr">3.3.5</span>Zentripetalkraft</h3>
 <p>Ein Körper auf einer Kreisbahn ist beschleunigt, auch bei konstantem Tempo: Die Beschleunigung \(\omega^2R = v^2/R\) zeigt zum Zentrum (<a href="kinematik.html#kreis">Abschnitt 2.6</a>). Nach dem zweiten Axiom muss also eine resultierende Kraft zum Zentrum wirken:</p>
 <div class="kern"><span class="etikett">Zentripetalkraft</span>
@@ -404,6 +422,18 @@ $$v_\mathrm{sink} = \frac{(\rho_K-\rho_\mathrm{Öl})\,\tfrac43\pi R^3 g}{6\pi\et
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-3-3" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Wie schnell die Grenzgeschwindigkeit erreicht wird</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-3-3" aria-label="Wie schnell die Grenzgeschwindigkeit erreicht wird"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Wie schnell die Grenzgeschwindigkeit erreicht wird</h3><div class="ki-text"><p>Ziel: den zeitlichen Verlauf \(v(t)\) beim Fall mit turbulenter Reibung \(F_R = c\,v^2\), Start aus der Ruhe.</p>
+<ol>
+<li>Bewegungsgleichung, nach unten positiv: \(m\dot v = mg - c v^2\). Mit \(v_\infty = \sqrt{mg/c}\) wird daraus
+$$\dot v = g\Bigl(1 - \frac{v^2}{v_\infty^2}\Bigr).$$</li>
+<li>Variablen trennen: \(\dfrac{dv}{1 - v^2/v_\infty^2} = g\,dt\).</li>
+<li>Integrieren mit \(\int\frac{dx}{1-x^2} = \operatorname{artanh} x\) und \(x = v/v_\infty\):
+$$v_\infty\operatorname{artanh}\frac{v}{v_\infty} = g\,t .$$</li>
+<li>Auflösen:
+$$v(t) = v_\infty\tanh\frac{t}{\tau},\qquad \tau = \frac{v_\infty}{g}.$$</li>
+</ol>
+<p>Deutung: Für \(t\ll\tau\) ist \(\tanh x\approx x\), also \(v\approx gt\), der freie Fall. Nach \(t = 2\tau\) sind 96 % von \(v_\infty\) erreicht, nach \(3\tau\) 99.5 %. Mit \(v_\infty\approx 45\ \mathrm{m/s}\) ist \(\tau\approx 4.6\ \mathrm s\): Nach rund 10 s Fall ist die Grenzgeschwindigkeit praktisch erreicht.</p></div></div></dialog>
 <h2 id="reaktion"><span class="nr">3.5</span>Das Reaktionsprinzip</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Pferd zieht einen Wagen. Nach dem dritten Axiom zieht der Wagen gleich stark zurück. Wie kann das Gespann dann überhaupt anfahren?</p></div>
@@ -443,6 +473,14 @@ $$\vec F_{21} = -\vec F_{12}$$
 </ul>
 </div>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-3-4" aria-haspopup="dialog"><span class="gz-art">Genauer betrachtet</span><span class="gz-titel">Welche Kräfte sind ein Kräftepaar nach Newton III?</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-3-4" aria-label="Welche Kräfte sind ein Kräftepaar nach Newton III?"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Genauer betrachtet</p><h3 class="ki-dtitel">Welche Kräfte sind ein Kräftepaar nach Newton III?</h3><div class="ki-text"><p>Ein Buch liegt auf einem Tisch. Gewichtskraft und Normalkraft sind gleich gross und entgegengesetzt, sie bilden aber <b>kein</b> Paar im Sinn des dritten Gesetzes. Ein Reaktionspaar erfüllt drei Bedingungen:</p>
+<ol>
+<li>Die beiden Kräfte wirken auf <b>verschiedene</b> Körper (A auf B und B auf A).</li>
+<li>Sie sind von <b>derselben Art</b> (beide Gravitation, beide Kontaktkraft, …).</li>
+<li>Sie sind betragsgleich und entgegengesetzt, und zwar zu jedem Zeitpunkt, auch während Beschleunigungen.</li>
+</ol>
+<p>Für das Buch heisst das: Partner der Gewichtskraft (Erde zieht Buch) ist die Kraft, mit der das Buch die Erde anzieht. Partner der Normalkraft (Tisch drückt Buch) ist die Kraft, mit der das Buch auf den Tisch drückt. Dass Gewicht und Normalkraft gleich gross sind, folgt aus dem zweiten Gesetz für das ruhende Buch, nicht aus dem dritten.</p></div></div></dialog>
 <h3><span class="nr">3.5.1</span>Innere und äussere Kräfte</h3>
 <p>Betrachtet man mehrere Körper als ein System, so heben sich die Kräfte, die sie aufeinander ausüben (<strong>innere Kräfte</strong>), nach dem dritten Axiom paarweise auf. Die Bewegung des Systems als Ganzes kann nur durch <strong>äussere Kräfte</strong> geändert werden. Niemand kann sich am eigenen Schopf aus dem Sumpf ziehen.</p>
 <p>Ein Auto illustriert das: Der Motor ist eine innere Kraftquelle. Er dreht die Räder, aber was das Auto beschleunigt, ist die Haftreibung der Strasse an den Reifen, eine äussere Kraft. Sie ist höchstens \(\mu_HF_N\). Treiben alle vier Räder an, ist \(F_N = mg\), und es folgt eine Höchstbeschleunigung</p>
@@ -571,6 +609,14 @@ $$m\vec a^{\prime} = \vec F\;\underbrace{-\,m\vec A_0}_{\text{Translation}}\;\un
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links die Bewegung im Inertialsystem: Ohne Kraft ist sie geradlinig. Rechts dieselbe Bewegung im mitrotierenden System: Die Bahn ist gekrümmt, und die Krümmung wird durch Corioliskraft (rot) und Zentrifugalkraft (orange) genau erklärt. Die Bahn rechts wird durch Integration der Bewegungsgleichung in \(S'\) berechnet, nicht durch Umrechnen; dass beide Bilder zusammenpassen, bestätigt die Formel. <strong>Ausprobieren.</strong> Starte in der Mitte mit verschiedenen Richtungen: Die Ablenkung ist immer nach rechts. Kehre den Drehsinn um, und sie wechselt die Seite. Starte am Rand mit kleiner Relativgeschwindigkeit: In \(S\) trägt die Kugel die Bahngeschwindigkeit \(\omega R\) des Randes und fliegt tangential davon.</p>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-3-5" aria-haspopup="dialog"><span class="gz-art">Genauer betrachtet</span><span class="gz-titel">Zentrifugal- und Corioliskraft einordnen</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-3-5" aria-label="Zentrifugal- und Corioliskraft einordnen"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Genauer betrachtet</p><h3 class="ki-dtitel">Zentrifugal- und Corioliskraft einordnen</h3><div class="ki-text"><p>Im rotierenden System mit Winkelgeschwindigkeit \(\vec\omega\) lautet die Bewegungsgleichung</p>
+$$m\vec a^{\,\prime} = \vec F - m\,\vec\omega\times(\vec\omega\times\vec r^{\,\prime}) - 2m\,\vec\omega\times\vec v^{\,\prime}.$$
+<ul>
+<li><b>Zentrifugalterm:</b> hängt nur vom Ort ab, zeigt von der Drehachse weg, Betrag \(m\omega^2 r_\perp\). Er wirkt auch auf ruhende Körper.</li>
+<li><b>Coriolisterm:</b> wirkt nur auf Körper, die sich im rotierenden System bewegen, steht senkrecht auf \(\vec v^{\,\prime}\) und leistet deshalb keine Arbeit.</li>
+</ul>
+<p>Beide sind Scheinkräfte: Sie haben keinen Reaktionspartner, und im Inertialsystem verschwinden sie. Grössenordnung auf der Erde (\(\omega = 7.3\cdot10^{-5}\ \mathrm{s^{-1}}\)): Die Zentrifugalbeschleunigung am Äquator ist \(0.034\ \mathrm{m/s^2}\), die Coriolisbeschleunigung eines Körpers mit 100 m/s höchstens \(0.015\ \mathrm{m/s^2}\).</p></div></div></dialog>
 <h3><span class="nr">3.7.3</span>Die Erde als rotierendes System</h3>
 <figure class="abb rand" data-abb="k3/coriolis" data-verh="0.8"><figcaption><b>Abbildung 3.14</b> Corioliskraft auf der Erde. Waagrechte Bewegungen werden auf der Nordhalbkugel nach rechts, auf der Südhalbkugel nach links abgelenkt. Am Äquator verschwindet die waagrechte Ablenkung, weil dort \(\sin\varphi = 0\).</figcaption></figure>
 <p>Die Erde dreht sich einmal pro Sterntag (23.93 h) um ihre Achse, \(\omega_E = 7.29\cdot10^{-5}\,\mathrm{s^{-1}}\). Beide Trägheitskräfte sind klein, aber messbar:</p>
@@ -644,6 +690,11 @@ $$\begin{gathered}\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_
 <div class="formel">$$\vec g(\vec r) = \frac{\vec F}{m} = -\frac{GM}{r^2}\,\hat r,\qquad\vec F = m\,\vec g(\vec r).$$</div>
 <p>Für mehrere Massen addieren sich die Felder vektoriell. Das Feldkonzept trennt die Frage «welches Feld erzeugen die Massen?» von der Frage «wie bewegt sich ein Körper im Feld?». In der Elektrodynamik wird es zentral.</p>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-3-6" aria-haspopup="dialog"><span class="gz-art">Hintergrund</span><span class="gz-titel">Warum die Erde wie ein Massenpunkt anzieht</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-3-6" aria-label="Warum die Erde wie ein Massenpunkt anzieht"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Hintergrund</p><h3 class="ki-dtitel">Warum die Erde wie ein Massenpunkt anzieht</h3><div class="ki-text"><p>Für eine kugelsymmetrische Massenverteilung gilt ausserhalb der Kugel exakt dasselbe Feld wie für einen Massenpunkt mit der Gesamtmasse im Zentrum (Schalensatz):</p>
+$$\vec g(\vec r) = -\frac{GM}{r^2}\,\hat e_r\qquad (r \ge R).$$
+<p>Begründung in Kurzform: Man zerlegt die Kugel in dünne Schalen. Integriert man die Beiträge aller Flächenelemente einer Schale, heben sich die Querkomponenten aus Symmetriegründen auf, und die Längskomponenten summieren sich genau zu \(Gm_{\text{Schale}}/r^2\). Im Inneren einer Hohlschale heben sich alle Beiträge auf, das Feld ist dort null.</p>
+<p>Folge für das Erdinnere bei konstanter Dichte: Nur die Masse innerhalb des Radius \(r\) zieht, \(M(r) = M\,r^3/R^3\), also \(g(r) = g_0\,r/R\). Die Schwerebeschleunigung wächst linear vom Zentrum bis zur Oberfläche.</p></div></div></dialog>
 <h3><span class="nr">3.8.3</span>Gezeiten</h3>
 <p>Der Mond zieht die Erde als Ganzes an, aber nicht überall gleich stark: Die mondzugewandte Seite ist ihm um \(r_E\) näher, die abgewandte um \(r_E\) ferner. Im frei fallenden Bezugssystem des Erdmittelpunkts (die Erde «fällt» um den gemeinsamen Schwerpunkt) bleibt nur die Differenz übrig, die <strong>Gezeitenbeschleunigung</strong>. In erster Ordnung in \(\Delta r\ll r\):</p>
 <div class="formel">$$\Delta a = \frac{GM}{(r-\Delta r)^2} - \frac{GM}{r^2}\approx\frac{2GM}{r^3}\,\Delta r .$$</div>

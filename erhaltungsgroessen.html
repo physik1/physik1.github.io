@@ -178,6 +178,16 @@ $$\vec F\cdot d\vec r = 0\qquad\Longrightarrow\qquad W = 0.$$
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-4-1" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Arbeit als Linienintegral auswerten</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-4-1" aria-label="Arbeit als Linienintegral auswerten"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Arbeit als Linienintegral auswerten</h3><div class="ki-text"><p>Die Arbeit einer Kraft längs eines Weges ist \(W = \int_C \vec F\cdot d\vec r\). Praktisch rechnet man so:</p>
+<ol>
+<li><b>Weg parametrisieren:</b> \(\vec r(s)\) mit \(s\) von \(s_1\) bis \(s_2\), etwa Zeit, Winkel oder eine Koordinate.</li>
+<li><b>Wegelement:</b> \(d\vec r = \dfrac{d\vec r}{ds}\,ds\).</li>
+<li><b>Skalarprodukt bilden</b> und gewöhnlich integrieren: \(W = \displaystyle\int_{s_1}^{s_2}\vec F(\vec r(s))\cdot\frac{d\vec r}{ds}\,ds\).</li>
+</ol>
+<p><b>Beispiel:</b> Federkraft \(\vec F = -k x\,\hat e_x\), Weg von \(x_1\) nach \(x_2\) längs der \(x\)-Achse. Mit \(s = x\) ist \(d\vec r = \hat e_x\,dx\) und</p>
+$$W = \int_{x_1}^{x_2}(-kx)\,dx = -\tfrac12 k\,(x_2^2 - x_1^2).$$
+<p>Vorzeichen: Die Arbeit ist negativ, wenn die Kraft gegen die Bewegung wirkt. Senkrecht zur Bewegung (etwa Normalkraft, Zentripetalkraft bei Kreisbahn) leistet eine Kraft keine Arbeit.</p></div></div></dialog>
 <h2 id="kinetisch"><span class="nr">4.4</span>Kinetische Energie und Arbeitssatz</h2>
 
 <p>Die Arbeit ist über die Kraft definiert. Welche Grösse des Körpers ändert sich um genau die verrichtete Arbeit? Die Antwort folgt allein aus \(\vec F = m\dot{\vec v}\).</p>
@@ -257,6 +267,15 @@ $$U(r_E+h) = -\frac{GMm}{r_E}\,\frac{1}{1+h/r_E}\approx-\frac{GMm}{r_E} + \frac{
 <p>Das gekrümmte \(1/r\)-Potential sieht aus der Nähe wie eine Gerade aus; erst bei Höhen vergleichbar mit dem Erdradius braucht man das volle Gesetz.</p>
 </div></details>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-4-2" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Von der Kraft zum Potential und zurück</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-4-2" aria-label="Von der Kraft zum Potential und zurück"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Von der Kraft zum Potential und zurück</h3><div class="ki-text"><p>Für eine konservative Kraft gilt \(\vec F = -\nabla U\), umgekehrt \(U(\vec r) = -\int_{\vec r_0}^{\vec r}\vec F\cdot d\vec r^{\,\prime}\).</p>
+<p><b>Beispiel Gravitation</b>, \(\vec F = -\dfrac{GMm}{r^2}\hat e_r\), Bezugspunkt im Unendlichen (\(U(\infty) = 0\)):</p>
+<ol>
+<li>Weg radial wählen, das ist erlaubt, weil das Ergebnis wegunabhängig ist: \(d\vec r = \hat e_r\,dr\).</li>
+<li>Integral: \(U(r) = -\displaystyle\int_\infty^r\Bigl(-\frac{GMm}{r'^2}\Bigr)dr' = GMm\Bigl[-\frac1{r'}\Bigr]_\infty^r = -\frac{GMm}{r}.\)</li>
+<li>Probe durch Ableiten: \(-\dfrac{dU}{dr} = -\dfrac{GMm}{r^2}\), anziehend. Stimmt.</li>
+</ol>
+<p>Nahe der Oberfläche, \(r = R + h\) mit \(h\ll R\), liefert die Taylor-Entwicklung \(U \approx -\frac{GMm}{R} + \frac{GMm}{R^2}h = \text{const} + mgh\). Die vertraute Formel \(mgh\) ist also die lineare Näherung des \(1/r\)-Potentials.</p></div></div></dialog>
 <h3><span class="nr">4.5.2</span>Potentialkurven lesen</h3>
 <p>In einer Dimension lässt sich aus dem Graphen \(U(x)\) die ganze Bewegung qualitativ ablesen, ohne eine Gleichung zu lösen. Die Kraft ist die negative Steigung; sie zeigt immer «hangabwärts». Ist die Gesamtenergie \(E\) gegeben, so ist \(T = E - U(x)\ge0\); der Körper kann sich nur dort aufhalten, wo \(U(x)\le E\).</p>
 
@@ -326,6 +345,13 @@ $$U(r_E+h) = -\frac{GMm}{r_E}\,\frac{1}{1+h/r_E}\approx-\frac{GMm}{r_E} + \frac{
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-4-3" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Fluchtgeschwindigkeit in drei Zeilen</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-4-3" aria-label="Fluchtgeschwindigkeit in drei Zeilen"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Fluchtgeschwindigkeit in drei Zeilen</h3><div class="ki-text"><ol>
+<li>Energie an der Oberfläche: \(E = \tfrac12 m v_0^2 - \dfrac{GMm}{R}\).</li>
+<li>Der Körper entkommt gerade noch, wenn er im Unendlichen mit \(v = 0\) ankommt, also \(E = 0\).</li>
+<li>Daraus \(v_F = \sqrt{2GM/R} = \sqrt{2gR}\), mit \(g = GM/R^2\).</li>
+</ol>
+<p>Zahlen: Erde \(v_F = \sqrt{2\cdot9.81\cdot6.37\cdot10^6}\ \mathrm{m/s} = 11.2\ \mathrm{km/s}\), Mond 2.4 km/s. Die Masse des Körpers fällt heraus, ebenso die Richtung des Abschusses (solange die Bahn nicht durch den Planeten führt). Im Vergleich: Die erste kosmische Geschwindigkeit für eine Kreisbahn knapp über dem Boden ist \(\sqrt{gR} = 7.9\ \mathrm{km/s}\), um den Faktor \(\sqrt2\) kleiner.</p></div></div></dialog>
 <h2 id="energiesatz"><span class="nr">4.6</span>Energiesatz der Mechanik</h2>
 <figure class="abb breit" data-abb="k4/energiebalken" data-verh="0.34"><figcaption><b>Abbildung 4.7</b> Ein Pendel an drei Stellen. Im Umkehrpunkt (1) ist alle Energie potentiell, im tiefsten Punkt (3) alle kinetisch, dazwischen teilt sie sich auf. Die Summe der Balken bleibt gleich hoch.</figcaption></figure>
 
@@ -463,6 +489,16 @@ $$v_{1,E} = 2v_S - v_{1,A},\qquad v_{2,E} = 2v_S - v_{2,A}.$$
 <p><strong>Grenzfälle.</strong> Bei gleichen Massen und ruhendem Körper 2 ist \(v_{1,E} = 0\), \(v_{2,E} = v_{1,A}\): Die Körper tauschen ihre Geschwindigkeiten (Newtonpendel). Trifft ein leichter Körper auf einen sehr schweren (\(m_1\ll m_2\)), ist \(v_S\approx v_{2,A}\) und \(v_{1,E}\approx2v_{2,A}-v_{1,A}\): Er wird wie an einer Wand reflektiert, die sich gegebenenfalls bewegt.</p>
 <aside class="randnotiz"><span class="etikett">Moderator im Kernreaktor</span><p>Neutronen sollen abgebremst werden. Der Grenzfall gleicher Massen zeigt, warum man dafür leichte Kerne nimmt (Wasserstoff in Wasser): Beim zentralen Stoss gibt das Neutron seine ganze Energie ab. An schweren Kernen prallt es nur ab.</p></aside>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-4-4" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Endgeschwindigkeiten ohne quadratische Gleichung</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-4-4" aria-label="Endgeschwindigkeiten ohne quadratische Gleichung"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Endgeschwindigkeiten ohne quadratische Gleichung</h3><div class="ki-text"><p>Gegeben \(m_1, m_2, v_1, v_2\); gesucht \(v_1', v_2'\).</p>
+<ol>
+<li>Impuls: \(m_1(v_1 - v_1') = m_2(v_2' - v_2)\).</li>
+<li>Energie, mit dritter binomischer Formel: \(m_1(v_1 - v_1')(v_1 + v_1') = m_2(v_2' - v_2)(v_2' + v_2)\).</li>
+<li>Gleichung 2 durch Gleichung 1 teilen: \(v_1 + v_1' = v_2 + v_2'\), also \(v_1 - v_2 = -(v_1' - v_2')\). Die Relativgeschwindigkeit kehrt ihr Vorzeichen um.</li>
+<li>Diese lineare Gleichung mit dem Impulssatz kombinieren:</li>
+</ol>
+$$v_1' = \frac{(m_1 - m_2)v_1 + 2m_2v_2}{m_1+m_2},\qquad v_2' = \frac{(m_2 - m_1)v_2 + 2m_1v_1}{m_1+m_2}.$$
+<p>Grenzfälle zur Kontrolle (\(v_2 = 0\)): Gleiche Massen tauschen ihre Geschwindigkeiten. Eine leichte Kugel prallt von einer schweren Wand mit \(-v_1\) ab. Eine schwere Kugel stösst eine leichte mit fast \(2v_1\) weg.</p></div></div></dialog>
 <h3><span class="nr">4.8.2</span>Vollständig inelastischer Stoss</h3>
 <figure class="abb rand" data-abb="k4/inelastisch" data-verh="0.75"><figcaption><b>Abbildung 4.11</b> Zwei gleiche Körper bleiben aneinander haften. Der Impuls bleibt erhalten, die gemeinsame Geschwindigkeit ist halb so gross. Die kinetische Energie halbiert sich; die andere Hälfte steckt danach in Verformung und Wärme.</figcaption></figure>
 <p>Haften die Körper zusammen, bewegen sie sich mit der Schwerpunktsgeschwindigkeit weiter. Ruht Körper 2 anfangs, ist \(v_E = \frac{m_1}{m_1+m_2}v_1\), und es geht die kinetische Energie</p>
@@ -581,6 +617,16 @@ $$dv_R = -v_\mathrm{rel}\,\frac{dm}{m}\qquad\Longrightarrow\qquad\Delta v_R = -v
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-4-5" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Raketengleichung Schritt für Schritt</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-4-5" aria-label="Raketengleichung Schritt für Schritt"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Raketengleichung Schritt für Schritt</h3><div class="ki-text"><p>Eine Rakete der Masse \(m\) fliegt mit \(v\); sie stösst Gas mit der Relativgeschwindigkeit \(u\) nach hinten aus. Keine äusseren Kräfte.</p>
+<ol>
+<li>Zur Zeit \(t\): Impuls \(m v\).</li>
+<li>Zur Zeit \(t + dt\): Rakete \((m - dm_G)(v + dv)\), ausgestossenes Gas \(dm_G\,(v - u)\).</li>
+<li>Impulserhaltung, Produkte kleiner Grössen \(dm_G\,dv\) weglassen: \(m\,dv = u\,dm_G\).</li>
+<li>Die Raketenmasse nimmt um \(dm_G\) ab: \(dm = -dm_G\), also \(dv = -u\,\dfrac{dm}{m}\).</li>
+<li>Integrieren von \(m_0\) bis \(m\): \(v - v_0 = u\ln\dfrac{m_0}{m}\).</li>
+</ol>
+<p>Der Logarithmus erklärt, warum Raketen gestuft werden: Bei \(u = 4.5\ \mathrm{km/s}\) braucht man für \(\Delta v = 9\ \mathrm{km/s}\) ein Massenverhältnis \(e^2\approx7.4\); 86 % der Startmasse sind Treibstoff.</p></div></div></dialog>
 <h2 id="drehimpuls"><span class="nr">4.11</span>Drehimpuls</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Eine Eiskunstläuferin zieht bei der Pirouette die Arme an und dreht sich plötzlich viel schneller. Niemand hat sie angestossen. Woher kommt die schnellere Drehung?</p></div>
@@ -632,6 +678,15 @@ $$\dot{\vec L} = \vec r\times\vec F = \vec M.$$
 <li><strong>Flächensatz.</strong> In der Zeit \(dt\) überstreicht der Ortsvektor das Dreieck \(\frac12|\vec r\times d\vec r|\). Also ist \(\frac{dA}{dt} = \frac12|\vec r\times\dot{\vec r}| = \frac{L}{2m}\) konstant: In gleichen Zeiten werden gleiche Flächen überstrichen.</li>
 </ul>
 
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-4-6" aria-haspopup="dialog"><span class="gz-art">Schritt für Schritt</span><span class="gz-titel">Flächensatz aus dem Drehimpuls</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-4-6" aria-label="Flächensatz aus dem Drehimpuls"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Schritt für Schritt</p><h3 class="ki-dtitel">Flächensatz aus dem Drehimpuls</h3><div class="ki-text"><ol>
+<li>Im Zentralfeld ist \(\vec F\parallel\vec r\), also verschwindet das Drehmoment \(\vec M = \vec r\times\vec F\). Damit ist \(\vec L\) konstant.</li>
+<li>Konstante Richtung von \(\vec L\): Die Bahn liegt in einer festen Ebene senkrecht zu \(\vec L\).</li>
+<li>In Polarkoordinaten ist \(L = m r^2\dot\varphi\).</li>
+<li>Der Fahrstrahl überstreicht in \(dt\) ein Dreieck der Fläche \(dA = \tfrac12 r\cdot r\,d\varphi\). Also</li>
+</ol>
+$$\frac{dA}{dt} = \frac12 r^2\dot\varphi = \frac{L}{2m} = \text{const}.$$
+<p>Das ist das zweite Keplersche Gesetz. Es gilt für jedes Zentralfeld, nicht nur für \(1/r^2\). Folge: Im Perihel ist der Planet am schnellsten, \(v_P r_P = v_A r_A\); für die Erde unterscheiden sich die Geschwindigkeiten um etwa 3 %.</p></div></div></dialog>
 <h3><span class="nr">4.11.2</span>Kreisbewegung und Trägheitsmoment</h3>
 <p>Für einen Massenpunkt auf einer Kreisbahn um die \(z\)-Achse ist \(\vec v = \vec\omega\times\vec r\) mit \(\vec r\perp\vec\omega\). Mit der Entwicklungsformel \(\vec a\times(\vec b\times\vec c) = \vec b(\vec a\cdot\vec c) - \vec c(\vec a\cdot\vec b)\):</p>
 <div class="formel">$$\vec L = m\,\vec r\times(\vec\omega\times\vec r) = m\bigl[\vec\omega\,r^2 - \vec r\,(\vec r\cdot\vec\omega)\bigr] = mr^2\,\vec\omega = I\vec\omega,\qquad T = \tfrac12I\omega^2 = \frac{L^2}{2I}.$$</div>
@@ -789,6 +844,15 @@ $$E = \tfrac12\mu\dot r^2 + V_\mathrm{eff}(r),\qquad V_\mathrm{eff}(r) = \frac{L
 </div>
 
 <!-- ================================================================ -->
+<div class="gz"><button type="button" class="gz-knopf" data-dialog="gz-4-7" aria-haspopup="dialog"><span class="gz-art">Genauer betrachtet</span><span class="gz-titel">Wie man das effektive Potential liest</span><span class="gz-plus" aria-hidden="true"></span></button></div>
+<dialog class="ki-dialog gz-dialog" id="gz-4-7" aria-label="Wie man das effektive Potential liest"><div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Genauer betrachtet</p><h3 class="ki-dtitel">Wie man das effektive Potential liest</h3><div class="ki-text"><p>Mit \(L = m r^2\dot\varphi\) wird die Energie zu einer Gleichung nur in \(r\):</p>
+$$E = \tfrac12 m\dot r^2 + \underbrace{\frac{L^2}{2mr^2} - \frac{GMm}{r}}_{U_\text{eff}(r)} .$$
+<ul>
+<li>Der Term \(L^2/(2mr^2)\) ist die kinetische Energie der Winkelbewegung. Er wächst für kleine \(r\) stark an und verhindert den Sturz ins Zentrum (Drehimpulsbarriere).</li>
+<li>Erlaubt ist nur, wo \(E \ge U_\text{eff}\), denn \(\tfrac12 m\dot r^2 \ge 0\). Die Schnittpunkte von \(E\) mit \(U_\text{eff}\) sind die Umkehrpunkte Perihel und Aphel.</li>
+<li>\(E = U_\text{eff,min}\): Kreisbahn. \(U_\text{eff,min} < E < 0\): Ellipse. \(E = 0\): Parabel. \(E > 0\): Hyperbel.</li>
+</ul>
+<p>Das Minimum liegt bei \(r_0 = L^2/(GMm^2)\); dort gilt gerade \(GMm/r_0^2 = m v^2/r_0\), die Bedingung für die Kreisbahn.</p></div></div></dialog>
 <h2 id="uebungen"><span class="nr">4.13</span>Übungsaufgaben</h2>
 <p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
 <section class="uebung" id="ue-4-1">

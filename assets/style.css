@@ -1039,3 +1039,24 @@ html.leiste-offen .leiste-knopf { opacity: 0; pointer-events: none; }
 .lesen > .kernideen { max-width: none !important; }
 .kernideen .ki-titel { max-width: var(--textbreite); }
 .ki-reihe { margin-right: calc((100% - 100vw) / 2) !important; }
+
+/* ---------- «Genauer erklärt»: Aufklapper im Text, Inhalt im Overlay ---------- */
+.gz { margin: 26px 0 30px; }
+.gz-knopf {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 20px; align-items: center;
+  width: 100%; padding: 18px 20px 18px 24px; border: 0; border-radius: 18px; cursor: pointer; text-align: left; font: inherit; color: var(--text);
+  background: var(--flaeche); transition: background .25s, transform .35s cubic-bezier(.16,1,.3,1);
+}
+.gz-knopf:hover { background: var(--flaeche-2); }
+.gz-knopf:active { transform: scale(.99); }
+.gz-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
+.gz-art { grid-column: 1; font-size: 13px; font-weight: 600; color: var(--akzent); letter-spacing: .01em; }
+.gz-titel { grid-column: 1; font-size: 17px; font-weight: 650; letter-spacing: -.01em; line-height: 1.35; margin-top: 2px; }
+.gz-plus { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--text); transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.gz-plus::before, .gz-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: var(--papier); transform: translate(-50%, -50%); }
+.gz-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.gz-knopf:hover .gz-plus { transform: rotate(90deg); }
+.gz-dialog { width: min(760px, calc(100vw - 32px)); }
+.gz-dialog .ki-text ol, .gz-dialog .ki-text ul { padding-left: 22px; }
+.gz-dialog .ki-text li { margin: 10px 0; }
+.gz-dialog .ki-text b { font-weight: 650; }

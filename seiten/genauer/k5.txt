@@ -1,0 +1,62 @@
+=== Kräfte und Drehmomente | Gleichgewichtsaufgaben systematisch lösen | Schritt für Schritt
+<p>Ein starrer Körper ruht, wenn die Summe der Kräfte und die Summe der Drehmomente verschwinden:</p>
+$$\sum_i\vec F_i = 0,\qquad \sum_i\vec M_i = \sum_i\vec r_i\times\vec F_i = 0 .$$
+<ol>
+<li><b>Körper freischneiden:</b> alle Kräfte einzeichnen, die von aussen angreifen, mit Angriffspunkt. Unbekannte Lagerkräfte mit beliebiger Richtung ansetzen.</li>
+<li><b>Bezugspunkt geschickt wählen:</b> Im Gleichgewicht ist das Drehmoment bezüglich jedes Punktes null. Wählt man den Punkt, an dem die meisten Unbekannten angreifen, fallen diese aus der Momentengleichung heraus.</li>
+<li><b>Momente mit Hebelarm:</b> In der Ebene \(M = F\,d\), \(d\) senkrechter Abstand der Wirkungslinie vom Bezugspunkt, Vorzeichen nach Drehsinn.</li>
+<li><b>Kräftebilanz</b> in \(x\) und \(y\) liefert die übrigen Unbekannten.</li>
+</ol>
+<p>In der Ebene erhält man so drei Gleichungen. Mehr als drei unbekannte Lagergrössen lassen sich damit nicht bestimmen; das System heisst dann statisch unbestimmt.</p>
+=== Stabilität | Stabil, labil, indifferent über die potentielle Energie | Genauer betrachtet
+<p>Gleichgewicht heisst: Die potentielle Energie ist stationär, \(dU/dq = 0\) für jede Lagekoordinate \(q\). Über die Art entscheidet die zweite Ableitung:</p>
+<ul>
+<li>\(U''(q_0) > 0\), Minimum: <b>stabil</b>. Eine kleine Auslenkung erzeugt eine rücktreibende verallgemeinerte Kraft \(-U'(q)\approx -U''(q_0)(q - q_0)\).</li>
+<li>\(U''(q_0) < 0\), Maximum: <b>labil</b>. Die Kraft treibt weiter weg.</li>
+<li>\(U\) konstant in der Umgebung: <b>indifferent</b>.</li>
+</ul>
+<p>Im Schwerefeld ist \(U = mg\,z_S\), es zählt also allein die Höhe des Schwerpunkts. Ein Körper, der an einem Punkt oberhalb seines Schwerpunkts aufgehängt ist, hängt stabil, weil jede Drehung den Schwerpunkt anhebt. Aus \(U''(q_0)\) folgt ausserdem die Frequenz kleiner Schwingungen um die stabile Lage (Kapitel 6).</p>
+=== Rotationsenergie und Trägheitsmoment | Trägheitsmoment eines Stabes integrieren | Schritt für Schritt
+<p>Homogener Stab, Masse \(m\), Länge \(\ell\), Drehachse senkrecht durch den Mittelpunkt.</p>
+<ol>
+<li><b>Massenelement:</b> Lineare Dichte \(\lambda = m/\ell\), ein Stück der Länge \(dx\) hat \(dm = \lambda\,dx\).</li>
+<li><b>Abstand zur Achse:</b> \(|x|\), mit \(x\) von \(-\ell/2\) bis \(\ell/2\).</li>
+<li><b>Integral aufstellen:</b> \(I_S = \displaystyle\int r_\perp^2\,dm = \lambda\int_{-\ell/2}^{\ell/2}x^2\,dx\).</li>
+<li><b>Auswerten:</b> \(\lambda\Bigl[\dfrac{x^3}{3}\Bigr]_{-\ell/2}^{\ell/2} = \lambda\,\dfrac{2}{3}\,\dfrac{\ell^3}{8} = \dfrac{m}{\ell}\,\dfrac{\ell^3}{12} = \dfrac{1}{12}m\ell^2.\)</li>
+</ol>
+<p>Kontrolle: Säße die ganze Masse in den Enden, wäre \(I = m(\ell/2)^2 = \tfrac14 m\ell^2\); säße sie in der Mitte, wäre \(I = 0\). Der Wert \(\tfrac1{12}m\ell^2\) liegt dazwischen. Für die Achse durch ein Ende folgt mit Steiner \(I_A = \tfrac1{12}m\ell^2 + m(\ell/2)^2 = \tfrac13 m\ell^2\).</p>
+=== Satz von Steiner | Warum der Satz von Steiner gilt | Schritt für Schritt
+<ol>
+<li>Ort jedes Massenelements relativ zur Achse A: \(\vec r_\perp = \vec a + \vec r_\perp^{\,\prime}\), wobei \(\vec a\) der senkrechte Abstand zwischen Achse A und Schwerpunktachse ist und \(\vec r_\perp^{\,\prime}\) der Abstand zur Schwerpunktachse.</li>
+<li>Quadrieren: \(r_\perp^2 = a^2 + 2\,\vec a\cdot\vec r_\perp^{\,\prime} + r_\perp^{\prime\,2}\).</li>
+<li>Über alle Massenelemente integrieren:
+$$I_A = a^2\!\int dm + 2\,\vec a\cdot\!\int\vec r_\perp^{\,\prime}\,dm + \int r_\perp^{\prime\,2}\,dm .$$</li>
+<li>Der mittlere Term ist null, denn \(\int\vec r^{\,\prime}\,dm = 0\) ist gerade die Definition des Schwerpunkts.</li>
+</ol>
+$$I_A = I_S + m a^2 .$$
+<p>Folge: Unter allen parallelen Achsen hat die Schwerpunktachse das kleinste Trägheitsmoment.</p>
+=== Physikalisches Pendel | Reduzierte Pendellänge | Genauer betrachtet
+<p>Ein starrer Körper schwingt um eine Achse A im Abstand \(s\) vom Schwerpunkt. Für kleine Ausschläge gilt \(I_A\ddot\varphi = -mgs\,\varphi\), also</p>
+$$T = 2\pi\sqrt{\frac{I_A}{mgs}} = 2\pi\sqrt{\frac{\ell_r}{g}},\qquad \ell_r = \frac{I_A}{ms} = s + \frac{I_S}{ms}.$$
+<p>Das Fadenpendel mit der Länge \(\ell_r\) schwingt gleich schnell. Weil \(I_S/(ms) > 0\), ist \(\ell_r\) stets grösser als \(s\): Der Körper schwingt langsamer, als es seine Schwerpunktslage allein vermuten liesse.</p>
+<p><b>Beispiel Stab, aufgehängt am Ende:</b> \(s = \ell/2\), \(I_A = \tfrac13 m\ell^2\), also \(\ell_r = \tfrac23\ell\). Ein 1 m langer Stab schwingt wie ein Fadenpendel von 67 cm, mit \(T = 1.64\ \mathrm s\).</p>
+=== Kräftefreier und schwerer Kreisel | Präzessionsfrequenz herleiten | Schritt für Schritt
+<p>Ein schnell rotierender Kreisel mit Drehimpuls \(L = I\omega\) ist im Abstand \(s\) vom Schwerpunkt unterstützt, die Figurenachse liegt waagrecht.</p>
+<ol>
+<li>Das Gewicht erzeugt ein Drehmoment vom Betrag \(M = mgs\), waagrecht und senkrecht zu \(\vec L\).</li>
+<li>Drallsatz: \(d\vec L = \vec M\,dt\). Die Änderung steht senkrecht auf \(\vec L\), also ändert sich nur die Richtung, nicht der Betrag.</li>
+<li>In \(dt\) dreht sich \(\vec L\) um den Winkel \(d\phi = |d\vec L|/L = mgs\,dt/L\).</li>
+<li>Präzessionsfrequenz:</li>
+</ol>
+$$\omega_P = \frac{d\phi}{dt} = \frac{mgs}{I\omega}.$$
+<p>Je schneller der Kreisel rotiert, desto langsamer präzediert er. Die Herleitung setzt \(\omega_P\ll\omega\) voraus (Näherung des schnellen Kreisels); sonst kommen Nutationsbewegungen hinzu.</p>
+=== Rollen auf der schiefen Ebene | Rollbeschleunigung über die Energie | Schritt für Schritt
+<p>Ein Körper mit \(I_S = k\,mR^2\) rollt ohne Schlupf eine Ebene mit Winkel \(\alpha\) hinunter.</p>
+<ol>
+<li>Rollbedingung: \(v = \omega R\).</li>
+<li>Kinetische Energie: \(\tfrac12 mv^2 + \tfrac12 I_S\omega^2 = \tfrac12 m v^2(1 + k)\).</li>
+<li>Haftreibung leistet beim reinen Rollen keine Arbeit (der Kontaktpunkt ruht). Energieerhaltung nach Weg \(s\): \(\tfrac12 m v^2(1 + k) = mgs\sin\alpha\).</li>
+<li>Vergleich mit \(v^2 = 2as\):</li>
+</ol>
+$$a = \frac{g\sin\alpha}{1 + k}.$$
+<p>Vollkugel \(k = 2/5\): \(a = \tfrac57 g\sin\alpha\). Vollzylinder \(k = 1/2\): \(\tfrac23 g\sin\alpha\). Dünner Ring \(k = 1\): \(\tfrac12 g\sin\alpha\). Masse und Radius fallen heraus; es zählt nur, wie die Masse verteilt ist.</p>

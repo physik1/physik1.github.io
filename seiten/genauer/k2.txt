@@ -1,0 +1,53 @@
+=== Bogenlänge und Bogenmass | Warum der Radiant die natürliche Winkeleinheit ist | Genauer betrachtet
+<p>Der Winkel im Bogenmass ist definiert als Verhältnis von Bogenlänge zu Radius, \(\varphi = s/r\). Er ist damit ein Verhältnis zweier Längen und dimensionslos; «rad» ist nur eine Erinnerung an diese Definition.</p>
+<p>Nur in dieser Einheit gelten die einfachen Beziehungen, die in der ganzen Mechanik gebraucht werden:</p>
+$$s = r\varphi,\qquad v = r\omega,\qquad \frac{d}{d\varphi}\sin\varphi = \cos\varphi,\qquad \sin\varphi\approx\varphi\ \ (\varphi\ll1).$$
+<p>Rechnete man in Grad, erschiene überall der Faktor \(\pi/180\). Zum Beispiel wäre \(\frac{d}{d\alpha}\sin\alpha = \frac{\pi}{180}\cos\alpha\) mit \(\alpha\) in Grad. Grössenordnung der Kleinwinkelnäherung: bei \(10^\circ = 0.1745\) rad ist \(\sin\varphi = 0.1736\), der Fehler beträgt also nur 0.5 %.</p>
+=== Beschleunigung | Tangential- und Normalbeschleunigung herleiten | Schritt für Schritt
+<p>Ziel: die Beschleunigung in einen Anteil längs der Bahn und einen senkrecht dazu zerlegen.</p>
+<ol>
+<li>Geschwindigkeit als Betrag mal Richtung schreiben: \(\vec v = v\,\hat e_t\), mit dem Tangenteneinheitsvektor \(\hat e_t\).</li>
+<li>Produktregel anwenden: \(\vec a = \dot v\,\hat e_t + v\,\dot{\hat e}_t\).</li>
+<li>Da \(\hat e_t\cdot\hat e_t = 1\) konstant ist, folgt durch Ableiten \(2\,\hat e_t\cdot\dot{\hat e}_t = 0\): Die Änderung \(\dot{\hat e}_t\) steht senkrecht auf \(\hat e_t\), zeigt also zur Krümmungsmitte \(\hat e_n\).</li>
+<li>Auf einem Bahnstück mit Krümmungsradius \(\rho\) dreht sich \(\hat e_t\) um \(d\varphi = ds/\rho\). Also \(|\dot{\hat e}_t| = \dot\varphi = v/\rho\).</li>
+</ol>
+$$\vec a = \underbrace{\dot v\,\hat e_t}_{\text{Betrag ändert sich}} + \underbrace{\frac{v^2}{\rho}\,\hat e_n}_{\text{Richtung ändert sich}}$$
+<p>Ein Körper, der mit konstantem Tempo eine Kurve fährt, ist also beschleunigt. Umgekehrt: Steht \(\vec a\) stets senkrecht auf \(\vec v\), bleibt der Betrag der Geschwindigkeit konstant.</p>
+=== Gleichmässig beschleunigte Bewegung | Die zeitfreie Gleichung v² = v₀² + 2a s | Schritt für Schritt
+<p>Oft ist die Zeit nicht gefragt, etwa beim Bremsweg. Dann eliminiert man sie:</p>
+<ol>
+<li>Aus \(v = v_0 + a t\) folgt \(t = (v - v_0)/a\).</li>
+<li>Einsetzen in \(s = v_0 t + \tfrac12 a t^2\):
+$$s = v_0\frac{v-v_0}{a} + \frac12 a\frac{(v-v_0)^2}{a^2} = \frac{2v_0v - 2v_0^2 + v^2 - 2vv_0 + v_0^2}{2a} = \frac{v^2-v_0^2}{2a}.$$</li>
+<li>Umgestellt: \(v^2 = v_0^2 + 2as\).</li>
+</ol>
+<p><b>Anwendung Bremsweg:</b> Mit \(v = 0\) folgt \(s_B = v_0^2/(2|a|)\). Der Bremsweg wächst quadratisch mit der Geschwindigkeit: Bei \(|a| = 8\ \mathrm{m/s^2}\) sind es aus 50 km/h (13.9 m/s) 12 m, aus 100 km/h 48 m.</p>
+=== Schiefer Wurf | Flugzeit, Steighöhe und Wurfweite herleiten | Schritt für Schritt
+<p>Ausgangspunkt: \(x(t) = v_0\cos\alpha\,t\), \(y(t) = v_0\sin\alpha\,t - \tfrac12 g t^2\), Abwurf und Landung auf gleicher Höhe.</p>
+<ol>
+<li><b>Scheitel:</b> Dort ist \(\dot y = 0\): \(v_0\sin\alpha - g t_S = 0\), also \(t_S = v_0\sin\alpha/g\).</li>
+<li><b>Steighöhe:</b> \(h = y(t_S) = \dfrac{v_0^2\sin^2\alpha}{g} - \dfrac{v_0^2\sin^2\alpha}{2g} = \dfrac{v_0^2\sin^2\alpha}{2g}\).</li>
+<li><b>Flugzeit:</b> \(y(t_L) = 0\) mit \(t_L \neq 0\) ergibt \(t_L = 2v_0\sin\alpha/g = 2t_S\). Der Flug ist symmetrisch.</li>
+<li><b>Weite:</b> \(x_W = v_0\cos\alpha\cdot t_L = \dfrac{2v_0^2\sin\alpha\cos\alpha}{g} = \dfrac{v_0^2\sin 2\alpha}{g}\).</li>
+</ol>
+<p>Da \(\sin2\alpha\) bei \(2\alpha = 90^\circ\) maximal ist, fliegt der 45°-Wurf am weitesten. Wegen \(\sin(180^\circ - 2\alpha) = \sin2\alpha\) liefern \(\alpha\) und \(90^\circ-\alpha\) dieselbe Weite. Mit Luftwiderstand liegt der optimale Winkel unter 45°.</p>
+=== Gleichförmige Kreisbewegung | Zentripetalbeschleunigung aus dem Ortsvektor | Schritt für Schritt
+<p>Ziel: zeigen, dass die gleichförmige Kreisbewegung die Beschleunigung \(\omega^2 r\) zur Mitte hat.</p>
+<ol>
+<li>Ort: \(\vec r(t) = r\begin{pmatrix}\cos\omega t\\ \sin\omega t\end{pmatrix}\).</li>
+<li>Einmal ableiten: \(\vec v(t) = r\omega\begin{pmatrix}-\sin\omega t\\ \cos\omega t\end{pmatrix}\). Es gilt \(\vec v\cdot\vec r = 0\): tangential, Betrag \(v = r\omega\).</li>
+<li>Nochmals ableiten: \(\vec a(t) = -r\omega^2\begin{pmatrix}\cos\omega t\\ \sin\omega t\end{pmatrix} = -\omega^2\,\vec r(t)\).</li>
+</ol>
+<p>Das Minuszeichen heisst: \(\vec a\) zeigt zum Zentrum. Der Betrag lässt sich auf drei gleichwertige Arten schreiben:</p>
+$$a_Z = \omega^2 r = \frac{v^2}{r} = v\,\omega .$$
+<p>Grössenordnung: Die Erde umläuft die Sonne mit \(v\approx 30\ \mathrm{km/s}\) im Abstand \(1.5\cdot10^{11}\ \mathrm m\), also \(a_Z\approx 6\ \mathrm{mm/s^2}\).</p>
+=== Allgemeine Bewegung in Polarkoordinaten | Warum die Einheitsvektoren mitgedreht werden | Genauer betrachtet
+<p>In kartesischen Koordinaten sind \(\hat e_x\), \(\hat e_y\) fest. In Polarkoordinaten hängen \(\hat e_r\) und \(\hat e_\varphi\) vom Ort ab:</p>
+$$\hat e_r = \begin{pmatrix}\cos\varphi\\ \sin\varphi\end{pmatrix},\qquad \hat e_\varphi = \begin{pmatrix}-\sin\varphi\\ \cos\varphi\end{pmatrix}.$$
+<ol>
+<li>Ableiten nach der Zeit mit der Kettenregel: \(\dot{\hat e}_r = \dot\varphi\,\hat e_\varphi\) und \(\dot{\hat e}_\varphi = -\dot\varphi\,\hat e_r\).</li>
+<li>Ort: \(\vec r = r\,\hat e_r\). Geschwindigkeit: \(\vec v = \dot r\,\hat e_r + r\dot\varphi\,\hat e_\varphi\).</li>
+<li>Beschleunigung: nochmals ableiten und beide Regeln aus Schritt 1 verwenden:</li>
+</ol>
+$$\vec a = (\ddot r - r\dot\varphi^2)\,\hat e_r + (r\ddot\varphi + 2\dot r\dot\varphi)\,\hat e_\varphi .$$
+<p>Deutung der Terme: \(\ddot r\) radiale Beschleunigung, \(-r\dot\varphi^2\) Zentripetalterm, \(r\ddot\varphi\) Winkelbeschleunigung, \(2\dot r\dot\varphi\) Coriolis-Term. Er entsteht, weil sich bei wachsendem \(r\) die Bahngeschwindigkeit \(r\dot\varphi\) auch ohne Änderung von \(\dot\varphi\) ändert.</p>
