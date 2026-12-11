@@ -1,5 +1,5 @@
 // Abbildungen zu Kapitel 2: Kinematik
-import { C, pfeil, kreis, f, t, linie, flaeche, punkt, bogen, kurve, achsen, marke } from "./_z.js";
+import { C, pfeil, kreis, f, t, linie, flaeche, punkt, bogen, kurve, achsen, marke, rechteck } from "./_z.js";
 
 export default {
   // Ortsvektoren zu zwei Zeiten und Verschiebung
@@ -257,5 +257,31 @@ export default {
     f(c, "y_{max}", X(xm) + 6, Y(ym) - 12, C.text_2, "left", 13.5);
     f(c, "0.70 m", X(-0.2), Y(y0 / 2), C.text_2, "center", 13);
     f(c, "x ≈ 9.1 m", X(xL), Y(0) + 15, C.text_2, "right", 13);
+  },
+  // Schuss auf eine fallende Scheibe
+  zielscheibe(c, w, h) {
+    const b = { x0: w * 0.08, x1: w * 0.94, y0: h * 0.08, y1: h * 0.9 };
+    const S = 4, H = 1.5, g = 9.81, v0 = 7.5, L = Math.hypot(S, H), ca = S / L, sa = H / L;
+    const X = (x) => b.x0 + x / 4.6 * (b.x1 - b.x0), Y = (y) => b.y1 - (y + 1.3) / 3.2 * (b.y1 - b.y0);
+    linie(c, [[X(-0.2), Y(-1.2)], [X(4.6), Y(-1.2)]], C.text_3, 1.4);
+    linie(c, [[X(0), Y(0)], [X(S), Y(H)]], C.text_3, 1.2, [5, 4]);
+    const t1 = L / v0;
+    kurve(c, (s) => X(s), Y, (x) => { const t = x / (v0 * ca); return v0 * sa * t - 0.5 * g * t * t; }, 0, S, C.ort, 2.4);
+    // Kanone
+    c.save(); c.translate(X(0), Y(0)); c.rotate(-Math.atan2(Y(0) - Y(H), X(S) - X(0)));
+    rechteck(c, -26, -7, 32, 14, C.koerper, C.koerper_rand, 3); c.restore();
+    // Scheibe: Start und Treffpunkt
+    const yt = H - 0.5 * g * t1 * t1;
+    rechteck(c, X(S) - 3, Y(H) - 16, 8, 32, C.flaeche_2, C.text_3, 2, 1);
+    rechteck(c, X(S) - 3, Y(yt) - 16, 8, 32, C.F, null, 2);
+    pfeil(c, X(S) + 18, Y(H), X(S) + 18, Y(yt) - 4, C.F, 1.8, 8);
+    f(c, "½gt²", X(S) + 24, Y((H + yt) / 2), C.F, "left", 13);
+    pfeil(c, X(S) * 0 + X(S * 0.5), Y(H * 0.5), X(S * 0.5), Y(H * 0.5 - 0.5 * g * (t1 / 2) ** 2) - 3, C.text_3, 1.2, 6);
+    punkt(c, X(0), Y(0), C.text, 3.5);
+    f(c, "s", X(S / 2), Y(-1.2) + 14, C.text_2, "center", 14);
+    linie(c, [[X(S), Y(-1.2)], [X(S), Y(H)]], C.text_3, 1, [2, 3]);
+    f(c, "h", X(S) - 10, Y(H / 2 + 0.25), C.text_2, "right", 14);
+    t(c, "Ziellinie", X(1.4), Y(0.53) - 14, { farbe: C.text_2 });
+    t(c, "Boden", X(0.1), Y(-1.2) - 10, { farbe: C.text_3 });
   },
 };

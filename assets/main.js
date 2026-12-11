@@ -1,7 +1,6 @@
 // Seitenlogik: Simulationen bei Bedarf laden, Formeln setzen, Auswahlfragen
 // auswerten, Lernfortschritt speichern (nur lokal im Browser) und anzeigen.
 
-import { emblemeStarten } from "./embleme.js";
 import { Leinwand, beiFarbwechsel } from "./sim.js";
 
 const SPEICHER = "physik1-fortschritt-v1";
@@ -101,7 +100,7 @@ function mcEinrichten(box) {
 
   const kopf = document.createElement("div");
   kopf.className = "etikett";
-  kopf.innerHTML = vorhersage ? "<b>Vorhersage</b><span class=\"status\">zuerst überlegen, dann prüfen</span>" : `<span>${nummerIn(box) ? "Frage" + nummerIn(box) : "Kontrollfrage"}</span><span class="status">Auswahl</span>`;
+  kopf.innerHTML = vorhersage ? "<b>Vorhersage</b><span class=\"status\">zuerst überlegen, dann prüfen</span>" : `<span>${box.dataset.titel || (nummerIn(box) ? "Frage" + nummerIn(box) : "Kontrollfrage")}</span><span class="status">Auswahl</span>`;
   box.prepend(kopf);
 
   const rueck = document.createElement("div");
@@ -175,7 +174,7 @@ function zahlEinrichten(box) {
   if (erklaerung) erklaerung.remove();
   const kopf = document.createElement("div");
   kopf.className = "etikett";
-  kopf.innerHTML = `<span>${nummerIn(box) ? "Frage" + nummerIn(box) : "Rechenaufgabe"}</span><span class="status">Rechnung</span>`;
+  kopf.innerHTML = `<span>${box.dataset.titel || (nummerIn(box) ? "Frage" + nummerIn(box) : "Rechenaufgabe")}</span><span class="status">Zahl eingeben</span>`;
   box.prepend(kopf);
   const form = document.createElement("form");
   form.className = "eingabe";
@@ -262,36 +261,6 @@ function formelnSetzen(el) {
 }
 if (window.renderMathInElement) formelnSetzen(document.body);
 else addEventListener("load", () => formelnSetzen(document.body));
-
-// ---------- Lesefortschritt und sanftes Einblenden ----------
-const balken = document.querySelector(".lesebalken");
-if (balken) {
-  const setzen = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    balken.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
-  };
-  addEventListener("scroll", setzen, { passive: true });
-  addEventListener("resize", setzen);
-  setzen();
-}
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const ziele = document.querySelectorAll(".raster > :not(.kapitelkopf):not(.held), .lesen > *");
-  const einblenden = new IntersectionObserver((eintraege) => {
-    for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da"); einblenden.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -6% 0px" });
-  ziele.forEach((z) => {
-    if (z.getBoundingClientRect().top < innerHeight) return;
-    z.classList.add("einblenden");
-    einblenden.observe(z);
-  });
-}
-
-// ---------- Leitbilder und Kapitelkopf ----------
-emblemeStarten();
-const buehnenkopf = document.querySelector(".kapitelkopf, .held");
-if (buehnenkopf) {
-  new IntersectionObserver(([e]) => document.body.classList.toggle("kopf-sichtbar", e.isIntersecting), { rootMargin: "-48px 0px 0px 0px" }).observe(buehnenkopf);
-}
 
 // Randspalte: Notizen und kleine Abbildungen auf breiten Bildschirmen auf die Höhe des
 // zugehörigen Absatzes heben, statt sie erst nach dem Absatz beginnen zu lassen.

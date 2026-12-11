@@ -44,7 +44,7 @@ $$d\vec r = R\begin{pmatrix}-\sin\varphi\\\cos\varphi\end{pmatrix}d\varphi,\qqua
 <p>Die Bahn legt fest, welche Punkte ein Körper durchläuft, aber nicht, wie schnell. Der erste Ansatz ist die Verschiebung pro Zeit:</p>
 <div class="formel">$$\langle\vec v\rangle = \frac{\Delta\vec r}{\Delta t} = \frac{\vec r(t+\Delta t)-\vec r(t)}{\Delta t},\qquad \bar v = \frac{\Delta s}{\Delta t} .$$</div>
 <p>\(\langle\vec v\rangle\) ist die <strong>mittlere Geschwindigkeit</strong> (ein Vektor), \(\bar v\) der <strong>mittlere Geschwindigkeitsbetrag</strong>. Wegen \(\Delta s\ge|\Delta\vec r|\) gilt \(\bar v\ge|\langle\vec v\rangle|\). Beide gehören zu einem <em>Intervall</em> und hängen von dessen Wahl ab. Eine Grösse, die zu einem Zeitpunkt gehört, liefert erst der Grenzübergang:</p>
-<aside class="randnotiz"><span class="etikett">Was ein Tachometer anzeigt</span><p>Der Tacho zeigt den Betrag der Momentangeschwindigkeit \(|\vec v|\). Eine Durchschnittsanzeige über eine Fahrt liefert \(\bar v\) = Weg durch Zeit. Die Luftlinie zum Ziel geteilt durch die Fahrzeit ergäbe \(|\langle\vec v\rangle|\); sie ist nie grösser als \(\bar v\).</p></aside>
+<aside class="randnotiz"><span class="etikett">Zwei Mittelwerte</span><p>Für jedes Zeitintervall gilt \(|\langle\vec v\rangle| \le \bar v\), denn die Länge der Sehne \(|\Delta\vec r|\) ist nie grösser als die Bogenlänge \(\Delta s\). Gleichheit gilt nur für geradlinige Bewegung ohne Richtungsumkehr.</p></aside>
 <div class="kern"><span class="etikett">Momentangeschwindigkeit</span>
 $$\vec v(t) = \lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t} = \frac{d\vec r}{dt} = \dot{\vec r} = \begin{pmatrix}\dot x\\\dot y\\\dot z\end{pmatrix},\qquad |\vec v| = \frac{ds}{dt}$$
 <p>Die Ableitung erfolgt komponentenweise. \(\vec v\) ist stets <strong>tangential</strong> zur Bahn.</p>
@@ -390,34 +390,9 @@ $$d\vec A = \vec\omega\,dt\times\vec A\qquad\Longrightarrow\qquad \frac{d\vec A}
 
 <!-- ================================================================ -->
 <h2 id="uebungen"><span class="nr">2.9</span>Übungsaufgaben</h2>
+<p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
+<!--UEBUNGEN-->
 
-<h3>Aufgabe 1 · Überholvorgang</h3>
-<p>Ein Auto fährt mit 25 m/s hinter einem Lastwagen (20 m/s) im Abstand 20 m. Es beschleunigt mit 2.0 m/s². (a) Wann hat es den Lastwagen eingeholt? (b) Welche Geschwindigkeit hat es dann?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) Relativbewegung: Abstand \(20\,\mathrm m = 5t + \frac12\cdot2\,t^2\), also \(t^2+5t-20 = 0\), \(t = \frac{-5+\sqrt{105}}{2}\,\mathrm s = 2.62\) s.</p>
-<p>(b) \(v = 25 + 2\cdot2.62\) m/s \(= 30.2\) m/s. Im Bezugssystem des Lastwagens wird die Rechnung besonders einfach.</p>
-</div></details>
-
-<h3>Aufgabe 2 · Optimaler Winkel mit Starthöhe</h3>
-<p>Zeige, dass bei einer Abwurfhöhe \(y_0>0\) der optimale Wurfwinkel \(\sin\alpha^* = 1/\sqrt{2+2gy_0/v_0^2}\) beträgt, und prüfe den Grenzfall \(y_0\to0\).</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Die Weite ist \(x = \frac{v_0\cos\alpha}{g}\bigl(v_0\sin\alpha + \sqrt{v_0^2\sin^2\alpha + 2gy_0}\bigr)\). Ableiten nach \(\alpha\) und Nullsetzen ergibt nach einiger Umformung \(\sin^2\alpha^* = \frac{v_0^2}{2(v_0^2+gy_0)}\). Für \(y_0\to0\) folgt \(\sin\alpha^* = 1/\sqrt2\), also 45°. Für \(y_0>0\) ist \(\alpha^*<45^\circ\).</p>
-</div></details>
-
-<h3>Aufgabe 3 · Riesenrad</h3>
-<p>Ein Riesenrad (\(R = 20\) m) dreht sich in 60 s einmal. Beim Anfahren erreicht es diese Drehzahl gleichmässig in 30 s. (a) Wie gross ist die Winkelbeschleunigung? (b) Wie gross ist die Beschleunigung einer Gondel nach 15 s?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(\omega_\mathrm{end} = 2\pi/60\,\mathrm s = 0.105\,\mathrm{s^{-1}}\), \(\alpha = \omega_\mathrm{end}/30\,\mathrm s = 3.49\cdot10^{-3}\,\mathrm{s^{-2}}\).</p>
-<p>(b) Nach 15 s ist \(\omega = 0.0524\,\mathrm{s^{-1}}\): \(a_\perp = \omega^2R = 0.0548\,\mathrm{m/s^2}\), \(a_\parallel = \alpha R = 0.0698\,\mathrm{m/s^2}\), zusammen \(|\vec a| = 0.089\,\mathrm{m/s^2}\).</p>
-</div></details>
-
-<h3>Aufgabe 4 · Bogenlänge einer Schraubenlinie</h3>
-<p>Ein Teilchen bewegt sich auf \(\vec r(t) = (R\cos\omega t, R\sin\omega t, ut)^\top\). Bestimme \(|\vec v|\), \(|\vec a|\) und die Bogenlänge für einen Umlauf.</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(\vec v = (-R\omega\sin\omega t, R\omega\cos\omega t, u)^\top\), \(|\vec v| = \sqrt{R^2\omega^2+u^2}\) konstant. \(\vec a = -\omega^2R(\cos\omega t,\sin\omega t,0)^\top\), \(|\vec a| = \omega^2R\), zur Achse gerichtet. Bogenlänge: \(s = |\vec v|\cdot2\pi/\omega = 2\pi\sqrt{R^2+(u/\omega)^2}\), die Hypotenuse aus Umfang und Ganghöhe.</p>
-</div></details>
-
-<!-- ================================================================ -->
 <h2 id="zusammenfassung"><span class="nr">2.10</span>Zusammenfassung</h2>
 <table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>

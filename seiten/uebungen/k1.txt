@@ -1,0 +1,100 @@
+=== Einheiten umrechnen
+ziel: Mit SI-Einheiten und Zehnerpotenzen sicher rechnen.
+Viele Angaben im Alltag stehen nicht in SI-Einheiten. Rechne die folgenden Grössen um. Gib Zahlen mit Zehnerpotenz als <code>9.0e8</code> oder <code>9.0·10^8</code> ein.
+--- Ein Hochgeschwindigkeitszug fährt mit 320 km/h. Wie viele Meter legt er pro Sekunde zurück?
+tipp: Ersetze die Einheiten einzeln: \(1\,\mathrm{km} = 10^3\,\mathrm m\), \(1\,\mathrm h = 3600\,\mathrm s\).
+zahl: 88.9 | m/s | 0.01
+loesung:
+Umrechnen | \(320\,\frac{\mathrm{km}}{\mathrm h} = 320\cdot\frac{10^3\,\mathrm m}{3600\,\mathrm s} = \frac{320}{3.6}\,\frac{\mathrm m}{\mathrm s} = 88.9\,\mathrm{m/s}.\)
+Merkregel | Von km/h nach m/s teilt man durch 3.6.
+--- Ein Quadratmeter Solarmodul liefert im Jahr etwa 250 kWh. Wie viele Joule sind das?
+tipp: Eine Kilowattstunde ist die Energie, die bei 1000 W Leistung in einer Stunde umgesetzt wird. Ein Watt ist ein Joule pro Sekunde.
+zahl: 9.0e8 | J | 0.01
+loesung:
+Einheit | \(1\,\mathrm{kWh} = 10^3\,\mathrm{W}\cdot 3600\,\mathrm s = 3.6\cdot10^6\,\mathrm J.\)
+Einsetzen | \(250\,\mathrm{kWh} = 250\cdot3.6\cdot10^6\,\mathrm J = 9.0\cdot10^8\,\mathrm J.\)
+--- Der Stern Sirius ist 8.6 Lichtjahre entfernt. Wie gross ist der Abstand in Metern?
+tipp: Ein Lichtjahr ist die Strecke, die das Licht mit \(c = 2.998\cdot10^8\,\mathrm{m/s}\) in einem Jahr (365.25 Tage) zurücklegt.
+zahl: 8.14e16 | m | 0.01
+loesung:
+Lichtjahr | \(1\,\mathrm{ly} = c\cdot 1\,\mathrm a = 2.998\cdot10^8\,\mathrm{\tfrac ms}\cdot 365.25\cdot 86\,400\,\mathrm s = 9.46\cdot10^{15}\,\mathrm m.\)
+Abstand | \(8.6\,\mathrm{ly} = 8.6\cdot 9.46\cdot10^{15}\,\mathrm m = 8.1\cdot10^{16}\,\mathrm m.\)
+--- Wie lautet die Einheit des Drucks, \(1\,\mathrm{Pa} = 1\,\mathrm{N/m^2}\), in den Basiseinheiten kg, m und s?
+wahl: \(\mathrm{kg\,m/s^2}\) || Das ist die Einheit der Kraft. Druck ist Kraft pro Fläche.
+wahl: *\(\mathrm{kg/(m\,s^2)}\)
+wahl: \(\mathrm{kg\,m^2/s^2}\) || Das ist die Einheit der Energie.
+wahl: \(\mathrm{kg/(m^2\,s)}\) || Prüfe die Potenz der Sekunde: Ein Newton enthält \(\mathrm s^{-2}\).
+loesung:
+Rechnung | \(1\,\mathrm{Pa} = \frac{1\,\mathrm N}{1\,\mathrm m^2} = \frac{\mathrm{kg\,m\,s^{-2}}}{\mathrm m^2} = 1\,\mathrm{kg\,m^{-1}\,s^{-2}}.\)
+
+=== Ein Laserschnitt im Geschwindigkeitsdiagramm
+ziel: Bahn und Geschwindigkeits-Zeit-Diagramm einander zuordnen.
+Ein Laser schneidet ein Teil aus einem Blech. Sein Brennfleck fährt mit konstantem Geschwindigkeitsbetrag \(v\) die Bahn links in der Abbildung ab, vom Start zum Ende. Die Richtungswechsel geschehen so schnell, dass man sie als sprunghaft ansehen darf.
+abb: k1/laser 0.42 | Links die Schnittbahn, rechts vier Vorschläge für \(v_x(t)\).
+--- Welches Diagramm zeigt die \(x\)-Komponente der Geschwindigkeit?
+tipp: Gehe die Bahn Stück für Stück durch: Auf welchen Abschnitten bewegt sich der Fleck in \(+x\)-, in \(-x\)-Richtung oder gar nicht in \(x\)-Richtung?
+tipp: Bei konstantem Betrag ist \(v_x = \pm v\) auf waagrechten und \(v_x = 0\) auf senkrechten Stücken. Die Dauer jedes Abschnitts ist seine Länge geteilt durch \(v\).
+wahl: Diagramm 1 || Der erste Abschnitt verläuft waagrecht; \(v_x\) kann zu Beginn nicht null sein.
+wahl: Diagramm 2 || Auf dem dritten Abschnitt fährt der Laser zurück, also in \(-x\)-Richtung.
+wahl: *Diagramm 3
+wahl: Diagramm 4 || Der Betrag der Geschwindigkeit ist konstant. Auf dem letzten Stück muss \(v_x\) wieder den vollen Wert \(+v\) haben.
+loesung:
+Abschnitte | Nach rechts (Länge 2): \(v_x = +v\). Nach oben (1): \(v_x = 0\). Nach links (1): \(v_x = -v\). Nach oben (1): \(v_x = 0\). Nach rechts (2): \(v_x = +v\).
+Ergebnis | Nur Diagramm 3 zeigt diese Folge mit den richtigen Dauern 2 : 1 : 1 : 1 : 2.
+
+=== Dimensionsanalyse einer unbekannten Gleichung
+ziel: Mit Einheiten auch Formeln prüfen, die man noch nicht versteht.
+Die Bewegung eines gedämpften Federpendels gehorcht der Gleichung
+$$m\ddot x + b\dot x + Dx = 0 .$$
+Dabei ist \(x\) eine Auslenkung in Metern und \(m\) eine Masse. Die Gleichung selbst wird erst in Kapitel 6 behandelt; hier genügen Einheiten.
+--- Welche Einheit muss die Konstante \(b\) haben?
+tipp: Alle drei Summanden müssen dieselbe Einheit haben wie \(m\ddot x\), also die einer Kraft.
+wahl: \(\mathrm{kg/s^2}\) || Das ergibt zusammen mit \(\dot x\) nicht die Einheit einer Kraft.
+wahl: *\(\mathrm{kg/s}\)
+wahl: \(\mathrm{kg\,m/s}\) || Das ist die Einheit eines Impulses.
+wahl: \(\mathrm{N\,s^2/m}\) || Das ist eine Masse.
+loesung:
+Rechnung | \([m\ddot x] = \mathrm{kg\,m/s^2}\) und \([\dot x] = \mathrm{m/s}\). Also \([b] = \frac{\mathrm{kg\,m/s^2}}{\mathrm{m/s}} = \mathrm{kg/s}\).
+Ebenso | \([D] = \frac{\mathrm{kg\,m/s^2}}{\mathrm m} = \mathrm{kg/s^2} = \mathrm{N/m}\), die Einheit einer Federkonstante.
+--- Eine Lösung hat die Form \(x(t) = x_0\,e^{-\delta t}\cos(\omega t + \varphi)\). Welche Einheiten haben \(x_0\), \(\delta\), \(\omega\) und \(\varphi\)?
+tipp: Das Argument einer Exponential- oder Winkelfunktion muss dimensionslos sein.
+loesung:
+Vorfaktor | \(e^{-\delta t}\) und \(\cos(\ldots)\) sind reine Zahlen, also trägt \(x_0\) die Einheit von \(x\): \([x_0] = \mathrm m\).
+Exponent | \(\delta t\) ist dimensionslos, also \([\delta] = \mathrm s^{-1}\).
+Kosinus | \(\omega t + \varphi\) ist dimensionslos. Beide Summanden einzeln: \([\omega] = \mathrm s^{-1}\), \(\varphi\) ist eine reine Zahl (ein Winkel im Bogenmass).
+--- Setze \(x(t)\) in die Gleichung ein. Welche Bedingungen müssen \(\delta\) und \(\omega\) erfüllen?
+tipp: Leite zweimal ab und ordne nach \(\cos(\omega t+\varphi)\) und \(\sin(\omega t+\varphi)\). Der gemeinsame Faktor \(x_0e^{-\delta t}\) kürzt sich.
+tipp: Die Gleichung \(A\cos(\omega t+\varphi) + B\sin(\omega t+\varphi) = 0\) gilt nur dann für alle \(t\), wenn \(A = 0\) und \(B = 0\).
+loesung:
+Ableiten | Mit \(c = \cos(\omega t+\varphi)\), \(s = \sin(\omega t+\varphi)\) und \(E = x_0e^{-\delta t}\):
+$$\dot x = E\,(-\delta c - \omega s),\qquad \ddot x = E\,\bigl((\delta^2-\omega^2)\,c + 2\delta\omega\, s\bigr).$$
+Einsetzen | Nach Kürzen von \(E\):
+$$\bigl[m(\delta^2-\omega^2) - b\delta + D\bigr]\,c + \bigl[2m\delta\omega - b\omega\bigr]\,s = 0 .$$
+Koeffizienten | Bei \(t\) mit \(s = 0\) muss die erste Klammer verschwinden, bei \(c = 0\) die zweite. Aus der zweiten folgt
+$$\delta = \frac{b}{2m},$$
+aus der ersten mit \(b = 2m\delta\)
+$$\omega^2 = \frac Dm - \delta^2 .$$
+Kontrolle | Beide Ergebnisse haben die Einheit \(\mathrm s^{-1}\) bzw. \(\mathrm s^{-2}\), wie in (b) gefordert.
+--- Wie gross ist die Abklingkonstante für \(m = 0.50\) kg und \(b = 0.20\) kg/s?
+zahl: 0.20 | 1/s | 0.01
+loesung:
+Einsetzen | \(\delta = \frac{b}{2m} = \frac{0.20\,\mathrm{kg/s}}{1.0\,\mathrm{kg}} = 0.20\,\mathrm s^{-1}\). Nach \(1/\delta = 5\) s ist die Amplitude auf \(1/e\) gefallen.
+
+=== Wellen auf tiefem Wasser
+ziel: Die Form eines Gesetzes aus den Einheiten erschliessen.
+Die Geschwindigkeit \(v\) von Wellen auf tiefem Wasser hängt nur von ihrer Wellenlänge \(\lambda\) und von der Fallbeschleunigung \(g\) ab, nicht von der Dichte des Wassers.
+--- Bestimme mit dem Ansatz \(v = C\,g^\alpha\lambda^\beta\) die Exponenten.
+tipp: Schreibe die Einheiten beider Seiten auf und vergleiche die Potenzen von m und s getrennt.
+loesung:
+Einheiten | \(\mathrm{m\,s^{-1}} = (\mathrm{m\,s^{-2}})^\alpha\,\mathrm m^\beta\).
+Sekunden | \(-1 = -2\alpha\), also \(\alpha = \frac12\).
+Meter | \(1 = \alpha + \beta\), also \(\beta = \frac12\).
+Ergebnis | \(v = C\sqrt{g\lambda}\). Die Rechnung der Hydrodynamik liefert \(C = 1/\sqrt{2\pi}\).
+--- Um welchen Faktor ist eine Welle mit vierfacher Wellenlänge schneller?
+zahl: 2 | | 0.01
+loesung:
+Skalierung | \(v\propto\sqrt\lambda\): vierfache Wellenlänge, doppelte Geschwindigkeit. Lange Dünungswellen eines fernen Sturms erreichen die Küste deshalb vor den kurzen.
+--- Wie schnell ist eine Welle mit \(\lambda = 100\) m, wenn \(C = 1/\sqrt{2\pi}\)?
+zahl: 12.5 | m/s | 0.02
+loesung:
+Einsetzen | \(v = \sqrt{\frac{g\lambda}{2\pi}} = \sqrt{\frac{9.81\cdot100}{6.283}}\,\mathrm{m/s} = 12.5\,\mathrm{m/s}\), rund 45 km/h.

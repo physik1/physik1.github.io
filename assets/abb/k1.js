@@ -94,4 +94,35 @@ export default {
       });
     }
   },
+  // Laserschnitt: Bahn und vier Vorschläge für v_x(t)
+  laser(c, w, h) {
+    const lb = Math.min(w * 0.34, h * 1.2);
+    const s = lb / 3.6, ox = w * 0.03 + s * 0.3, oy = h * 0.5 + s * 1.0;
+    rechteck(c, ox - s * 0.3, oy - s * 2.3, s * 3.6, s * 2.6, C.flaeche_2, C.text_3, 4, 1);
+    const P = [[0, 0], [2, 0], [2, 1], [1, 1], [1, 2], [3, 2]].map(([x, y]) => [ox + x * s, oy - y * s]);
+    linie(c, P, C.ort, 2.6);
+    for (let i = 0; i < P.length - 1; i++) {
+      const [a, b] = [P[i], P[i + 1]], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const d = [(b[0] - a[0]), (b[1] - a[1])], L = Math.hypot(...d);
+      pfeil(c, m[0] - d[0] / L * 6, m[1] - d[1] / L * 6, m[0] + d[0] / L * 8, m[1] + d[1] / L * 8, C.ort, 2.2, 9);
+    }
+    punkt(c, ...P[0], C.text, 4); punkt(c, ...P[5], C.text, 4);
+    t(c, "Start", P[0][0], P[0][1] + 16, { ausr: "center" });
+    t(c, "Ende", P[5][0], P[5][1] - 14, { ausr: "center" });
+    pfeil(c, ox - s * 0.3, oy + s * 0.55, ox + s * 0.5, oy + s * 0.55, C.text_2, 1.2, 6); f(c, "x", ox + s * 0.58, oy + s * 0.55, C.text_2, "left", 13);
+    pfeil(c, ox - s * 0.3, oy + s * 0.55, ox - s * 0.3, oy - s * 0.25, C.text_2, 1.2, 6); f(c, "y", ox - s * 0.22, oy - s * 0.3, C.text_2, "left", 13);
+    const dauer = [2, 1, 1, 1, 2];
+    const vor = { 1: [0, 1, 0, -1, 1], 2: [1, 0, 1, 0, 1], 3: [1, 0, -1, 0, 1], 4: [1, 0, -1, 0, 0.5] };
+    const x0 = w * 0.42, bw = (w - x0) / 2, bh = h / 2;
+    Object.entries(vor).forEach(([n, werte], k) => {
+      const gx = x0 + (k % 2) * bw, gy = Math.floor(k / 2) * bh;
+      const b = { x0: gx + 22, x1: gx + bw - 18, y0: gy + 18, y1: gy + bh - 14 };
+      const { X, Y } = achsen(c, b, { xmin: 0, xmax: 7.4, ymin: -1.3, ymax: 1.3 }, { xl: "t", yl: "" });
+      let tt = 0; const pts = [];
+      werte.forEach((v, i) => { pts.push([X(tt), Y(v)]); tt += dauer[i]; pts.push([X(tt), Y(v)]); });
+      linie(c, pts, C.v, 2.2);
+      t(c, String(k + 1), gx + 4, gy + 16, { farbe: C.text, gew: 650 });
+      f(c, "v_x", b.x0 + 8, b.y0 + 2, C.text_2, "left", 12);
+    });
+  },
 };

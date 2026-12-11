@@ -172,7 +172,7 @@ $$\omega_0^2 = \frac{\text{Rückstellstärke}}{\text{Trägheit}}$$
 <p>also \(D/m\), \(g/l\), \(mgd/I\) und \(D/I\) für die vier Beispiele.</p>
 <p>Im Zähler steht, was zur Ruhelage zurückzieht, im Nenner, was sich der Bewegung widersetzt. Die Wurzel kommt daher, dass in der Bewegungsgleichung die <em>zweite</em> Ableitung steht.</p>
 </div>
-<aside class="randnotiz"><span class="etikett">Schneller ablesen</span><p>Steifer oder leichter: höhere Frequenz. Weicher oder träger: tiefere Frequenz. Eine Gitarrensaite wird beim Spannen höher (steifer), eine dickere Saite klingt tiefer (träger).</p></aside>
+<aside class="randnotiz"><span class="etikett">Skalierung der Frequenz</span><p>Aus \(\omega_0 = \sqrt{D/m}\) folgt: Vierfache Federkonstante verdoppelt die Frequenz, vierfache Masse halbiert sie. Allgemein wächst \(\omega_0\) mit der Wurzel der Rückstellstärke und fällt mit der Wurzel der Trägheit.</p></aside>
 
 <h4>Was die Einheiten schon verraten</h4>
 <p>Die Periode des Fadenpendels kann nur von \(m\), \(l\), \(g\) und der dimensionslosen Amplitude \(\varphi_0\) abhängen. Weder \(l\) noch \(g\) enthält Kilogramm, also kann \(T\) nicht von \(m\) abhängen: Nichts könnte die Einheit kompensieren. Die einzige Zeit, die sich aus \(l\) und \(g\) bilden lässt, ist \(\sqrt{l/g}\). Daher muss</p>
@@ -333,7 +333,7 @@ $$x(t) = \frac A2 e^{-\delta t}\bigl(e^{i(\omega t+\varphi_0)} + e^{-i(\omega t+
 </div></details>
 
 <p><strong>Kriechfall.</strong> Beide Wurzeln sind reell und negativ; es gibt keine Schwingung. Der Körper kriecht mit der Zeitkonstante \(1/(\delta-\kappa)\) in die Ruhelage. Für \(\delta\gg\omega_0\) ist \(\delta-\kappa\approx\omega_0^2/(2\delta)\): Je stärker die Dämpfung, desto <em>langsamer</em> die Rückkehr. In diesem Grenzfall ist der Trägheitsterm vernachlässigbar, \(b\dot x\approx -Dx\); die Reibung begrenzt die Geschwindigkeit, mit der die Feder den Körper zurückziehen kann.</p>
-<aside class="randnotiz"><span class="etikett">Wozu der Grenzfall?</span><p>Messinstrumente, Türschliesser und Stossdämpfer werden nahe am aperiodischen Grenzfall ausgelegt: Sie sollen schnell zur Ruhe kommen, ohne zu überschwingen. Zu schwach gedämpft schaukelt das Auto nach, zu stark ist die Federung hart.</p></aside>
+<aside class="randnotiz"><span class="etikett">Bedeutung des Grenzfalls</span><p>Für \(\xi = 1\) kehrt das System ohne Überschwingen am schnellsten in die Ruhelage zurück. Für \(\xi<1\) schwingt es über, für \(\xi>1\) dominiert der langsam abklingende Anteil mit \(\lambda = -\delta + \sqrt{\delta^2-\omega_0^2}\), der für grosse \(\delta\) gegen null geht.</p></aside>
 
 <details class="herleitung"><summary>Kriechfall mit \(x(0)=x_0\), \(\dot x(0)=0\)</summary><div class="inhalt">
 <p><span class="schritt">Ansatz</span>Im Kriechfall ist die Lösung eine Summe zweier abklingender Exponentialfunktionen mit \(\kappa = \sqrt{\delta^2-\omega_0^2}\):</p>
@@ -470,7 +470,7 @@ $$\frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{\left(1-\eta^2\right)^2 +
 <tr><td>\(\Omega\gg\omega_0\)</td><td>Trägheit: \(m\ddot x\approx F\)</td><td>\(A\approx F_0/(m\Omega^2)\)</td><td>\(\varphi_0\approx-\pi\), gegenphasig</td></tr>
 </tbody></table>
 <p>Langsam angetrieben gibt die Feder einfach der momentanen Kraft nach. Schnell angetrieben folgt die Beschleunigung der Kraft; da bei einer Schwingung die Beschleunigung stets der Auslenkung entgegengesetzt ist, ist die Auslenkung gegenphasig zur Kraft. In der Resonanz heben sich Feder- und Trägheitskraft gerade auf, und der Antrieb muss nur noch die Reibung ausgleichen: Er ist in Phase mit der <em>Geschwindigkeit</em>.</p>
-<aside class="randnotiz"><span class="etikett">Selbst ausprobieren</span><p>Ein Gewicht an einem Gummiband, oben mit der Hand geführt: Langsam bewegt, folgt es der Hand. Genau bei der Eigenfrequenz schaukelt es sich auf und hinkt eine Viertelperiode nach. Sehr schnell bewegt, bleibt es fast stehen und schwingt gegenphasig.</p></aside>
+<aside class="randnotiz"><span class="etikett">Die beiden Grenzfälle</span><p>Für \(\eta\ll1\) folgt der Oszillator quasistatisch, \(x\approx x_\mathrm{st}\cos\Omega t\), in Phase mit der Kraft. Für \(\eta\gg1\) dominiert die Trägheit, \(x\approx -\frac{F_0}{m\Omega^2}\cos\Omega t\): kleine Amplitude, Phase \(-\pi\).</p></aside>
 
 <div class="mc vorhersage" data-id="k6-v-resonanz">
 <p class="f">Ein schwach gedämpfter Oszillator wird genau mit seiner Eigenfrequenz angetrieben. Wann erreicht die Auslenkung ihr Maximum?</p>
@@ -496,7 +496,7 @@ $$\eta_\mathrm{res} = \sqrt{1-2\xi^2},\qquad \Omega_\mathrm{res} = \sqrt{\omega_
 <p>Bei schwacher Dämpfung liegen \(\Omega_\mathrm{res}\), \(\omega\) und \(\omega_0\) dicht beieinander, und</p>
 <div class="formel">$$\frac{A_\mathrm{os}(\omega_0)}{x_\mathrm{st}} = \frac{\omega_0}{2\delta}\approx Q .$$</div>
 <p>Der Gütefaktor ist also zugleich die <strong>Resonanzüberhöhung</strong>: Ein Oszillator, der frei lange nachschwingt, reagiert auf einen passenden Antrieb entsprechend stark.</p>
-<aside class="randnotiz"><span class="etikett">Resonanz in der Technik</span><p>Erwünscht: Radioempfänger, Musikinstrumente, Kernspintomographie. Gefährlich: Brücken unter Wind oder im Gleichschritt, Maschinen, deren Drehzahl eine Eigenfrequenz des Gestells durchläuft. Abhilfe schafft mehr Dämpfung oder eine andere Eigenfrequenz.</p></aside>
+<aside class="randnotiz"><span class="etikett">Einschwingdauer</span><p>Der Einschwingvorgang klingt mit \(e^{-\delta t}\) ab. Bis der stationäre Zustand erreicht ist, vergehen einige \(1/\delta = 2Q/\omega_0\). Je schärfer die Resonanz, desto länger dauert es also, bis sich die grosse Amplitude aufgebaut hat.</p></aside>
 
 <h3><span class="nr">6.3.4</span>Energiebilanz und Leistungsresonanz</h3>
 <figure class="abb rand" data-abb="k6/leistung" data-verh="0.8"><figcaption>Mittlere aufgenommene Leistung in Abhängigkeit der Antriebsfrequenz. Das Maximum liegt exakt bei \(\Omega=\omega_0\); die volle Breite auf halber Höhe ist \(\Delta\Omega=2\delta\), also \(\omega_0/\Delta\Omega=Q\).</figcaption></figure>
@@ -578,7 +578,7 @@ $$\begin{gathered}A = \sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2)},\\[4pt
 <p>Nun sei \(\omega_1\neq\omega_2\), der Einfachheit halber mit \(A_1 = A_2 = A\) und \(\varphi_1 = \varphi_2 = 0\). Mit \(\cos\alpha+\cos\beta = 2\cos\frac{\alpha-\beta}2\cos\frac{\alpha+\beta}2\) ist exakt</p>
 <div class="formel">$$x(t) = A(\cos\omega_1t + \cos\omega_2t) = \underbrace{2A\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)}_{\text{langsame Einhüllende}}\cos\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr) .$$</div>
 <p>Liegen die Frequenzen nahe beieinander, so schwingt \(x\) schnell mit der mittleren Frequenz, während sich die Amplitude langsam ändert: eine <strong>Schwebung</strong>. Im Zeigerbild wächst der Zwischenwinkel der beiden Zeiger gleichmässig, und die Summe pendelt zwischen konstruktiver und destruktiver Überlagerung.</p>
-<aside class="randnotiz"><span class="etikett">Instrumente stimmen</span><p>Zwei Töne von 440 Hz und 442 Hz klingen wie ein Ton, dessen Lautstärke zweimal pro Sekunde an- und abschwillt. Musiker stimmen, bis die Schwebung verschwindet; dann sind die Frequenzen gleich.</p></aside>
+<aside class="randnotiz"><span class="etikett">Zahlenbeispiel</span><p>Für \(f_1 = 440\) Hz und \(f_2 = 442\) Hz schwingt die Summe mit 441 Hz, und die Einhüllende hat ihr Maximum zweimal pro Sekunde. Die Schwebung macht so eine Frequenzdifferenz von 0.5 % unmittelbar messbar.</p></aside>
 
 <div class="mc vorhersage" data-id="k6-v-schwebung">
 <p class="f">Zwei Töne mit 440 Hz und 442 Hz erklingen gleichzeitig. Wie oft pro Sekunde schwillt die Lautstärke an?</p>

@@ -1,0 +1,196 @@
+=== Bremsen vor dem Fussgängerstreifen
+ziel: Bewegungsgesetze durch Integration gewinnen und anwenden.
+Ein Auto fährt mit 36 km/h auf einen Fussgängerstreifen zu. Die Fahrerin bremst gleichmässig und steht nach 2.5 s still. Rechne zuerst allgemein, setze erst am Schluss Zahlen ein.
+--- Leite aus \(a(t) = a_0 = \text{const}\) die Gesetze \(v(t)\) und \(x(t)\) her.
+tipp: \(v(t) - v(0) = \int_0^t a(t^{\,\prime})\,dt^{\,\prime}\), und ebenso für \(x\) aus \(v\).
+loesung:
+Geschwindigkeit | \(v(t) = v_0 + \int_0^t a_0\,dt^{\,\prime} = v_0 + a_0t.\)
+Ort | \(x(t) = x_0 + \int_0^t (v_0 + a_0t^{\,\prime})\,dt^{\,\prime} = x_0 + v_0t + \tfrac12a_0t^2.\)
+Deutung | \(v_0\) und \(x_0\) sind die beiden Integrationskonstanten; sie werden durch die Anfangsbedingungen festgelegt.
+--- Wie gross ist der Betrag der Bremsverzögerung?
+tipp: Am Ende ist \(v = 0\). Rechne 36 km/h zuerst in m/s um.
+zahl: 4.0 | m/s² | 0.02
+loesung:
+Umrechnen | \(v_0 = 36/3.6\,\mathrm{m/s} = 10\,\mathrm{m/s}\).
+Bedingung | \(0 = v_0 + a_0t_B\), also \(|a_0| = v_0/t_B = 10/2.5\,\mathrm{m/s^2} = 4.0\,\mathrm{m/s^2}.\)
+--- Wie viele Meter vor dem Streifen muss sie spätestens zu bremsen beginnen?
+zahl: 12.5 | m | 0.02
+loesung:
+Einsetzen | Mit \(x_0 = 0\) am Bremsbeginn: \(x(t_B) = v_0t_B - \tfrac12|a_0|t_B^2 = 25\,\mathrm m - 12.5\,\mathrm m = 12.5\,\mathrm m.\)
+Kontrolle | Bei gleichmässigem Bremsen ist die mittlere Geschwindigkeit \(v_0/2\): \(5\,\mathrm{m/s}\cdot2.5\,\mathrm s = 12.5\,\mathrm m\).
+--- Die Fahrerin reagiert erst nach 1.0 s. Wie lang ist der gesamte Anhalteweg?
+tipp: Während der Reaktionszeit fährt das Auto noch ungebremst.
+zahl: 22.5 | m | 0.02
+loesung:
+Reaktionsweg | \(10\,\mathrm{m/s}\cdot1.0\,\mathrm s = 10\,\mathrm m\).
+Summe | \(10\,\mathrm m + 12.5\,\mathrm m = 22.5\,\mathrm m\). Die Reaktionszeit verlängert den Weg hier fast um das Doppelte.
+
+=== Überholen
+ziel: Ein Problem im geeigneten Bezugssystem vereinfachen.
+Ein Auto fährt mit 25 m/s im Abstand von 20 m hinter einem Lastwagen, der konstant 20 m/s fährt. Das Auto beginnt mit 2.0 m/s² zu beschleunigen.
+--- Nach welcher Zeit hat es den Lastwagen eingeholt?
+tipp: Rechne im Bezugssystem des Lastwagens. Dort startet das Auto mit 5 m/s und muss 20 m aufholen.
+zahl: 2.62 | s | 0.02
+loesung:
+Relativbewegung | \(20\,\mathrm m = 5\,\mathrm{\tfrac ms}\,t + \tfrac12\cdot2.0\,\mathrm{\tfrac m{s^2}}\,t^2\), also \(t^2 + 5t - 20 = 0\) (mit \(t\) in s).
+Lösung | \(t = \frac{-5+\sqrt{25+80}}{2}\,\mathrm s = 2.62\,\mathrm s\). Die negative Wurzel ist physikalisch bedeutungslos.
+--- Welche Geschwindigkeit hat das Auto dann?
+zahl: 30.2 | m/s | 0.02
+loesung:
+Einsetzen | \(v = 25\,\mathrm{m/s} + 2.0\,\mathrm{m/s^2}\cdot2.62\,\mathrm s = 30.2\,\mathrm{m/s}\), rund 109 km/h.
+
+=== Sprung vom Ufer
+ziel: Eine Optimierung mit einer dimensionslosen Hilfsgrösse übersichtlich halten.
+Ein Frosch springt mit dem Geschwindigkeitsbetrag \(v_0\) unter dem Winkel \(\alpha\) ab. Luftreibung wird vernachlässigt.
+--- Er springt auf ebenem Boden ab und landet auf derselben Höhe. Zeige, dass \(\alpha = 45^\circ\) die grösste Weite liefert.
+tipp: Bestimme die Flugzeit aus \(y(t) = 0\) und setze sie in \(x(t)\) ein. Verwende \(2\sin\alpha\cos\alpha = \sin2\alpha\).
+loesung:
+Flugzeit | \(y = v_0\sin\alpha\,t - \tfrac12gt^2 = 0\) liefert \(t_L = 2v_0\sin\alpha/g\).
+Weite | \(x = v_0\cos\alpha\,t_L = \frac{v_0^2}{g}\,2\sin\alpha\cos\alpha = \frac{v_0^2}{g}\sin2\alpha .\)
+Maximum | \(\sin2\alpha\) ist höchstens 1, bei \(2\alpha = 90^\circ\), also \(\alpha = 45^\circ\).
+--- Nun springt er von einem Ufer der Höhe \(h\) über der Wasseroberfläche. Zeige, dass für den besten Winkel gilt
+$$\sin^2\alpha^* = \frac{1}{2 + a},\qquad a = \frac{2gh}{v_0^2}.$$
+tipp: Die Landezeit folgt jetzt aus \(h + v_0\sin\alpha\,t - \tfrac12gt^2 = 0\). Die Weite lässt sich schreiben als \(x = \frac{v_0^2}{g}\cos\alpha\,\bigl(\sin\alpha + \sqrt{\sin^2\alpha + a}\bigr)\).
+tipp: Setze \(dx/d\alpha = 0\) und kürze mit \(s = \sqrt{\sin^2\alpha + a}\) ab. Nach Multiplikation mit \(s\) lässt sich der Faktor \(s + \sin\alpha\) ausklammern.
+loesung:
+Weite | Die positive Lösung der quadratischen Gleichung ist \(t_L = \frac{v_0}{g}\bigl(\sin\alpha + s\bigr)\) mit \(s = \sqrt{\sin^2\alpha + a}\). Damit \(x = \frac{v_0^2}{g}\cos\alpha\,(\sin\alpha + s)\).
+Ableiten | Mit \(ds/d\alpha = \sin\alpha\cos\alpha/s\):
+$$\frac{g}{v_0^2}\frac{dx}{d\alpha} = -\sin\alpha\,(\sin\alpha+s) + \cos\alpha\Bigl(\cos\alpha + \frac{\sin\alpha\cos\alpha}{s}\Bigr) = 0 .$$
+Ordnen | Mit \(s\) multiplizieren und zusammenfassen:
+$$(s+\sin\alpha)\cos^2\alpha = s\sin\alpha\,(s+\sin\alpha).$$
+Kürzen | Der Faktor \(s+\sin\alpha\) ist positiv. Es bleibt \(s\sin\alpha = \cos^2\alpha\).
+Quadrieren | \((\sin^2\alpha + a)\sin^2\alpha = (1 - \sin^2\alpha)^2\). Mit \(u = \sin^2\alpha\): \(au + u^2 = 1 - 2u + u^2\), also \(u = \frac{1}{2+a}\).
+Grenzfall | Für \(h = 0\) ist \(a = 0\), \(\sin^2\alpha^* = \frac12\), also \(45^\circ\), wie in (a).
+--- Wie gross ist der beste Winkel für \(v_0 = 3.0\) m/s und \(h = 0.50\) m (in Grad)?
+zahl: 34.7 | ° | 0.01
+loesung:
+Hilfsgrösse | \(a = \frac{2\cdot9.81\cdot0.50}{9.0} = 1.09\).
+Winkel | \(\sin^2\alpha^* = \frac1{3.09} = 0.324\), \(\sin\alpha^* = 0.569\), \(\alpha^* = 34.7^\circ\).
+Deutung | Wer erhöht startet, gewinnt Flugzeit ohnehin und sollte flacher abspringen, um mehr waagrechte Geschwindigkeit mitzunehmen.
+--- Wie weit springt er unter diesem Winkel?
+zahl: 1.33 | m | 0.02
+loesung:
+Einsetzen | \(x = \frac{v_0^2}{g}\cos\alpha^*\bigl(\sin\alpha^* + \sqrt{\sin^2\alpha^* + a}\bigr) = 0.917\,\mathrm m\cdot0.822\cdot(0.569 + 1.190) = 1.33\,\mathrm m.\)
+Vergleich | Unter 45° wären es 1.28 m.
+
+=== Schuss auf eine fallende Scheibe
+ziel: Das Superpositionsprinzip an einem überraschenden Ergebnis verstehen.
+Eine Kanone im Ursprung zielt genau auf eine Scheibe im waagrechten Abstand \(s\) und in der Höhe \(h\). In dem Augenblick, in dem die Kugel mit \(v_0\) die Mündung verlässt, wird die Scheibe losgelassen und fällt frei.
+abb: k2/zielscheibe 0.56 | Gestrichelt die Ziellinie. Kugel und Scheibe fallen in gleichen Zeiten um gleich viel unter die Linie, auf der sie sich ohne Schwerkraft bewegen würden.
+--- Stelle die Ortsvektoren von Kugel und Scheibe auf.
+tipp: Der Abschusswinkel folgt aus \(\tan\alpha = h/s\).
+loesung:
+Kugel | \(\vec r_K(t) = \begin{pmatrix} v_0\cos\alpha\;t\\ v_0\sin\alpha\;t - \tfrac12gt^2\end{pmatrix}\)
+Scheibe | \(\vec r_P(t) = \begin{pmatrix} s\\ h - \tfrac12gt^2\end{pmatrix}\)
+--- Zu welcher Zeit \(t_1\) erreicht die Kugel die \(x\)-Position der Scheibe? Zeige, dass sie die Scheibe dort immer trifft.
+loesung:
+Zeit | \(v_0\cos\alpha\,t_1 = s\) mit \(\cos\alpha = s/\sqrt{s^2+h^2}\) ergibt \(t_1 = \sqrt{s^2+h^2}/v_0\).
+Höhe | \(y_K(t_1) = v_0\sin\alpha\,t_1 - \tfrac12gt_1^2 = h - \tfrac12gt_1^2 = y_P(t_1)\), denn \(v_0\sin\alpha\,t_1 = s\tan\alpha = h\).
+Deutung | Ohne Schwerkraft liefe die Kugel auf der Ziellinie und die Scheibe bliebe hängen. Die Schwerkraft verschiebt beide in gleicher Zeit um denselben Betrag \(\frac12gt^2\) nach unten.
+--- Es sei \(s = 4.0\) m und \(h = 1.5\) m; der Boden liegt 1.2 m unter der Mündung. Wie gross muss \(v_0\) mindestens sein, damit die Kugel die Scheibe vor dem Aufprall trifft?
+tipp: Die Scheibe darf bis zum Treffer höchstens \(1.5 + 1.2 = 2.7\) m fallen.
+zahl: 5.76 | m/s | 0.02
+loesung:
+Fallzeit | \(\tfrac12gt_1^2 \le 2.7\,\mathrm m\), also \(t_1 \le \sqrt{5.4/9.81}\,\mathrm s = 0.742\,\mathrm s\).
+Geschwindigkeit | \(v_0 = \sqrt{s^2+h^2}/t_1 \ge 4.27\,\mathrm m/0.742\,\mathrm s = 5.76\,\mathrm{m/s}\).
+
+=== Ein Ventil am rollenden Rad
+ziel: Dieselbe Bewegung in zwei Bezugssystemen beschreiben.
+Ein Velorad mit Radius \(R = 0.35\) m rollt ohne zu rutschen nach rechts und dreht sich in \(T = 0.25\) s einmal. Zur Zeit \(t = 0\) ist das Ventil ganz unten.
+abb: k5/zykloide 0.5 | Im Bezugssystem der Strasse beschreibt ein Punkt am Radumfang eine Zykloide.
+--- Gib den Ort des Ventils relativ zur Nabe an, also im mitfahrenden Bezugssystem.
+tipp: Beim Rollen nach rechts dreht sich das Rad im Uhrzeigersinn. Starte unten bei \((0, -R)\).
+loesung:
+Ansatz | Gleichförmige Kreisbewegung mit \(\omega = 2\pi/T\) im Uhrzeigersinn, Start unten:
+$$\vec r^{\,\prime}(t) = R\begin{pmatrix}-\sin\omega t\\ -\cos\omega t\end{pmatrix}.$$
+Kontrolle | Nach \(T/4\) ist das Ventil bei \((-R, 0)\), also hinten auf Nabenhöhe. Das passt zum Uhrzeigersinn.
+--- Wie gross ist die Bahngeschwindigkeit des Ventils relativ zur Nabe?
+zahl: 8.80 | m/s | 0.02
+loesung:
+Rechnung | \(\omega = 2\pi/0.25\,\mathrm s = 25.1\,\mathrm s^{-1}\), \(|\vec v^{\,\prime}| = \omega R = 8.80\,\mathrm{m/s}\).
+--- Wie gross ist seine Beschleunigung relativ zur Nabe?
+zahl: 221 | m/s² | 0.02
+loesung:
+Rechnung | \(|\vec a^{\,\prime}| = \omega^2R = 221\,\mathrm{m/s^2}\), mehr als das Zwanzigfache von \(g\). Sie zeigt stets zur Nabe.
+--- Welche Geschwindigkeit hat das Ventil relativ zur Strasse, wenn es ganz oben ist?
+tipp: Die Nabe bewegt sich mit \(\omega R\) nach rechts. Addiere die Geschwindigkeit im mitfahrenden System.
+zahl: 17.6 | m/s | 0.02
+loesung:
+Transformation | \(\vec r(t) = \begin{pmatrix}\omega Rt\\ R\end{pmatrix} + \vec r^{\,\prime}(t) = R\begin{pmatrix}\omega t - \sin\omega t\\ 1 - \cos\omega t\end{pmatrix}\), eine Zykloide.
+Oben | Bei \(\omega t = \pi\) ist \(\dot{\vec r} = \omega R\,(1 - \cos\pi,\ \sin\pi) = (2\omega R, 0)\), also \(17.6\,\mathrm{m/s}\).
+Unten | Bei \(\omega t = 0\) ist \(\dot{\vec r} = 0\): Der Auflagepunkt ruht, wie es Rollen ohne Rutschen verlangt.
+
+=== Flasche im Fluss
+ziel: Ein Bezugssystem wählen, in dem die Rechnung trivial wird.
+Ein Ruderer fährt flussaufwärts. Unter einer Brücke fällt ihm eine Flasche ins Wasser, die mit der Strömung (2 km/h) abtreibt. Er bemerkt es nach 10 min, wendet sofort und rudert mit derselben Kraft, also mit derselben Geschwindigkeit relativ zum Wasser (5 km/h), zurück.
+--- Wie lange braucht er nach dem Wenden, bis er die Flasche erreicht?
+tipp: Im Bezugssystem des Wassers ruht die Flasche.
+zahl: 10 | min | 0.02
+loesung:
+Wassersystem | Dort ruht die Flasche, und der Ruderer entfernt sich 10 min lang mit 5 km/h und nähert sich danach mit 5 km/h. Er braucht für den Rückweg genau so lange: 10 min.
+Bemerkung | Die Strömungsgeschwindigkeit fällt ganz heraus. Im Ufersystem kommt man zum selben Ergebnis, aber mit deutlich mehr Rechnung.
+--- Wie weit unterhalb der Brücke holt er sie ein?
+zahl: 0.667 | km | 0.02
+loesung:
+Ufersystem | Die Flasche treibt insgesamt 20 min mit 2 km/h: \(2\,\mathrm{km/h}\cdot\tfrac13\,\mathrm h = 0.67\,\mathrm{km}\).
+
+=== Hammerwurf
+ziel: Beschleunigte Kreisbewegung und Wurf verbinden.
+Eine Hammerwerferin wirft 80 m weit. Der Hammer (7.26 kg) läuft vor dem Abwurf auf einem Kreis mit Radius 1.2 m. Abwurfhöhe und Luftwiderstand werden vernachlässigt, der Abwurfwinkel sei 45°.
+--- Beschreibe die Bewegung mit dem ersten Newtonschen Axiom.
+loesung:
+Drehen | Solange die Werferin den Hammer hält, ist er auf einer Kreisbahn und damit beschleunigt: zum Zentrum hin (Richtungsänderung) und tangential (er wird schneller). Beides verlangt eine Kraft über das Seil.
+Abwurf | Beim Loslassen fällt die Seilkraft weg. Ohne Schwerkraft flöge der Hammer geradlinig tangential weiter; mit Schwerkraft wird daraus ein schiefer Wurf.
+--- Mit welcher Geschwindigkeit verlässt der Hammer den Kreis?
+tipp: Für 45° und gleiche Start- und Landehöhe ist die Weite \(v_0^2/g\).
+zahl: 28.0 | m/s | 0.02
+loesung:
+Rechnung | \(v_0 = \sqrt{gx} = \sqrt{9.81\cdot80}\,\mathrm{m/s} = 28.0\,\mathrm{m/s}\), gut 100 km/h.
+--- Welche Kraft muss das Seil unmittelbar vor dem Abwurf (radial) aufbringen?
+zahl: 4.75 | kN | 0.02
+loesung:
+Zentripetalbeschleunigung | \(a = v_0^2/r = 784.8/1.2\,\mathrm{m/s^2} = 654\,\mathrm{m/s^2}\), rund \(67g\).
+Kraft | \(F = ma = 7.26\cdot654\,\mathrm N = 4.75\,\mathrm{kN}\), das Gewicht von fast 500 kg.
+--- Der Hammer wird aus der Ruhe in vier Umdrehungen gleichmässig auf \(v_0\) gebracht. Wie gross ist die Bahnbeschleunigung?
+tipp: Für gleichmässige Beschleunigung längs der Bahn gilt \(v^2 = 2a_\parallel s\) mit der Bogenlänge \(s\).
+zahl: 13.0 | m/s² | 0.02
+loesung:
+Weg | \(s = 4\cdot2\pi\cdot1.2\,\mathrm m = 30.2\,\mathrm m\).
+Beschleunigung | \(a_\parallel = v_0^2/(2s) = 784.8/60.3\,\mathrm{m/s^2} = 13.0\,\mathrm{m/s^2}\), viel kleiner als die Zentripetalbeschleunigung.
+
+=== Anfahrendes Riesenrad
+ziel: Tangential- und Zentripetalbeschleunigung zusammensetzen.
+Ein Riesenrad mit Radius 20 m dreht sich im Betrieb in 60 s einmal. Beim Anfahren erreicht es diese Drehzahl gleichmässig in 30 s.
+--- Wie gross ist die Winkelbeschleunigung?
+zahl: 3.49e-3 | 1/s² | 0.02
+loesung:
+Rechnung | \(\omega_\mathrm{end} = 2\pi/60\,\mathrm s = 0.105\,\mathrm s^{-1}\), \(\alpha = \omega_\mathrm{end}/30\,\mathrm s = 3.49\cdot10^{-3}\,\mathrm s^{-2}\).
+--- Wie gross ist der Betrag der Beschleunigung einer Gondel 15 s nach dem Anfahren?
+tipp: Bestimme \(a_\perp = \omega^2R\) und \(a_\parallel = \alpha R\) getrennt; sie stehen senkrecht aufeinander.
+zahl: 0.0888 | m/s² | 0.02
+loesung:
+Komponenten | \(\omega(15\,\mathrm s) = 0.0524\,\mathrm s^{-1}\): \(a_\perp = \omega^2R = 0.0548\,\mathrm{m/s^2}\), \(a_\parallel = \alpha R = 0.0698\,\mathrm{m/s^2}\).
+Betrag | \(|\vec a| = \sqrt{a_\perp^2 + a_\parallel^2} = 0.0888\,\mathrm{m/s^2}\). Die Beschleunigung zeigt schräg nach vorn zur Achse.
+
+=== Bewegung auf einer Schraubenlinie
+ziel: Ortsvektoren durch Integration bestimmen und Integrationskonstanten deuten.
+Ein Teilchen bewegt sich auf einem Zylindermantel vom Radius \(R\) um die \(z\)-Achse. Seine Geschwindigkeit ist
+$$\dot{\vec r}(t) = \begin{pmatrix}-R\omega\sin\omega t\\ R\omega\cos\omega t\\ u\end{pmatrix}$$
+mit konstanten \(\omega\) und \(u\).
+--- Bestimme \(\vec r(t)\) und deute die Integrationskonstanten.
+loesung:
+Integrieren | \(x = R\cos\omega t + c_x\), \(y = R\sin\omega t + c_y\), \(z = ut + c_z\).
+Konstanten | Damit \(x^2 + y^2 = R^2\) für alle \(t\) gilt, müssen \(c_x = c_y = 0\) sein. \(c_z = z(0)\) ist die Starthöhe und frei wählbar.
+--- Wie schnell ist das Teilchen für \(R = 0.50\) m, \(\omega = 2.0\,\mathrm s^{-1}\) und \(u = 0.30\) m/s?
+zahl: 1.04 | m/s | 0.02
+loesung:
+Betrag | \(|\dot{\vec r}| = \sqrt{R^2\omega^2 + u^2} = \sqrt{1.00 + 0.09}\,\mathrm{m/s} = 1.04\,\mathrm{m/s}\), zeitlich konstant.
+--- Um welche Höhe steigt es pro Umlauf (Ganghöhe)?
+zahl: 0.942 | m | 0.02
+loesung:
+Rechnung | Ein Umlauf dauert \(2\pi/\omega\); in dieser Zeit steigt es um \(2\pi u/\omega = 0.942\,\mathrm m\).
+--- Wie gross ist der Betrag der Beschleunigung, und wohin zeigt sie?
+zahl: 2.0 | m/s² | 0.02
+loesung:
+Ableiten | \(\ddot{\vec r} = -R\omega^2(\cos\omega t, \sin\omega t, 0)^\top\), also \(|\ddot{\vec r}| = R\omega^2 = 2.0\,\mathrm{m/s^2}\).
+Richtung | Waagrecht zur Zylinderachse hin. Die gleichförmige Bewegung längs \(z\) trägt nichts bei.
