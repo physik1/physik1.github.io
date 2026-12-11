@@ -1,7 +1,8 @@
 # Formelsammlung. Felder getrennt durch " ;; ": Name ;; Formel (LaTeX) ;; Bemerkung ;; Schreibweise der offiziellen Formelsammlung
 # Gruppenkopf: ## Titel | Kapitel (1–7, M = Mathematik, A = Ausblick) | Link
 
-## SI-Basiseinheiten und Konstanten | 1 | einfuehrung#groessen
+## SI-Basiseinheiten und Konstanten | 1 | einfuehrung#groessen | k1/einheit 0.5
+> Jede physikalische Grösse ist Zahlenwert mal Einheit. Eine Gleichung kann nur stimmen, wenn beide Seiten dieselbe Dimension haben.
 Basiseinheiten ;; \mathrm{m},\ \mathrm{s},\ \mathrm{kg},\ \mathrm{A},\ \mathrm{K},\ \mathrm{mol},\ \mathrm{cd} ;; Länge, Zeit, Masse, Stromstärke, Temperatur, Stoffmenge, Lichtstärke.
 Newton, Joule, Watt ;; 1\ \mathrm N = 1\ \tfrac{\mathrm{kg\,m}}{\mathrm{s^2}},\quad 1\ \mathrm J = 1\ \mathrm{N\,m},\quad 1\ \mathrm W = 1\ \tfrac{\mathrm J}{\mathrm s} ;; Drehmoment hat ebenfalls die Einheit N m, ist aber keine Energie.
 Pascal ;; 1\ \mathrm{Pa} = 1\ \tfrac{\mathrm N}{\mathrm{m^2}},\qquad 1\ \mathrm{bar} = 10^5\ \mathrm{Pa} ;; Druck.
@@ -16,6 +17,7 @@ Gaskonstante ;; R = N_Ak_B = 8.314\ \mathrm{\tfrac{J}{mol\,K}} ;;
 Kalorie ;; 1\ \mathrm{cal} = 4.19\ \mathrm J ;; veraltete Energieeinheit.
 
 ## Translation und Rotation im Vergleich | 4 | erhaltungsgroessen#drehimpuls
+> Jede Grösse der Translation hat ein Gegenstück der Drehung: \(m\) wird zu \(I_A\), \(x\) zu \(\varphi\), \(\vec F\) zu \(\vec M\). Wer die linke Seite kennt, kennt auch die rechte.
 Ort und Winkel ;; x \;\leftrightarrow\; \varphi ;;
 Geschwindigkeit ;; v = \dot x \;\leftrightarrow\; \omega = \dot\varphi ;;
 Beschleunigung ;; a = \dot v \;\leftrightarrow\; \alpha = \dot\omega ;;
@@ -26,43 +28,78 @@ Arbeit ;; W = \int\vec F\cdot d\vec r \;\leftrightarrow\; W = \int M\,d\varphi ;
 Kinetische Energie ;; \tfrac12 mv^2 \;\leftrightarrow\; \tfrac12 I_A\omega^2 ;; ;; \(E_\mathrm{kin}\), \(J_A\)
 Leistung ;; P = \vec F\cdot\vec v \;\leftrightarrow\; P = \vec M\cdot\vec\omega ;;
 
-## Ort, Geschwindigkeit, Beschleunigung | 2 | kinematik#geschwindigkeit
+## Ort, Geschwindigkeit, Beschleunigung | 2 | kinematik#geschwindigkeit | k2/ortsvektor 0.78
+> Geschwindigkeit und Beschleunigung sind Zeitableitungen des Ortsvektors. Integration führt den Weg zurück.
 Ortsvektor ;; \vec r(t) = \bigl(x(t),\,y(t),\,z(t)\bigr) ;;
 Mittlere Geschwindigkeit ;; \langle\vec v\rangle = \frac{\Delta\vec r}{\Delta t} ;;
-Momentane Geschwindigkeit ;; \vec v = \dot{\vec r} = \frac{d\vec r}{dt} ;; tangential zur Bahn.
+*Momentane Geschwindigkeit ;; \vec v = \dot{\vec r} = \frac{d\vec r}{dt} ;; tangential zur Bahn.
+  bedeutung: Änderungsrate des Ortes. Der Vektor zeigt in Bewegungsrichtung, sein Betrag ist die Bahngeschwindigkeit.
+  einheit: \(\mathrm{m/s}\)
+  folgt: Ableitung des [[Ortsvektors|Ortsvektor]]; nochmals abgeleitet ergibt sich die [[Momentane Beschleunigung]].
 Mittlere Beschleunigung ;; \langle\vec a\rangle = \frac{\Delta\vec v}{\Delta t} ;;
-Momentane Beschleunigung ;; \vec a = \dot{\vec v} = \ddot{\vec r} ;;
+*Momentane Beschleunigung ;; \vec a = \dot{\vec v} = \ddot{\vec r} ;;
+  bedeutung: Änderungsrate der Geschwindigkeit nach Betrag und Richtung.
+  einheit: \(\mathrm{m/s^2}\)
+  grenz: Gleichförmige Kreisbewegung: \(|\vec v|\) ist konstant, trotzdem gilt \(\vec a\neq0\) (siehe [[Zentripetalbeschleunigung]]).
 Tangential- und Normalanteil ;; \vec a = \dot v\,\hat e_t + \frac{v^2}{\rho}\,\hat e_n ;; \(\rho\): Krümmungsradius.
 
-## Geradlinige Bewegung | 2 | kinematik#geradlinig
-Gleichmässig beschleunigt ;; x(t) = x_0 + v_0t + \tfrac12 a t^2,\qquad v(t) = v_0 + at ;; nur für konstante Beschleunigung.
+## Geradlinige Bewegung | 2 | kinematik#geradlinig | k2/vtflaeche 0.8
+> Bei konstanter Beschleunigung folgen alle Formeln aus zweimaliger Integration von \(\ddot x = a\).
+*Gleichmässig beschleunigt ;; x(t) = x_0 + v_0t + \tfrac12 a t^2,\qquad v(t) = v_0 + at ;; nur für konstante Beschleunigung.
+  gilt: nur für \(a = \text{const}\); allgemein \(v(t) = v_0 + \int_0^t a\,dt'\).
+  einheit: jeder Summand in m: \([v_0t] = \mathrm{\tfrac ms\cdot s}\), \([at^2] = \mathrm{\tfrac m{s^2}\cdot s^2}\).
+  herleitung: Ausgangspunkt: \(\dot v = a = \text{const}\). || Einmal integrieren: \(v(t) = v_0 + \int_0^t a\,dt' = v_0 + at\). || Mit \(\dot x = v\) nochmals integrieren: \(x(t) = x_0 + \int_0^t (v_0 + at')\,dt'\). || Integral auswerten: \(x(t) = x_0 + v_0t + \tfrac12at^2\).
+  rechner: x(t) | m | x0+v0*t+0.5*a*t*t | x0:x_0:m:0, v0:v_0:m/s:2, a:a:m/s²:1.5, t:t:s:4
 Zeitfreie Form ;; v^2 = v_0^2 + 2a\,(x - x_0) ;;
+  bedeutung: Verknüpft Geschwindigkeit und Weg ohne die Zeit, etwa für Bremswege.
+  folgt: Mit \(F = ma\) ist das der [[Arbeitssatz]] für eine konstante Kraft.
+  herleitung: Aus \(v = v_0 + at\) folgt \(t = (v - v_0)/a\). || In \(x - x_0 = v_0t + \tfrac12at^2\) einsetzen. || Zusammenfassen: \(x - x_0 = \frac{v_0(v-v_0)}{a} + \frac{(v-v_0)^2}{2a} = \frac{v^2 - v_0^2}{2a}\). || Umstellen: \(v^2 = v_0^2 + 2a(x - x_0)\).
+  rechner: v | m/s | sqrt(v0*v0+2*a*s) | v0:v_0:m/s:0, a:a:m/s²:9.81, s:x-x_0:m:20
 
-## Würfe | 2 | kinematik#wurf
+## Würfe | 2 | kinematik#wurf | k2/waagrecht 0.85
+> Ohne Luftwiderstand sind die beiden Richtungen unabhängig: horizontal gleichförmig, vertikal gleichmässig beschleunigt.
 Schiefer Wurf ;; x = v_0\cos\alpha\,t,\qquad y = y_0 + v_0\sin\alpha\,t - \tfrac12 gt^2 ;; ohne Luftwiderstand.
-Flugzeit und Weite (y₀ = 0) ;; t_L = \frac{2v_0\sin\alpha}{g},\qquad x_W = \frac{v_0^2}{g}\sin2\alpha ;; maximal bei 45°.
+*Flugzeit und Weite (y₀ = 0) ;; t_L = \frac{2v_0\sin\alpha}{g},\qquad x_W = \frac{v_0^2}{g}\sin2\alpha ;; maximal bei 45°.
+  gilt: Abwurf und Landung auf gleicher Höhe, ohne Luftwiderstand.
+  grenz: \(\alpha = 45^\circ\) ergibt die maximale Weite \(v_0^2/g\). Die Winkel \(\alpha\) und \(90^\circ - \alpha\) ergeben dieselbe Weite.
+  herleitung: Aus dem [[schiefen Wurf|Schiefer Wurf]] mit \(y_0 = 0\): \(y(t) = t\,(v_0\sin\alpha - \tfrac12gt) = 0\). || Nichttriviale Nullstelle: \(t_L = 2v_0\sin\alpha/g\). || In \(x(t)\) einsetzen: \(x_W = v_0\cos\alpha\cdot\frac{2v_0\sin\alpha}{g}\). || Mit \(2\sin\alpha\cos\alpha = \sin2\alpha\): \(x_W = \frac{v_0^2}{g}\sin2\alpha\).
+  rechner: x_W | m | v*v/g*sin(2*a*PI/180) | v:v_0:m/s:20, a:\alpha:°:45, g:g:m/s²:9.81
 Steighöhe ;; h = \frac{v_0^2\sin^2\alpha}{2g} ;;
 
-## Kreisbewegung | 2 | kinematik#kreis
+## Kreisbewegung | 2 | kinematik#kreis | k2/kreisvek 0.82
+> Auch bei konstantem Betrag ändert die Geschwindigkeit ihre Richtung. Die Beschleunigung zeigt deshalb zum Zentrum.
 Winkel, Bogen ;; s = r\varphi ;; \(\varphi\) im Bogenmass.
 Gleichförmig ;; \varphi(t) = \varphi_0 + \omega t ;;
 Gleichmässig beschleunigt ;; \varphi(t) = \varphi_0 + \omega_0t + \tfrac12\alpha t^2 ;;
 Bahngeschwindigkeit ;; \vec v = \vec\omega\times\vec r,\qquad v = \omega r ;;
 Periode und Frequenz ;; T = \frac{2\pi}{\omega} = \frac{2\pi r}{v},\qquad f = \frac1T = \frac{\omega}{2\pi} ;;
 Winkelgeschwindigkeit als Vektor ;; \vec\omega = \frac{\vec r\times\vec v}{r^2} ;; senkrecht zur Bahnebene, Rechte-Hand-Regel.
-Zentripetalbeschleunigung ;; \vec a_Z = -\omega^2\vec r,\qquad a_Z = \omega^2 r = \frac{v^2}{r} ;;
+*Zentripetalbeschleunigung ;; \vec a_Z = -\omega^2\vec r,\qquad a_Z = \omega^2 r = \frac{v^2}{r} ;;
+  bedeutung: Beschleunigung, die einen Körper auf der Kreisbahn hält; sie zeigt zum Mittelpunkt.
+  folgt: Mit dem [[Aktionsprinzip]] wird daraus die [[Zentripetalkraft]].
+  herleitung: Ansatz \(\vec r = r\,(\cos\omega t,\ \sin\omega t)\). || Ableiten: \(\vec v = r\omega\,(-\sin\omega t,\ \cos\omega t)\), Betrag \(v = \omega r\). || Nochmals ableiten: \(\vec a = -r\omega^2(\cos\omega t,\ \sin\omega t) = -\omega^2\vec r\). || Betrag: \(a_Z = \omega^2r = v^2/r\).
+  rechner: a_Z | m/s² | v*v/r | v:v:m/s:10, r:r:m:50
 Polarkoordinaten ;; \vec v = \dot r\,\hat e_r + r\dot\varphi\,\hat e_\varphi ;;
 Beschleunigung in Polarkoordinaten ;; \vec a = (\ddot r - r\dot\varphi^2)\,\hat e_r + (r\ddot\varphi + 2\dot r\dot\varphi)\,\hat e_\varphi ;;
 
-## Newtonsche Axiome und Impuls | 3 | dynamik#aktion
+## Newtonsche Axiome und Impuls | 3 | dynamik#aktion | k3/kraftstoss 0.78
+> Kraft ist die zeitliche Änderung des Impulses. Die drei Axiome legen fest, wie Körper auf Kräfte reagieren und in welchen Bezugssystemen das gilt.
 Trägheitsgesetz ;; \vec F_\mathrm{res} = 0 \;\Rightarrow\; \vec v = \text{const} ;; gilt in Inertialsystemen.
-Aktionsprinzip ;; \vec F = \frac{d\vec p}{dt} = m\vec a ;; \(m\vec a\) nur bei konstanter Masse.
-Reaktionsprinzip ;; \vec F_{12} = -\vec F_{21} ;; Kräfte auf verschiedene Körper.
+*Aktionsprinzip ;; \vec F = \frac{d\vec p}{dt} = m\vec a ;; \(m\vec a\) nur bei konstanter Masse.
+  bedeutung: Eine resultierende Kraft ändert den Impuls; bei konstanter Masse ist die Beschleunigung proportional zur Kraft.
+  gilt: in Inertialsystemen; \(m\vec a\) nur bei konstanter Masse (sonst [[Schub]]).
+  einheit: \(1\ \mathrm N = 1\ \mathrm{kg\,m/s^2}\)
+*Reaktionsprinzip ;; \vec F_{12} = -\vec F_{21} ;; Kräfte auf verschiedene Körper.
+  bedeutung: Kräfte treten paarweise auf, gleich gross und entgegengesetzt, und greifen an verschiedenen Körpern an.
+  folgt: Daraus folgt die [[Impulserhaltung]] für abgeschlossene Systeme.
 Impuls ;; \vec p = m\vec v ;;
 Kraftstoss ;; \int_{t_A}^{t_E}\vec F\,dt = \vec p_E - \vec p_A ;;
-Impulserhaltung ;; \vec p_\mathrm{tot} = \text{const} ;; für abgeschlossene Systeme.
+*Impulserhaltung ;; \vec p_\mathrm{tot} = \text{const} ;; für abgeschlossene Systeme.
+  gilt: wenn die Summe der äusseren Kräfte verschwindet.
+  folgt: aus [[Aktionsprinzip]] und [[Reaktionsprinzip]]: Innere Kräfte heben sich paarweise auf.
 
-## Kräfte | 3 | dynamik#kraefte
+## Kräfte | 3 | dynamik#kraefte | k3/hooke 0.8
+> Kraftgesetze geben an, wie gross eine Kraft in einer bestimmten Situation ist. Eingesetzt in [[F = ma|Aktionsprinzip]] ergeben sie die Bewegungsgleichung.
 Gewichtskraft ;; \vec F_G = m\vec g ;; nahe der Erdoberfläche.
 Federkraft (Hooke) ;; F = -D\,(x - x_0) ;; \(D\): Federkonstante.
 Federenergie ;; U = \tfrac12 D\,(x - x_0)^2 ;;
@@ -71,130 +108,207 @@ Zentripetalkraft ;; F_Z = m\frac{v^2}{r} = m\omega^2 r ;;
 Auftrieb ;; F_A = \rho_\mathrm{Fl}\,V_K\,g ;; Gewicht des verdrängten Fluids. ;; \(\rho_F\)
 
 ## Reibung | 3 | dynamik#reibung
+> Reibung wirkt der Relativbewegung entgegen. Festkörperreibung hängt von der Normalkraft ab, Fluidreibung von der Geschwindigkeit.
 Haftreibung ;; F_R \le \mu_H F_N ;; ;; \(\mu_0\) statt \(\mu_H\)
-Gleitreibung ;; F_R = \mu_G F_N ;; unabhängig von Geschwindigkeit und Fläche. ;; \(\mu\) statt \(\mu_G\)
+*Gleitreibung ;; F_R = \mu_G F_N ;; unabhängig von Geschwindigkeit und Fläche. ;; \(\mu\) statt \(\mu_G\)
+  bedeutung: Kraft entgegen der Gleitrichtung, proportional zur Normalkraft.
+  grenz: Typisch ist \(\mu_G < \mu_H\): Ein Körper, der einmal gleitet, rutscht weiter.
 Rollreibung ;; F_R = \mu_R F_N ;; \(\mu_R\) ist viel kleiner als \(\mu_G\).
 Laminar (Stokes, Kugel) ;; \vec F_R = -6\pi\eta R\,\vec v ;; \(\eta\): Viskosität.
 Turbulent ;; F_R = \tfrac12 c_w\rho A v^2 ;; \(c_w\): Widerstandsbeiwert. ;; \(c_W\)
+  bedeutung: Widerstand durch beschleunigtes Fluid; wächst quadratisch mit der Geschwindigkeit.
+  folgt: Gleichgewicht mit der Gewichtskraft ergibt die [[Grenzgeschwindigkeit]].
 Grenzgeschwindigkeit ;; v_\infty = \frac{mg}{k}\ \text{(laminar)},\qquad v_\infty = \sqrt{\frac{2mg}{c_w\rho A}}\ \text{(turbulent)} ;;
+  herleitung: Im stationären Zustand ist \(\dot v = 0\): Die resultierende Kraft verschwindet. || Laminar: \(mg - kv_\infty = 0\), also \(v_\infty = mg/k\). || Turbulent: \(mg - \tfrac12c_w\rho Av_\infty^2 = 0\). || Nach \(v_\infty\) auflösen: \(v_\infty = \sqrt{2mg/(c_w\rho A)}\).
+  rechner: v_\infty | m/s | sqrt(2*m*g/(c*rho*A)) | m:m:kg:80, c:c_w:–:1.0, rho:\rho:kg/m³:1.2, A:A:m²:0.7, g:g:m/s²:9.81
 
 ## Beschleunigte und rotierende Bezugssysteme | 3 | dynamik#rotierend
+> In beschleunigten Systemen gilt \(m\vec a = \vec F\) nur mit zusätzlichen Trägheitskräften. Zu ihnen gibt es keine Gegenkraft.
 Galilei-Transformation ;; \vec r^{\,\prime} = \vec r - \vec u\,t,\qquad \vec v^{\,\prime} = \vec v - \vec u ;;
 Trägheitskraft ;; \vec F_T = -m\vec A ;; \(\vec A\): Beschleunigung des Bezugssystems.
 Bewegungsgleichung im rotierenden System ;; m\vec a^{\,\prime} = \vec F - 2m\,\vec\omega\times\vec v^{\,\prime} - m\,\vec\omega\times(\vec\omega\times\vec r^{\,\prime}) ;; konstantes \(\vec\omega\).
-Corioliskraft ;; \vec F_C = -2m\,\vec\omega\times\vec v^{\,\prime} ;;
+*Corioliskraft ;; \vec F_C = -2m\,\vec\omega\times\vec v^{\,\prime} ;;
+  bedeutung: Wirkt nur auf Körper, die sich im rotierenden System bewegen, senkrecht zu \(\vec v^{\,\prime}\) und \(\vec\omega\).
+  gilt: nur im rotierenden Bezugssystem; im Inertialsystem gibt es diese Kraft nicht.
+  grenz: Bewegung parallel zu \(\vec\omega\): keine Corioliskraft.
 Zentrifugalkraft ;; \vec F_Z = -m\,\vec\omega\times(\vec\omega\times\vec r^{\,\prime}),\qquad F_Z = m\omega^2r_\perp ;; ;; \(\vec F_{ZF}\)
 
-## Gravitation | 3 | dynamik#gravitation
-Gravitationsgesetz ;; \vec F = -G\frac{m_1m_2}{r^2}\,\hat e_r ;;
+## Gravitation | 3 | dynamik#gravitation | k3/gvonr 0.75
+> Die Gravitationskraft fällt mit \(1/r^2\) ab. Daraus folgen Bahngeschwindigkeit, Fluchtgeschwindigkeit und die Keplergesetze.
+*Gravitationsgesetz ;; \vec F = -G\frac{m_1m_2}{r^2}\,\hat e_r ;;
+  bedeutung: Anziehung zweier Massen, proportional zu beiden Massen und zu \(1/r^2\).
+  folgt: Nahe der Erdoberfläche wird daraus die [[Gewichtskraft]] mit \(g = GM/R^2\).
+  rechner: F | N | 6.674e-11*m1*m2/(r*r) | m1:m_1:kg:5.97e24, m2:m_2:kg:7.35e22, r:r:m:3.84e8
 Potentielle Energie ;; U(r) = -G\frac{m_1m_2}{r} ;; Nullpunkt im Unendlichen.
 Feld einer Kugel ;; g(r) = \frac{GM}{r^2}\ \ (r\ge R) ;; wie Punktmasse im Zentrum.
 Kreisbahngeschwindigkeit ;; v_K = \sqrt{\frac{GM}{r}} ;;
+  herleitung: Auf der Kreisbahn liefert die Gravitation die Zentripetalkraft. || \(\frac{mv^2}{r} = \frac{GMm}{r^2}\). || Die Masse \(m\) kürzt sich: \(v^2 = GM/r\). || \(v_K = \sqrt{GM/r}\), unabhängig von der Masse des Satelliten.
+  rechner: v_K | km/s | sqrt(6.674e-11*M/r)/1000 | M:M:kg:5.97e24, r:r:m:6.771e6
 Allgemeines Potential ;; U(\vec r) = -Gm\int_V\frac{\rho(\vec r^{\,\prime})}{|\vec r - \vec r^{\,\prime}|}\,d^3r' ;;
 Kraft aus dem Potential ;; \vec F = -\nabla U ;;
 
-## Arbeit, Leistung, Energie | 4 | erhaltungsgroessen#arbeit
-Arbeit ;; W = \int_C\vec F\cdot d\vec r ;; Linienintegral längs des Weges.
+## Arbeit, Leistung, Energie | 4 | erhaltungsgroessen#arbeit | k4/arbeit 0.66
+> Arbeit überträgt Energie. Für konservative Kräfte ist die Arbeit eine Differenz der potentiellen Energie, und die mechanische Energie bleibt erhalten.
+*Arbeit ;; W = \int_C\vec F\cdot d\vec r ;; Linienintegral längs des Weges.
+  bedeutung: Nur die Kraftkomponente längs des Weges verrichtet Arbeit.
+  einheit: \(1\ \mathrm J = 1\ \mathrm{N\,m}\)
+  grenz: Kraft senkrecht zur Bewegung, etwa die [[Zentripetalkraft]]: \(W = 0\).
 Leistung ;; P = \frac{dW}{dt} = \vec F\cdot\vec v ;;
-Kinetische Energie ;; T = \tfrac12 mv^2 = \frac{p^2}{2m} ;; ;; ebenfalls \(T\) (\(= E_\mathrm{kin}\))
+*Kinetische Energie ;; T = \tfrac12 mv^2 = \frac{p^2}{2m} ;; ;; ebenfalls \(T\) (\(= E_\mathrm{kin}\))
+  folgt: Ergibt sich aus dem [[Arbeitssatz]].
 Arbeitssatz ;; W_\mathrm{res} = T_E - T_A ;;
+  herleitung: \(W = \int\vec F\cdot d\vec r = \int m\dot{\vec v}\cdot\vec v\,dt\). || Es gilt \(\dot{\vec v}\cdot\vec v = \tfrac12\frac{d}{dt}v^2\). || Also \(W = \int\frac{d}{dt}\bigl(\tfrac12mv^2\bigr)dt = \tfrac12mv_E^2 - \tfrac12mv_A^2\).
 Potentielle Energie ;; U(\vec r_E) - U(\vec r_A) = -\int_{\vec r_A}^{\vec r_E}\vec F\cdot d\vec r ;; nur für konservative Kräfte.
 Konservative Kraft ;; \vec F = -\nabla U,\qquad \oint\vec F\cdot d\vec r = 0 ;;
 Nahe der Erdoberfläche ;; \Delta U = mg\,\Delta z ;;
-Energiesatz der Mechanik ;; T + U = \text{const} ;; ohne nichtkonservative Kräfte.
+*Energiesatz der Mechanik ;; T + U = \text{const} ;; ohne nichtkonservative Kräfte.
+  gilt: wenn nur konservative Kräfte Arbeit verrichten.
+  grenz: Mit Reibung: \(\Delta(T + U) = W_\mathrm{Reib} < 0\).
+  folgt: [[Arbeitssatz]] und Definition der potentiellen Energie für eine [[konservative Kraft|Konservative Kraft]]: \(W = T_E - T_A = U_A - U_E\).
 Fluchtgeschwindigkeit ;; v_F = \sqrt{\frac{2GM}{R}} = \sqrt{2gR} ;; Erde: 11.2 km/s.
+  herleitung: Gerade noch entkommen heisst: \(E = T + U = 0\), Ankunft im Unendlichen mit \(v = 0\). || \(\tfrac12mv_F^2 - \frac{GMm}{R} = 0\). || \(v_F = \sqrt{2GM/R}\). || Mit \(g = GM/R^2\): \(v_F = \sqrt{2gR} = \sqrt2\,v_K\) an der Oberfläche.
+  rechner: v_F | km/s | sqrt(2*6.674e-11*M/R)/1000 | M:M:kg:5.97e24, R:R:m:6.371e6
 
-## Systeme von Massenpunkten | 4 | erhaltungsgroessen#impuls
+## Systeme von Massenpunkten | 4 | erhaltungsgroessen#impuls | k4/schwerpunkt 0.5
+> Innere Kräfte heben sich paarweise auf. Der Schwerpunkt bewegt sich deshalb wie ein Massenpunkt unter den äusseren Kräften.
 Schwerpunkt ;; \vec r_S = \frac{1}{M}\sum_i m_i\vec r_i,\qquad M = \sum_i m_i ;;
-Schwerpunktsatz ;; M\ddot{\vec r}_S = \sum_i\vec F_{\mathrm{ext},i} ;;
+*Schwerpunktsatz ;; M\ddot{\vec r}_S = \sum_i\vec F_{\mathrm{ext},i} ;;
+  folgt: Summe der [[Bewegungsgleichungen|Aktionsprinzip]] aller Teilchen; innere Kräfte heben sich nach dem [[Reaktionsprinzip]] auf.
 Impuls im Schwerpunktsystem ;; \sum_i\vec p_i^{\,\prime} = 0 ;;
 Kinetische Energie (König) ;; T = \tfrac12 Mv_S^2 + \sum_i\tfrac12 m_iv_i'^2 ;;
 Drehimpuls (Zerlegung) ;; \vec L = \vec r_S\times M\vec v_S + \vec L^{\,\prime} ;;
 Drehimpulssatz ;; \frac{d\vec L}{dt} = \sum_i\vec M_{\mathrm{ext},i} ;;
 
-## Stösse | 4 | erhaltungsgroessen#stoss
+## Stösse | 4 | erhaltungsgroessen#stoss | k4/stossfaelle 1.05
+> Beim Stoss bleibt der Gesamtimpuls immer erhalten, die kinetische Energie nur beim elastischen Stoss.
 Elastischer Stoss ;; \textstyle\sum\vec p\ \text{und}\ \sum T\ \text{erhalten} ;;
-Elastisch, eindimensional ;; v_1' = \frac{(m_1 - m_2)v_1 + 2m_2v_2}{m_1+m_2},\qquad v_2' = \frac{(m_2 - m_1)v_2 + 2m_1v_1}{m_1+m_2} ;;
-Vollständig inelastisch ;; v' = \frac{m_1v_1 + m_2v_2}{m_1+m_2} ;; Körper bewegen sich gemeinsam weiter.
+*Elastisch, eindimensional ;; v_1' = \frac{(m_1 - m_2)v_1 + 2m_2v_2}{m_1+m_2},\qquad v_2' = \frac{(m_2 - m_1)v_2 + 2m_1v_1}{m_1+m_2} ;;
+  grenz: \(m_1 = m_2\): Die Geschwindigkeiten werden getauscht. \(m_2\gg m_1\), \(v_2 = 0\): \(v_1' = -v_1\) (Reflexion).
+  herleitung: Impuls: \(m_1(v_1 - v_1') = m_2(v_2' - v_2)\). || Energie: \(m_1(v_1^2 - v_1'^2) = m_2(v_2'^2 - v_2^2)\). || Zweite Gleichung durch die erste teilen (dritte binomische Formel): \(v_1 + v_1' = v_2 + v_2'\). || Dieses lineare System zusammen mit dem Impulssatz nach \(v_1'\) und \(v_2'\) auflösen.
+  rechner: v_1' | m/s | ((m1-m2)*v1+2*m2*v2)/(m1+m2) | m1:m_1:kg:1, m2:m_2:kg:3, v1:v_1:m/s:4, v2:v_2:m/s:0
+*Vollständig inelastisch ;; v' = \frac{m_1v_1 + m_2v_2}{m_1+m_2} ;; Körper bewegen sich gemeinsam weiter.
+  folgt: Der Energieverlust ist die [[Kinetische Energie der Relativbewegung]].
+  rechner: v' | m/s | (m1*v1+m2*v2)/(m1+m2) | m1:m_1:kg:1, m2:m_2:kg:3, v1:v_1:m/s:4, v2:v_2:m/s:0
 Reduzierte Masse ;; \mu = \frac{m_1m_2}{m_1+m_2} ;; für \(m_1\gg m_2\) ist \(\mu\approx m_2\).
 Kinetische Energie der Relativbewegung ;; T_\mathrm{rel} = \tfrac12\mu v_\mathrm{rel}^2 ;; nur dieser Anteil kann umgewandelt werden.
 
 ## Rakete | 4 | erhaltungsgroessen#rakete
+> Impulserhaltung für ein System, das laufend Masse ausstösst.
 Schub ;; m\frac{dv}{dt} = -u\frac{dm}{dt} ;; \(u\): Ausströmgeschwindigkeit relativ zur Rakete.
-Raketengleichung ;; v - v_0 = u\ln\frac{m_0}{m} ;; ohne äussere Kräfte.
+*Raketengleichung ;; v - v_0 = u\ln\frac{m_0}{m} ;; ohne äussere Kräfte.
+  grenz: Die Geschwindigkeit wächst nur logarithmisch: Für \(\Delta v = 3u\) braucht es \(m_0/m = e^3\approx20\).
+  herleitung: In der Zeit \(dt\) wird die Masse \(|dm|\) mit der Relativgeschwindigkeit \(u\) ausgestossen. || Impulserhaltung: \(m\,dv = -u\,dm\) (mit \(dm<0\)). || Variablen trennen: \(dv = -u\,\frac{dm}{m}\). || Von \(m_0\) bis \(m\) integrieren: \(v - v_0 = u\ln\frac{m_0}{m}\).
+  rechner: v-v_0 | km/s | u*log(m0/m)/1000 | u:u:m/s:3000, m0:m_0:t:500, m:m:t:100
 
-## Drehimpuls und Kepler | 4 | erhaltungsgroessen#kepler
+## Drehimpuls und Kepler | 4 | erhaltungsgroessen#kepler | k4/flaechensatz 0.85
+> Im Zentralfeld bleibt der Drehimpuls erhalten. Zusammen mit dem Energiesatz bestimmt er Form und Umlaufzeit der Bahn.
 Drehmoment ;; \vec M = \vec r\times\vec F,\qquad M = rF\sin\varphi ;;
 Drehimpuls ;; \vec L = \vec r\times\vec p ;;
-Drallsatz ;; \vec M = \dot{\vec L} ;;
-Flächensatz (2. Kepler) ;; \frac{dA}{dt} = \frac{L}{2m} = \text{const} ;; gilt in jedem Zentralfeld.
-3. Keplersches Gesetz ;; \frac{T^2}{a^3} = \frac{4\pi^2}{G(m_1+m_2)}\approx\frac{4\pi^2}{GM} ;;
+*Drallsatz ;; \vec M = \dot{\vec L} ;;
+  folgt: Drehgegenstück zum [[Aktionsprinzip]]: \(\vec M\) statt \(\vec F\), \(\vec L\) statt \(\vec p\).
+  gilt: Bezugspunkt fest im Inertialsystem oder im Schwerpunkt.
+*Flächensatz (2. Kepler) ;; \frac{dA}{dt} = \frac{L}{2m} = \text{const} ;; gilt in jedem Zentralfeld.
+  herleitung: In der Zeit \(dt\) überstreicht der Fahrstrahl das Dreieck \(dA = \tfrac12|\vec r\times d\vec r|\). || Mit \(d\vec r = \vec v\,dt\): \(\frac{dA}{dt} = \tfrac12|\vec r\times\vec v| = \frac{L}{2m}\). || Zentralkraft: \(\vec M = \vec r\times\vec F = 0\), also ist \(\vec L\) konstant. || Damit ist auch \(dA/dt\) konstant.
+*3. Keplersches Gesetz ;; \frac{T^2}{a^3} = \frac{4\pi^2}{G(m_1+m_2)}\approx\frac{4\pi^2}{GM} ;;
+  herleitung: Kreisbahn: Die Gravitation liefert die Zentripetalkraft, \(m\omega^2r = GMm/r^2\). || Mit \(\omega = 2\pi/T\): \(\frac{4\pi^2}{T^2}\,r = \frac{GM}{r^2}\). || Umstellen: \(\frac{T^2}{r^3} = \frac{4\pi^2}{GM}\). || Für Ellipsen tritt die grosse Halbachse \(a\) an die Stelle von \(r\).
+  rechner: T | Tage | 2*PI*sqrt(a**3/(6.674e-11*M))/86400 | a:a:m:3.844e8, M:M:kg:5.97e24
 Ellipse ;; r(\varphi) = \frac{p}{1 + \varepsilon\cos\varphi},\qquad p = a(1-\varepsilon^2) = \frac{b^2}{a} ;; Ursprung im Brennpunkt.
 Halbachsen ;; a = \frac{GMm}{2|E|},\qquad b = \frac{L}{\sqrt{2m|E|}} ;;
 Exzentrizität ;; \varepsilon^2 = 1 - \frac{2|E|L^2}{G^2M^2m^3} ;;
 Effektives Potential ;; U_\mathrm{eff}(r) = \frac{L^2}{2mr^2} - \frac{GMm}{r} ;; ;; \(E_p^\mathrm{eff}\)
 Bahntyp ;; E<0:\ \text{Ellipse},\quad E = 0:\ \text{Parabel},\quad E > 0:\ \text{Hyperbel} ;; Kreis bei \(E = U_\mathrm{eff,min}\).
 
-## Statik und Schwerpunkt | 5 | starre-koerper#statik
-Gleichgewicht ;; \sum_i\vec F_i = 0,\qquad \sum_i\vec M_i = 0 ;; Momente bezüglich jedes Punktes.
+## Statik und Schwerpunkt | 5 | starre-koerper#statik | k5/gleichgewicht 0.5
+> Ein starrer Körper ruht, wenn Kraftsumme und Drehmomentsumme verschwinden.
+*Gleichgewicht ;; \sum_i\vec F_i = 0,\qquad \sum_i\vec M_i = 0 ;; Momente bezüglich jedes Punktes.
+  bedeutung: Keine Beschleunigung des Schwerpunkts und keine Winkelbeschleunigung.
 Schwerpunkt (kontinuierlich) ;; \vec r_S = \frac1M\int_V\vec r\,\rho(\vec r)\,dV ;;
 Gesamtmasse ;; M = \int_V\rho(\vec r)\,dV ;;
 Stabilität ;; U'(q_0) = 0,\qquad U''(q_0) > 0\ \text{stabil} ;;
 
-## Trägheitsmoment und starre Rotation | 5 | starre-koerper#traegheitsmomente
+## Trägheitsmoment und starre Rotation | 5 | starre-koerper#traegheitsmomente | k5/steiner 0.72
+> Das Trägheitsmoment ist die Masse der Drehbewegung. Es hängt quadratisch davon ab, wie weit die Masse von der Achse entfernt ist.
 Trägheitsmoment ;; I_A = \sum_i m_ir_{i\perp}^2 = \int r_\perp^2\,dm ;; ;; \(J_A\)
-Satz von Steiner ;; I_A = I_S + ma^2 ;; \(a\): Abstand der parallelen Achsen. ;; \(J_A = J_Z + m d^2\)
-Rotationsenergie ;; T_\mathrm{rot} = \tfrac12 I\omega^2 ;; ;; \(J\)
-Drallsatz für feste Achse ;; M = I_A\,\alpha ;; ;; \(J_A\)
+*Satz von Steiner ;; I_A = I_S + ma^2 ;; \(a\): Abstand der parallelen Achsen. ;; \(J_A = J_Z + m d^2\)
+  grenz: Für die Schwerpunktachse ist das Trägheitsmoment am kleinsten.
+  herleitung: Lage jedes Massenelements senkrecht zur Achse: \(\vec r_\perp = \vec a + \vec r_\perp^{\,\prime}\), \(\vec r^{\,\prime}\) vom Schwerpunkt aus. || \(I_A = \int(\vec a + \vec r_\perp^{\,\prime})^2dm = a^2\!\int dm + 2\vec a\cdot\!\int\vec r_\perp^{\,\prime}dm + \int r_\perp'^2dm\). || Der mittlere Term verschwindet, denn \(\int\vec r^{\,\prime}dm = 0\) (Definition des Schwerpunkts). || Es bleibt \(I_A = ma^2 + I_S\).
+  rechner: I_A | kg m² | Is+m*a*a | Is:I_S:kg m²:0.02, m:m:kg:2, a:a:m:0.1
+*Rotationsenergie ;; T_\mathrm{rot} = \tfrac12 I\omega^2 ;; ;; \(J\)
+*Drallsatz für feste Achse ;; M = I_A\,\alpha ;; ;; \(J_A\)
+  folgt: Drehgegenstück zu \(F = ma\) ([[Aktionsprinzip]]).
 Stab, Mitte ;; I_S = \tfrac1{12}m\ell^2 ;;
 Vollzylinder, Achse ;; I_S = \tfrac12 mR^2 ;;
 Vollkugel ;; I_S = \tfrac25 mR^2 ;;
 Dünner Ring ;; I_S = mR^2 ;;
 Physikalisches Pendel ;; T = 2\pi\sqrt{\frac{I_A}{mgs}} ;; \(s\): Abstand Achse zu Schwerpunkt.
+  rechner: T | s | 2*PI*sqrt(I/(m*9.81*s)) | I:I_A:kg m²:0.1, m:m:kg:1, s:s:m:0.2
 Präzession (schneller Kreisel) ;; \omega_P = \frac{mgs}{I\omega} ;;
 
 ## Rollen | 5 | starre-koerper#rollen
+> Beim Rollen ohne Schlupf sind Translation und Rotation über \(v = R\omega\) gekoppelt. Ein Teil der Energie steckt in der Drehung.
 Rollbedingung ;; s = R\varphi,\qquad v = R\omega,\qquad a = R\alpha ;; ohne Schlupf.
-Rollen auf der schiefen Ebene ;; a = \frac{g\sin\alpha}{1 + I_S/(mR^2)} ;;
+*Rollen auf der schiefen Ebene ;; a = \frac{g\sin\alpha}{1 + I_S/(mR^2)} ;;
+  grenz: Kugel (\(I_S/mR^2 = 2/5\)) vor Zylinder (\(1/2\)) vor Ring (\(1\)), unabhängig von Masse und Radius.
+  herleitung: Translation: \(ma = mg\sin\alpha - F_H\), \(F_H\): Haftreibung am Auflagepunkt. || Rotation um den Schwerpunkt: \(I_S\ddot\varphi = F_HR\). || Rollbedingung \(a = R\ddot\varphi\): \(F_H = I_Sa/R^2\). || Einsetzen: \(a\,(m + I_S/R^2) = mg\sin\alpha\), also \(a = \frac{g\sin\alpha}{1 + I_S/(mR^2)}\).
+  rechner: a | m/s² | 9.81*sin(al*PI/180)/(1+k) | al:\alpha:°:30, k:I_S/(mR^2):–:0.5
 Rollreibung ;; F_R = \mu_R F_N ;;
 
-## Harmonischer Oszillator | 6 | schwingungen#ho
-Bewegungsgleichung ;; \ddot x + \omega_0^2x = 0 ;; ;; \(\omega\) statt \(\omega_0\)
-Lösung ;; x(t) = A_0\cos(\omega_0t + \varphi_0) ;; ;; \(A\sin(\omega t + \delta)\)
+## Harmonischer Oszillator | 6 | schwingungen#ho | k6/xva 0.85
+> Eine rücktreibende Kraft proportional zur Auslenkung führt auf die Schwingungsgleichung. Die Frequenz hängt nicht von der Amplitude ab.
+*Bewegungsgleichung ;; \ddot x + \omega_0^2x = 0 ;; ;; \(\omega\) statt \(\omega_0\)
+  bedeutung: Die Beschleunigung ist proportional zur Auslenkung und ihr entgegengerichtet.
+  folgt: Aus [[Federkraft (Hooke)]] und [[Aktionsprinzip]]: \(m\ddot x = -Dx\).
+*Lösung ;; x(t) = A_0\cos(\omega_0t + \varphi_0) ;; ;; \(A\sin(\omega t + \delta)\)
+  bedeutung: \(A_0\) und \(\varphi_0\) folgen aus den Anfangsbedingungen, \(\omega_0\) nur aus dem System.
 Amplitude aus Anfangswerten ;; A_0 = \sqrt{x_0^2 + v_0^2/\omega_0^2} ;;
 Periode und Frequenz ;; T = \frac{2\pi}{\omega_0},\qquad f = \frac{\omega_0}{2\pi} ;;
-Federpendel ;; \omega_0 = \sqrt{D/m} ;;
-Fadenpendel ;; \omega_0 = \sqrt{g/\ell} ;; kleine Ausschläge.
+*Federpendel ;; \omega_0 = \sqrt{D/m} ;;
+  grenz: Unabhängig von der Amplitude und von \(g\).
+  rechner: T | s | 2*PI*sqrt(m/D) | m:m:kg:0.5, D:D:N/m:20
+*Fadenpendel ;; \omega_0 = \sqrt{g/\ell} ;; kleine Ausschläge.
+  gilt: für kleine Auslenkungen, \(\sin\varphi\approx\varphi\); bei \(30^\circ\) ist \(T\) etwa 1.7 % grösser.
+  herleitung: Drallsatz um den Aufhängepunkt: \(m\ell^2\ddot\varphi = -mg\ell\sin\varphi\). || Für kleine Winkel \(\sin\varphi\approx\varphi\): \(\ddot\varphi + \frac g\ell\varphi = 0\). || Vergleich mit der [[Bewegungsgleichung]] des Oszillators: \(\omega_0 = \sqrt{g/\ell}\).
+  rechner: T | s | 2*PI*sqrt(l/g) | l:\ell:m:1, g:g:m/s²:9.81
 Energie ;; E = \tfrac12 m\dot x^2 + \tfrac12 Dx^2 = \tfrac12 DA_0^2 ;;
 Zeitmittel ;; \langle T\rangle = \langle U\rangle = \tfrac12 E ;; ;; \(\langle E_\mathrm{kin}\rangle = \langle E_\mathrm{pot}\rangle\)
 Kleine Schwingungen ;; \omega_0 = \sqrt{U''(x_0)/m} ;; Taylor-Näherung um das Minimum.
 
-## Gedämpfte Schwingung | 6 | schwingungen#gedaempft
-Bewegungsgleichung ;; \ddot x + 2\delta\dot x + \omega_0^2x = 0,\qquad \delta = \frac{b}{2m} ;; ;; \(\rho\) statt \(\delta\)
-Schwingfall ;; x = A_0e^{-\delta t}\cos(\omega t + \varphi_0),\qquad \omega = \sqrt{\omega_0^2-\delta^2} ;; \(\delta<\omega_0\).
+## Gedämpfte Schwingung | 6 | schwingungen#gedaempft | k6/dreifaelle 0.8
+> Geschwindigkeitsproportionale Reibung lässt die Schwingung exponentiell abklingen. Das Verhältnis \(\delta/\omega_0\) entscheidet über die Form der Lösung.
+*Bewegungsgleichung ;; \ddot x + 2\delta\dot x + \omega_0^2x = 0,\qquad \delta = \frac{b}{2m} ;; ;; \(\rho\) statt \(\delta\)
+  folgt: Zur Federkraft kommt die Reibungskraft \(-b\dot x\), vgl. [[Laminar (Stokes, Kugel)]].
+*Schwingfall ;; x = A_0e^{-\delta t}\cos(\omega t + \varphi_0),\qquad \omega = \sqrt{\omega_0^2-\delta^2} ;; \(\delta<\omega_0\).
+  grenz: \(\delta\to0\): ungedämpfter Oszillator. \(\delta\to\omega_0\): [[Aperiodischer Grenzfall]].
 Aperiodischer Grenzfall ;; x = (A_1 + A_2t)\,e^{-\delta t} ;; \(\delta = \omega_0\).
 Kriechfall ;; x = e^{-\delta t}\bigl(A_1e^{\kappa t} + A_2e^{-\kappa t}\bigr),\qquad \kappa = \sqrt{\delta^2-\omega_0^2} ;; \(\delta > \omega_0\).
 Energieabnahme ;; E(t) = E_0\,e^{-2\delta t} ;; schwache Dämpfung. ;; \(E_0e^{-t/\tau}\), \(\tau = 1/(2\rho)\)
 Verlustleistung ;; P = -b\dot x^2 = -2\delta m\dot x^2 ;;
-Gütefaktor ;; Q = \frac{\omega_0}{2\delta} = 2\pi\frac{E}{|\Delta E|_\mathrm{Periode}} ;; ;; \(Q = 2\pi\tau/T\)
+*Gütefaktor ;; Q = \frac{\omega_0}{2\delta} = 2\pi\frac{E}{|\Delta E|_\mathrm{Periode}} ;; ;; \(Q = 2\pi\tau/T\)
+  bedeutung: Ungefähr die Zahl der Schwingungen, bis die Energie auf \(e^{-2\pi}\) gefallen ist; zugleich die Überhöhung bei Resonanz.
+  rechner: Q | – | w0/(2*d) | w0:\omega_0:1/s:6.3, d:\delta:1/s:0.1
 
-## Erzwungene Schwingung | 6 | schwingungen#erzwungen
+## Erzwungene Schwingung | 6 | schwingungen#erzwungen | k6/resonanz 0.8
+> Nach dem Einschwingen folgt der Oszillator der Anregungsfrequenz. Amplitude und Phase hängen von \(\eta = \Omega/\omega_0\) und der Dämpfung ab.
 Bewegungsgleichung ;; \ddot x + 2\delta\dot x + \omega_0^2x = \frac{F_0}{m}\cos\Omega t ;;
 Stationäre Lösung ;; x = A_\mathrm{os}\cos(\Omega t + \varphi_0) ;; nach dem Einschwingen, \(t\gg1/\delta\).
-Amplitude ;; A_\mathrm{os} = \frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2 + 4\delta^2\Omega^2}} ;; ;; \(C_2\)
+*Amplitude ;; A_\mathrm{os} = \frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2 + 4\delta^2\Omega^2}} ;; ;; \(C_2\)
 Dimensionslos ;; \frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{(1-\eta^2)^2 + 4\xi^2\eta^2}},\quad \eta = \frac{\Omega}{\omega_0},\ \xi = \frac{\delta}{\omega_0} ;;
+  rechner: A_\mathrm{os}/x_\mathrm{st} | – | 1/sqrt((1-e*e)**2+4*x*x*e*e) | e:\eta:–:0.9, x:\xi:–:0.1
 Phase ;; \tan\varphi_0 = -\frac{2\delta\Omega}{\omega_0^2-\Omega^2},\qquad -\pi\le\varphi_0\le0 ;; ;; \(\phi\)
 Grenzfälle ;; \Omega\ll\omega_0:\ A_\mathrm{os}\approx x_\mathrm{st};\quad \Omega = \omega_0:\ A_\mathrm{os} = Q\,x_\mathrm{st};\quad \Omega\gg\omega_0:\ A_\mathrm{os}\approx\frac{F_0}{m\Omega^2} ;;
 Amplitudenresonanz ;; \Omega_\mathrm{res} = \sqrt{\omega_0^2 - 2\delta^2} ;;
 
-## Überlagerung und Kopplung | 6 | schwingungen#ueberlagerung
+## Überlagerung und Kopplung | 6 | schwingungen#ueberlagerung | k6/moden 0.85
+> Die Schwingungsgleichung ist linear: Summen von Lösungen sind wieder Lösungen.
 Gleiche Frequenz ;; A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos(\varphi_1-\varphi_2)} ;;
 Phase der Summe ;; \tan\varphi = \frac{A_1\sin\varphi_1 + A_2\sin\varphi_2}{A_1\cos\varphi_1 + A_2\cos\varphi_2} ;;
 Schwebung ;; x = 2A_0\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)\cos\Bigl(\frac{\omega_1+\omega_2}{2}t\Bigr) ;;
-Schwebungsperiode ;; T_S = \frac{2\pi}{|\omega_1-\omega_2|} ;; ;; \(f_s = \omega_s/(2\pi)\)
+*Schwebungsperiode ;; T_S = \frac{2\pi}{|\omega_1-\omega_2|} ;; ;; \(f_s = \omega_s/(2\pi)\)
+  rechner: T_S | s | 2*PI/abs(w1-w2) | w1:\omega_1:1/s:10, w2:\omega_2:1/s:9.5
 Gekoppelte Pendel ;; \omega_1 = \omega_0,\qquad \omega_2 = \sqrt{\omega_0^2 + 2D/m} ;; gleichläufige und gegenläufige Mode.
 
-## Lineare Differentialgleichungen 2. Ordnung | M |
+## Lineare Differentialgleichungen 2. Ordnung | M | 
+> Der Exponentialansatz führt jede lineare Gleichung mit konstanten Koeffizienten auf eine quadratische Gleichung zurück.
 Homogene Gleichung ;; \ddot u + a_1\dot u + a_0u = 0 ;;
 Exponentialansatz ;; u = e^{\lambda t}\ \Rightarrow\ \lambda^2 + a_1\lambda + a_0 = 0 ;;
 Lösung, Δ = a₁² − 4a₀ > 0 ;; u = C_1e^{\lambda_1t} + C_2e^{\lambda_2t} ;;
@@ -205,13 +319,15 @@ Ansatz für s(t) = Polynom ;; u_p = \sum_\mu A_\mu t^\mu ;; mal \(t^\nu\), falls
 Ansatz für s(t) = e^{αt}·Polynom ;; u_p = e^{\alpha t}\sum_\mu A_\mu t^\mu ;; mal \(t^\nu\) im Resonanzfall.
 Ansatz für s(t) = cos/sin ;; u_p = \cos\omega t\sum B_\mu t^\mu + \sin\omega t\sum C_\mu t^\mu ;; mal \(t^\nu\), falls \(i\omega\) Nullstelle ist.
 
-## Fourier-Darstellung | A |
+## Fourier-Darstellung | A | 
+> Jede periodische Funktion lässt sich als Summe harmonischer Schwingungen schreiben.
 Fourierreihe ;; f(t) = \frac{a_0}{2} + \sum_{n=1}^\infty\bigl(a_n\cos n\omega_0t + b_n\sin n\omega_0t\bigr),\quad \omega_0 = \frac{2\pi}{T} ;;
 Koeffizienten ;; a_n = \frac2T\int_0^T f(t)\cos n\omega_0t\,dt,\qquad b_n = \frac2T\int_0^T f(t)\sin n\omega_0t\,dt ;;
 Komplexe Form ;; f(t) = \sum_{n=-\infty}^{\infty}c_ne^{in\omega_0t},\qquad c_n = \frac1T\int_0^Tf(t)e^{-in\omega_0t}\,dt ;;
 Fourierintegral ;; f(t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}A(\omega)e^{i\omega t}\,d\omega ;;
 
 ## Temperatur und Wärme | 7 | thermodynamik#temperatur
+> Temperatur ist die Grösse, die im thermischen Gleichgewicht übereinstimmt. Wärme ist Energie, die wegen eines Temperaturunterschieds übertragen wird.
 Nullter Hauptsatz ;; A\sim C,\ B\sim C\ \Rightarrow\ A\sim B ;; thermisches Gleichgewicht ist transitiv.
 Wärmekapazität ;; C = \frac{\delta Q}{dT} ;;
 Spezifisch und molar ;; c = \frac{1}{m}\frac{\delta Q}{dT},\qquad C_\mathrm{mol} = \frac{1}{\nu}\frac{\delta Q}{dT} ;; ;; \(c_m\), \(c_M\), Stoffmenge \(n\)
@@ -219,31 +335,47 @@ Mischungstemperatur ;; T_m = \frac{C_1T_1 + C_2T_2}{C_1 + C_2} ;; ohne Phasenüb
 Dulong-Petit ;; C_\mathrm{mol}\approx 3R\approx 25\ \mathrm{\tfrac{J}{mol\,K}} ;; Festkörper bei Raumtemperatur.
 Stoffmenge ;; \nu = \frac{m}{M} = \frac{N}{N_A} ;; ;; \(n\) statt \(\nu\)
 
-## Ideales Gas und kinetische Gastheorie | 7 | thermodynamik#ideales-gas
-Zustandsgleichung ;; pV = \nu RT = Nk_BT ;; ;; \(pV = nRT\)
+## Ideales Gas und kinetische Gastheorie | 7 | thermodynamik#ideales-gas | k7/maxwell 0.78
+> Druck entsteht aus Teilchenstössen auf die Wand. Daraus folgt der Zusammenhang zwischen Temperatur und mittlerer kinetischer Energie.
+*Zustandsgleichung ;; pV = \nu RT = Nk_BT ;; ;; \(pV = nRT\)
+  einheit: \([pV] = \mathrm{Pa\cdot m^3} = \mathrm J\), wie \([\nu RT]\).
+  rechner: p | kPa | n*8.314*T/V/1000 | n:\nu:mol:1, T:T:K:273.15, V:V:m³:0.0224
 Gay-Lussac ;; V\propto T\ (p\ \text{konst.}),\qquad p\propto T\ (V\ \text{konst.}) ;;
 Molvolumen ;; V_\mathrm{mol} = 22.4\ \mathrm{L/mol} ;; bei 0 °C und 1013 hPa.
 Druck aus Stössen ;; pV = \tfrac13 Nm\langle v^2\rangle = \tfrac23 N\langle E_\mathrm{kin}\rangle ;;
-Temperatur ;; \langle E_\mathrm{kin}\rangle = \tfrac32 k_BT ;; Translation.
-Gleichverteilungssatz ;; U = \frac f2\,\nu RT ;; \(f\): Zahl der Freiheitsgrade. ;; \(U = \frac f2 nRT\)
+*Temperatur ;; \langle E_\mathrm{kin}\rangle = \tfrac32 k_BT ;; Translation.
+  bedeutung: Die Temperatur misst die mittlere kinetische Energie der Translation pro Teilchen.
+  rechner: \sqrt{\langle v^2\rangle} | m/s | sqrt(3*8.314*T/(M/1000)) | T:T:K:293, M:M_\mathrm{mol}:g/mol:28
+*Gleichverteilungssatz ;; U = \frac f2\,\nu RT ;; \(f\): Zahl der Freiheitsgrade. ;; \(U = \frac f2 nRT\)
 Freiheitsgrade ;; f = 3\ \text{(einatomig)},\quad 5\ \text{(zweiatomig)},\quad 6\ \text{(nichtlinear)} ;; Schwingungen erst bei hoher Temperatur.
 
-## Erster Hauptsatz und Zustandsänderungen | 7 | thermodynamik#zustandsaenderungen
-Erster Hauptsatz ;; \Delta U = \Delta Q + \Delta W ;; zugeführte Wärme und am Gas verrichtete Arbeit positiv. ;; \(dU = \delta W + \delta Q\)
-Volumenarbeit ;; \Delta W = -\int_{V_1}^{V_2}p\,dV ;;
+## Erster Hauptsatz und Zustandsänderungen | 7 | thermodynamik#zustandsaenderungen | k7/isothermen 0.8
+> Energieerhaltung für thermodynamische Systeme. Je nach Prozess fällt einer der Terme weg.
+*Erster Hauptsatz ;; \Delta U = \Delta Q + \Delta W ;; zugeführte Wärme und am Gas verrichtete Arbeit positiv. ;; \(dU = \delta W + \delta Q\)
+  bedeutung: Die innere Energie ändert sich nur durch zugeführte Wärme und am System verrichtete Arbeit.
+  gilt: Vorzeichen: Energiezufuhr an das System zählt positiv.
+  folgt: Mit der [[Volumenarbeit]] und der [[inneren Energie|Gleichverteilungssatz]] des idealen Gases ergeben sich alle Zustandsänderungen.
+*Volumenarbeit ;; \Delta W = -\int_{V_1}^{V_2}p\,dV ;;
+  bedeutung: Bei Expansion (\(dV>0\)) gibt das Gas Arbeit ab, \(\Delta W<0\).
 Molare Wärmekapazitäten ;; C_{V,\mathrm{mol}} = \frac f2R,\qquad C_{p,\mathrm{mol}} = C_{V,\mathrm{mol}} + R ;; ;; \(C_{M,V}\), \(C_{M,p}\)
 Adiabatenexponent ;; \kappa = \frac{C_p}{C_V} = \frac{f+2}{f} ;;
+  rechner: \kappa | – | (f+2)/f | f:f:–:5
 Isochor ;; \Delta W = 0,\qquad \Delta Q = \Delta U = \nu C_{V,\mathrm{mol}}\Delta T ;;
 Isobar ;; \Delta W = -p\,\Delta V,\qquad \Delta Q = \nu C_{p,\mathrm{mol}}\Delta T ;;
 Isotherm ;; \Delta U = 0,\qquad \Delta Q = -\Delta W = \nu RT\ln\frac{V_2}{V_1} ;;
-Adiabatisch ;; \Delta Q = 0,\qquad pV^\kappa,\ TV^{\kappa-1},\ T^\kappa p^{1-\kappa}\ \text{konstant} ;; Poisson-Gleichungen.
+  herleitung: \(T\) konstant, also \(\Delta U = 0\) und \(\Delta Q = -\Delta W\). || Mit \(p = \nu RT/V\): \(\Delta W = -\int_{V_1}^{V_2}\frac{\nu RT}{V}\,dV\). || Integrieren: \(\Delta W = -\nu RT\ln\frac{V_2}{V_1}\).
+  rechner: \Delta Q | J | n*8.314*T*log(r) | n:\nu:mol:1, T:T:K:300, r:V_2/V_1:–:2
+*Adiabatisch ;; \Delta Q = 0,\qquad pV^\kappa,\ TV^{\kappa-1},\ T^\kappa p^{1-\kappa}\ \text{konstant} ;; Poisson-Gleichungen.
+  herleitung: \(\delta Q = 0\): \(dU = -p\,dV\) mit \(dU = \nu C_{V,\mathrm{mol}}\,dT\). || \(p = \nu RT/V\) einsetzen: \(C_{V,\mathrm{mol}}\frac{dT}{T} = -R\frac{dV}{V}\). || Mit \(R = C_{p,\mathrm{mol}} - C_{V,\mathrm{mol}}\) und \(\kappa = C_p/C_V\): \(\frac{dT}{T} = -(\kappa - 1)\frac{dV}{V}\). || Integrieren: \(TV^{\kappa-1} = \text{const}\); mit der Zustandsgleichung folgt \(pV^\kappa = \text{const}\).
 Rüchardt-Versuch ;; \omega_0^2 = \frac{\kappa p_0A^2}{mV_0} ;;
 Kreisprozess ;; |W| = \oint p\,dV = Q_\mathrm{zu} - |Q_\mathrm{ab}| ;; Fläche im pV-Diagramm.
-Wirkungsgrad ;; \eta = \frac{|W|}{Q_\mathrm{zu}} < 1 ;;
+*Wirkungsgrad ;; \eta = \frac{|W|}{Q_\mathrm{zu}} < 1 ;;
 Leistungszahlen ;; \varepsilon_\mathrm{WP} = \frac{|Q_\mathrm{ab}|}{|W|},\qquad \varepsilon_\mathrm{KS} = \frac{Q_\mathrm{zu}}{|W|} = \varepsilon_\mathrm{WP} - 1 ;;
 
-## Zweiter Hauptsatz, Entropie, reale Gase | A |
-Carnot-Wirkungsgrad ;; \eta_C = 1 - \frac{T_K}{T_W} ;; obere Grenze für jede Wärmekraftmaschine.
+## Zweiter Hauptsatz, Entropie, reale Gase | A |  | k7/kreisflaeche 0.8
+> Der zweite Hauptsatz begrenzt den Wirkungsgrad jeder Wärmekraftmaschine.
+*Carnot-Wirkungsgrad ;; \eta_C = 1 - \frac{T_K}{T_W} ;; obere Grenze für jede Wärmekraftmaschine.
+  rechner: \eta_C | % | 100*(1-Tk/Tw) | Tw:T_W:K:800, Tk:T_K:K:300
 Carnot-Wärmepumpe und -Kältemaschine ;; \varepsilon_\mathrm{WP} = \frac{T_W}{T_W - T_K},\qquad \varepsilon_\mathrm{KS} = \frac{T_K}{T_W - T_K} ;;
 Entropie ;; dS = \frac{\delta Q_\mathrm{rev}}{T},\qquad \Delta S = \int\frac{\delta Q_\mathrm{rev}}{T} ;;
 Statistische Entropie ;; S = k_B\ln\mathcal W ;; \(\mathcal W\): Zahl der Mikrozustände.
@@ -251,7 +383,8 @@ Van-der-Waals-Gas ;; \Bigl(p + \frac{a\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT ;; ;
 Latente Wärme ;; Q = m\,L ;; bei konstanter Temperatur.
 Clausius-Clapeyron ;; \frac{dp}{dT} = \frac{L}{T\,(v_d - v_{fl})} ;; \(v\): spezifische Volumina.
 
-## Geometrie und Koordinaten | M |
+## Geometrie und Koordinaten | M | 
+> Flächen, Volumina und Koordinatensysteme, die in Herleitungen immer wieder vorkommen.
 Kreis ;; U = 2\pi r,\qquad A = \pi r^2 ;;
 Kugel ;; A = 4\pi r^2,\qquad V = \tfrac43\pi r^3 ;;
 Zylinder ;; A = 2\pi rh + 2\pi r^2,\qquad V = \pi r^2h ;;
@@ -259,7 +392,8 @@ Polarkoordinaten ;; x = r\cos\varphi,\quad y = r\sin\varphi,\qquad dA = r\,dr\,d
 Zylinderkoordinaten ;; (\rho\cos\varphi,\ \rho\sin\varphi,\ z),\qquad dV = \rho\,d\rho\,d\varphi\,dz ;;
 Kugelkoordinaten ;; (r\sin\vartheta\cos\varphi,\ r\sin\vartheta\sin\varphi,\ r\cos\vartheta),\qquad dV = r^2\sin\vartheta\,dr\,d\vartheta\,d\varphi ;;
 
-## Trigonometrie und Rechenregeln | M |
+## Trigonometrie und Rechenregeln | M | 
+> Additionstheoreme und Näherungen, die bei Schwingungen und Überlagerungen gebraucht werden.
 Grundbeziehungen ;; \sin^2\alpha + \cos^2\alpha = 1,\qquad \tan\alpha = \frac{\sin\alpha}{\cos\alpha} ;;
 Bogenmass ;; \alpha_\mathrm{rad} = \frac{2\pi}{360^\circ}\,\alpha_\mathrm{deg} ;;
 Additionstheoreme ;; \sin(\alpha\pm\beta) = \sin\alpha\cos\beta\pm\cos\alpha\sin\beta,\quad \cos(\alpha\pm\beta) = \cos\alpha\cos\beta\mp\sin\alpha\sin\beta ;;
@@ -273,7 +407,8 @@ Quadratische Gleichung ;; ax^2 + bx + c = 0\ \Rightarrow\ x_{1,2} = \frac{-b\pm\
 Binomischer Lehrsatz ;; (x+y)^n = \sum_{k=0}^n\binom nk x^{n-k}y^k ;;
 Kleine Winkel ;; \sin\varphi\approx\varphi,\quad \cos\varphi\approx1-\tfrac{\varphi^2}{2},\quad (1+x)^n\approx1+nx ;; für \(|\varphi|, |x|\ll1\).
 
-## Ableitungen und Integrale | M |
+## Ableitungen und Integrale | M | 
+> Standardableitungen und -integrale, mit denen die Bewegungsgleichungen gelöst werden.
 Produktregel ;; (uv)' = u'v + uv' ;;
 Quotientenregel ;; \Bigl(\frac uv\Bigr)' = \frac{u'v - uv'}{v^2} ;;
 Kettenregel ;; \bigl(u(v(x))\bigr)' = u'(v(x))\,v'(x) ;;
@@ -288,7 +423,8 @@ Wurzelintegrale ;; \int\frac{dx}{\sqrt{x^2\pm a^2}} = \ln\bigl(x + \sqrt{x^2\pm 
 Partialbruch ;; \int\frac{dx}{x^2-a^2} = \frac{1}{2a}\ln\Bigl|\frac{x-a}{x+a}\Bigr| ;;
 Gebrochen linear ;; \int\frac{ax+b}{cx+d}\,dx = \frac{a}{c}x + \frac{bc-ad}{c^2}\ln|cx+d| ;;
 
-## Vektorrechnung | M |
+## Vektorrechnung | M | 
+> Skalar- und Kreuzprodukt beschreiben Arbeit, Leistung, Drehmoment und Drehimpuls.
 Betrag und Einheitsvektor ;; |\vec v| = \sqrt{v_x^2+v_y^2+v_z^2},\qquad \hat e_v = \frac{\vec v}{|\vec v|} ;;
 Skalarprodukt ;; \vec a\cdot\vec b = a_xb_x + a_yb_y + a_zb_z = |\vec a||\vec b|\cos\varphi ;;
 Vektorprodukt ;; \vec a\times\vec b = \begin{pmatrix}a_yb_z - a_zb_y\\ a_zb_x - a_xb_z\\ a_xb_y - a_yb_x\end{pmatrix},\qquad |\vec a\times\vec b| = |\vec a||\vec b|\sin\varphi ;; Fläche des Parallelogramms.
@@ -297,7 +433,8 @@ Entwicklungssatz ;; \vec a\times(\vec b\times\vec c) = \vec b\,(\vec a\cdot\vec 
 Lagrange-Identität ;; (\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec b\cdot\vec c)(\vec a\cdot\vec d) ;;
 Ableitung von Produkten ;; \frac{d}{dt}(\vec a\cdot\vec b) = \dot{\vec a}\cdot\vec b + \vec a\cdot\dot{\vec b},\qquad \frac{d}{dt}(\vec a\times\vec b) = \dot{\vec a}\times\vec b + \vec a\times\dot{\vec b} ;;
 
-## Vektoranalysis | M |
+## Vektoranalysis | M | 
+> Gradient, Divergenz und Rotation verbinden Kräfte mit Potentialen.
 Gradient ;; \nabla\psi = \Bigl(\frac{\partial\psi}{\partial x},\frac{\partial\psi}{\partial y},\frac{\partial\psi}{\partial z}\Bigr) ;;
 Divergenz ;; \nabla\cdot\vec A = \frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z} ;;
 Rotation ;; \nabla\times\vec A = \Bigl(\partial_yA_z - \partial_zA_y,\ \partial_zA_x - \partial_xA_z,\ \partial_xA_y - \partial_yA_x\Bigr) ;;

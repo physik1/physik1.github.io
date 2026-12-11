@@ -1278,3 +1278,109 @@ mark.fs-treffer { background: color-mix(in srgb, var(--akzent) 18%, transparent)
 .kk-meta .kk-formeln:hover { text-decoration:underline; }
 .seitenleiste .leiste-formeln { display:block; margin:18px 12px 8px; padding:10px 14px; border-radius:12px; background:#eef1fc; color:#3451d1; font-weight:600; font-size:14px; text-decoration:none; }
 .seitenleiste .leiste-formeln:hover { background:#e2e7fa; }
+
+/* ---------- Formelsammlung 2: Kernformeln, Gruppenkarten, Details, Rechner ---------- */
+.formelseite { max-width: 1180px; }
+.fs-kerne { margin: 8px 0 24px; }
+.fs-kerne h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.035em; margin: 0 0 8px; text-align: left; }
+.fs-kerne-text { color: var(--text-2); margin: 0 0 20px; max-width: 640px; }
+.kf-liste { list-style: none; margin: 0; padding: 4px 2px 18px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.kf-liste::-webkit-scrollbar { display: none; }
+.kf-liste li { flex: 0 0 280px; scroll-snap-align: start; }
+.kf-liste a { display: flex; flex-direction: column; gap: 14px; height: 100%; box-sizing: border-box; padding: 20px 22px 18px; border-radius: 20px; text-decoration: none; color: var(--text);
+  background: var(--kf, #eef1fc); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.kf-liste a:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(20, 30, 80, .45); }
+.kf-name { font-weight: 650; font-size: 15px; }
+.kf-formel { font-size: 17px; flex: 1; display: flex; align-items: center; overflow: hidden; }
+.kf-kap { font-size: 12.5px; color: var(--text-2); }
+.kf-liste li[data-kap="1"] a { --kf: #eef0f4; } .kf-liste li[data-kap="2"] a { --kf: #e9effd; }
+.kf-liste li[data-kap="3"] a { --kf: #fdeceb; } .kf-liste li[data-kap="4"] a { --kf: #eaf6ee; }
+.kf-liste li[data-kap="5"] a { --kf: #f1ecfb; } .kf-liste li[data-kap="6"] a { --kf: #fdf1e4; }
+.kf-liste li[data-kap="7"] a { --kf: #e8f5f6; }
+
+.startseite section.fs-gruppe { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 0 44px; margin: 0 0 28px; padding: 36px 40px;
+  background: var(--papier); border-radius: 26px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 40px -30px rgba(20, 30, 70, .35); }
+.startseite section.fs-gruppe[hidden] { display: none; }
+.fs-gruppe .fs-kopf { display: block; align-self: start; position: sticky; top: 190px; border: 0; padding: 0; margin: 0; }
+.fs-gruppe .fs-kopf h2 { margin: 6px 0 12px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; }
+.fs-intro { font-size: 15px; line-height: 1.6; color: var(--text-2); margin: 0 0 16px; }
+.fs-abb { margin: 0 0 16px !important; padding: 10px; border-radius: 16px; background: var(--flaeche); }
+.fs-abb figcaption { display: none; }
+.fs-gruppe .fs-verweis { display: inline-block; font-size: 14px; white-space: normal; }
+.fs-gruppe .fs-verweis::after { content: none; }
+.fs-gruppe .fs-liste { min-width: 0; }
+.fs-gruppe .fs-z { position: relative; grid-template-columns: 170px minmax(0, 1fr) 210px; gap: 6px 24px; padding: 16px 44px 16px 14px; margin: 0 -14px; border-radius: 14px; border-bottom: 0;
+  box-shadow: 0 1px 0 var(--linie); transition: background .25s; }
+.fs-gruppe .fs-z:last-child { box-shadow: none; }
+.fs-z.kern { background: linear-gradient(90deg, color-mix(in srgb, var(--akzent) 7%, transparent), transparent 70%); box-shadow: inset 3px 0 0 var(--akzent); }
+.fs-z.kern .fs-formel { font-size: 1.08em; }
+.fs-kern-marke { display: block; width: max-content; font-size: 11px; font-weight: 650; letter-spacing: .02em; color: var(--akzent); margin-bottom: 3px; }
+.fs-z.hat-mehr { cursor: pointer; }
+.fs-z.hat-mehr:hover { background-color: color-mix(in srgb, var(--text) 3.5%, transparent); }
+.fs-auf { position: absolute; right: 10px; top: 18px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--flaeche); cursor: pointer; padding: 0; }
+.fs-auf::before, .fs-auf::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.8px; margin: -0.9px 0 0 -5px; background: var(--text-2); border-radius: 2px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.fs-auf::after { transform: rotate(90deg); }
+.fs-z.offen .fs-auf::after { transform: rotate(0deg); }
+.fs-auf .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fs-mehr { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); cursor: auto; }
+.fs-z.offen .fs-mehr { grid-template-rows: 1fr; }
+.fs-mehr-innen { overflow: hidden; min-height: 0; }
+.fs-z.offen .fs-mehr-innen { padding: 10px 0 4px; }
+.fs-felder { margin: 0; display: grid; gap: 10px; }
+.fs-feld { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; font-size: 14.5px; line-height: 1.55; }
+.fs-feld dt { font-size: 12px; font-weight: 650; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+.fs-feld dd { margin: 0; color: var(--text); }
+.fs-link { font-weight: 600; }
+:target.fs-z { animation: fs-blink 1.8s ease; }
+@keyframes fs-blink { 0%, 40% { background-color: color-mix(in srgb, var(--akzent) 16%, transparent); } }
+.fs-rechner { margin: 16px 0 4px; padding: 16px 18px; border-radius: 16px; background: var(--flaeche); }
+.fr-kopf { margin: 0 0 10px; font-size: 12px; font-weight: 650; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; }
+.fr-felder { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.fr-ein { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.fr-ein input { width: 96px; font: inherit; font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); }
+.fr-ein input:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akzent) 18%, transparent); }
+.fr-einh { color: var(--text-3); font-size: 13px; }
+.fr-aus { margin: 14px 0 0; font-size: 18px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fr-aus output { font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--akzent); }
+.fs-herl { margin-top: 14px; font: inherit; font-size: 14.5px; font-weight: 600; padding: 9px 16px; border-radius: 980px; border: 0; cursor: pointer; background: var(--text); color: var(--papier); }
+.fs-herl:hover { opacity: .88; }
+.fs-nurkern { flex: none; font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 980px; border: 1px solid var(--akzent); background: transparent; color: var(--akzent); cursor: pointer; margin-left: 6px; }
+.fs-nurkern[aria-pressed="true"] { background: var(--akzent); color: #fff; }
+.fs-dformel { margin: 0 0 8px; }
+.fs-schritte { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.fs-schritte li { counter-increment: s; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid var(--linie); line-height: 1.6; }
+.fs-schritte li::before { content: counter(s); position: absolute; left: 0; top: 11px; width: 28px; height: 28px; border-radius: 50%; background: var(--flaeche); display: grid; place-items: center; font-weight: 650; font-size: 13px; color: var(--akzent); }
+@media (max-width: 1000px) {
+  .startseite section.fs-gruppe { grid-template-columns: 1fr; padding: 26px 22px; }
+  .fs-gruppe .fs-kopf { position: static; margin-bottom: 12px; }
+  .fs-abb { max-width: 360px; }
+  .fs-gruppe .fs-z { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .fs-feld { grid-template-columns: 1fr; gap: 2px; } .kf-liste li { flex-basis: 240px; } }
+/* Feinschliff Formelsammlung */
+.fs-kerne h2, .startseite .fs-kerne > h2 { text-align: center; margin: 40px 0 10px; font-size: clamp(30px, 4vw, 44px); }
+.fs-kerne-text { text-align: center; margin: 0 auto 24px; }
+.kf-liste li { flex: 0 0 auto; min-width: 250px; max-width: 560px; }
+.kf-formel { white-space: nowrap; overflow: visible; }
+.kf-formel .katex { white-space: nowrap; font-size: 1.02em; }
+@media (min-width: 1001px) { .startseite section.fs-gruppe { grid-template-columns: 320px minmax(0, 1fr); } }
+.fs-gruppe .fs-z { grid-template-columns: 190px minmax(0, 1fr); gap: 2px 24px; align-items: start; }
+@media (max-width: 1000px) { .fs-gruppe .fs-z { grid-template-columns: minmax(0, 1fr); } .fs-gruppe .fs-name { padding-top: 0; } }
+.fs-gruppe .fs-name { padding-top: 6px; }
+.fs-gruppe .fs-formel { grid-column: 2; }
+.fs-gruppe .fs-bem { grid-column: 2; }
+.fs-gruppe .fs-bem:empty { display: none; }
+.fs-gruppe .fs-mehr { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .fs-gruppe .fs-z { grid-template-columns: 1fr; } .fs-gruppe .fs-formel, .fs-gruppe .fs-bem { grid-column: 1; } }
+.fs-kerne .kf-liste { padding: 6px max(24px, calc(50vw - 590px)) 22px; scroll-padding-left: max(24px, calc(50vw - 590px)); }
+.startseite section.fs-kerne { margin: 0 0 16px; }
+.fs-kerne .reihe-pfeile { margin: 0; }
+.fs-steuerung { margin: 8px 0 32px; }
+.fs-held .ein-text { font-size: clamp(17px, 1.7vw, 20px); max-width: 720px; }
+.formelseite .fs-rechner .fr-kopf, .formelseite .fs-feld dt { font-size: 11.5px; margin-top: 0; }
+.formelseite .fs-rechner .fr-kopf { margin: 0 0 10px; }
+.formelseite .fr-aus { font-size: 16px; margin: 14px 0 0; }
+.formelseite .fs-feld dd, .formelseite .fs-feld { font-size: 14.5px; }
+.formelseite .fs-intro { font-size: 15px; }
+.formelseite .fs-mehr-innen > :first-child { margin-top: 6px; }
+@media (max-width: 700px) { .fs-steuerung { position: static; } }

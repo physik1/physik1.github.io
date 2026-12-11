@@ -339,7 +339,7 @@ document.querySelectorAll(".reihe, .ki-reihe").forEach((reihe) => {
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte, .gz-knopf").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {
@@ -364,7 +364,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     ".lesen > .merke", ".lesen > .gueltig", ".lesen > .randnotiz", ".lesen > .frage", ".lesen > figure",
     ".lesen > .sim", ".lesen > .kontrolle", ".lesen > .uebung", ".lesen > details", ".lesen > .tabrahmen",
     ".lesen > .katex-display", ".lesen > .gz", ".kapitelkopf > *", ".ki-titel", ".ki", ".kkarte", ".einstieg > *", ".startseite > h2", ".startseite > p",
-    ".startseite section > h2", ".kennzahlen li", ".schau-text > *", ".schau-bild", ".gk", ".fk-raster > li", ".pr-raster > li", ".gesamtstand", ".hinweise > div", ".held-bahn",
+    ".startseite section > h2", ".kennzahlen li", ".schau-text > *", ".schau-bild", ".gk", ".fk-raster > li", ".pr-raster > li", ".gesamtstand", ".hinweise > div", ".held-bahn", ".fs-gruppe", ".kf-liste li", ".fs-kerne > h2",
   ].join(","));
   const io = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da2"); io.unobserve(e.target); }
@@ -649,6 +649,7 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
   if (feld) {
     const chips = document.querySelectorAll(".fs-chip"), gruppen = document.querySelectorAll(".fs-gruppe"), leer = document.querySelector(".fs-leer");
     let kap = new URLSearchParams(location.search).get("kapitel") || "";
+    const nurKern = document.querySelector(".fs-nurkern");
     const anwenden = () => {
       const woerter = feld.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let treffer = 0;
@@ -656,7 +657,8 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
         let n = 0;
         const passtKap = !kap || g.dataset.kap === kap;
         g.querySelectorAll(".fs-z").forEach((z) => {
-          const ok = passtKap && woerter.every((w) => z.dataset.such.includes(w));
+          const ok = passtKap && woerter.every((w) => z.dataset.such.includes(w))
+            && (nurKern?.getAttribute("aria-pressed") !== "true" || z.classList.contains("kern"));
           z.hidden = !ok; if (ok) n++;
         });
         g.hidden = n === 0; treffer += n;
@@ -665,8 +667,50 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
       chips.forEach((c) => c.classList.toggle("aktiv", c.dataset.kap === kap));
     };
     chips.forEach((c) => c.addEventListener("click", () => { kap = c.dataset.kap; anwenden(); }));
+    nurKern?.addEventListener("click", () => { nurKern.setAttribute("aria-pressed", String(nurKern.getAttribute("aria-pressed") !== "true")); anwenden(); });
     feld.addEventListener("input", anwenden);
     addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== feld) { e.preventDefault(); feld.focus(); } });
     anwenden();
+
+    // Details auf- und zuklappen
+    const umschalten = (z, auf) => {
+      z.classList.toggle("offen", auf);
+      z.querySelector(".fs-auf")?.setAttribute("aria-expanded", String(auf));
+    };
+    document.querySelectorAll(".fs-z.hat-mehr").forEach((z) => {
+      z.addEventListener("click", (e) => {
+        if (e.target.closest("a, input, .fs-mehr button, .fs-rechner, .fs-felder")) return;
+        if (getSelection().toString()) return;
+        umschalten(z, !z.classList.contains("offen"));
+      });
+    });
+    // Sprung zu einer Formel (Kernformeln, Verweise): Filter lösen und aufklappen
+    const zeigen = () => {
+      const z = location.hash && document.getElementById(location.hash.slice(1));
+      if (!z || !z.classList.contains("fs-z")) return;
+      if (z.hidden) { kap = ""; feld.value = ""; nurKern?.setAttribute("aria-pressed", "false"); anwenden(); }
+      if (z.classList.contains("hat-mehr")) umschalten(z, true);
+      z.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    addEventListener("hashchange", zeigen);
+    if (location.hash) setTimeout(zeigen, 300);
+
+    // Rechner
+    const hoch = (n) => String(n).replace(/./g, (c) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)] || c);
+    const zahl = (x) => {
+      if (!isFinite(x)) return "–";
+      const a = Math.abs(x);
+      if (a !== 0 && (a >= 1e6 || a < 1e-3)) { const [m, e] = x.toExponential(3).split("e"); return `${+m} · 10${hoch(+e)}`; }
+      return String(+x.toPrecision(4));
+    };
+    document.querySelectorAll(".fs-rechner").forEach((r) => {
+      const ein = [...r.querySelectorAll("input[data-var]")];
+      let f;
+      try { f = new Function(...ein.map((i) => i.dataset.var), "const {sin,cos,tan,sqrt,log,exp,abs,PI}=Math; return " + r.dataset.ausdruck + ";"); } catch { return; }
+      const aus = r.querySelector("output");
+      const rechnen = () => { aus.textContent = zahl(f(...ein.map((i) => parseFloat(i.value)))); };
+      ein.forEach((i) => i.addEventListener("input", rechnen));
+      rechnen();
+    });
   }
 }

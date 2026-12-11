@@ -282,53 +282,144 @@ def startseite() -> str:
 KAP_NAME = {str(nr): name for _, nr, name, _ in KAPITEL} | {"M": "Mathematik", "A": "Ausblick"}
 
 
+FS_FELDER = [("bedeutung", "Bedeutung"), ("gilt", "Gültig"), ("einheit", "Einheiten"), ("grenz", "Grenzfälle"), ("folgt", "Zusammenhang")]
+
+
+def _fs_slug(t: str) -> str:
+    t = t.lower().translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "é": "e"}))
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
 def formelsammlung() -> str:
-    """Interaktive Formelsammlung aus seiten/formeln.txt."""
-    gruppen, g = [], None
+    """Interaktive Formelsammlung aus seiten/formeln.txt.
+
+    Gruppenkopf: ## Titel | Kap | slug#anker | kN/abbildung verh
+    > Einleitungssatz der Gruppe
+    Eintrag: [*]Name ;; LaTeX ;; Bemerkung ;; Schreibweise offizielle FS   (* = Kernformel)
+    Zusatzzeilen (eingerückt): bedeutung:, gilt:, einheit:, grenz:, folgt:, herleitung: (Schritte mit ||),
+    rechner: Symbol | Einheit | JS-Ausdruck | var:Label:Einheit:Wert, ...
+    Verweise auf andere Formeln: [[Name]] oder [[Text|Name]].
+    """
+    gruppen, g, e = [], None, None
     for zeile in (SEITEN / "formeln.txt").read_text(encoding="utf-8").splitlines():
         if not zeile.strip() or (zeile.startswith("#") and not zeile.startswith("## ")):
             continue
         if zeile.startswith("## "):
-            titel, kap, link = [t.strip() for t in (zeile[3:].split("|") + ["", ""])[:3]]
-            g = {"titel": titel, "kap": kap, "link": link, "eintraege": []}
-            gruppen.append(g)
+            titel, kap, link, abb = [t.strip() for t in (zeile[3:].split("|") + ["", "", ""])[:4]]
+            g = {"titel": titel, "kap": kap, "link": link, "abb": abb, "intro": "", "eintraege": []}
+            gruppen.append(g); e = None
             continue
+        if zeile.startswith("> "):
+            g["intro"] = zeile[2:].strip(); continue
+        m = re.match(r"\s+([a-z]+):\s*(.*)$", zeile)
+        if m and e is not None:
+            e["x"][m.group(1)] = m.group(2).strip(); continue
         teile = [t.strip() for t in re.split(r"\s*;;\s*", zeile)] + ["", "", ""]
-        g["eintraege"].append(teile[:4])
-    # Abschnittsnummern aus den Kapitelseiten
+        name, formel, bem, fs = teile[:4]
+        kern = name.startswith("*")
+        name = name.lstrip("*").strip()
+        e = {"name": name, "formel": formel, "bem": bem, "fs": fs, "kern": kern, "x": {}, "gruppe": g}
+        g["eintraege"].append(e)
+    # Kennungen und Namensverzeichnis für Verweise
+    namen, gesehen = {}, set()
+    for g in gruppen:
+        for e in g["eintraege"]:
+            sid = "f-" + _fs_slug(e["name"])
+            if sid in gesehen:
+                sid += "-" + _fs_slug(g["titel"])[:14]
+            gesehen.add(sid); e["id"] = sid
+            namen.setdefault(e["name"].lower(), sid)
+
+    def verweise(t: str) -> str:
+        def r(m):
+            text, ziel = (m.group(1).split("|") + [m.group(1)])[:2]
+            sid = namen.get(ziel.strip().lower())
+            if not sid:
+                raise SystemExit(f"formeln.txt: Verweis [[{m.group(1)}]] unbekannt")
+            return f'<a class="fs-link" href="#{sid}">{html.escape(text.strip())}</a>'
+        return re.sub(r"\[\[([^\]]+)\]\]", r, t)
+
     nummer = {}
     for slug, nr, *_ in KAPITEL:
         for a, n, t in abschnitte((SEITEN / f"{slug}.html").read_text(encoding="utf-8")):
             nummer[f"{slug}#{a}"] = (n, t)
     filter_ = "".join(f'<button type="button" class="fs-chip" data-kap="{k}">{html.escape(("Kapitel " + k + " · ") if k.isdigit() else "")}{html.escape(KAP_NAME[k])}</button>'
                       for k in [str(n) for _, n, _, _ in KAPITEL] + ["M", "A"])
-    teile, anzahl = [], 0
+    teile, anzahl, kerne, dialoge, n_rechner = [], 0, [], [], 0
     for i, g in enumerate(gruppen):
         kap = g["kap"]
         marke = (f"Kapitel {kap} · {KAP_NAME[kap]}" if kap.isdigit() else KAP_NAME[kap])
         verweis = ""
         if g["link"] in nummer:
             n, t = nummer[g["link"]]
-            verweis = f'<a class="fs-verweis" href="{g["link"].replace("#", ".html#")}">Im Kurs: {n} {html.escape(t)}</a>'
+            verweis = f'<a class="fs-verweis" href="{g["link"].replace("#", ".html#")}">Im Kurs: {n} {html.escape(t)} <span aria-hidden="true">›</span></a>'
         elif kap == "A":
             verweis = '<span class="fs-verweis leer">Folgt mit den nächsten Vorlesungen</span>'
+        bild = ""
+        if g["abb"]:
+            ab, verh = (g["abb"].split() + ["0.62"])[:2]
+            bild = f'<figure class="abb fs-abb" data-abb="{ab}" data-verh="{verh}"></figure>'
         zeilen = []
-        for name, formel, bem, fs in g["eintraege"]:
+        for e in g["eintraege"]:
             anzahl += 1
-            such = html.escape(re.sub(r"\\[a-zA-Z]+|[{}^_\\]", " ", f"{name} {bem} {g['titel']} {formel}").lower(), quote=True)
-            zeilen.append(f'<li class="fs-z" data-such="{such}"><div class="fs-name">{html.escape(name)}</div>'
-                          f'<div class="fs-formel">$${formel}$$</div>'
-                          f'<div class="fs-bem">{bem}' + (f'<span class="fs-fs" title="Schreibweise der offiziellen Formelsammlung">Formelsammlung: {fs}</span>' if fs else "") + '</div></li>')
+            x = e["x"]
+            such = html.escape(re.sub(r"\\[a-zA-Z]+|[{}^_\\]", " ", f"{e['name']} {e['bem']} {g['titel']} {e['formel']} {x.get('bedeutung', '')}").lower(), quote=True)
+            mehr = ""
+            felder = "".join(f'<div class="fs-feld"><dt>{lab}</dt><dd>{verweise(x[k])}</dd></div>' for k, lab in FS_FELDER if k in x)
+            knopf_h = ""
+            if "herleitung" in x:
+                did = f"fh-{e['id']}"
+                schritte = "".join(f"<li>{verweise(s.strip())}</li>" for s in x["herleitung"].split("||"))
+                dialoge.append(f'<dialog class="ki-dialog gz-dialog" id="{did}" aria-label="Herleitung {html.escape(e["name"])}"><div class="ki-dinnen">'
+                               f'<button type="button" class="ki-zu" aria-label="Schliessen"></button><p class="ki-kat">Herleitung Schritt für Schritt</p>'
+                               f'<h3 class="ki-dtitel">{html.escape(e["name"])}</h3><div class="ki-text"><div class="fs-dformel">$${e["formel"]}$$</div>'
+                               f'<ol class="fs-schritte">{schritte}</ol></div></div></dialog>')
+                knopf_h = f'<button type="button" class="fs-herl" data-dialog="{did}" aria-haspopup="dialog">Herleitung Schritt für Schritt <span aria-hidden="true">›</span></button>'
+            rechner = ""
+            if "rechner" in x:
+                n_rechner += 1
+                sym, einh, ausdr, vars_ = [t.strip() for t in x["rechner"].split("|")]
+                eingaben = ""
+                for v in vars_.split(","):
+                    vn, vl, ve, vw = [t.strip() for t in v.split(":")]
+                    eingaben += (f'<label class="fr-ein"><span class="fr-lab">\\({vl}\\)</span>'
+                                 f'<input type="number" step="any" value="{vw}" data-var="{vn}" inputmode="decimal">'
+                                 f'<span class="fr-einh">{html.escape(ve)}</span></label>')
+                rechner = (f'<div class="fs-rechner" data-ausdruck="{html.escape(ausdr, quote=True)}"><p class="fr-kopf">Nachrechnen</p>'
+                           f'<div class="fr-felder">{eingaben}</div><p class="fr-aus"><span class="fr-sym">\\({sym}\\) =</span> '
+                           f'<output>–</output> <span class="fr-einh">{html.escape(einh)}</span></p></div>')
+            if felder or knopf_h or rechner:
+                mehr = (f'<div class="fs-mehr" id="{e["id"]}-mehr"><div class="fs-mehr-innen">'
+                        + (f'<dl class="fs-felder">{felder}</dl>' if felder else "") + rechner + knopf_h + '</div></div>')
+            bem = verweise(e["bem"]) + (f'<span class="fs-fs" title="Schreibweise der offiziellen Formelsammlung">Formelsammlung: {e["fs"]}</span>' if e["fs"] else "")
+            auf = (f'<button type="button" class="fs-auf" aria-expanded="false" aria-controls="{e["id"]}-mehr">'
+                   f'<span class="sr">Details zu {html.escape(e["name"])}</span></button>') if mehr else ""
+            kz = '<span class="fs-kern-marke">Kernformel</span>' if e["kern"] else ""
+            zeilen.append(f'<li class="fs-z{" kern" if e["kern"] else ""}{" hat-mehr" if mehr else ""}" id="{e["id"]}" data-such="{such}">'
+                          f'<div class="fs-name">{kz}{html.escape(e["name"])}</div>'
+                          f'<div class="fs-formel">$${e["formel"]}$$</div>'
+                          f'<div class="fs-bem">{bem}</div>{auf}{mehr}</li>')
+            if e["kern"]:
+                kerne.append(f'<li data-kap="{kap}"><a href="#{e["id"]}"><span class="kf-name">{html.escape(e["name"])}</span>'
+                             f'<span class="kf-formel">\\(\\displaystyle {e["formel"]}\\)</span><span class="kf-kap">{html.escape(marke)}</span></a></li>')
         teile.append(f'<section class="fs-gruppe" data-kap="{kap}" id="fs-{i + 1}"><div class="fs-kopf"><p class="fs-marke">{marke}</p>'
-                     f'<h2>{html.escape(g["titel"])}</h2>{verweis}</div><ol class="fs-liste">{"".join(zeilen)}</ol></section>')
-    inhalt = (f'<header class="fs-held"><p class="ein-kz">Nachschlagen</p><h1>Formelsammlung</h1>'
-              f'<p class="ein-text">{anzahl} Formeln aus Mechanik, Thermodynamik und Mathematik, in der Notation dieses Kurses. '
-              'Wo die offizielle Formelsammlung andere Symbole verwendet, steht deren Schreibweise daneben.</p></header>'
+                     f'<h2>{html.escape(g["titel"])}</h2>' + (f'<p class="fs-intro">{verweise(g["intro"])}</p>' if g["intro"] else "")
+                     + f'{bild}{verweis}</div><ol class="fs-liste">{"".join(zeilen)}</ol></section>')
+    inhalt = (f'<header class="fs-held"><p class="ein-kz">Nachschlagen und verstehen</p><h1>Formelsammlung</h1>'
+              f'<p class="ein-text">{anzahl} Formeln aus Mechanik, Thermodynamik und Mathematik in der Notation dieses Kurses. '
+              f'{len(kerne)} Kernformeln sind hervorgehoben. Ein Klick auf eine Formel zeigt Bedeutung, Gültigkeit, Einheiten und Zusammenhänge, '
+              f'bei {n_rechner} Formeln auch einen Rechner zum Nachrechnen. Wo die offizielle Formelsammlung andere Symbole verwendet, steht deren Schreibweise daneben.</p></header>'
+              f'<section class="fs-kerne" aria-labelledby="kerne-titel"><h2 id="kerne-titel">Die Kernformeln</h2>'
+              f'<p class="fs-kerne-text">Wer diese Gleichungen versteht und anwenden kann, hat das Gerüst des Kurses. Ein Klick springt zur Formel mit allen Details.</p>'
+              f'<div class="reihe fs-kerne-reihe"><ol class="kf-liste">{"".join(kerne)}</ol></div>'
+              '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button>'
+              '<button class="rp" data-richtung="1" aria-label="Weiter"></button></div></section>'
               '<div class="fs-steuerung"><label class="fs-suche"><span class="sr">Suchen</span>'
               '<input type="search" placeholder="Formel oder Begriff suchen, z. B. Steiner, Resonanz, Adiabate" autocomplete="off"></label>'
-              f'<div class="fs-chips"><button type="button" class="fs-chip aktiv" data-kap="">Alle</button>{filter_}</div></div>'
-              '<p class="fs-leer" hidden>Keine Formel gefunden.</p>' + "\n".join(teile))
-    return (kopf("Formelsammlung · Physik I", "Formelsammlung zu Mechanik und Thermodynamik mit Suche und Verweisen in den Kurs.", "formelsammlung")
+              f'<div class="fs-chips"><button type="button" class="fs-chip aktiv" data-kap="">Alle</button>{filter_}'
+              '<button type="button" class="fs-nurkern" aria-pressed="false">Nur Kernformeln</button></div></div>'
+              '<p class="fs-leer" hidden>Keine Formel gefunden.</p>' + "\n".join(teile) + "\n".join(dialoge))
+    return (kopf("Formelsammlung · Physik I", "Formelsammlung zu Mechanik und Thermodynamik mit Erklärungen, Rechnern und Verweisen in den Kurs.", "formelsammlung")
             + '<main class="startseite formelseite">\n' + inhalt + "\n</main>\n" + FUSS)
 
 
