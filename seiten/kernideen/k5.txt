@@ -1,0 +1,17 @@
+=== hell | Schwerpunkt | Aufgehängt liegt der Schwerpunkt unter dem Aufhängepunkt. | k5/aufhaengen 0.62
+<p>Der Schwerpunkt eines ausgedehnten Körpers ist \(\vec R = \frac1M\int\vec r\,dm\). Die Schwerkraft wirkt so, als griffe sie dort an.</p>
+<p>Ein starrer Körper ist im Gleichgewicht, wenn Kraft- und Drehmomentsumme verschwinden:</p>
+$$\sum_i\vec F_i = \vec 0,\qquad \sum_i\vec r_i\times\vec F_i = \vec 0 .$$
+<p>Beim Aufhängen zieht das Drehmoment der Schwerkraft den Schwerpunkt unter den Aufhängepunkt. Zwei Aufhängungen liefern ihn als Schnittpunkt der Lotlinien.</p>
+=== dunkel | Trägheitsmoment | Masse weit weg von der Achse zählt quadratisch. | I = \int r_\perp^2\,dm
+<p>Das Trägheitsmoment hängt von der Achse ab. Für eine Achse im Abstand \(d\) parallel zur Schwerpunktsachse gilt der Satz von Steiner:</p>
+$$I = I_S + Md^2 .$$
+<p>Beispiele um die Symmetrieachse: Vollzylinder \(\tfrac12MR^2\), dünner Ring \(MR^2\), Vollkugel \(\tfrac25MR^2\), dünne Kugelschale \(\tfrac23MR^2\).</p>
+=== hell | Rollen | Wer mehr Masse aussen hat, rollt langsamer. | k5/wettlauf 0.62
+<p>Rollt ein Körper ohne zu gleiten die schiefe Ebene hinunter, so verteilt sich die Energie auf Translation und Rotation:</p>
+$$a = \frac{g\sin\alpha}{1 + I_S/(mR^2)} .$$
+<p>Masse und Radius kürzen sich. Es zählt allein die Form: Die Vollkugel \((I_S/mR^2 = \tfrac25)\) gewinnt gegen den Vollzylinder \((\tfrac12)\) und den Ring \((1)\).</p>
+=== dunkel | Kreisel | Ein Drehmoment kippt den Kreisel nicht, es dreht ihn. | \vec M = \frac{d\vec L}{dt}
+<p>Beim schnellen Kreisel ist \(\vec L\) praktisch parallel zur Figurenachse. Das Drehmoment der Schwerkraft steht senkrecht auf \(\vec L\) und ändert deshalb nur seine Richtung.</p>
+$$\omega_P = \frac{M}{L} = \frac{mgs}{I\omega} .$$
+<p>Die Achse beschreibt einen Kegel um die Senkrechte. Je schneller der Kreisel, desto langsamer präzediert er.</p>

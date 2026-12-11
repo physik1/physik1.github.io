@@ -112,7 +112,7 @@ def kapitelseite(i: int) -> str:
                 f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span></p>\n'
                 f'{fbalken}\n'
                 f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
-                f'</header>\n')
+                f'</header>\n' + kernideen(nr))
     wechsel = ['<nav class="kapitelwechsel" aria-label="Kapitelwechsel">']
     if i > 0:
         s_, n, t, _ = KAPITEL[i - 1]
@@ -127,6 +127,45 @@ def kapitelseite(i: int) -> str:
             + kopfband + inhalt + "\n" + "\n".join(wechsel) + "\n</main>\n</div>\n" + FUSS)
 
 
+
+def kernideen(nr: str) -> str:
+    """Reihe «Das Wichtigste» aus seiten/kernideen/k<nr>.txt: Karten mit Vertiefung im Overlay."""
+    datei = SEITEN / "kernideen" / f"k{int(nr)}.txt"
+    if not datei.exists():
+        return ""
+    karten, dialoge = [], []
+    for i, block in enumerate(b for b in datei.read_text(encoding="utf-8").split("=== ") if b.strip()):
+        kopf_, _, koerper = block.partition("\n")
+        art, kat, aussage, bild = [t.strip() for t in kopf_.split("|", 3)]
+        did = f"ki-{int(nr)}-{i + 1}"
+        if art == "hell":
+            name, verh = (bild.split() + ["0.62"])[:2]
+            visual = f'<span class="ki-bild"><figure class="abb" data-abb="{name}" data-verh="{verh}"></figure></span>'
+            dvisual = f'<figure class="abb" data-abb="{name}" data-verh="{verh}"></figure>'
+        else:
+            visual = f'<span class="ki-formel">$${bild}$$</span>'
+            dvisual = f'<div class="ki-dformel">$${bild}$$</div>'
+        karten.append(
+            f'<li class="ki {art}"><button type="button" class="ki-karte" data-dialog="{did}" aria-haspopup="dialog">'
+            f'<span class="ki-kat">{html.escape(kat)}</span><span class="ki-aussage">{html.escape(aussage)}</span>'
+            f'{visual}<span class="ki-plus" aria-hidden="true"></span></button></li>')
+        dialoge.append(
+            f'<dialog class="ki-dialog" id="{did}" aria-label="{html.escape(kat)}"><div class="ki-dinnen">'
+            f'<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
+            f'<p class="ki-kat">{html.escape(kat)}</p><h3 class="ki-dtitel">{html.escape(aussage)}</h3>'
+            f'{dvisual}<div class="ki-text">{koerper.strip()}</div></div></dialog>')
+    return ('<section class="kernideen" aria-label="Das Wichtigste">'
+            '<p class="ki-titel"><b>Das Wichtigste.</b> Vier Ideen, die das Kapitel tragen.</p>'
+            '<div class="ki-reihe"><ol class="ki-liste">' + "".join(karten) + '</ol></div>'
+            '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button>'
+            '<button class="rp" data-richtung="1" aria-label="Weiter"></button></div></section>\n'
+            + "\n".join(dialoge) + "\n")
+
+LEITBILD = {"einfuehrung": "k1/pendelwurzel", "kinematik": "k2/weitsprung", "dynamik": "k3/konisch",
+            "erhaltungsgroessen": "k4/swingby", "starre-koerper": "k5/praezession", "schwingungen": "k6/schwebung",
+            "thermodynamik": "k7/isothermen"}
+
+
 def startseite() -> str:
     eintraege = []
     for slug, nr, name, beschreibung in KAPITEL:
@@ -138,13 +177,15 @@ def startseite() -> str:
         sims = len(re.findall(r'class="sim"', inhalt))
         liste = "".join(f"<li>{html.escape(t)}</li>" for _, n, t in teile if t not in ("Übungsaufgaben", "Zusammenfassung"))
         eintraege.append(
-            f'<li class="kkarte"><a href="{slug}.html"><span class="kz">Kapitel {nr}</span>'
+            f'<li class="kkarte farbe-{nr}"><a href="{slug}.html"><span class="kz">Kapitel {nr}</span>'
             f'<span class="kname">{name}</span>'
             f'<span class="kbeschr">{html.escape(beschreibung)}</span>'
-            f'<span class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span></span>'
-            f'<span class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><span class="fb"><i></i></span><span class="ft"></span></span></a></li>')
+            f'<span class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><span class="fb"><i></i></span><span class="ft"></span></span>'
+            f'<span class="kbild"><figure class="abb" data-abb="{LEITBILD[slug]}" data-verh="0.62"></figure></span>'
+            f'<span class="kpfeil" aria-hidden="true"></span></a></li>')
     inhalt = (SEITEN / "index.html").read_text(encoding="utf-8")
-    inhalt = inhalt.replace("<!--INHALT-->", '<ol class="inhalt karten">\n' + "\n".join(eintraege) + "\n</ol>")
+    inhalt = inhalt.replace("<!--INHALT-->", '<div class="reihe"><ol class="inhalt karten">\n' + "\n".join(eintraege) + "\n</ol></div>"
+                            '<div class="reihe-pfeile"><button class="rp" data-richtung="-1" aria-label="Zurück"></button><button class="rp" data-richtung="1" aria-label="Weiter"></button></div>')
     return (kopf("Physik I: Klassische Mechanik und Thermodynamik",
                  "Ein Kurs zur klassischen Mechanik und Thermodynamik mit Herleitungen, Simulationen und Kontrollfragen.",
                  None)

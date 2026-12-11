@@ -1,0 +1,15 @@
+=== hell | Oszillator | Jedes Minimum ist im Kleinen eine Feder. | k6/taylor 0.62
+<p>Um ein stabiles Gleichgewicht \(x_G\) entwickelt man das Potential:</p>
+$$U(x) \approx U(x_G) + \tfrac12U^{\,\prime\prime}(x_G)\,(x-x_G)^2 .$$
+<p>Der lineare Term fehlt, weil \(U^{\,\prime}(x_G) = 0\). Die Bewegung ist harmonisch mit \(\omega_0 = \sqrt{U^{\,\prime\prime}(x_G)/m}\), solange die Amplitude klein gegen \(3U^{\,\prime\prime}/|U^{\,\prime\prime\prime}|\) bleibt.</p>
+=== dunkel | Dämpfung | Drei Fälle, ein Parameter. | \xi = \frac{\delta}{\omega_0}
+<p>Mit \(\ddot x + 2\delta\dot x + \omega_0^2x = 0\) entscheidet das Verhältnis \(\xi\):</p>
+<ul><li>\(\xi < 1\): Schwingfall mit \(\omega_d = \sqrt{\omega_0^2 - \delta^2}\) und Hülle \(e^{-\delta t}\).</li><li>\(\xi = 1\): aperiodischer Grenzfall, schnellste Rückkehr ohne Überschwingen.</li><li>\(\xi > 1\): Kriechfall, langsames Zurückkriechen.</li></ul>
+<p>Der Gütefaktor \(Q = \omega_0/(2\delta)\) zählt grob, wie viele Schwingungen bis zum Abklingen vergehen.</p>
+=== hell | Resonanz | Antrieb bei der Eigenfrequenz pumpt Energie hinein. | k6/resonanz 0.62
+<p>Im eingeschwungenen Zustand schwingt der Oszillator mit der Antriebsfrequenz \(\Omega\). Mit \(\eta = \Omega/\omega_0\) ist</p>
+$$A = \frac{x_\mathrm{st}}{\sqrt{(1-\eta^2)^2 + (2\xi\eta)^2}} .$$
+<p>Bei \(\eta = 1\) hinkt die Auslenkung um \(90^\circ\) hinterher, die Geschwindigkeit ist in Phase mit der Kraft, und die aufgenommene Leistung ist maximal.</p>
+=== dunkel | Kopplung | Zwei Pendel, zwei Normalschwingungen. | \omega_\mathrm{gg}^2 = \omega_0^2 + \frac{2D}{m}
+<p>Zwei gleiche, gekoppelte Pendel haben zwei Normalschwingungen: gleichphasig mit \(\omega_0\), weil die Feder unbelastet bleibt, und gegenphasig mit der grösseren Frequenz auf der Karte.</p>
+<p>Jede andere Bewegung ist eine Überlagerung. Startet nur ein Pendel, so entsteht eine Schwebung: Die Energie wandert mit der Frequenz \(\omega_\mathrm{gg} - \omega_0\) zwischen den Pendeln hin und her.</p>

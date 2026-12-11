@@ -1,0 +1,16 @@
+=== hell | Ableitung | Geschwindigkeit ist die Steigung der Bahn in der Zeit. | k2/sekante 0.62
+<p>Die mittlere Geschwindigkeit ist die Sekantensteigung \(\Delta\vec r/\Delta t\). Lässt man \(\Delta t\) gegen null gehen, wird die Sekante zur Tangente:</p>
+$$\vec v = \lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t} = \dot{\vec r},\qquad \vec a = \dot{\vec v} = \ddot{\vec r}.$$
+<p>\(\vec v\) liegt stets tangential zur Bahn. \(\vec a\) zeigt dagegen im Allgemeinen schräg dazu: Die Komponente längs \(\vec v\) ändert den Betrag, die Komponente senkrecht dazu die Richtung.</p>
+=== dunkel | Integration | Zwei Anfangsbedingungen legen die Bewegung fest. | x(t) = x_0 + v_0t + \tfrac12 a_0t^2
+<p>Aus einer gegebenen Beschleunigung folgt die Bahn durch zweimaliges Integrieren. Jede Integration bringt eine Konstante:</p>
+$$v(t) = v_0 + \int_0^t a\,dt^{\,\prime},\qquad x(t) = x_0 + \int_0^t v\,dt^{\,\prime}.$$
+<p>Für \(a = a_0 = \text{const}\) ergibt das die Formel auf der Karte. Eliminiert man die Zeit, erhält man \(v^2 = v_0^2 + 2a_0(x - x_0)\). Beide gelten nur bei konstanter Beschleunigung.</p>
+=== hell | Würfe | Horizontal gleichförmig, vertikal beschleunigt. | k2/waagrecht 0.62
+<p>Ohne Luftwiderstand wirkt nur die Schwerkraft, und zwar senkrecht. Die beiden Richtungen entkoppeln:</p>
+$$x = v_0\cos\alpha\,t,\qquad y = v_0\sin\alpha\,t - \tfrac12gt^2 .$$
+<p>Eliminiert man \(t\), entsteht eine Parabel. Die Wurfweite auf ebenem Boden ist \(\frac{v_0^2}{g}\sin2\alpha\), am grössten bei \(45^\circ\).</p>
+=== dunkel | Kreisbewegung | Konstanter Betrag, trotzdem beschleunigt. | a_\mathrm{zp} = \frac{v^2}{r} = \omega^2 r
+<p>Auf einer Kreisbahn mit konstantem \(\omega\) ist</p>
+$$\vec r = r\begin{pmatrix}\cos\omega t\\ \sin\omega t\end{pmatrix},\quad \dot{\vec r} = r\omega\begin{pmatrix}-\sin\omega t\\ \cos\omega t\end{pmatrix},\quad \ddot{\vec r} = -\omega^2\vec r .$$
+<p>Die Beschleunigung zeigt zum Mittelpunkt und hat den Betrag \(\omega^2r = v^2/r\). Sie ändert nur die Richtung der Geschwindigkeit, nicht ihren Betrag.</p>

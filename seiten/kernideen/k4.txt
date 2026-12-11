@@ -1,0 +1,16 @@
+=== dunkel | Energie | Konservative Kräfte haben ein Potential. | \vec F = -\nabla U
+<p>Ist die Arbeit einer Kraft zwischen zwei Punkten vom Weg unabhängig, so lässt sie sich als Potentialdifferenz schreiben. Gleichwertig ist \(\nabla\times\vec F = \vec 0\) auf einem einfach zusammenhängenden Gebiet.</p>
+$$W_{12} = \int_1^2\vec F\cdot d\vec r = U(1) - U(2)\quad\Rightarrow\quad T + U = \text{const}.$$
+<p>Reibung ist nicht konservativ: Sie wandelt mechanische Energie in innere Energie um.</p>
+=== hell | Stösse | Impuls bleibt immer erhalten, Energie nur beim elastischen Stoss. | k4/stossfaelle 0.62
+<p>Während eines Stosses sind die inneren Kräfte gross gegen äussere; der Gesamtimpuls ist erhalten. Ob auch die kinetische Energie erhalten bleibt, hängt vom Stoss ab.</p>
+$$\text{elastisch: } v_2^{\,\prime} = \frac{2m_1}{m_1+m_2}v_1,\qquad \text{vollständig inelastisch: } v^{\,\prime} = \frac{m_1v_1}{m_1+m_2}.$$
+<p>Im inelastischen Fall geht genau die Energie der Relativbewegung verloren; die Energie der Schwerpunktbewegung bleibt.</p>
+=== dunkel | Schwerpunkt | Ohne äussere Kraft bleibt der Schwerpunkt in Ruhe. | M\ddot{\vec R} = \vec F_\mathrm{ext}
+<p>Summiert man die Bewegungsgleichungen aller Teilchen, heben sich die inneren Kräfte paarweise auf. Der Schwerpunkt bewegt sich wie ein Massenpunkt mit der Gesamtmasse \(M\) unter der Summe der äusseren Kräfte.</p>
+$$\vec R = \frac1M\sum_i m_i\vec r_i,\qquad \vec P = M\dot{\vec R}.$$
+<p>Darum kann sich niemand durch innere Kräfte allein fortbewegen, und eine Rakete stösst Masse aus, um Impuls zu gewinnen.</p>
+=== hell | Drehimpuls | Im Zentralfeld überstreicht der Fahrstrahl gleiche Flächen. | k4/flaechensatz 0.62
+<p>Für den Drehimpuls \(\vec L = \vec r\times\vec p\) gilt \(d\vec L/dt = \vec r\times\vec F\). Bei einer Zentralkraft ist \(\vec F\parallel\vec r\), also bleibt \(\vec L\) erhalten.</p>
+$$\frac{dA}{dt} = \frac{|\vec L|}{2m} = \text{const}.$$
+<p>Das ist Keplers zweites Gesetz. Es gilt für jede Zentralkraft, nicht nur für die Gravitation; die Ellipsenform braucht dagegen das \(1/r^2\)-Gesetz.</p>

@@ -1,0 +1,18 @@
+=== hell | Einheiten | Sieben Basiseinheiten. Der Rest folgt. | k1/praefixe 0.62
+<p>Das SI legt sieben Basiseinheiten fest: Sekunde, Meter, Kilogramm, Ampere, Kelvin, Mol und Candela. Seit 2019 sind sie über feste Werte von Naturkonstanten definiert, etwa der Lichtgeschwindigkeit \(c\) und der Planck-Konstante \(h\). Jede andere Einheit ist ein Produkt von Potenzen dieser sieben.</p>
+$$1\,\mathrm N = 1\,\mathrm{kg\,m\,s^{-2}},\qquad 1\,\mathrm J = 1\,\mathrm{N\,m} = 1\,\mathrm{kg\,m^2\,s^{-2}}.$$
+<p>Eine Grösse ist immer Zahlenwert mal Einheit. Rechnet man mit Einheiten wie mit Faktoren, prüft sich jede Umrechnung von selbst.</p>
+=== dunkel | Dimensionsanalyse | Prüfe jede Gleichung, bevor du rechnest. | [F] = \mathrm{M\,L\,T^{-2}}
+<p>Beide Seiten einer physikalischen Gleichung müssen dieselbe Dimension haben, und Summanden ebenso. Argumente von \(\sin\), \(\exp\) oder \(\ln\) müssen dimensionslos sein.</p>
+<p>Die Forderung reicht oft schon für das Ergebnis. Hängt die Periode eines Pendels nur von \(l\), \(g\) und \(m\) ab, dann muss mit \(T = C\,l^\alpha g^\beta m^\gamma\) gelten:</p>
+$$\mathrm T^1 = \mathrm L^{\alpha+\beta}\,\mathrm T^{-2\beta}\,\mathrm M^\gamma \;\Rightarrow\; \beta = -\tfrac12,\ \alpha = \tfrac12,\ \gamma = 0 .$$
+<p>Also \(T = C\sqrt{l/g}\). Nur die Zahl \(C = 2\pi\) braucht die Bewegungsgleichung.</p>
+=== hell | Messen | Jede Messung hat eine Unsicherheit. | k1/methode 0.62
+<p>Ein Messwert ohne Unsicherheit ist unvollständig. Man gibt \(x = \bar x \pm \Delta x\) an, die Zahl der Stellen richtet sich nach \(\Delta x\).</p>
+<p>Für ein Produkt oder einen Quotienten unabhängiger Grössen addieren sich die relativen Unsicherheiten quadratisch:</p>
+$$\frac{\Delta f}{f} = \sqrt{\Bigl(\frac{\Delta a}{a}\Bigr)^2 + \Bigl(\frac{\Delta b}{b}\Bigr)^2},\qquad f = a\,b \text{ oder } a/b .$$
+<p>Bei einer Potenz \(f = a^n\) wird die relative Unsicherheit mit \(|n|\) multipliziert. Darum misst man die Grösse mit dem grössten Exponenten am genauesten.</p>
+=== dunkel | Aufbau | Kinematik beschreibt. Dynamik erklärt. | m\,\ddot{\vec r} = \vec F
+<p>Die Mechanik dieses Kurses baut in Stufen auf:</p>
+<ul><li><b>Kinematik:</b> Bahn, Geschwindigkeit und Beschleunigung, ohne nach der Ursache zu fragen.</li><li><b>Dynamik:</b> Die Newtonschen Axiome verknüpfen Beschleunigung und Kraft.</li><li><b>Erhaltungssätze:</b> Energie, Impuls und Drehimpuls liefern Aussagen, ohne die Bewegungsgleichung zu lösen.</li><li><b>Starre Körper und Schwingungen:</b> Anwendung auf ausgedehnte Körper und auf Bewegung um ein Gleichgewicht.</li></ul>
+<p>Die Thermodynamik ergänzt das Bild für Systeme aus sehr vielen Teilchen.</p>

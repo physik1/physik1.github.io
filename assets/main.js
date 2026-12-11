@@ -298,3 +298,60 @@ if (randElemente.length) {
   let warte;
   addEventListener("resize", () => { clearTimeout(warte); warte = setTimeout(randAusrichten, 200); });
 }
+
+// ---------- Kartenreihe auf der Startseite ----------
+document.querySelectorAll(".reihe, .ki-reihe").forEach((reihe) => {
+  const liste = reihe.querySelector("ol");
+  const pfeile = reihe.nextElementSibling;
+  if (!liste || !pfeile) return;
+  const knoepfe = pfeile.querySelectorAll(".rp");
+  const schritt = () => (liste.querySelector("li")?.getBoundingClientRect().width || 400) + 20;
+  const aktualisieren = () => {
+    knoepfe[0].disabled = liste.scrollLeft < 4;
+    knoepfe[1].disabled = liste.scrollLeft + liste.clientWidth > liste.scrollWidth - 4;
+  };
+  knoepfe.forEach((k) => k.addEventListener("click", () => liste.scrollBy({ left: +k.dataset.richtung * schritt(), behavior: "smooth" })));
+  liste.addEventListener("scroll", aktualisieren, { passive: true });
+  addEventListener("resize", aktualisieren);
+  aktualisieren();
+});
+
+// ---------- Vertiefungen im Overlay ----------
+document.querySelectorAll(".ki-karte").forEach((karte) => {
+  const dlg = document.getElementById(karte.dataset.dialog);
+  if (!dlg || !dlg.showModal) return;
+  const schliessen = () => {
+    if (!dlg.open || dlg.classList.contains("schliesst")) return;
+    dlg.classList.add("schliesst");
+    const fertig = () => { dlg.classList.remove("schliesst"); dlg.close(); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) fertig();
+    else dlg.addEventListener("animationend", fertig, { once: true });
+  };
+  karte.addEventListener("click", () => { dlg.showModal(); document.documentElement.classList.add("overlay-offen"); });
+  dlg.addEventListener("close", () => { document.documentElement.classList.remove("overlay-offen"); karte.focus({ preventScroll: true }); });
+  dlg.addEventListener("cancel", (e) => { e.preventDefault(); schliessen(); });
+  dlg.querySelector(".ki-zu")?.addEventListener("click", schliessen);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) schliessen(); });
+});
+
+// ---------- Einblenden beim Scrollen ----------
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("anim");
+  const ziele = document.querySelectorAll([
+    ".lesen > h2", ".lesen > h3", ".lesen > p", ".lesen > ul", ".lesen > ol", ".lesen > .formel", ".lesen > .kern",
+    ".lesen > .merke", ".lesen > .gueltig", ".lesen > .randnotiz", ".lesen > .frage", ".lesen > figure",
+    ".lesen > .sim", ".lesen > .kontrolle", ".lesen > .uebung", ".lesen > details", ".lesen > .tabrahmen",
+    ".lesen > .katex-display", ".kapitelkopf > *", ".ki-titel", ".ki", ".kkarte", ".einstieg > *", ".startseite > h2", ".startseite > p",
+  ].join(","));
+  const io = new IntersectionObserver((eintraege) => {
+    for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da2"); io.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -6% 0px" });
+  ziele.forEach((el) => {
+    if (el.matches(".ki, .kkarte, .einstieg > *, .kapitelkopf > *")) {
+      const i = [...el.parentElement.children].indexOf(el);
+      el.style.transitionDelay = Math.min(i, 6) * 80 + "ms";
+    }
+    el.classList.add("auf");
+    io.observe(el);
+  });
+}

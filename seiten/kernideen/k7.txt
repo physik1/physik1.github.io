@@ -1,0 +1,16 @@
+=== hell | Temperatur | Was zwei Körper im Gleichgewicht gemeinsam haben. | k7/nullter 0.62
+<p>Der nullte Hauptsatz: Sind zwei Systeme mit einem dritten im thermischen Gleichgewicht, so auch miteinander. Die gemeinsame Grösse heisst Temperatur.</p>
+<p>Das Gasthermometer liefert eine Skala, die nicht vom Gas abhängt, wenn man zu kleinen Dichten geht. Ihr Nullpunkt liegt bei \(-273.15\,{}^\circ\mathrm C\):</p>
+$$T = 273.16\,\mathrm K\cdot\lim_{p\to0}\frac{p}{p_\mathrm{Tripel}} .$$
+=== dunkel | Ideales Gas | Druck ist Impulsübertrag der Moleküle. | pV = \nu RT
+<p>Die kinetische Gastheorie leitet den Druck aus elastischen Stössen der Moleküle mit der Wand her:</p>
+$$p = \tfrac13\,\frac{N}{V}\,m\langle v^2\rangle \quad\Rightarrow\quad \tfrac12m\langle v^2\rangle = \tfrac32k_BT .$$
+<p>Die Temperatur misst also die mittlere kinetische Energie der Translation. Nach dem Gleichverteilungssatz trägt jeder quadratische Freiheitsgrad \(\tfrac12k_BT\) bei.</p>
+=== hell | Erster Hauptsatz | Energie wechselt die Form, verloren geht sie nicht. | k7/vorzeichen 0.62
+<p>Die innere Energie eines Systems ändert sich durch zugeführte Wärme und am System verrichtete Arbeit:</p>
+$$\Delta U = \Delta Q + \Delta W,\qquad \Delta W = -\int p\,dV .$$
+<p>Beide Beiträge zählen positiv, wenn sie dem System zugute kommen. \(U\) ist eine Zustandsgrösse, \(Q\) und \(W\) hängen dagegen vom Weg ab.</p>
+=== dunkel | Adiabaten | Ohne Wärmeaustausch wird komprimiertes Gas heiss. | pV^\kappa = \text{const}
+<p>Bei \(\Delta Q = 0\) geht die ganze Kompressionsarbeit in innere Energie. Aus \(\nu C_V\,dT = -p\,dV\) und der Zustandsgleichung folgen die Poisson-Gleichungen mit \(\kappa = C_p/C_V\):</p>
+$$TV^{\kappa-1} = \text{const},\qquad pV^\kappa = \text{const}.$$
+<p>Die Adiabate ist im \(pV\)-Diagramm steiler als die Isotherme. Ein Dieselmotor nutzt das: Verdichtung auf ein Achtzehntel heizt die Luft auf über \(700\,{}^\circ\mathrm C\).</p>
