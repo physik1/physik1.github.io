@@ -697,48 +697,9 @@ $$\frac{d^2}{dt^2}\begin{pmatrix}x_1\\x_2\end{pmatrix} = -\underbrace{\begin{pma
 
 <!-- ================================================================ -->
 <h2 id="uebungen"><span class="nr">6.6</span>Übungsaufgaben</h2>
-<p>Die folgenden Aufgaben entsprechen im Umfang typischen Prüfungsaufgaben. Versuche sie zuerst vollständig selbst; die Lösungen zeigen den Rechenweg.</p>
+<p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
+<!--UEBUNGEN-->
 
-<h3>Aufgabe 1 · Masse an vertikaler Feder</h3>
-<p>Eine Masse \(m = 0.20\) kg hängt an einer Feder und dehnt sie in der Ruhelage um 4.9 cm. Sie wird 2.0 cm nach unten gezogen und losgelassen. (a) Zeige, dass die Gewichtskraft die Schwingungsfrequenz nicht beeinflusst. (b) Berechne \(T\). (c) Wie gross ist die maximale Geschwindigkeit?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) In der Ruhelage gilt \(Ds_0 = mg\). Mit \(x\) als Auslenkung aus der Ruhelage ist \(m\ddot x = mg - D(s_0+x) = -Dx\): Die Gewichtskraft verschiebt nur die Ruhelage.</p>
-<p>(b) \(D = mg/s_0 = 0.20\cdot9.81/0.049\) N/m \(= 40\) N/m, \(\omega_0 = \sqrt{D/m} = \sqrt{200}\,\mathrm{s^{-1}} = 14.1\,\mathrm{s^{-1}}\), \(T = 2\pi/\omega_0 = 0.44\) s. Eleganter: \(\omega_0^2 = D/m = g/s_0\), die Periode folgt allein aus der Dehnung.</p>
-<p>(c) \(v_\mathrm{max} = A_0\omega_0 = 0.020\cdot14.1\) m/s \(= 0.28\) m/s, beim Durchgang durch die Ruhelage.</p>
-</div></details>
-
-<h3>Aufgabe 2 · Harmonische Näherung</h3>
-<p>Ein Teilchen der Masse \(m\) bewegt sich im Potential \(U(x) = U_0\bigl(\frac{a}{x} + \frac{x}{a}\bigr)\) für \(x>0\). (a) Bestimme die Gleichgewichtslage. (b) Berechne die Kreisfrequenz kleiner Schwingungen. (c) Für welche Amplituden ist die Näherung brauchbar?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(U'(x) = U_0(-a/x^2 + 1/a) = 0\Rightarrow x_G = a\).</p>
-<p>(b) \(U''(x) = 2U_0a/x^3\), also \(U''(a) = 2U_0/a^2\) und \(\omega_0 = \sqrt{2U_0/(ma^2)}\).</p>
-<p>(c) \(U'''(x) = -6U_0a/x^4\), \(|U'''(a)| = 6U_0/a^3\). Bedingung: \(|x-a|\ll3U''/|U'''| = 3\cdot(2U_0/a^2)/(6U_0/a^3) = a\). Die Amplitude muss klein gegen \(a\) sein.</p>
-</div></details>
-
-<h3>Aufgabe 3 · Gütefaktor aus einer Messung</h3>
-<p>Ein Pendel mit \(T = 2.0\) s verliert pro Periode 1.0 % seiner Energie. (a) Bestimme \(Q\), \(\delta\) und \(\tau_E\). (b) Nach wie vielen Perioden ist die Amplitude auf die Hälfte gefallen? (c) Wie breit ist die Leistungsresonanz, wenn man es antreibt?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(Q = 2\pi E/|\Delta E_T| = 2\pi/0.01 = 628\). \(\delta = \pi/(QT) = 2.5\cdot10^{-3}\,\mathrm{s^{-1}}\), \(\tau_E = 1/(2\delta) = 200\) s.</p>
-<p>(b) \(e^{-\delta t} = \frac12\Rightarrow t = \ln2/\delta = 277\) s, also etwa 139 Perioden.</p>
-<p>(c) \(\Delta\Omega = 2\delta = 5.0\cdot10^{-3}\,\mathrm{s^{-1}}\), relativ \(\Delta\Omega/\omega_0 = 1/Q = 0.16\) %. Kontrolle: \(\Delta\Omega\cdot\tau_E = 1\).</p>
-</div></details>
-
-<h3>Aufgabe 4 · Getriebener Oszillator</h3>
-<p>Ein Oszillator mit \(m = 1.0\) kg, \(D = 100\) N/m und \(b = 2.0\) kg/s wird mit \(F_0 = 1.0\) N angetrieben. (a) Bestimme \(\omega_0\), \(\delta\), \(Q\). (b) Wie gross ist die Amplitude bei \(\Omega = \omega_0\) und bei \(\Omega = 2\omega_0\)? (c) Welche mittlere Leistung nimmt er in der Resonanz auf?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(\omega_0 = 10\,\mathrm{s^{-1}}\), \(\delta = b/(2m) = 1.0\,\mathrm{s^{-1}}\), \(Q = \omega_0/(2\delta) = 5\), \(\xi = 0.1\).</p>
-<p>(b) \(x_\mathrm{st} = F_0/D = 1.0\) cm. Bei \(\eta = 1\): \(A = x_\mathrm{st}/(2\xi) = 5.0\) cm. Bei \(\eta = 2\): \(A = x_\mathrm{st}/\sqrt{9+0.16} = 0.33\) cm, gegenphasig (\(\varphi_0\approx-172^\circ\)).</p>
-<p>(c) \(\langle P\rangle_\mathrm{max} = F_0^2/(4m\delta) = 0.25\) W. Kontrolle über die Reibung: \(m\delta A^2\Omega^2 = 1\cdot1\cdot0.05^2\cdot100\) W \(= 0.25\) W.</p>
-</div></details>
-
-<h3>Aufgabe 5 · Gekoppelte Pendel</h3>
-<p>Zwei Pendel mit \(l = 1.00\) m und \(m = 0.50\) kg sind durch eine Feder mit \(D = 0.10\) N/m verbunden. (a) Bestimme beide Normalfrequenzen. (b) Das erste Pendel wird ausgelenkt. Nach welcher Zeit schwingt nur noch das zweite?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(\omega_2 = \sqrt{g/l} = 3.132\,\mathrm{s^{-1}}\), \(\omega_1 = \sqrt{9.81 + 0.40}\,\mathrm{s^{-1}} = 3.195\,\mathrm{s^{-1}}\).</p>
-<p>(b) \(t = \pi/(\omega_1-\omega_2) = \pi/0.0635\) s \(\approx 49\) s. Mit der Näherung \(\omega_1-\omega_2\approx D/(m\omega_0) = 0.0639\,\mathrm{s^{-1}}\) erhält man praktisch dasselbe.</p>
-</div></details>
-
-<!-- ================================================================ -->
 <h2 id="zusammenfassung"><span class="nr">6.7</span>Zusammenfassung</h2>
 <table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>

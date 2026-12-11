@@ -1,0 +1,126 @@
+=== Masse an vertikaler Feder
+ziel: Die Gewichtskraft verschiebt nur die Ruhelage.
+Eine Masse \(m = 0.20\,\mathrm{kg}\) hängt an einer Feder und dehnt sie in der Ruhelage um \(s_0 = 4.9\,\mathrm{cm}\). Sie wird 2.0 cm nach unten gezogen und losgelassen.
+--- Zeige, dass die Gewichtskraft die Schwingungsfrequenz nicht beeinflusst.
+tipp: Miss die Auslenkung \(x\) von der Ruhelage aus, nicht von der ungedehnten Länge.
+loesung:
+Ruhelage | \(Ds_0 = mg\).
+Bewegungsgleichung | \(m\ddot x = mg - D(s_0 + x) = -Dx\). Die Gewichtskraft fällt heraus; sie verschiebt nur den Nullpunkt.
+--- Wie gross ist die Periode?
+tipp: \(\omega_0^2 = D/m = g/s_0\).
+zahl: 0.444 | s | 0.02
+loesung:
+Eigenfrequenz | \(\omega_0 = \sqrt{g/s_0} = \sqrt{9.81/0.049}\,\mathrm{s^{-1}} = 14.1\,\mathrm{s^{-1}}\).
+Periode | \(T = 2\pi/\omega_0 = 0.444\,\mathrm s\). Sie folgt allein aus der statischen Dehnung.
+--- Wie gross ist die maximale Geschwindigkeit?
+zahl: 0.283 | m/s | 0.02
+loesung:
+Einsetzen | \(v_\mathrm{max} = A_0\omega_0 = 0.020\cdot14.1\,\mathrm{m/s} = 0.283\,\mathrm{m/s}\), beim Durchgang durch die Ruhelage.
+
+=== Schwimmender Quader
+ziel: Eine Rückstellkraft erkennen, die keine Feder ist.
+Ein Holzquader (Dichte \(\rho_H = 600\,\mathrm{kg/m^3}\), Höhe \(H = 0.20\,\mathrm m\)) schwimmt aufrecht im Wasser. Er wird etwas hinuntergedrückt und losgelassen. Reibung im Wasser und die mitbewegte Wassermasse werden vernachlässigt.
+--- Wie gross ist die Periode der Auf-und-ab-Schwingung?
+tipp: Taucht er um \(x\) tiefer ein als in der Ruhelage, wächst der Auftrieb um \(\rho_W A g\,x\).
+tipp: Die Ruhelage-Eintauchtiefe ist \(d = (\rho_H/\rho_W)\,H\).
+zahl: 0.695 | s | 0.02
+loesung:
+Rückstellkraft | \(F = -\rho_WAg\,x\): linear in \(x\) mit der «Federkonstante» \(D = \rho_WAg\).
+Eigenfrequenz | \(\omega_0^2 = \frac{\rho_WAg}{\rho_HAH} = \frac gd\) mit \(d = 0.12\,\mathrm m\).
+Ergebnis | \(\omega_0 = 9.04\,\mathrm{s^{-1}}\), \(T = 0.695\,\mathrm s\). Wie bei der vertikalen Feder bestimmt die Ruhelage-Eintauchtiefe die Frequenz.
+
+=== Harmonische Näherung
+ziel: Kleine Schwingungen um ein Potentialminimum und ihre Gültigkeit.
+Ein Teilchen der Masse \(m\) bewegt sich im Potential \(U(x) = U_0\bigl(\frac ax + \frac xa\bigr)\) für \(x > 0\).
+--- Wo liegt die Gleichgewichtslage, als Vielfaches von \(a\)?
+zahl: 1 | | 0.01
+loesung:
+Ableitung | \(U^{\,\prime}(x) = U_0\bigl(-\frac a{x^2} + \frac1a\bigr) = 0\) ergibt \(x_G = a\).
+--- Bestimme die Kreisfrequenz kleiner Schwingungen.
+tipp: \(\omega_0^2 = U^{\,\prime\prime}(x_G)/m\).
+loesung:
+Krümmung | \(U^{\,\prime\prime}(x) = \frac{2U_0a}{x^3}\), also \(U^{\,\prime\prime}(a) = \frac{2U_0}{a^2}\).
+Ergebnis | \(\omega_0 = \sqrt{\frac{2U_0}{ma^2}}\).
+--- Für welche Amplituden ist die Näherung brauchbar?
+wahl: *Für \(|x - a| \ll a\)
+wahl: Für \(|x - a| \ll U_0\) || Die Bedingung muss eine Länge sein; \(U_0\) ist eine Energie.
+wahl: Für alle Amplituden, weil das Potential überall gekrümmt ist. || Der kubische Term wächst mit der Amplitude und wird irgendwann vergleichbar.
+loesung:
+Kubischer Term | \(U^{\,\prime\prime\prime}(a) = -\frac{6U_0}{a^3}\).
+Bedingung | \(|x - a| \ll \frac{3U^{\,\prime\prime}}{|U^{\,\prime\prime\prime}|} = a\). Die Amplitude muss klein gegen die Längenskala des Potentials sein.
+
+=== Gütefaktor aus einer Messung
+ziel: Dämpfungsgrössen ineinander umrechnen.
+Ein Pendel mit der Periode \(T = 2.0\,\mathrm s\) verliert pro Periode 1.0 % seiner Energie.
+--- Wie gross ist der Gütefaktor \(Q\)?
+tipp: \(Q = 2\pi\,E/|\Delta E_T|\).
+zahl: 628 | | 0.02
+loesung:
+Definition | \(Q = 2\pi/0.010 = 628\).
+Weitere Grössen | \(\delta = \frac{\pi}{QT} = 2.5\cdot10^{-3}\,\mathrm{s^{-1}}\), Energie-Abklingzeit \(\tau_E = \frac1{2\delta} = 200\,\mathrm s\).
+--- Nach wie vielen Perioden ist die Amplitude auf die Hälfte gefallen?
+zahl: 139 | | 0.02
+loesung:
+Abklingen | \(e^{-\delta t} = \tfrac12\) ergibt \(t = \ln2/\delta = 277\,\mathrm s\), also 139 Perioden.
+--- Wie breit ist die Leistungsresonanz, relativ zu \(\omega_0\) (in %)?
+zahl: 0.16 | % | 0.03
+loesung:
+Breite | \(\Delta\Omega = 2\delta\), relativ \(\Delta\Omega/\omega_0 = 1/Q = 0.16\,\%\). Kontrolle: \(\Delta\Omega\cdot\tau_E = 1\).
+
+=== Kritisch gedämpftes Torsionspendel
+ziel: Den aperiodischen Grenzfall gezielt einstellen.
+Ein Drehspiegel-Messinstrument hat das Trägheitsmoment \(I = 2.0\cdot10^{-3}\,\mathrm{kg\,m^2}\) und das Richtmoment \(D = 0.50\,\mathrm{N\,m/rad}\). Eine Wirbelstrombremse erzeugt ein Drehmoment \(-\beta\dot\varphi\).
+--- Wie gross ist die Eigenkreisfrequenz ohne Dämpfung?
+zahl: 15.8 | s⁻¹ | 0.02
+loesung:
+Einsetzen | \(\omega_0 = \sqrt{D/I} = \sqrt{250}\,\mathrm{s^{-1}} = 15.8\,\mathrm{s^{-1}}\).
+--- Welches \(\beta\) ergibt den aperiodischen Grenzfall (in \(\mathrm{mN\,m\,s}\))?
+tipp: Mit \(\delta = \beta/(2I)\) ist der Grenzfall \(\delta = \omega_0\).
+zahl: 63.2 | mN m s | 0.02
+loesung:
+Bedingung | \(\beta = 2I\omega_0 = 2\sqrt{ID} = 0.0632\,\mathrm{N\,m\,s}\).
+--- Warum stellt man Messinstrumente auf diesen Fall ein?
+wahl: Weil dann keine Energie verloren geht. || Gedämpft wird gerade, damit Energie abgeführt wird.
+wahl: *Weil der Zeiger so am schnellsten ohne Überschwingen zur Ruhe kommt.
+wahl: Weil die Eigenfrequenz dann am grössten ist. || Gedämpft gibt es keine Schwingung mehr; massgebend ist die Einstellzeit.
+loesung:
+Vergleich | Schwächer gedämpft schwingt der Zeiger über, stärker gedämpft kriecht er langsam mit \(e^{-\omega_0^2t/(2\delta)}\). Im Grenzfall fällt die Auslenkung wie \((1 + \omega_0t)\,e^{-\omega_0t}\).
+
+=== Getriebener Oszillator
+ziel: Amplitude, Phase und Leistung der erzwungenen Schwingung berechnen.
+Ein Oszillator mit \(m = 1.0\,\mathrm{kg}\), \(D = 100\,\mathrm{N/m}\) und \(b = 2.0\,\mathrm{kg/s}\) wird mit \(F(t) = F_0\cos\Omega t\), \(F_0 = 1.0\,\mathrm N\), angetrieben.
+abb: k6/resonanz 0.5 | Amplitude der erzwungenen Schwingung für verschiedene Dämpfungen.
+--- Wie gross ist der Gütefaktor?
+zahl: 5 | | 0.02
+loesung:
+Kenngrössen | \(\omega_0 = 10\,\mathrm{s^{-1}}\), \(\delta = b/(2m) = 1.0\,\mathrm{s^{-1}}\), \(Q = \omega_0/(2\delta) = 5\), \(\xi = 0.1\).
+--- Wie gross ist die Amplitude bei \(\Omega = \omega_0\) (in cm)?
+zahl: 5.0 | cm | 0.02
+loesung:
+Resonanz | Statische Auslenkung \(x_\mathrm{st} = F_0/D = 1.0\,\mathrm{cm}\); bei \(\eta = 1\) ist \(A = x_\mathrm{st}/(2\xi) = 5.0\,\mathrm{cm}\).
+--- Wie gross ist sie bei \(\Omega = 2\omega_0\) (in cm)?
+zahl: 0.330 | cm | 0.02
+loesung:
+Einsetzen | \(A = \frac{x_\mathrm{st}}{\sqrt{(1-\eta^2)^2 + (2\xi\eta)^2}} = \frac{1.0\,\mathrm{cm}}{\sqrt{9 + 0.16}} = 0.330\,\mathrm{cm}\), fast gegenphasig (\(\varphi_0 \approx -172^\circ\)).
+--- Welche mittlere Leistung nimmt er in der Resonanz auf?
+zahl: 0.25 | W | 0.02
+loesung:
+Formel | \(\langle P\rangle_\mathrm{max} = \frac{F_0^2}{4m\delta} = 0.25\,\mathrm W\).
+Kontrolle | Die Reibung verbraucht \(\langle b\dot x^2\rangle = \tfrac12bA^2\Omega^2 = \tfrac12\cdot2\cdot0.05^2\cdot100\,\mathrm W = 0.25\,\mathrm W\).
+
+=== Gekoppelte Pendel
+ziel: Normalfrequenzen und Energieaustausch.
+Zwei gleiche Pendel \((l = 1.00\,\mathrm m,\ m = 0.50\,\mathrm{kg})\) sind durch eine schwache Feder \(D = 0.10\,\mathrm{N/m}\) verbunden.
+abb: k6/moden 0.5 | Die beiden Normalschwingungen: gleichphasig (Feder unbelastet) und gegenphasig.
+--- Wie gross ist die Kreisfrequenz der gegenphasigen Normalschwingung?
+tipp: In der gegenphasigen Schwingung wird die Feder an beiden Enden um \(x\) verschoben, also um \(2x\) gedehnt.
+zahl: 3.195 | s⁻¹ | 0.005
+loesung:
+Gleichphasig | \(\omega_\mathrm g = \sqrt{g/l} = 3.132\,\mathrm{s^{-1}}\).
+Gegenphasig | \(\omega_\mathrm{gg} = \sqrt{g/l + 2D/m} = \sqrt{9.81 + 0.40}\,\mathrm{s^{-1}} = 3.195\,\mathrm{s^{-1}}\).
+--- Das erste Pendel wird ausgelenkt, das zweite ruht. Nach welcher Zeit schwingt nur noch das zweite?
+tipp: Die Energie wandert mit der Schwebung hin und her. Vollständig übergegangen ist sie nach einer halben Schwebungsperiode der Amplitude.
+zahl: 49.7 | s | 0.02
+loesung:
+Schwebung | Die Amplitude des ersten Pendels ist \(\propto|\cos(\tfrac12\Delta\omega\,t)|\); sie verschwindet bei \(t = \pi/\Delta\omega\).
+Einsetzen | \(\Delta\omega = 0.0632\,\mathrm{s^{-1}}\), \(t = 49.7\,\mathrm s\), rund 25 Perioden.

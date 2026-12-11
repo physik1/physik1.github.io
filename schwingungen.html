@@ -747,48 +747,146 @@ $$\frac{d^2}{dt^2}\begin{pmatrix}x_1\\x_2\end{pmatrix} = -\underbrace{\begin{pma
 
 <!-- ================================================================ -->
 <h2 id="uebungen"><span class="nr">6.6</span>Übungsaufgaben</h2>
-<p>Die folgenden Aufgaben entsprechen im Umfang typischen Prüfungsaufgaben. Versuche sie zuerst vollständig selbst; die Lösungen zeigen den Rechenweg.</p>
+<p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
+<section class="uebung" id="ue-6-1">
+<h3><span class="nr">Aufgabe 6.1</span>Masse an vertikaler Feder</h3>
+<p class="ziel">Die Gewichtskraft verschiebt nur die Ruhelage.</p>
+<p>Eine Masse \(m = 0.20\,\mathrm{kg}\) hängt an einer Feder und dehnt sie in der Ruhelage um \(s_0 = 4.9\,\mathrm{cm}\). Sie wird 2.0 cm nach unten gezogen und losgelassen.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Zeige, dass die Gewichtskraft die Schwingungsfrequenz nicht beeinflusst.</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Miss die Auslenkung \(x\) von der Ruhelage aus, nicht von der ungedehnten Länge.</p></div></details>
+<details class="loesung"><summary>Lösungsweg (a)</summary><div class="inhalt"><p><span class="schritt">Ruhelage</span>\(Ds_0 = mg\).</p>
+<p><span class="schritt">Bewegungsgleichung</span>\(m\ddot x = mg - D(s_0 + x) = -Dx\). Die Gewichtskraft fällt heraus; sie verschiebt nur den Nullpunkt.</p></div></details>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie gross ist die Periode?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(\omega_0^2 = D/m = g/s_0\).</p></div></details>
+<div class="zahl" data-id="ue6-1b" data-wert="0.444" data-tol="0.02" data-einheit="s" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Eigenfrequenz</span>\(\omega_0 = \sqrt{g/s_0} = \sqrt{9.81/0.049}\,\mathrm{s^{-1}} = 14.1\,\mathrm{s^{-1}}\).</p>
+<p><span class="schritt">Periode</span>\(T = 2\pi/\omega_0 = 0.444\,\mathrm s\). Sie folgt allein aus der statischen Dehnung.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie gross ist die maximale Geschwindigkeit?</p>
+<div class="zahl" data-id="ue6-1c" data-wert="0.283" data-tol="0.02" data-einheit="m/s" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(v_\mathrm{max} = A_0\omega_0 = 0.020\cdot14.1\,\mathrm{m/s} = 0.283\,\mathrm{m/s}\), beim Durchgang durch die Ruhelage.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 1 · Masse an vertikaler Feder</h3>
-<p>Eine Masse \(m = 0.20\) kg hängt an einer Feder und dehnt sie in der Ruhelage um 4.9 cm. Sie wird 2.0 cm nach unten gezogen und losgelassen. (a) Zeige, dass die Gewichtskraft die Schwingungsfrequenz nicht beeinflusst. (b) Berechne \(T\). (c) Wie gross ist die maximale Geschwindigkeit?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) In der Ruhelage gilt \(Ds_0 = mg\). Mit \(x\) als Auslenkung aus der Ruhelage ist \(m\ddot x = mg - D(s_0+x) = -Dx\): Die Gewichtskraft verschiebt nur die Ruhelage.</p>
-<p>(b) \(D = mg/s_0 = 0.20\cdot9.81/0.049\) N/m \(= 40\) N/m, \(\omega_0 = \sqrt{D/m} = \sqrt{200}\,\mathrm{s^{-1}} = 14.1\,\mathrm{s^{-1}}\), \(T = 2\pi/\omega_0 = 0.44\) s. Eleganter: \(\omega_0^2 = D/m = g/s_0\), die Periode folgt allein aus der Dehnung.</p>
-<p>(c) \(v_\mathrm{max} = A_0\omega_0 = 0.020\cdot14.1\) m/s \(= 0.28\) m/s, beim Durchgang durch die Ruhelage.</p>
-</div></details>
+<section class="uebung" id="ue-6-2">
+<h3><span class="nr">Aufgabe 6.2</span>Schwimmender Quader</h3>
+<p class="ziel">Eine Rückstellkraft erkennen, die keine Feder ist.</p>
+<p>Ein Holzquader (Dichte \(\rho_H = 600\,\mathrm{kg/m^3}\), Höhe \(H = 0.20\,\mathrm m\)) schwimmt aufrecht im Wasser. Er wird etwas hinuntergedrückt und losgelassen. Reibung im Wasser und die mitbewegte Wassermasse werden vernachlässigt.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist die Periode der Auf-und-ab-Schwingung?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Taucht er um \(x\) tiefer ein als in der Ruhelage, wächst der Auftrieb um \(\rho_W A g\,x\).</p></div></details>
+<details class="tipp"><summary>Hinweis 2</summary><div class="inhalt"><p>Die Ruhelage-Eintauchtiefe ist \(d = (\rho_H/\rho_W)\,H\).</p></div></details>
+<div class="zahl" data-id="ue6-2a" data-wert="0.695" data-tol="0.02" data-einheit="s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Rückstellkraft</span>\(F = -\rho_WAg\,x\): linear in \(x\) mit der «Federkonstante» \(D = \rho_WAg\).</p>
+<p><span class="schritt">Eigenfrequenz</span>\(\omega_0^2 = \frac{\rho_WAg}{\rho_HAH} = \frac gd\) mit \(d = 0.12\,\mathrm m\).</p>
+<p><span class="schritt">Ergebnis</span>\(\omega_0 = 9.04\,\mathrm{s^{-1}}\), \(T = 0.695\,\mathrm s\). Wie bei der vertikalen Feder bestimmt die Ruhelage-Eintauchtiefe die Frequenz.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 2 · Harmonische Näherung</h3>
-<p>Ein Teilchen der Masse \(m\) bewegt sich im Potential \(U(x) = U_0\bigl(\frac{a}{x} + \frac{x}{a}\bigr)\) für \(x>0\). (a) Bestimme die Gleichgewichtslage. (b) Berechne die Kreisfrequenz kleiner Schwingungen. (c) Für welche Amplituden ist die Näherung brauchbar?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(U'(x) = U_0(-a/x^2 + 1/a) = 0\Rightarrow x_G = a\).</p>
-<p>(b) \(U''(x) = 2U_0a/x^3\), also \(U''(a) = 2U_0/a^2\) und \(\omega_0 = \sqrt{2U_0/(ma^2)}\).</p>
-<p>(c) \(U'''(x) = -6U_0a/x^4\), \(|U'''(a)| = 6U_0/a^3\). Bedingung: \(|x-a|\ll3U''/|U'''| = 3\cdot(2U_0/a^2)/(6U_0/a^3) = a\). Die Amplitude muss klein gegen \(a\) sein.</p>
-</div></details>
+<section class="uebung" id="ue-6-3">
+<h3><span class="nr">Aufgabe 6.3</span>Harmonische Näherung</h3>
+<p class="ziel">Kleine Schwingungen um ein Potentialminimum und ihre Gültigkeit.</p>
+<p>Ein Teilchen der Masse \(m\) bewegt sich im Potential \(U(x) = U_0\bigl(\frac ax + \frac xa\bigr)\) für \(x > 0\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wo liegt die Gleichgewichtslage, als Vielfaches von \(a\)?</p>
+<div class="zahl" data-id="ue6-3a" data-wert="1" data-tol="0.01" data-einheit="" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Ableitung</span>\(U^{\,\prime}(x) = U_0\bigl(-\frac a{x^2} + \frac1a\bigr) = 0\) ergibt \(x_G = a\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Bestimme die Kreisfrequenz kleiner Schwingungen.</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(\omega_0^2 = U^{\,\prime\prime}(x_G)/m\).</p></div></details>
+<details class="loesung"><summary>Lösungsweg (b)</summary><div class="inhalt"><p><span class="schritt">Krümmung</span>\(U^{\,\prime\prime}(x) = \frac{2U_0a}{x^3}\), also \(U^{\,\prime\prime}(a) = \frac{2U_0}{a^2}\).</p>
+<p><span class="schritt">Ergebnis</span>\(\omega_0 = \sqrt{\frac{2U_0}{ma^2}}\).</p></div></details>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Für welche Amplituden ist die Näherung brauchbar?</p>
+<div class="mc" data-id="ue6-3c" data-titel="Auswahl (c)"><ul><li data-richtig>Für \(|x - a| \ll a\)</li><li data-hinweis="Die Bedingung muss eine Länge sein; \(U_0\) ist eine Energie.">Für \(|x - a| \ll U_0\)</li><li data-hinweis="Der kubische Term wächst mit der Amplitude und wird irgendwann vergleichbar.">Für alle Amplituden, weil das Potential überall gekrümmt ist.</li></ul><div class="erklaerung"><p><span class="schritt">Kubischer Term</span>\(U^{\,\prime\prime\prime}(a) = -\frac{6U_0}{a^3}\).</p>
+<p><span class="schritt">Bedingung</span>\(|x - a| \ll \frac{3U^{\,\prime\prime}}{|U^{\,\prime\prime\prime}|} = a\). Die Amplitude muss klein gegen die Längenskala des Potentials sein.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 3 · Gütefaktor aus einer Messung</h3>
-<p>Ein Pendel mit \(T = 2.0\) s verliert pro Periode 1.0 % seiner Energie. (a) Bestimme \(Q\), \(\delta\) und \(\tau_E\). (b) Nach wie vielen Perioden ist die Amplitude auf die Hälfte gefallen? (c) Wie breit ist die Leistungsresonanz, wenn man es antreibt?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(Q = 2\pi E/|\Delta E_T| = 2\pi/0.01 = 628\). \(\delta = \pi/(QT) = 2.5\cdot10^{-3}\,\mathrm{s^{-1}}\), \(\tau_E = 1/(2\delta) = 200\) s.</p>
-<p>(b) \(e^{-\delta t} = \frac12\Rightarrow t = \ln2/\delta = 277\) s, also etwa 139 Perioden.</p>
-<p>(c) \(\Delta\Omega = 2\delta = 5.0\cdot10^{-3}\,\mathrm{s^{-1}}\), relativ \(\Delta\Omega/\omega_0 = 1/Q = 0.16\) %. Kontrolle: \(\Delta\Omega\cdot\tau_E = 1\).</p>
-</div></details>
+<section class="uebung" id="ue-6-4">
+<h3><span class="nr">Aufgabe 6.4</span>Gütefaktor aus einer Messung</h3>
+<p class="ziel">Dämpfungsgrössen ineinander umrechnen.</p>
+<p>Ein Pendel mit der Periode \(T = 2.0\,\mathrm s\) verliert pro Periode 1.0 % seiner Energie.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist der Gütefaktor \(Q\)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(Q = 2\pi\,E/|\Delta E_T|\).</p></div></details>
+<div class="zahl" data-id="ue6-4a" data-wert="628" data-tol="0.02" data-einheit="" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Definition</span>\(Q = 2\pi/0.010 = 628\).</p>
+<p><span class="schritt">Weitere Grössen</span>\(\delta = \frac{\pi}{QT} = 2.5\cdot10^{-3}\,\mathrm{s^{-1}}\), Energie-Abklingzeit \(\tau_E = \frac1{2\delta} = 200\,\mathrm s\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Nach wie vielen Perioden ist die Amplitude auf die Hälfte gefallen?</p>
+<div class="zahl" data-id="ue6-4b" data-wert="139" data-tol="0.02" data-einheit="" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Abklingen</span>\(e^{-\delta t} = \tfrac12\) ergibt \(t = \ln2/\delta = 277\,\mathrm s\), also 139 Perioden.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie breit ist die Leistungsresonanz, relativ zu \(\omega_0\) (in %)?</p>
+<div class="zahl" data-id="ue6-4c" data-wert="0.16" data-tol="0.03" data-einheit="%" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Breite</span>\(\Delta\Omega = 2\delta\), relativ \(\Delta\Omega/\omega_0 = 1/Q = 0.16\,\%\). Kontrolle: \(\Delta\Omega\cdot\tau_E = 1\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 4 · Getriebener Oszillator</h3>
-<p>Ein Oszillator mit \(m = 1.0\) kg, \(D = 100\) N/m und \(b = 2.0\) kg/s wird mit \(F_0 = 1.0\) N angetrieben. (a) Bestimme \(\omega_0\), \(\delta\), \(Q\). (b) Wie gross ist die Amplitude bei \(\Omega = \omega_0\) und bei \(\Omega = 2\omega_0\)? (c) Welche mittlere Leistung nimmt er in der Resonanz auf?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(\omega_0 = 10\,\mathrm{s^{-1}}\), \(\delta = b/(2m) = 1.0\,\mathrm{s^{-1}}\), \(Q = \omega_0/(2\delta) = 5\), \(\xi = 0.1\).</p>
-<p>(b) \(x_\mathrm{st} = F_0/D = 1.0\) cm. Bei \(\eta = 1\): \(A = x_\mathrm{st}/(2\xi) = 5.0\) cm. Bei \(\eta = 2\): \(A = x_\mathrm{st}/\sqrt{9+0.16} = 0.33\) cm, gegenphasig (\(\varphi_0\approx-172^\circ\)).</p>
-<p>(c) \(\langle P\rangle_\mathrm{max} = F_0^2/(4m\delta) = 0.25\) W. Kontrolle über die Reibung: \(m\delta A^2\Omega^2 = 1\cdot1\cdot0.05^2\cdot100\) W \(= 0.25\) W.</p>
-</div></details>
+<section class="uebung" id="ue-6-5">
+<h3><span class="nr">Aufgabe 6.5</span>Kritisch gedämpftes Torsionspendel</h3>
+<p class="ziel">Den aperiodischen Grenzfall gezielt einstellen.</p>
+<p>Ein Drehspiegel-Messinstrument hat das Trägheitsmoment \(I = 2.0\cdot10^{-3}\,\mathrm{kg\,m^2}\) und das Richtmoment \(D = 0.50\,\mathrm{N\,m/rad}\). Eine Wirbelstrombremse erzeugt ein Drehmoment \(-\beta\dot\varphi\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist die Eigenkreisfrequenz ohne Dämpfung?</p>
+<div class="zahl" data-id="ue6-5a" data-wert="15.8" data-tol="0.02" data-einheit="s⁻¹" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(\omega_0 = \sqrt{D/I} = \sqrt{250}\,\mathrm{s^{-1}} = 15.8\,\mathrm{s^{-1}}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Welches \(\beta\) ergibt den aperiodischen Grenzfall (in \(\mathrm{mN\,m\,s}\))?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Mit \(\delta = \beta/(2I)\) ist der Grenzfall \(\delta = \omega_0\).</p></div></details>
+<div class="zahl" data-id="ue6-5b" data-wert="63.2" data-tol="0.02" data-einheit="mN m s" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Bedingung</span>\(\beta = 2I\omega_0 = 2\sqrt{ID} = 0.0632\,\mathrm{N\,m\,s}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Warum stellt man Messinstrumente auf diesen Fall ein?</p>
+<div class="mc" data-id="ue6-5c" data-titel="Auswahl (c)"><ul><li data-hinweis="Gedämpft wird gerade, damit Energie abgeführt wird.">Weil dann keine Energie verloren geht.</li><li data-richtig>Weil der Zeiger so am schnellsten ohne Überschwingen zur Ruhe kommt.</li><li data-hinweis="Gedämpft gibt es keine Schwingung mehr; massgebend ist die Einstellzeit.">Weil die Eigenfrequenz dann am grössten ist.</li></ul><div class="erklaerung"><p><span class="schritt">Vergleich</span>Schwächer gedämpft schwingt der Zeiger über, stärker gedämpft kriecht er langsam mit \(e^{-\omega_0^2t/(2\delta)}\). Im Grenzfall fällt die Auslenkung wie \((1 + \omega_0t)\,e^{-\omega_0t}\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 5 · Gekoppelte Pendel</h3>
-<p>Zwei Pendel mit \(l = 1.00\) m und \(m = 0.50\) kg sind durch eine Feder mit \(D = 0.10\) N/m verbunden. (a) Bestimme beide Normalfrequenzen. (b) Das erste Pendel wird ausgelenkt. Nach welcher Zeit schwingt nur noch das zweite?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>(a) \(\omega_2 = \sqrt{g/l} = 3.132\,\mathrm{s^{-1}}\), \(\omega_1 = \sqrt{9.81 + 0.40}\,\mathrm{s^{-1}} = 3.195\,\mathrm{s^{-1}}\).</p>
-<p>(b) \(t = \pi/(\omega_1-\omega_2) = \pi/0.0635\) s \(\approx 49\) s. Mit der Näherung \(\omega_1-\omega_2\approx D/(m\omega_0) = 0.0639\,\mathrm{s^{-1}}\) erhält man praktisch dasselbe.</p>
-</div></details>
+<section class="uebung" id="ue-6-6">
+<h3><span class="nr">Aufgabe 6.6</span>Getriebener Oszillator</h3>
+<p class="ziel">Amplitude, Phase und Leistung der erzwungenen Schwingung berechnen.</p>
+<p>Ein Oszillator mit \(m = 1.0\,\mathrm{kg}\), \(D = 100\,\mathrm{N/m}\) und \(b = 2.0\,\mathrm{kg/s}\) wird mit \(F(t) = F_0\cos\Omega t\), \(F_0 = 1.0\,\mathrm N\), angetrieben.</p>
+<figure class="abb im" data-abb="k6/resonanz" data-verh="0.5"><figcaption><b>Abbildung 6.14</b> Amplitude der erzwungenen Schwingung für verschiedene Dämpfungen.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist der Gütefaktor?</p>
+<div class="zahl" data-id="ue6-6a" data-wert="5" data-tol="0.02" data-einheit="" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Kenngrössen</span>\(\omega_0 = 10\,\mathrm{s^{-1}}\), \(\delta = b/(2m) = 1.0\,\mathrm{s^{-1}}\), \(Q = \omega_0/(2\delta) = 5\), \(\xi = 0.1\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie gross ist die Amplitude bei \(\Omega = \omega_0\) (in cm)?</p>
+<div class="zahl" data-id="ue6-6b" data-wert="5.0" data-tol="0.02" data-einheit="cm" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Resonanz</span>Statische Auslenkung \(x_\mathrm{st} = F_0/D = 1.0\,\mathrm{cm}\); bei \(\eta = 1\) ist \(A = x_\mathrm{st}/(2\xi) = 5.0\,\mathrm{cm}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie gross ist sie bei \(\Omega = 2\omega_0\) (in cm)?</p>
+<div class="zahl" data-id="ue6-6c" data-wert="0.330" data-tol="0.02" data-einheit="cm" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(A = \frac{x_\mathrm{st}}{\sqrt{(1-\eta^2)^2 + (2\xi\eta)^2}} = \frac{1.0\,\mathrm{cm}}{\sqrt{9 + 0.16}} = 0.330\,\mathrm{cm}\), fast gegenphasig (\(\varphi_0 \approx -172^\circ\)).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(d)</b> Welche mittlere Leistung nimmt er in der Resonanz auf?</p>
+<div class="zahl" data-id="ue6-6d" data-wert="0.25" data-tol="0.02" data-einheit="W" data-titel="Ergebnis (d)"><div class="erklaerung"><p><span class="schritt">Formel</span>\(\langle P\rangle_\mathrm{max} = \frac{F_0^2}{4m\delta} = 0.25\,\mathrm W\).</p>
+<p><span class="schritt">Kontrolle</span>Die Reibung verbraucht \(\langle b\dot x^2\rangle = \tfrac12bA^2\Omega^2 = \tfrac12\cdot2\cdot0.05^2\cdot100\,\mathrm W = 0.25\,\mathrm W\).</p></div></div>
+</div>
+</section>
 
-<!-- ================================================================ -->
+<section class="uebung" id="ue-6-7">
+<h3><span class="nr">Aufgabe 6.7</span>Gekoppelte Pendel</h3>
+<p class="ziel">Normalfrequenzen und Energieaustausch.</p>
+<p>Zwei gleiche Pendel \((l = 1.00\,\mathrm m,\ m = 0.50\,\mathrm{kg})\) sind durch eine schwache Feder \(D = 0.10\,\mathrm{N/m}\) verbunden.</p>
+<figure class="abb im" data-abb="k6/moden" data-verh="0.5"><figcaption><b>Abbildung 6.15</b> Die beiden Normalschwingungen: gleichphasig (Feder unbelastet) und gegenphasig.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist die Kreisfrequenz der gegenphasigen Normalschwingung?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>In der gegenphasigen Schwingung wird die Feder an beiden Enden um \(x\) verschoben, also um \(2x\) gedehnt.</p></div></details>
+<div class="zahl" data-id="ue6-7a" data-wert="3.195" data-tol="0.005" data-einheit="s⁻¹" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Gleichphasig</span>\(\omega_\mathrm g = \sqrt{g/l} = 3.132\,\mathrm{s^{-1}}\).</p>
+<p><span class="schritt">Gegenphasig</span>\(\omega_\mathrm{gg} = \sqrt{g/l + 2D/m} = \sqrt{9.81 + 0.40}\,\mathrm{s^{-1}} = 3.195\,\mathrm{s^{-1}}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Das erste Pendel wird ausgelenkt, das zweite ruht. Nach welcher Zeit schwingt nur noch das zweite?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Die Energie wandert mit der Schwebung hin und her. Vollständig übergegangen ist sie nach einer halben Schwebungsperiode der Amplitude.</p></div></details>
+<div class="zahl" data-id="ue6-7b" data-wert="49.7" data-tol="0.02" data-einheit="s" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Schwebung</span>Die Amplitude des ersten Pendels ist \(\propto|\cos(\tfrac12\Delta\omega\,t)|\); sie verschwindet bei \(t = \pi/\Delta\omega\).</p>
+<p><span class="schritt">Einsetzen</span>\(\Delta\omega = 0.0632\,\mathrm{s^{-1}}\), \(t = 49.7\,\mathrm s\), rund 25 Perioden.</p></div></div>
+</div>
+</section>
+
 <h2 id="zusammenfassung"><span class="nr">6.7</span>Zusammenfassung</h2>
 <div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>

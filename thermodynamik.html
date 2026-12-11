@@ -650,38 +650,140 @@ $$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{
 
 <!-- ================================================================ -->
 <h2 id="uebungen"><span class="nr">7.6</span>Übungsaufgaben</h2>
+<p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
+<section class="uebung" id="ue-7-1">
+<h3><span class="nr">Aufgabe 7.1</span>Mischungstemperatur</h3>
+<p class="ziel">Energieerhaltung bei Wärmeaustausch.</p>
+<p>In einem gut isolierten Gefäss werden 0.30 kg Wasser von 80 °C und 0.50 kg Wasser von 20 °C gemischt. Die Wärmekapazität des Gefässes wird vernachlässigt.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welche Temperatur stellt sich ein?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Die vom warmen Wasser abgegebene Wärme nimmt das kalte auf: \(m_1c\,(T_1 - T) = m_2c\,(T - T_2)\).</p></div></details>
+<div class="zahl" data-id="ue7-1a" data-wert="42.5" data-tol="0.01" data-einheit="°C" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Bilanz</span>\(T = \frac{m_1T_1 + m_2T_2}{m_1 + m_2} = \frac{0.30\cdot80 + 0.50\cdot20}{0.80}\,{}^\circ\mathrm C = 42.5\,{}^\circ\mathrm C\).</p>
+<p><span class="schritt">Deutung</span>Bei gleichem Stoff ist die Mischungstemperatur das massengewichtete Mittel. Die spezifische Wärmekapazität kürzt sich.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 1 · Ballon in flüssigem Stickstoff</h3>
-<p>Ein Luftballon von 5 L wird bei 20 °C in flüssigen Stickstoff (77 K) getaucht. Welches Volumen hätte er, wenn die Luft ein ideales Gas bliebe? Was beobachtet man tatsächlich?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Der Druck im schlaffen Ballon bleibt etwa gleich, also \(V_2 = V_1T_2/T_1 = 5\,\mathrm L\cdot77/293 = 1.3\,\mathrm L\). Tatsächlich schrumpft er noch stärker, weil Sauerstoff (Siedepunkt 90 K) kondensiert: Das Modell des idealen Gases versagt nahe der Verflüssigung. Herausgenommen bläht sich der Ballon wieder auf.</p>
-</div></details>
+<section class="uebung" id="ue-7-2">
+<h3><span class="nr">Aufgabe 7.2</span>Ballon in flüssigem Stickstoff</h3>
+<p class="ziel">Das Gesetz von Gay-Lussac anwenden und seine Grenzen erkennen.</p>
+<p>Ein Luftballon von 5.0 L wird bei 20 °C in flüssigen Stickstoff (77 K) getaucht.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welches Volumen hätte er, wenn die Luft ein ideales Gas bliebe?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Der Druck im schlaffen Ballon bleibt etwa gleich dem Aussendruck. Rechne mit absoluten Temperaturen.</p></div></details>
+<div class="zahl" data-id="ue7-2a" data-wert="1.31" data-tol="0.02" data-einheit="L" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Isobar</span>\(V_2 = V_1\,T_2/T_1 = 5.0\,\mathrm L\cdot77/293 = 1.31\,\mathrm L\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Man beobachtet, dass er noch stärker schrumpft. Warum?</p>
+<div class="mc" data-id="ue7-2b" data-titel="Auswahl (b)"><ul><li data-hinweis="Der Gummi wird eher steif; das erklärt die starke Volumenabnahme nicht.">Weil der Gummi bei tiefer Temperatur stärker zieht.</li><li data-richtig>Weil der Sauerstoff (Siedepunkt 90 K) kondensiert und das Gas nicht mehr ideal ist.</li><li data-hinweis="Das würde das Volumen eher vergrössern.">Weil Stickstoff durch die Hülle eindringt.</li></ul><div class="erklaerung"><p><span class="schritt">Deutung</span>Nahe der Verflüssigung versagt das Modell des idealen Gases. Herausgenommen verdampft das Kondensat, und der Ballon nimmt wieder sein altes Volumen an.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 2 · Reifendruck</h3>
-<p>Ein Autoreifen wird bei 10 °C auf einen Überdruck von 2.2 bar gepumpt (Luftdruck 1.0 bar). Nach schneller Fahrt hat die Luft im Reifen 40 °C. Wie gross ist nun der Überdruck, wenn das Volumen konstant bleibt?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Massgebend ist der absolute Druck: \(p_1 = 3.2\,\mathrm{bar}\). Isochor: \(p_2 = p_1T_2/T_1 = 3.2\cdot313/283\,\mathrm{bar} = 3.54\,\mathrm{bar}\), also ein Überdruck von 2.54 bar. Mit Überdrücken gerechnet erhielte man fälschlich 2.43 bar.</p>
-</div></details>
+<section class="uebung" id="ue-7-3">
+<h3><span class="nr">Aufgabe 7.3</span>Reifendruck</h3>
+<p class="ziel">Mit absoluten Drücken rechnen.</p>
+<p>Ein Reifen wird bei 10 °C auf einen Überdruck von 2.2 bar gepumpt (Luftdruck 1.0 bar). Nach schneller Fahrt hat die Luft im Reifen 40 °C; das Volumen bleibt gleich.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist nun der Überdruck?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Das Gasgesetz gilt für den absoluten Druck \(p = p_\mathrm{über} + p_\mathrm{Luft}\).</p></div></details>
+<div class="zahl" data-id="ue7-3a" data-wert="2.54" data-tol="0.02" data-einheit="bar" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Isochor</span>\(p_2 = p_1\,T_2/T_1 = 3.2\,\mathrm{bar}\cdot313/283 = 3.54\,\mathrm{bar}\), also \(2.54\,\mathrm{bar}\) Überdruck.</p>
+<p><span class="schritt">Typischer Fehler</span>Mit Überdrücken gerechnet erhielte man \(2.43\,\mathrm{bar}\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 3 · Luft im Zimmer</h3>
-<p>Ein Zimmer misst 5 m × 4 m × 2.5 m. Wie viel Luft (Molmasse 29 g/mol) entweicht durch die Ritzen, wenn die Heizung es bei konstantem Druck 1.0 bar von 15 °C auf 22 °C erwärmt? Ändert sich die innere Energie der Luft im Zimmer?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(\nu = pV/(RT)\): bei 288 K sind es 2088 mol, bei 295 K 2038 mol. Es entweichen 49 mol, also 1.4 kg Luft. Die innere Energie der Luft im Zimmer ist \(U = \frac52\nu RT = \frac52pV\) und bleibt bei konstantem \(p\) und \(V\) gleich: Die Heizung erhöht die Temperatur, aber die zugeführte Energie verlässt das Zimmer mit der entweichenden Luft.</p>
-</div></details>
+<section class="uebung" id="ue-7-4">
+<h3><span class="nr">Aufgabe 7.4</span>Luft im geheizten Zimmer</h3>
+<p class="ziel">Stoffmenge und innere Energie eines offenen Systems.</p>
+<p>Ein Zimmer misst 5 m × 4 m × 2.5 m. Die Heizung erwärmt es bei konstantem Druck 1.0 bar von 15 °C auf 22 °C. Luft (Molmasse 29 g/mol, zweiatomig) entweicht durch die Ritzen.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie viel Luft entweicht (in kg)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(\nu = pV/(RT)\) vorher und nachher.</p></div></details>
+<div class="zahl" data-id="ue7-4a" data-wert="1.44" data-tol="0.03" data-einheit="kg" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Stoffmengen</span>\(\nu_1 = \frac{10^5\cdot50}{8.314\cdot288}\,\mathrm{mol} = 2088\,\mathrm{mol}\), \(\nu_2 = 2039\,\mathrm{mol}\).</p>
+<p><span class="schritt">Masse</span>\(\Delta\nu = 49.6\,\mathrm{mol}\), also \(1.44\,\mathrm{kg}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie ändert sich die innere Energie der Luft im Zimmer?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(U = \nu\,C_{V,\mathrm{mol}}T\) mit \(C_{V,\mathrm{mol}} = \tfrac52R\).</p></div></details>
+<div class="mc" data-id="ue7-4b" data-titel="Auswahl (b)"><ul><li data-hinweis="Gleichzeitig nimmt die Stoffmenge ab.">Sie nimmt zu, weil die Temperatur steigt.</li><li data-richtig>Sie bleibt gleich.</li><li data-hinweis="Prüfe das Produkt \(\nu T\).">Sie nimmt ab, weil Luft entweicht.</li></ul><div class="erklaerung"><p><span class="schritt">Rechnung</span>\(U = \tfrac52\nu RT = \tfrac52pV\). Bei konstantem \(p\) und \(V\) ist \(U\) konstant.</p>
+<p><span class="schritt">Deutung</span>Die zugeführte Energie verlässt das Zimmer mit der entweichenden Luft und durch die Wände.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 4 · Dieselmotor</h3>
-<p>Ein Dieselmotor verdichtet Luft (\(\kappa = 1.4\)) von 1 bar und 50 °C adiabatisch im Verhältnis 18 : 1. Wie hoch sind Endtemperatur und Enddruck? Wie viel Arbeit erfordert das pro Mol?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(T_2 = 323\,\mathrm K\cdot18^{0.4} = 1026\,\mathrm K\) (rund 750 °C, über der Selbstzündtemperatur von Dieselkraftstoff), \(p_2 = 1\,\mathrm{bar}\cdot18^{1.4} = 57\,\mathrm{bar}\). Arbeit \(W = \nu C_{V,\mathrm{mol}}\Delta T = \frac52\cdot8.314\cdot703\,\mathrm J = 14.6\,\mathrm{kJ}\) pro Mol.</p>
-</div></details>
+<section class="uebung" id="ue-7-5">
+<h3><span class="nr">Aufgabe 7.5</span>Mittlere Molekülgeschwindigkeit</h3>
+<p class="ziel">Temperatur und kinetische Energie der Moleküle verbinden.</p>
+<p>Stickstoff \((M = 28\,\mathrm{g/mol})\) hat die Temperatur 300 K.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist die Wurzel aus dem mittleren Geschwindigkeitsquadrat?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(\tfrac12m\langle v^2\rangle = \tfrac32k_BT\), pro Mol \(\tfrac12M\langle v^2\rangle = \tfrac32RT\).</p></div></details>
+<div class="zahl" data-id="ue7-5a" data-wert="517" data-tol="0.02" data-einheit="m/s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Formel</span>\(v_\mathrm{rms} = \sqrt{3RT/M} = \sqrt{\frac{3\cdot8.314\cdot300}{0.028}}\,\mathrm{m/s} = 517\,\mathrm{m/s}\).</p>
+<p><span class="schritt">Deutung</span>Das ist von der Grössenordnung der Schallgeschwindigkeit; Schall wird von denselben Molekülbewegungen getragen.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Um welchen Faktor ist \(v_\mathrm{rms}\) von Wasserstoff \((M = 2\,\mathrm{g/mol})\) bei gleicher Temperatur grösser?</p>
+<div class="zahl" data-id="ue7-5b" data-wert="3.74" data-tol="0.02" data-einheit="" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Verhältnis</span>\(\sqrt{28/2} = 3.74\). Gleiche Temperatur heisst gleiche mittlere kinetische Energie pro Molekül, nicht gleiche Geschwindigkeit.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 5 · Rechteckprozess</h3>
-<p>Ein Mol eines einatomigen idealen Gases durchläuft im Uhrzeigersinn ein Rechteck in der \(pV\)-Ebene zwischen 1 bar und 2 bar sowie 10 L und 20 L. Bestimme die Nettoarbeit, die aufgenommene Wärme und den Wirkungsgrad.</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Nettoarbeit = Fläche: \(W = 1\,\mathrm{bar}\cdot10\,\mathrm L = 1000\,\mathrm J\). Wärme wird aufgenommen auf der Isochore bei 10 L (von 1 auf 2 bar) und der Isobare bei 2 bar (von 10 auf 20 L). Mit \(pV = \nu RT\): \(Q_1 = \frac32V\Delta p = \frac32\cdot10\,\mathrm L\cdot1\,\mathrm{bar} = 1500\,\mathrm J\), \(Q_2 = \frac52p\Delta V = \frac52\cdot2\,\mathrm{bar}\cdot10\,\mathrm L = 5000\,\mathrm J\). Also \(Q_\mathrm{zu} = 6500\,\mathrm J\) und \(\eta = 1000/6500 = 15\,\%\).</p>
-</div></details>
+<section class="uebung" id="ue-7-6">
+<h3><span class="nr">Aufgabe 7.6</span>Isotherme Kompression</h3>
+<p class="ziel">Volumenarbeit und erster Hauptsatz bei konstanter Temperatur.</p>
+<p>Ein Mol eines idealen Gases wird bei 300 K langsam von 20 L auf 10 L komprimiert und bleibt dabei im Wärmekontakt mit der Umgebung.</p>
+<figure class="abb im" data-abb="k7/volumenarbeit" data-verh="0.5"><figcaption><b>Abbildung 7.15</b> Die Volumenarbeit ist die Fläche unter der Kurve im \(pV\)-Diagramm.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welche Arbeit wird am Gas verrichtet (in kJ)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(\Delta W = -\int p\,dV\) mit \(p = \nu RT/V\).</p></div></details>
+<div class="zahl" data-id="ue7-6a" data-wert="1.73" data-tol="0.02" data-einheit="kJ" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Integral</span>\(\Delta W = -\nu RT\int_{V_1}^{V_2}\frac{dV}V = \nu RT\ln\frac{V_1}{V_2}\).</p>
+<p><span class="schritt">Einsetzen</span>\(\Delta W = 8.314\cdot300\cdot\ln2\,\mathrm J = 1.73\,\mathrm{kJ}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Welche Wärme gibt das Gas dabei ab?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Bei konstanter Temperatur ändert sich die innere Energie des idealen Gases nicht.</p></div></details>
+<div class="zahl" data-id="ue7-6b" data-wert="1.73" data-tol="0.02" data-einheit="kJ" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Erster Hauptsatz</span>\(\Delta U = \Delta Q + \Delta W = 0\), also \(\Delta Q = -1.73\,\mathrm{kJ}\): Die ganze zugeführte Arbeit fliesst als Wärme an die Umgebung.</p></div></div>
+</div>
+</section>
 
-<!-- ================================================================ -->
+<section class="uebung" id="ue-7-7">
+<h3><span class="nr">Aufgabe 7.7</span>Dieselmotor</h3>
+<p class="ziel">Adiabatische Kompression mit den Poisson-Gleichungen.</p>
+<p>Ein Dieselmotor verdichtet Luft \((\kappa = 1.4)\) von 1.0 bar und 50 °C adiabatisch im Verhältnis 18 : 1.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie hoch ist die Endtemperatur?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>\(TV^{\kappa-1} = \text{const}\).</p></div></details>
+<div class="zahl" data-id="ue7-7a" data-wert="1026" data-tol="0.02" data-einheit="K" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Poisson</span>\(T_2 = T_1\,(V_1/V_2)^{\kappa-1} = 323\,\mathrm K\cdot18^{0.4} = 1026\,\mathrm K\), rund 750 °C, über der Selbstzündtemperatur des Kraftstoffs.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie hoch ist der Enddruck?</p>
+<div class="zahl" data-id="ue7-7b" data-wert="57" data-tol="0.02" data-einheit="bar" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Poisson</span>\(p_2 = p_1\,(V_1/V_2)^\kappa = 18^{1.4}\,\mathrm{bar} = 57\,\mathrm{bar}\). Isotherm wären es nur 18 bar.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie viel Arbeit erfordert die Kompression pro Mol (in kJ)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Adiabatisch ist \(\Delta Q = 0\), also \(\Delta W = \Delta U\).</p></div></details>
+<div class="zahl" data-id="ue7-7c" data-wert="14.6" data-tol="0.02" data-einheit="kJ" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Erster Hauptsatz</span>\(\Delta W = \nu C_{V,\mathrm{mol}}\Delta T = \tfrac52\cdot8.314\cdot703\,\mathrm J = 14.6\,\mathrm{kJ}\).</p></div></div>
+</div>
+</section>
+
+<section class="uebung" id="ue-7-8">
+<h3><span class="nr">Aufgabe 7.8</span>Rechteckprozess</h3>
+<p class="ziel">Nettoarbeit, Wärmezufuhr und Wirkungsgrad eines Kreisprozesses.</p>
+<p>Ein Mol eines einatomigen idealen Gases durchläuft im Uhrzeigersinn ein Rechteck in der \(pV\)-Ebene zwischen 1.0 bar und 2.0 bar sowie 10 L und 20 L.</p>
+<figure class="abb im" data-abb="k7/kreisflaeche" data-verh="0.5"><figcaption><b>Abbildung 7.16</b> Die umschlossene Fläche ist die Nettoarbeit; im Uhrzeigersinn gibt das Gas Arbeit ab.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welche Nettoarbeit gibt das Gas pro Umlauf ab?</p>
+<div class="zahl" data-id="ue7-8a" data-wert="1000" data-tol="0.01" data-einheit="J" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Fläche</span>\(W = \Delta p\,\Delta V = 1.0\cdot10^5\,\mathrm{Pa}\cdot1.0\cdot10^{-2}\,\mathrm{m^3} = 1000\,\mathrm J\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie viel Wärme nimmt es pro Umlauf auf?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Wärme wird auf der Isochore bei 10 L (Druck steigt) und auf der Isobare bei 2 bar (Volumen wächst) aufgenommen. Mit \(pV = \nu RT\) ist \(\nu C_V\Delta T = \tfrac32\Delta(pV)\).</p></div></details>
+<div class="zahl" data-id="ue7-8b" data-wert="6500" data-tol="0.01" data-einheit="J" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Isochore</span>\(Q_1 = \tfrac32V\Delta p = \tfrac32\cdot10^{-2}\cdot10^5\,\mathrm J = 1500\,\mathrm J\).</p>
+<p><span class="schritt">Isobare</span>\(Q_2 = \tfrac52p\Delta V = \tfrac52\cdot2\cdot10^5\cdot10^{-2}\,\mathrm J = 5000\,\mathrm J\).</p>
+<p><span class="schritt">Summe</span>\(Q_\mathrm{zu} = 6500\,\mathrm J\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie gross ist der Wirkungsgrad?</p>
+<div class="zahl" data-id="ue7-8c" data-wert="0.154" data-tol="0.02" data-einheit="" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Definition</span>\(\eta = W/Q_\mathrm{zu} = 1000/6500 = 0.154\). Nur gut ein Siebtel der aufgenommenen Wärme wird zu Arbeit; der Rest geht auf der Isochore bei 20 L und der Isobare bei 1 bar wieder an die Umgebung.</p></div></div>
+</div>
+</section>
+
 <h2 id="zusammenfassung"><span class="nr">7.7</span>Zusammenfassung</h2>
 <div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>

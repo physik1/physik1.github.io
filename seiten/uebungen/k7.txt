@@ -1,0 +1,120 @@
+=== Mischungstemperatur
+ziel: Energieerhaltung bei Wärmeaustausch.
+In einem gut isolierten Gefäss werden 0.30 kg Wasser von 80 °C und 0.50 kg Wasser von 20 °C gemischt. Die Wärmekapazität des Gefässes wird vernachlässigt.
+--- Welche Temperatur stellt sich ein?
+tipp: Die vom warmen Wasser abgegebene Wärme nimmt das kalte auf: \(m_1c\,(T_1 - T) = m_2c\,(T - T_2)\).
+zahl: 42.5 | °C | 0.01
+loesung:
+Bilanz | \(T = \frac{m_1T_1 + m_2T_2}{m_1 + m_2} = \frac{0.30\cdot80 + 0.50\cdot20}{0.80}\,{}^\circ\mathrm C = 42.5\,{}^\circ\mathrm C\).
+Deutung | Bei gleichem Stoff ist die Mischungstemperatur das massengewichtete Mittel. Die spezifische Wärmekapazität kürzt sich.
+
+=== Ballon in flüssigem Stickstoff
+ziel: Das Gesetz von Gay-Lussac anwenden und seine Grenzen erkennen.
+Ein Luftballon von 5.0 L wird bei 20 °C in flüssigen Stickstoff (77 K) getaucht.
+--- Welches Volumen hätte er, wenn die Luft ein ideales Gas bliebe?
+tipp: Der Druck im schlaffen Ballon bleibt etwa gleich dem Aussendruck. Rechne mit absoluten Temperaturen.
+zahl: 1.31 | L | 0.02
+loesung:
+Isobar | \(V_2 = V_1\,T_2/T_1 = 5.0\,\mathrm L\cdot77/293 = 1.31\,\mathrm L\).
+--- Man beobachtet, dass er noch stärker schrumpft. Warum?
+wahl: Weil der Gummi bei tiefer Temperatur stärker zieht. || Der Gummi wird eher steif; das erklärt die starke Volumenabnahme nicht.
+wahl: *Weil der Sauerstoff (Siedepunkt 90 K) kondensiert und das Gas nicht mehr ideal ist.
+wahl: Weil Stickstoff durch die Hülle eindringt. || Das würde das Volumen eher vergrössern.
+loesung:
+Deutung | Nahe der Verflüssigung versagt das Modell des idealen Gases. Herausgenommen verdampft das Kondensat, und der Ballon nimmt wieder sein altes Volumen an.
+
+=== Reifendruck
+ziel: Mit absoluten Drücken rechnen.
+Ein Reifen wird bei 10 °C auf einen Überdruck von 2.2 bar gepumpt (Luftdruck 1.0 bar). Nach schneller Fahrt hat die Luft im Reifen 40 °C; das Volumen bleibt gleich.
+--- Wie gross ist nun der Überdruck?
+tipp: Das Gasgesetz gilt für den absoluten Druck \(p = p_\mathrm{über} + p_\mathrm{Luft}\).
+zahl: 2.54 | bar | 0.02
+loesung:
+Isochor | \(p_2 = p_1\,T_2/T_1 = 3.2\,\mathrm{bar}\cdot313/283 = 3.54\,\mathrm{bar}\), also \(2.54\,\mathrm{bar}\) Überdruck.
+Typischer Fehler | Mit Überdrücken gerechnet erhielte man \(2.43\,\mathrm{bar}\).
+
+=== Luft im geheizten Zimmer
+ziel: Stoffmenge und innere Energie eines offenen Systems.
+Ein Zimmer misst 5 m × 4 m × 2.5 m. Die Heizung erwärmt es bei konstantem Druck 1.0 bar von 15 °C auf 22 °C. Luft (Molmasse 29 g/mol, zweiatomig) entweicht durch die Ritzen.
+--- Wie viel Luft entweicht (in kg)?
+tipp: \(\nu = pV/(RT)\) vorher und nachher.
+zahl: 1.44 | kg | 0.03
+loesung:
+Stoffmengen | \(\nu_1 = \frac{10^5\cdot50}{8.314\cdot288}\,\mathrm{mol} = 2088\,\mathrm{mol}\), \(\nu_2 = 2039\,\mathrm{mol}\).
+Masse | \(\Delta\nu = 49.6\,\mathrm{mol}\), also \(1.44\,\mathrm{kg}\).
+--- Wie ändert sich die innere Energie der Luft im Zimmer?
+tipp: \(U = \nu\,C_{V,\mathrm{mol}}T\) mit \(C_{V,\mathrm{mol}} = \tfrac52R\).
+wahl: Sie nimmt zu, weil die Temperatur steigt. || Gleichzeitig nimmt die Stoffmenge ab.
+wahl: *Sie bleibt gleich.
+wahl: Sie nimmt ab, weil Luft entweicht. || Prüfe das Produkt \(\nu T\).
+loesung:
+Rechnung | \(U = \tfrac52\nu RT = \tfrac52pV\). Bei konstantem \(p\) und \(V\) ist \(U\) konstant.
+Deutung | Die zugeführte Energie verlässt das Zimmer mit der entweichenden Luft und durch die Wände.
+
+=== Mittlere Molekülgeschwindigkeit
+ziel: Temperatur und kinetische Energie der Moleküle verbinden.
+Stickstoff \((M = 28\,\mathrm{g/mol})\) hat die Temperatur 300 K.
+--- Wie gross ist die Wurzel aus dem mittleren Geschwindigkeitsquadrat?
+tipp: \(\tfrac12m\langle v^2\rangle = \tfrac32k_BT\), pro Mol \(\tfrac12M\langle v^2\rangle = \tfrac32RT\).
+zahl: 517 | m/s | 0.02
+loesung:
+Formel | \(v_\mathrm{rms} = \sqrt{3RT/M} = \sqrt{\frac{3\cdot8.314\cdot300}{0.028}}\,\mathrm{m/s} = 517\,\mathrm{m/s}\).
+Deutung | Das ist von der Grössenordnung der Schallgeschwindigkeit; Schall wird von denselben Molekülbewegungen getragen.
+--- Um welchen Faktor ist \(v_\mathrm{rms}\) von Wasserstoff \((M = 2\,\mathrm{g/mol})\) bei gleicher Temperatur grösser?
+zahl: 3.74 | | 0.02
+loesung:
+Verhältnis | \(\sqrt{28/2} = 3.74\). Gleiche Temperatur heisst gleiche mittlere kinetische Energie pro Molekül, nicht gleiche Geschwindigkeit.
+
+=== Isotherme Kompression
+ziel: Volumenarbeit und erster Hauptsatz bei konstanter Temperatur.
+Ein Mol eines idealen Gases wird bei 300 K langsam von 20 L auf 10 L komprimiert und bleibt dabei im Wärmekontakt mit der Umgebung.
+abb: k7/volumenarbeit 0.5 | Die Volumenarbeit ist die Fläche unter der Kurve im \(pV\)-Diagramm.
+--- Welche Arbeit wird am Gas verrichtet (in kJ)?
+tipp: \(\Delta W = -\int p\,dV\) mit \(p = \nu RT/V\).
+zahl: 1.73 | kJ | 0.02
+loesung:
+Integral | \(\Delta W = -\nu RT\int_{V_1}^{V_2}\frac{dV}V = \nu RT\ln\frac{V_1}{V_2}\).
+Einsetzen | \(\Delta W = 8.314\cdot300\cdot\ln2\,\mathrm J = 1.73\,\mathrm{kJ}\).
+--- Welche Wärme gibt das Gas dabei ab?
+tipp: Bei konstanter Temperatur ändert sich die innere Energie des idealen Gases nicht.
+zahl: 1.73 | kJ | 0.02
+loesung:
+Erster Hauptsatz | \(\Delta U = \Delta Q + \Delta W = 0\), also \(\Delta Q = -1.73\,\mathrm{kJ}\): Die ganze zugeführte Arbeit fliesst als Wärme an die Umgebung.
+
+=== Dieselmotor
+ziel: Adiabatische Kompression mit den Poisson-Gleichungen.
+Ein Dieselmotor verdichtet Luft \((\kappa = 1.4)\) von 1.0 bar und 50 °C adiabatisch im Verhältnis 18 : 1.
+--- Wie hoch ist die Endtemperatur?
+tipp: \(TV^{\kappa-1} = \text{const}\).
+zahl: 1026 | K | 0.02
+loesung:
+Poisson | \(T_2 = T_1\,(V_1/V_2)^{\kappa-1} = 323\,\mathrm K\cdot18^{0.4} = 1026\,\mathrm K\), rund 750 °C, über der Selbstzündtemperatur des Kraftstoffs.
+--- Wie hoch ist der Enddruck?
+zahl: 57 | bar | 0.02
+loesung:
+Poisson | \(p_2 = p_1\,(V_1/V_2)^\kappa = 18^{1.4}\,\mathrm{bar} = 57\,\mathrm{bar}\). Isotherm wären es nur 18 bar.
+--- Wie viel Arbeit erfordert die Kompression pro Mol (in kJ)?
+tipp: Adiabatisch ist \(\Delta Q = 0\), also \(\Delta W = \Delta U\).
+zahl: 14.6 | kJ | 0.02
+loesung:
+Erster Hauptsatz | \(\Delta W = \nu C_{V,\mathrm{mol}}\Delta T = \tfrac52\cdot8.314\cdot703\,\mathrm J = 14.6\,\mathrm{kJ}\).
+
+=== Rechteckprozess
+ziel: Nettoarbeit, Wärmezufuhr und Wirkungsgrad eines Kreisprozesses.
+Ein Mol eines einatomigen idealen Gases durchläuft im Uhrzeigersinn ein Rechteck in der \(pV\)-Ebene zwischen 1.0 bar und 2.0 bar sowie 10 L und 20 L.
+abb: k7/kreisflaeche 0.5 | Die umschlossene Fläche ist die Nettoarbeit; im Uhrzeigersinn gibt das Gas Arbeit ab.
+--- Welche Nettoarbeit gibt das Gas pro Umlauf ab?
+zahl: 1000 | J | 0.01
+loesung:
+Fläche | \(W = \Delta p\,\Delta V = 1.0\cdot10^5\,\mathrm{Pa}\cdot1.0\cdot10^{-2}\,\mathrm{m^3} = 1000\,\mathrm J\).
+--- Wie viel Wärme nimmt es pro Umlauf auf?
+tipp: Wärme wird auf der Isochore bei 10 L (Druck steigt) und auf der Isobare bei 2 bar (Volumen wächst) aufgenommen. Mit \(pV = \nu RT\) ist \(\nu C_V\Delta T = \tfrac32\Delta(pV)\).
+zahl: 6500 | J | 0.01
+loesung:
+Isochore | \(Q_1 = \tfrac32V\Delta p = \tfrac32\cdot10^{-2}\cdot10^5\,\mathrm J = 1500\,\mathrm J\).
+Isobare | \(Q_2 = \tfrac52p\Delta V = \tfrac52\cdot2\cdot10^5\cdot10^{-2}\,\mathrm J = 5000\,\mathrm J\).
+Summe | \(Q_\mathrm{zu} = 6500\,\mathrm J\).
+--- Wie gross ist der Wirkungsgrad?
+zahl: 0.154 | | 0.02
+loesung:
+Definition | \(\eta = W/Q_\mathrm{zu} = 1000/6500 = 0.154\). Nur gut ein Siebtel der aufgenommenen Wärme wird zu Arbeit; der Rest geht auf der Isochore bei 20 L und der Isobare bei 1 bar wieder an die Umgebung.
