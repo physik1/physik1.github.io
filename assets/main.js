@@ -801,7 +801,7 @@ const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
 
 // ---------- Rückmeldung zum Skript (Issue im Skript-Repo) ----------
 // Erst einschalten, wenn der Worker Skript-Meldungen annimmt.
-const RUECKMELDUNG_SKRIPT = false;
+const RUECKMELDUNG_SKRIPT = true;
 {
   const dlg = document.getElementById("rueckmeldung-skript");
   if (dlg && RUECKMELDUNG_URL && RUECKMELDUNG_SKRIPT) {
