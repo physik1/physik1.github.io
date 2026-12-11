@@ -740,7 +740,7 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
 
 // ---------- Rückmeldung ----------
 // Adresse des Cloudflare Workers; leer = Rückmeldefunktion ausgeblendet
-const RUECKMELDUNG_URL = "";
+const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
 {
   const dlg = document.getElementById("rueckmeldung");
   if (!RUECKMELDUNG_URL) document.documentElement.classList.add("rm-aus");
