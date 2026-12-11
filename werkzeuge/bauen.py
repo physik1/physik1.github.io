@@ -99,13 +99,18 @@ def kapitelseite(i: int) -> str:
     liste = '<ol class="kk-abschnitte">\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span class="t">{html.escape(t)}</span><span class="haken" aria-label="gelöst">✓</span></a></li>'
         for a, n, t in teile) + "\n</ol>"
-    leiste = '<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">' + html.escape(name) + '</div><ol>\n' + "\n".join(
+    fragen = re.findall(r'<div class="(?:mc(?![^"]*vorhersage)[^"]*|zahl)" data-id="([^"]+)"', inhalt)
+    fbalken = f'<div class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><div class="fb"><i></i></div><span class="ft"></span></div>'
+    sims = len(re.findall(r'class="sim"', inhalt))
+    leiste = '<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel"><small>Kapitel ' + str(nr) + '</small>' + html.escape(name) + '</div>' + fbalken + '<ol>\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span>{html.escape(t)}</span><span class="haken">✓</span></a></li>'
         for a, n, t in teile) + "\n</ol></nav>"
     kopfband = (f'<header class="kapitelkopf">\n'
                 f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> Kapitel {nr}</p>\n'
                 f'<h1><span class="knr">{nr}</span>{name}</h1>\n'
                 f'<p class="kk-lead">{lead}</p>\n'
+                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span></p>\n'
+                f'{fbalken}\n'
                 f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
                 f'</header>\n')
     wechsel = ['<nav class="kapitelwechsel" aria-label="Kapitelwechsel">']
@@ -127,16 +132,19 @@ def startseite() -> str:
     for slug, nr, name, beschreibung in KAPITEL:
         datei = SEITEN / f"{slug}.html"
         inhalt = datei.read_text(encoding="utf-8") if datei.exists() else ""
+        inhalt = uebungen.einsetzen(inhalt, int(nr), SEITEN / "uebungen")
         teile = abschnitte(inhalt)
         fragen = re.findall(r'<div class="(?:mc(?![^"]*vorhersage)[^"]*|zahl)" data-id="([^"]+)"', inhalt)
         sims = len(re.findall(r'class="sim"', inhalt))
         liste = "".join(f"<li>{html.escape(t)}</li>" for _, n, t in teile if t not in ("Übungsaufgaben", "Zusammenfassung"))
         eintraege.append(
-            f'<li><a class="kap" href="{slug}.html">Kapitel {nr}: {name}</a>'
-            f'<p class="kbeschr">{html.escape(beschreibung)}</p>'
-            f'<ul class="kthemen">{liste}</ul></li>')
+            f'<li class="kkarte"><a href="{slug}.html"><span class="kz">Kapitel {nr}</span>'
+            f'<span class="kname">{name}</span>'
+            f'<span class="kbeschr">{html.escape(beschreibung)}</span>'
+            f'<span class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span></span>'
+            f'<span class="fortschritt" data-kapitel-fragen="{" ".join(fragen)}"><span class="fb"><i></i></span><span class="ft"></span></span></a></li>')
     inhalt = (SEITEN / "index.html").read_text(encoding="utf-8")
-    inhalt = inhalt.replace("<!--INHALT-->", '<ol class="inhalt">\n' + "\n".join(eintraege) + "\n</ol>")
+    inhalt = inhalt.replace("<!--INHALT-->", '<ol class="inhalt karten">\n' + "\n".join(eintraege) + "\n</ol>")
     return (kopf("Physik I: Klassische Mechanik und Thermodynamik",
                  "Ein Kurs zur klassischen Mechanik und Thermodynamik mit Herleitungen, Simulationen und Kontrollfragen.",
                  None)

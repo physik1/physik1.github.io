@@ -232,7 +232,11 @@ function fortschrittAnzeigen() {
   document.querySelectorAll("[data-kapitel-fragen]").forEach((el) => {
     const ids = el.dataset.kapitelFragen.split(" ").filter(Boolean);
     const ok = ids.filter((i) => f[i] === true).length;
-    el.textContent = ids.length ? (ok ? `${ok} von ${ids.length} Aufgaben gelöst` : `${ids.length} Kontrollfragen und Rechenaufgaben`) : "";
+    const anteil = ids.length ? ok / ids.length : 0;
+    const balken = el.querySelector(".fb i"), text = el.querySelector(".ft");
+    if (balken) balken.style.width = (anteil * 100).toFixed(1) + "%";
+    if (text) text.textContent = ok ? `${ok} von ${ids.length} gelöst` : "Noch nicht begonnen";
+    el.classList.toggle("fertig", ids.length > 0 && ok === ids.length);
   });
 }
 fortschrittAnzeigen();
