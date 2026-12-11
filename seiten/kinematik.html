@@ -1,23 +1,389 @@
-<p class="lead">Die Kinematik beschreibt Bewegungen, ohne nach ihren Ursachen zu fragen. Grundlage ist der Ortsvektor \(\vec r(t)\); Geschwindigkeit und Beschleunigung sind seine erste und zweite Zeitableitung.</p>
-<ul class="inhalt-liste"><li><a href="#grundgroessen">Grundgrössen</a></li><li><a href="#wurf">Schiefer Wurf</a></li></ul>
-</section>
+<p class="lead">Die Kinematik beschreibt, wie sich ein Körper bewegt, ohne nach dem Warum zu fragen. Mit Ort, Geschwindigkeit und Beschleunigung als Vektoren lassen sich Würfe, Kreisbewegungen und beliebige ebene Bahnen präzise fassen.</p>
 
-<h2 id="grundgroessen"><span class="nummer">2.1</span>Ort, Geschwindigkeit, Beschleunigung</h2>
-<div class="text">
-<div class="formel">$$\vec v(t) = \dot{\vec r}(t) = \frac{\mathrm d\vec r}{\mathrm dt},\qquad \vec a(t) = \dot{\vec v}(t) = \ddot{\vec r}(t).$$</div>
-<p>Die Geschwindigkeit ist stets tangential zur Bahn. Die Beschleunigung hat dagegen im Allgemeinen eine Komponente längs der Bahn (sie ändert den Betrag von \(\vec v\)) und eine senkrecht dazu (sie ändert die Richtung).</p>
+<!--UEBERSICHT-->
+
+<p>Grundlage ist ein Modell: Der <strong>Massenpunkt</strong> ist ein Körper, dessen gesamte Masse in einem Punkt konzentriert gedacht ist; Ausdehnung und Orientierung werden vernachlässigt. Ob das Modell taugt, hängt nicht von der Grösse des Körpers ab, sondern von der Frage. Für die Flugbahn eines Balls genügt ein Punkt, für seinen Drall nicht. Der Gewinn ist gross: Statt unendlich vieler Punkte verfolgt man nur drei Zahlen. Bei ausgedehnten Körpern beschreibt die Bewegung des Schwerpunkts die Gesamtbewegung oft gut; ein geworfener, rotierender Körper bewegt seinen Schwerpunkt auf einer Wurfparabel.</p>
+
+<!-- ================================================================ -->
+<h2 id="ort"><span class="nr">2.1</span>Ort, Bahn und Verschiebung</h2>
+
+<p>Die erste Frage jeder Bewegungsbeschreibung lautet: Wo befindet sich der Körper zu einer gegebenen Zeit? «Wo» ist nur relativ zu einem Bezugspunkt und zu vereinbarten Richtungen definiert. Man wählt ein <strong>Koordinatensystem</strong> mit Ursprung \(O\) und kartesischen Achsen mit den Einheitsvektoren \(\hat x\), \(\hat y\), \(\hat z\). In drei Dimensionen zeigt \(\hat z\) nach oben, in zwei Dimensionen \(\hat y\).</p>
+<p>Die Wahl ist frei: Wo der Ursprung liegt und wie die Achsen zeigen, ändert nichts an der Bewegung, nur an den Zahlen. Man wählt es so, dass die Rechnung einfach wird. Ein Vorzeichen im Ergebnis hat erst Bedeutung, wenn man weiss, wohin die Achse zeigt; ein häufiger Fehler ist, die Richtung unterwegs stillschweigend zu wechseln.</p>
+
+<div class="kern"><span class="etikett">Ortsvektor und Bahnkurve</span>
+$$\vec r(t) = \begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = x(t)\,\hat x + y(t)\,\hat y + z(t)\,\hat z,\qquad r = |\vec r| = \sqrt{x^2+y^2+z^2}$$
+<p>Die <strong>Bahnkurve</strong> \(\Gamma\) ist die Menge aller Punkte, die der Körper durchläuft. Ein Vektor \(\vec b\) hat Betrag \(b = |\vec b|\) und Richtung \(\hat b = \vec b/b\).</p>
 </div>
 
-<h2 id="wurf"><span class="nummer">2.2</span>Schiefer Wurf als Superposition</h2>
-<div class="text">
-<p>Bei konstanter Beschleunigung \(\vec a = -g\,\hat e_y\) zerfällt die Bewegung in zwei unabhängige Anteile: eine gleichförmige Bewegung in \(x\) und einen freien Fall in \(y\). Mit Abwurfgeschwindigkeit \(v_0\), Winkel \(\alpha\) und Starthöhe \(h\) gilt</p>
-<div class="formel">$$x(t) = v_0\cos\alpha\;t,\qquad y(t) = h + v_0\sin\alpha\;t - \tfrac12 g t^2 .$$</div>
-<p>Eliminiert man \(t\), erhält man die Wurfparabel. Die Flugzeit folgt aus \(y(t_W) = 0\), die Wurfweite aus \(x_W = x(t_W)\):</p>
-<div class="formel">$$t_W = \frac{v_0\sin\alpha + \sqrt{v_0^2\sin^2\alpha + 2gh}}{g},\qquad
-x_W = v_0\cos\alpha\;t_W .$$</div>
-<p>Für \(h = 0\) wird daraus \(x_W = v_0^2\sin 2\alpha / g\), maximal bei \(\alpha = 45^\circ\). Mit Starthöhe ist der optimale Winkel kleiner als 45°.</p>
+<h3><span class="nr">2.1.1</span>Verschiebung</h3>
+<p>Der Ortsvektor hängt von der Wahl des Ursprungs ab, die Bewegung nicht. Verschiebt man den Ursprung um \(\vec b\), so ändern sich alle Ortsvektoren um \(\vec b\), und dieser hebt sich in jeder Differenz heraus. Grössen, die nur die Bewegung beschreiben, enthalten deshalb <em>Differenzen</em> von Orten:</p>
+<div class="formel">$$\Delta\vec r_{12} = \vec r(t_2) - \vec r(t_1),\qquad |\Delta\vec r_{12}| = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2} .$$</div>
+<p>Aus demselben Grund sind auch Geschwindigkeit und Beschleunigung vom Ursprung unabhängig.</p>
+
+<h3><span class="nr">2.1.2</span>Bogenlänge und Bogenmass</h3>
+<p>Die Verschiebung gibt nur Anfang und Ende wieder, nicht den zurückgelegten Weg. Diesen erhält man, indem man die Bahn in kleine Stücke \(\Delta s_i\) zerlegt und diese beliebig klein werden lässt. Dabei bezeichnet \(\Delta\) eine endliche Differenz, \(d\) eine infinitesimale Grösse.</p>
+<div class="kern"><span class="etikett">Bogenlänge</span>
+$$\Delta s_{AB} = \lim_{n\to\infty}\sum_{i=1}^n\Delta s_i = \int_{A,\Gamma}^B ds = \int_{A,\Gamma}^B|d\vec r|,\qquad ds = \sqrt{dx^2+dy^2+dz^2},\qquad \Delta s_{AB}\ge|\Delta\vec r_{AB}|$$
 </div>
-<div class="sim" data-sim="wurf"></div>
-<div class="text aufgabe">
-<p><strong>Zum Ausprobieren.</strong> Beobachte die Komponenten von \(\vec v\): Die horizontale bleibt konstant, die vertikale nimmt linear ab, und \(\vec a\) zeigt immer senkrecht nach unten. Suche mit \(h = 10\,\mathrm m\) den Winkel maximaler Wurfweite. Schalte den Luftwiderstand \(\vec F = -k\,v\,\vec v\) ein (Newtonsche Reibung, Kapitel 3): Die Bahn wird asymmetrisch, die Beschleunigung zeigt nicht mehr senkrecht nach unten, und die optimale Abwurfrichtung wird flacher.</p>
+<p>Zum Auswerten parametrisiert man die Bahn, \(\vec r = \vec r(\lambda)\), und schreibt \(d\vec r = \frac{d\vec r}{d\lambda}d\lambda\). Als Parameter eignet sich die Zeit, für die Bahn allein aber jede Grösse.</p>
+<details class="herleitung"><summary>Beispiel: Umfang des Kreises</summary><div class="inhalt">
+<p>Parametrisierung mit dem Winkel: \(\vec r(\varphi) = R(\cos\varphi,\sin\varphi)^\top\). Dann ist</p>
+$$d\vec r = R\begin{pmatrix}-\sin\varphi\\\cos\varphi\end{pmatrix}d\varphi,\qquad ds = |d\vec r| = R\,d\varphi,\qquad \oint ds = \int_0^{2\pi}R\,d\varphi = 2\pi R .$$
+</div></details>
+<p>Daraus folgt die physikalische Definition des Winkels. Im <strong>Bogenmass</strong> ist \(\varphi = s/R\) das Verhältnis von Bogenlänge zu Radius, also dimensionslos; ein voller Umlauf ist \(2\pi\), und \(1\,\mathrm{rad}\approx57.3^\circ\). Nur im Bogenmass gilt \(s = R\varphi\) ohne Umrechnungsfaktor, und nur dort ist \(\frac{d}{d\varphi}\sin\varphi = \cos\varphi\). Daraus folgen später \(v = R\omega\) und \(a = R\alpha\).</p>
+
+<!-- ================================================================ -->
+<h2 id="geschwindigkeit"><span class="nr">2.2</span>Geschwindigkeit</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Eine Läuferin legt eine Runde von 400 m in 50 s zurück und kommt am Start wieder an. War sie im Mittel 8 m/s schnell, oder war ihre mittlere Geschwindigkeit null?</p></div>
+
+<p>Die Bahn legt fest, welche Punkte ein Körper durchläuft, aber nicht, wie schnell. Der erste Ansatz ist die Verschiebung pro Zeit:</p>
+<div class="formel">$$\langle\vec v\rangle = \frac{\Delta\vec r}{\Delta t} = \frac{\vec r(t+\Delta t)-\vec r(t)}{\Delta t},\qquad \bar v = \frac{\Delta s}{\Delta t} .$$</div>
+<p>\(\langle\vec v\rangle\) ist die <strong>mittlere Geschwindigkeit</strong> (ein Vektor), \(\bar v\) der <strong>mittlere Geschwindigkeitsbetrag</strong>. Wegen \(\Delta s\ge|\Delta\vec r|\) gilt \(\bar v\ge|\langle\vec v\rangle|\). Beide gehören zu einem <em>Intervall</em> und hängen von dessen Wahl ab. Eine Grösse, die zu einem Zeitpunkt gehört, liefert erst der Grenzübergang:</p>
+<div class="kern"><span class="etikett">Momentangeschwindigkeit</span>
+$$\vec v(t) = \lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t} = \frac{d\vec r}{dt} = \dot{\vec r} = \begin{pmatrix}\dot x\\\dot y\\\dot z\end{pmatrix},\qquad |\vec v| = \frac{ds}{dt}$$
+<p>Die Ableitung erfolgt komponentenweise. \(\vec v\) ist stets <strong>tangential</strong> zur Bahn.</p>
 </div>
+<p>Warum tangential? Die Verschiebung \(\Delta\vec r\) ist eine Sehne der Bahn. Je kürzer das Zeitintervall, desto näher liegen Anfang und Ende beieinander, und die Sehne schmiegt sich an die Tangente. Aus demselben Grund wird der Unterschied zwischen Sehne und Bogen vernachlässigbar, \(|d\vec r| = ds\); deshalb ist der Betrag der Momentangeschwindigkeit genau die Bahngeschwindigkeit. Mathematisch: Nach Taylor ist \(\vec r(t+\Delta t) = \vec r(t) + \dot{\vec r}\Delta t + \mathcal O(\Delta t^2)\); der Differenzenquotient weicht nur um einen Term der Ordnung \(\Delta t\) von \(\dot{\vec r}\) ab.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 2.2</h4>
+<div class="zahl" data-id="k2-z1" data-wert="8" data-tol="0.01" data-einheit="m/s">
+<p class="f">Die Läuferin aus der Ausgangsfrage: Wie gross ist ihr mittlerer Geschwindigkeitsbetrag \(\bar v\)?</p>
+<div class="erklaerung"><p>\(\bar v = 400\,\mathrm m/50\,\mathrm s = 8\,\mathrm{m/s}\). Die mittlere Geschwindigkeit ist dagegen null, weil \(\Delta\vec r = \vec 0\). Beide Antworten auf die Ausgangsfrage sind richtig; sie beantworten verschiedene Fragen.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="beschleunigung"><span class="nr">2.3</span>Beschleunigung</h2>
+
+<p>Die Geschwindigkeit ist im Allgemeinen selbst zeitabhängig, nach Betrag oder Richtung. Dieselbe Konstruktion, angewandt auf \(\vec v\), liefert ihre Änderungsrate:</p>
+<div class="kern"><span class="etikett">Beschleunigung</span>
+$$\vec a(t) = \frac{d\vec v}{dt} = \dot{\vec v} = \ddot{\vec r} = \begin{pmatrix}\ddot x\\\ddot y\\\ddot z\end{pmatrix}$$
+</div>
+<p>Dass man hier aufhört und keine dritte Ableitung als eigene Grösse einführt, ist eine physikalische Aussage: Nach Newton legen die Kräfte die Beschleunigung fest, und mit Ort und Geschwindigkeit zu einem Zeitpunkt ist die ganze Bewegung bestimmt.</p>
+<p>Die Beschleunigung zeigt in Richtung der <em>Änderung</em> der Geschwindigkeit, nicht notwendig in Bewegungsrichtung:</p>
+<ul>
+<li>\(\vec a\parallel\vec v\): Nur der Betrag von \(\vec v\) ändert sich.</li>
+<li>\(\vec a\perp\vec v\): Nur die Richtung von \(\vec v\) ändert sich, wie bei der gleichförmigen Kreisbewegung.</li>
+<li>Allgemein zerlegt man \(\vec a\) in eine Komponente parallel und eine senkrecht zu \(\vec v\).</li>
+</ul>
+<div class="merke"><span class="etikett">Vorsicht mit Vorzeichen</span>
+<p>\(a_x<0\) bedeutet nicht «Bremsen», sondern nur, dass \(v_x\) abnimmt. Bewegt sich der Körper in \(-x\)-Richtung, wird er dabei schneller. Ob ein Körper schneller oder langsamer wird, sagt das Vorzeichen von \(\vec v\cdot\vec a\): positiv heisst schneller, negativ langsamer.</p>
+</div>
+<p>Ort, Geschwindigkeit und Beschleunigung sind zu einem festen Zeitpunkt unabhängige Angaben. Im höchsten Punkt eines senkrechten Wurfs ist \(\vec v = \vec 0\), aber \(\vec a = \vec g\neq\vec 0\); wäre auch \(\vec a = \vec 0\), bliebe der Körper für immer dort stehen.</p>
+
+<div class="kontrolle"><h4>Kontrollfragen zu 2.3</h4>
+<div class="mc" data-id="k2-1">
+<p class="f">Kann ein Körper beschleunigt sein, obwohl der Betrag seiner Geschwindigkeit konstant ist?</p>
+<ul>
+<li data-hinweis="Die Beschleunigung ist die Ableitung des Vektors, nicht nur seines Betrags.">Nein, dann ist \(\vec a = \vec 0\).</li>
+<li data-richtig>Ja, wenn \(\vec a\) stets senkrecht auf \(\vec v\) steht.</li>
+<li data-hinweis="Es braucht keine Gegenkraft; entscheidend ist die Richtung von a relativ zu v.">Nur wenn gleichzeitig eine bremsende Kraft wirkt.</li>
+</ul>
+<div class="erklaerung"><p>\(\frac{d}{dt}|\vec v|^2 = 2\vec v\cdot\vec a\). Der Betrag bleibt genau dann konstant, wenn \(\vec v\cdot\vec a = 0\), also \(\vec a\perp\vec v\). Beispiel: gleichförmige Kreisbewegung.</p></div>
+</div>
+<div class="mc" data-id="k2-2">
+<p class="f">Ein Körper bewegt sich mit \(v_x = -3\) m/s, seine Beschleunigung ist \(a_x = -2\) m/s². Was geschieht?</p>
+<ul>
+<li data-hinweis="Negative Beschleunigung heisst nicht bremsen.">Er wird langsamer.</li>
+<li data-richtig>Er wird schneller.</li>
+<li data-hinweis="Er bewegt sich bereits in die negative Richtung.">Er kehrt um.</li>
+</ul>
+<div class="erklaerung"><p>\(v_xa_x = +6\,\mathrm{m^2/s^3}>0\): Geschwindigkeit und Beschleunigung zeigen in dieselbe Richtung, der Körper wird schneller.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="geradlinig"><span class="nr">2.4</span>Geradlinige Bewegungen</h2>
+
+<p>Bisher ging der Weg von \(\vec r(t)\) durch Ableiten zu \(\vec v\) und \(\vec a\). Die eigentliche Aufgabe der Mechanik ist die Umkehrung: Aus einer bekannten Beschleunigung, die später aus den Kräften folgt, soll die Bahn rekonstruiert werden. Das ist eine Integration, und jede Integration bringt eine Konstante, die eine <strong>Anfangsbedingung</strong> festlegt.</p>
+
+<h3><span class="nr">2.4.1</span>Gleichförmige Bewegung</h3>
+<p>Aus \(\dot x = v_0 = \text{const}\) und \(x(0) = x_0\) folgt durch Integration von 0 bis \(t\)</p>
+<div class="formel">$$\int_0^t\dot x\,d\tilde t = \int_0^tv_0\,d\tilde t\quad\Longrightarrow\quad x(t) = x_0 + v_0t .$$</div>
+
+<h3><span class="nr">2.4.2</span>Gleichmässig beschleunigte Bewegung</h3>
+<p>Dieser Fall ist physikalisch ausgezeichnet: Nahe der Erdoberfläche erfahren alle Körper ohne Luftreibung dieselbe konstante Beschleunigung \(g\) nach unten. Zweimalige Integration von \(\ddot z = a_0\) mit \(\dot z(0) = v_0\), \(z(0) = z_0\) ergibt</p>
+<div class="kern"><span class="etikett">Konstante Beschleunigung</span>
+$$v_z(t) = v_0 + a_0t,\qquad z(t) = z_0 + v_0t + \tfrac12a_0t^2,\qquad v_z^2 = v_0^2 + 2a_0(z-z_0)$$
+</div>
+<p>Jeder Term hat eine eigene Bedeutung: \(z_0\) ist der Start, \(v_0t\) der Weg, den der Körper ohne Beschleunigung zurücklegen würde, und \(\frac12a_0t^2\) die Abweichung davon. Geometrisch ist \(z-z_0\) die <strong>Fläche unter der Geraden</strong> \(v_z(t)\), ein Trapez; daher der Faktor \(\frac12\). Die dritte Beziehung entsteht durch Elimination der Zeit und kehrt in Kapitel 4 als Energiesatz wieder.</p>
+
+<details class="herleitung"><summary>Herleitung<span class="zusatz">zweimal integrieren</span></summary><div class="inhalt">
+<p><span class="schritt">1</span>\(\int_0^t\dot v_z\,d\tilde t = \int_0^ta_0\,d\tilde t\Rightarrow v_z(t)-v_0 = a_0t\).</p>
+<p><span class="schritt">2</span>\(\int_0^t\dot z\,d\tilde t = \int_0^t(v_0+a_0\tilde t)\,d\tilde t\Rightarrow z(t)-z_0 = v_0t+\frac12a_0t^2\).</p>
+<p><span class="schritt">3</span>Mit \(t = (v_z-v_0)/a_0\) eingesetzt und mit \(2a_0\) multipliziert:</p>
+$$2a_0(z-z_0) = 2v_0(v_z-v_0) + (v_z-v_0)^2 = v_z^2 - v_0^2 .$$
+</div></details>
+
+<p>Für eine Differentialgleichung zweiter Ordnung braucht man also zwei Anfangsbedingungen. Bahnen mit gleicher Beschleunigung, aber verschiedenem \(v_0\) oder \(z_0\) lösen dieselbe Gleichung.</p>
+
+<div class="mc vorhersage" data-id="k2-v-wurf">
+<p class="f">Ein Ball wird senkrecht nach oben geworfen. Welches Diagramm ist im höchsten Punkt null?</p>
+<ul>
+<li data-hinweis="Die Beschleunigung ist während des ganzen Fluges −g.">Die Beschleunigung</li>
+<li data-richtig>Die Geschwindigkeit</li>
+<li data-hinweis="Der Ort ist dort maximal, nicht null.">Der Ort</li>
+<li data-hinweis="Nur eine der drei Grössen verschwindet dort.">Alle drei</li>
+</ul>
+<div class="erklaerung"><p>Im höchsten Punkt kehrt die Bewegung um: \(v_z = 0\). Die Beschleunigung ist dort wie überall \(-g\); sonst bliebe der Ball oben stehen. In der Simulation sieht man den \(v\)-\(t\)-Graphen als Gerade durch null gehen, während der \(a\)-\(t\)-Graph waagrecht bleibt.</p></div>
+</div>
+
+<div class="sim" data-sim="diagramme" data-nr="2.1"></div>
+
+<p class="aufgabe"><strong>Beobachten.</strong> Die drei Diagramme hängen über Ableitung und Fläche zusammen. Die Steigung im \(z\)-\(t\)-Diagramm ist der Wert im \(v\)-\(t\)-Diagramm; die schattierte Fläche unter \(v(t)\) ist die Ortsänderung. Wo \(v\) negativ wird, zählt die Fläche negativ, und der Ort nimmt ab.</p>
+
+<div class="merke"><span class="etikett">Beispiel: senkrechter Wurf</span>
+<p>Mit \(z\) nach oben ist \(a_0 = -g\): \(v_z = v_0 - gt\), \(z = v_0t - \frac12gt^2\). Im höchsten Punkt ist \(v_z = 0\):</p>
+$$t_\mathrm{max} = \frac{v_0}g,\qquad h_\mathrm{max} = \frac{v_0^2}{2g} .$$
+<p>Kontrolle: \([v_0^2/g] = \mathrm m\); doppelte Abwurfgeschwindigkeit, vierfache Höhe. Auf- und Abstieg sind spiegelsymmetrisch: In jeder Höhe ist der Körper auf dem Rückweg gleich schnell wie auf dem Hinweg. Für \(v_0 = 0\) folgt der <strong>freie Fall</strong> \(t_\mathrm{Fall} = \sqrt{2h/g}\).</p>
+</div>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 2.4</h4>
+<div class="zahl" data-id="k2-z2" data-wert="20.4" data-tol="0.02" data-einheit="m">
+<p class="f">Ein Ball wird mit 20 m/s senkrecht nach oben geworfen (\(g = 9.81\,\mathrm{m/s^2}\)). Wie hoch steigt er?</p>
+<div class="erklaerung"><p>\(h = v_0^2/(2g) = 400/19.62\,\mathrm m = 20.4\,\mathrm m\).</p></div>
+</div>
+<div class="zahl" data-id="k2-z3" data-wert="25" data-tol="0.02" data-einheit="m">
+<p class="f">Ein Auto bremst von 72 km/h gleichmässig mit 8.0 m/s² bis zum Stillstand. Wie lang ist der Bremsweg?</p>
+<div class="erklaerung"><p>\(v_0 = 20\,\mathrm{m/s}\). Aus \(0 = v_0^2 - 2a\,s\) folgt \(s = v_0^2/(2a) = 400/16\,\mathrm m = 25\,\mathrm m\).</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="wurf"><span class="nr">2.5</span>Würfe: Superposition von Bewegungen</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Eine Kugel wird waagrecht abgeschossen, eine zweite gleichzeitig aus derselben Höhe fallen gelassen. Welche landet zuerst?</p></div>
+
+<p>Vektoren werden komponentenweise abgeleitet. Die Gleichung \(\ddot{\vec r} = \vec a\) zerfällt deshalb in drei Gleichungen \(\ddot x = a_x\), \(\ddot y = a_y\), \(\ddot z = a_z\), die man einzeln lösen kann, sofern die Beschleunigung in einer Richtung nicht von den anderen Koordinaten oder Geschwindigkeiten abhängt. Beliebige Bewegungen lassen sich dann aus eindimensionalen <strong>überlagern</strong>. Bei der Schwerkraft nahe der Erdoberfläche ist \(\vec a = -g\hat y\) überall gleich; die Bedingung ist erfüllt. Bei Luftreibung, die von \(|\vec v|\) abhängt, ist sie es nicht mehr.</p>
+<p>Die Antwort auf die Ausgangsfrage: Beide Kugeln landen gleichzeitig. Die horizontale Geschwindigkeit beeinflusst \(y(t)\) nicht.</p>
+
+<h3><span class="nr">2.5.1</span>Waagrechter Wurf</h3>
+<p>Mit \(a_x = 0\), \(a_y = -g\), \(v_x(0) = v_{0x}\), \(v_y(0) = 0\), \(y(0) = y_0\) ist</p>
+<div class="formel">$$\vec r(t) = \begin{pmatrix}v_{0x}t\\y_0-\frac12gt^2\end{pmatrix}\quad\Longrightarrow\quad y(x) = y_0 - \frac{g}{2v_{0x}^2}\,x^2 .$$</div>
+<p>Die <strong>Bahnkurve</strong> \(y(x)\) folgt durch Elimination der Zeit, \(t = x/v_{0x}\). Sie ist eine nach unten geöffnete Parabel: Die Strecke in \(x\) wächst linear, die Fallstrecke quadratisch mit der Zeit. Je grösser \(v_{0x}\), desto flacher die Parabel.</p>
+
+<h3><span class="nr">2.5.2</span>Schiefer Wurf</h3>
+<p>Mit Abwurfwinkel \(\alpha\) und Abwurfgeschwindigkeit \(v_0\):</p>
+<div class="kern"><span class="etikett">Schiefer Wurf</span>
+$$x(t) = v_0\cos\alpha\;t,\qquad y(t) = y_0 + v_0\sin\alpha\;t - \tfrac12gt^2$$
+<p>Auf ebenem Boden (\(y_0 = 0\)): Flugzeit \(t_L = 2v_0\sin\alpha/g\), Wurfweite</p>
+$$x_W = \frac{v_0^2}{g}\sin(2\alpha),\qquad \text{maximal bei }\alpha = 45^\circ .$$
+</div>
+<p>Das Ergebnis zeigt den Wettstreit zweier Effekte: Ein steiler Wurf fliegt lange, kommt aber horizontal langsam voran; ein flacher ist horizontal schnell, landet aber bald. Bei 45° ist das Produkt am grössten. Wegen \(\sin2\alpha = \sin(180^\circ-2\alpha)\) ergeben \(\alpha\) und \(90^\circ-\alpha\) dieselbe Weite. Liegt der Abwurf höher als die Landung, ist der optimale Winkel kleiner als 45°, weil der Körper ohnehin länger in der Luft ist.</p>
+
+<div class="mc vorhersage" data-id="k2-v-schief">
+<p class="f">Ein Körper wird aus 2 m Höhe abgeworfen. Ist der Winkel für die grösste Weite grösser oder kleiner als 45°?</p>
+<ul>
+<li data-hinweis="Die zusätzliche Fallhöhe verlängert die Flugzeit ohnehin.">grösser</li>
+<li data-richtig>kleiner</li>
+<li data-hinweis="Die Starthöhe verschiebt das Optimum.">genau 45°</li>
+</ul>
+<div class="erklaerung"><p>Die Starthöhe schenkt Flugzeit, also lohnt es sich, mehr in die horizontale Geschwindigkeit zu investieren. Prüfe es: Stelle die Starthöhe ein und vergleiche die Weiten bei 40° und 45°.</p></div>
+</div>
+
+<div class="sim" data-sim="wurf" data-nr="2.2"></div>
+
+<p class="aufgabe"><strong>Ausprobieren.</strong> Vergleiche 30° und 60° ohne Starthöhe: gleiche Weite, verschiedene Flugzeit und Scheitelhöhe. Schalte dann die Luftreibung zu. Die Bahn ist nun keine Parabel mehr, der absteigende Ast ist steiler als der aufsteigende, und das Optimum liegt unter 45°. Hier gilt die Superposition nicht mehr, weil die Reibung von beiden Geschwindigkeitskomponenten abhängt.</p>
+
+<div class="merke"><span class="etikett">Vorgehen bei Wurfaufgaben</span>
+<ol>
+<li>Koordinatensystem mit geschickt gewähltem Ursprung festlegen.</li>
+<li>Die Bewegung in Komponenten und, wenn nötig, in Teilabschnitte zerlegen (etwa am Scheitelpunkt).</li>
+<li>Für jeden Abschnitt die Anfangsbedingungen bestimmen.</li>
+<li>Flugzeit aus der \(y\)-Bewegung, Weite aus der \(x\)-Bewegung.</li>
+</ol>
+</div>
+
+<details class="loesung"><summary>Beispiel: Weitsprung<span class="zusatz">Abwurf höher als Landung</span></summary><div class="inhalt">
+<p><span class="schritt">Modell</span>Der Springer ist ein Massenpunkt im Schwerpunkt. Absprunghöhe 1.00 m, Landehöhe 0.30 m, also \(y_0 = 0.70\) m. \(v_0 = 10\) m/s, \(\alpha = 25^\circ\), ohne Luftreibung.</p>
+<p><span class="schritt">Steigen</span>\(t_\mathrm{max} = v_0\sin\alpha/g = 4.23/9.81\,\mathrm s = 0.43\,\mathrm s\), \(y_\mathrm{max} = y_0 + \frac{v_0^2\sin^2\alpha}{2g} = 0.70\,\mathrm m + 0.91\,\mathrm m = 1.61\,\mathrm m\).</p>
+<p><span class="schritt">Fallen</span>Freier Fall aus \(y_\mathrm{max}\): \(\sqrt{2y_\mathrm{max}/g} = 0.57\,\mathrm s\). Gesamte Flugzeit \(t_L = 1.00\) s.</p>
+<p><span class="schritt">Weite</span>\(x = v_0\cos\alpha\;t_L = 9.06\,\mathrm{m/s}\cdot1.00\,\mathrm s\approx9.1\,\mathrm m\).</p>
+<p><span class="schritt">Kontrolle</span>Die Grössenordnung stimmt mit Spitzenleistungen überein (Weltrekord 8.95 m); das Modell überschätzt leicht, weil Luftreibung und Geschwindigkeitsverlust beim Absprung fehlen.</p>
+</div></details>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 2.5</h4>
+<div class="zahl" data-id="k2-z4" data-wert="35.3" data-tol="0.02" data-einheit="m">
+<p class="f">Ein Ball wird auf ebenem Boden mit 20 m/s unter 30° abgeworfen. Wie weit fliegt er (ohne Luftreibung)?</p>
+<div class="erklaerung"><p>\(x_W = \frac{v_0^2}g\sin60^\circ = \frac{400}{9.81}\cdot0.866\,\mathrm m = 35.3\,\mathrm m\). Bei 60° wäre die Weite dieselbe.</p></div>
+</div>
+<div class="mc" data-id="k2-3">
+<p class="f">Welche Grösse ist im Scheitelpunkt eines schiefen Wurfs null?</p>
+<ul>
+<li data-hinweis="Die horizontale Komponente bleibt während des ganzen Fluges konstant.">\(|\vec v|\)</li>
+<li data-richtig>\(v_y\)</li>
+<li data-hinweis="Die Beschleunigung ist überall −g.">\(\vec a\)</li>
+</ul>
+<div class="erklaerung"><p>Im Scheitel ist nur die vertikale Komponente null; die Geschwindigkeit ist dort \(v_0\cos\alpha\) waagrecht, also minimal, aber nicht null.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="kreis"><span class="nr">2.6</span>Kreisbewegungen</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Auto fährt mit konstantem Tempo durch eine Kurve. Ist es beschleunigt? Wenn ja, wohin zeigt die Beschleunigung, und wie gross ist sie?</p></div>
+
+<h3><span class="nr">2.6.1</span>Gleichförmige Kreisbewegung</h3>
+<p>Ein Massenpunkt läuft auf einem Kreis vom Radius \(R\) um den Ursprung in der \(x\)-\(y\)-Ebene. Die Lage beschreibt ein einziger Winkel \(\varphi(t) = s/R\). Die <strong>Winkelgeschwindigkeit</strong> ist \(\omega = \dot\varphi\) mit \([\omega] = \mathrm{s^{-1}} = \mathrm{rad/s}\). Ist \(\omega = \omega_0\) konstant, heisst die Bewegung gleichförmig, mit dem Winkel-Zeit-Gesetz \(\varphi = \varphi_0+\omega_0t\) und der Umlaufdauer \(T = 2\pi/\omega_0\).</p>
+<div class="formel">$$\vec r = R\begin{pmatrix}\cos\varphi\\\sin\varphi\end{pmatrix},\qquad \vec v = \omega_0R\begin{pmatrix}-\sin\varphi\\\cos\varphi\end{pmatrix},\qquad \vec a = -\omega_0^2R\begin{pmatrix}\cos\varphi\\\sin\varphi\end{pmatrix} = -\omega_0^2\,\vec r .$$</div>
+<div class="kern"><span class="etikett">Zentripetalbeschleunigung</span>
+$$v = \omega R,\qquad a = \omega^2R = \frac{v^2}{R}\quad\text{zum Mittelpunkt}$$
+</div>
+<p>Die Beschleunigung zeigt stets zum Mittelpunkt und steht senkrecht auf \(\vec v\): Obwohl \(|\vec v|\) konstant ist, ist \(\vec a\neq\vec 0\), denn \(\vec v\) ändert seine Richtung.</p>
+<p><strong>Geometrisch:</strong> In der Zeit \(dt\) dreht sich \(\vec v\) um \(d\varphi = \omega\,dt\). Die Pfeilspitze von \(\vec v\) bewegt sich dabei auf einem Kreis vom Radius \(v\), also ist \(|d\vec v| = v\,d\varphi\) und \(a = v\omega = v^2/R\). Die Abhängigkeit \(v^2\) setzt sich aus zwei Faktoren zusammen: der Drehrate \(\omega = v/R\) der Richtung und der Länge \(v\) des sich drehenden Vektors. Auch die Dimensionsanalyse bestätigt die Form: Aus \(v\) und \(R\) ist \(v^2/R\) die einzige Kombination mit der Einheit m/s².</p>
+
+<h3><span class="nr">2.6.2</span>Polarkoordinaten</h3>
+<p>Übersichtlicher wird die Rechnung mit Einheitsvektoren, die der Bewegung folgen:</p>
+<div class="formel">$$\hat r = \begin{pmatrix}\cos\varphi\\\sin\varphi\end{pmatrix},\qquad \hat\varphi = \begin{pmatrix}-\sin\varphi\\\cos\varphi\end{pmatrix},\qquad \dot{\hat r} = \dot\varphi\,\hat\varphi,\qquad \dot{\hat\varphi} = -\dot\varphi\,\hat r .$$</div>
+<p>Anders als \(\hat x\) und \(\hat y\) zeigen \(\hat r\) und \(\hat\varphi\) an jedem Ort in eine andere Richtung: \(\hat r\) immer vom Zentrum weg, \(\hat\varphi\) in Umlaufrichtung. Sie haben konstante Länge, aber nicht konstante Richtung; ihre Ableitung ist nicht null. Die Spitze von \(\hat r\) läuft auf dem Einheitskreis und bewegt sich bei einer Drehung um \(d\varphi\) tangential um \(d\varphi\). Damit wird die Kreisbewegung kompakt:</p>
+<div class="formel">$$\vec r = R\,\hat r,\qquad \vec v = R\dot\varphi\,\hat\varphi,\qquad \vec a = R\ddot\varphi\,\hat\varphi - R\dot\varphi^2\,\hat r .$$</div>
+
+<h3><span class="nr">2.6.3</span>Beschleunigte Kreisbewegung</h3>
+<p>Mit der <strong>Winkelbeschleunigung</strong> \(\alpha = \dot\omega = \ddot\varphi\) übertragen sich alle Formeln der geradlinigen Bewegung, mit \(\varphi\) statt \(x\), \(\omega\) statt \(v\), \(\alpha\) statt \(a\). Für konstantes \(\alpha_0\):</p>
+<div class="formel">$$\omega(t) = \omega_0 + \alpha_0t,\qquad \varphi(t) = \varphi_0 + \omega_0t + \tfrac12\alpha_0t^2 .$$</div>
+<div class="kern"><span class="etikett">Zerlegung der Beschleunigung</span>
+$$\vec a = \underbrace{-R\omega^2\,\hat r}_{\vec a_\perp\text{ (zentripetal)}} + \underbrace{R\alpha\,\hat\varphi}_{\vec a_\parallel\text{ (tangential)}},\qquad |\vec a| = R\sqrt{\omega^4+\alpha^2}$$
+</div>
+<p>Die Zentripetalbeschleunigung tritt bei <em>jeder</em> Kreisbewegung auf und ändert die Richtung; die Tangentialbeschleunigung tritt nur auf, wenn sich das Tempo ändert. Die Zerlegung gilt lokal für jede Bahn: An jeden Punkt lässt sich ein <strong>Krümmungskreis</strong> mit Radius \(\varrho\) anschmiegen, und die Normalkomponente ist \(v^2/\varrho\).</p>
+
+<div class="mc vorhersage" data-id="k2-v-hammer">
+<p class="f">Eine Hammerwerferin lässt den Hammer los. In welche Richtung fliegt er im ersten Moment?</p>
+<ul>
+<li data-hinweis="Nach dem Loslassen wirkt keine Zentripetalkraft mehr, die Geschwindigkeit bleibt aber erhalten.">radial nach aussen</li>
+<li data-richtig>tangential zur Kreisbahn</li>
+<li data-hinweis="Die Beschleunigung bestimmt die Änderung der Geschwindigkeit, nicht die Geschwindigkeit selbst.">in Richtung der letzten Beschleunigung</li>
+</ul>
+<div class="erklaerung"><p>Der Hammer behält seine momentane Geschwindigkeit, und die ist tangential. Der Wurfzeitpunkt muss deshalb so gewählt werden, dass die Tangente in den Sektor zeigt.</p></div>
+</div>
+
+<div class="sim" data-sim="kreis" data-nr="2.3"></div>
+
+<p class="aufgabe"><strong>Ausprobieren.</strong> Ohne Winkelbeschleunigung zeigt \(\vec a\) genau zur Mitte. Mit \(\alpha>0\) kippt \(\vec a\) nach vorn, weil die tangentiale Komponente hinzukommt; der Körper wird schneller, und \(a_\perp = \omega^2R\) wächst quadratisch. Drücke «Loslassen»: Ab diesem Moment fliegt der Körper geradlinig entlang der Tangente weiter.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 2.6</h4>
+<div class="mc" data-id="k2-4">
+<p class="f">Ein Auto fährt mit konstantem Tempo durch eine Kurve. Der Radius halbiert sich. Wie ändert sich die Beschleunigung?</p>
+<ul>
+<li data-hinweis="a = v²/R; bei gleichem v hängt a umgekehrt proportional von R ab.">Sie halbiert sich.</li>
+<li data-richtig>Sie verdoppelt sich.</li>
+<li data-hinweis="Der Radius geht linear im Nenner ein, nicht quadratisch.">Sie vervierfacht sich.</li>
+</ul>
+<div class="erklaerung"><p>\(a = v^2/R\). Um dieselbe Beschleunigung zu halten, muss \(v\) um den Faktor \(\sqrt2\) reduziert werden.</p></div>
+</div>
+<div class="zahl" data-id="k2-z5" data-wert="0.0337" data-tol="0.03" data-einheit="m/s²">
+<p class="f">Ein Punkt am Äquator rotiert mit der Erde (\(R = 6.37\cdot10^6\) m, Periode 86164 s). Wie gross ist seine Zentripetalbeschleunigung?</p>
+<div class="erklaerung"><p>\(\omega = 2\pi/T = 7.29\cdot10^{-5}\,\mathrm{s^{-1}}\), \(a = \omega^2R = 0.0337\,\mathrm{m/s^2}\), etwa 0.3 % von \(g\).</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="polar"><span class="nr">2.7</span>Allgemeine Bewegung in Polarkoordinaten</h2>
+
+<p>Bei einer Planetenbahn oder einem Körper, der auf einer drehenden Scheibe nach aussen gleitet, ändern sich Abstand und Winkel gleichzeitig. Die Produktregel liefert dann zusätzliche Terme:</p>
+<div class="kern"><span class="etikett">Polarkoordinaten</span>
+$$\dot{\vec r} = \dot r\,\hat r + r\dot\varphi\,\hat\varphi,\qquad \ddot{\vec r} = \bigl(\ddot r - r\dot\varphi^2\bigr)\hat r + \bigl(r\ddot\varphi + 2\dot r\dot\varphi\bigr)\hat\varphi$$
+</div>
+<details class="herleitung"><summary>Herleitung<span class="zusatz">Produktregel mit drehenden Basisvektoren</span></summary><div class="inhalt">
+<p><span class="schritt">Geschwindigkeit</span>\(\frac{d}{dt}(r\hat r) = \dot r\hat r + r\dot{\hat r} = \dot r\hat r + r\dot\varphi\hat\varphi\).</p>
+<p><span class="schritt">Beschleunigung</span>Im ersten Term werden zwei Faktoren abgeleitet, im zweiten drei:</p>
+$$\ddot{\vec r} = \ddot r\hat r + \dot r\dot\varphi\hat\varphi + \dot r\dot\varphi\hat\varphi + r\ddot\varphi\hat\varphi - r\dot\varphi^2\hat r .$$
+<p><span class="schritt">Kontrolle</span>Für \(r = R\) konstant bleibt die Kreisbewegung.</p>
+</div></details>
+<ul>
+<li>\(\ddot r\): radiale Beschleunigung durch Änderung des Abstands;</li>
+<li>\(-r\dot\varphi^2\): Zentripetalbeschleunigung;</li>
+<li>\(r\ddot\varphi\): Tangentialbeschleunigung der Kreisbewegung;</li>
+<li>\(2\dot r\dot\varphi\): tritt nur auf, wenn sich Abstand und Winkel gleichzeitig ändern.</li>
+</ul>
+<p>Der Faktor 2 hat zwei Ursachen: Ein Beitrag stammt aus der Zunahme des Betrags der Tangentialgeschwindigkeit \(r\dot\varphi\) mit wachsendem \(r\), der andere aus der Drehung der Radialgeschwindigkeit \(\dot r\hat r\). In Kapitel 3 kehrt derselbe Term als <strong>Corioliskraft</strong> wieder, in Kapitel 4 dient der Satz zur Herleitung der Planetenbahnen.</p>
+
+<div class="sim" data-sim="perle" data-nr="2.4"></div>
+
+<p class="aufgabe"><strong>Beobachten.</strong> Eine Perle gleitet mit konstantem \(\dot r\) auf einer Stange, die sich mit konstantem \(\omega\) dreht. Obwohl beide Raten konstant sind, hat die Beschleunigung eine tangentiale Komponente \(2\dot r\omega\): Die Stange muss die Perle seitlich anschieben. Die Bahn im Labor ist eine archimedische Spirale.</p>
+
+<div class="kontrolle"><h4>Kontrollfragen zu 2.7</h4>
+<div class="mc" data-id="k2-5">
+<p class="f">Die Perle bewegt sich mit \(\dot r = u\) nach aussen, die Stange dreht sich mit \(\omega\). Welche Beschleunigungskomponenten hat sie?</p>
+<ul>
+<li data-hinweis="Auch bei konstantem ṙ und φ̇ verschwinden nicht alle Terme.">keine, da alle Raten konstant sind</li>
+<li data-hinweis="Es fehlt ein Term, der nur bei gleichzeitiger Änderung von r und φ auftritt.">nur \(-r\omega^2\hat r\)</li>
+<li data-richtig>\(-r\omega^2\,\hat r\) und \(2u\omega\,\hat\varphi\)</li>
+</ul>
+<div class="erklaerung"><p>\(\ddot r = 0\) und \(\ddot\varphi = 0\), es bleiben \(-r\omega^2\hat r\) und \(2\dot r\dot\varphi\hat\varphi = 2u\omega\hat\varphi\).</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="omega"><span class="nr">2.8</span>Winkelgeschwindigkeit als Vektor</h2>
+
+<p>Für Drehungen im Raum ordnet man der Winkelgeschwindigkeit eine Richtung zu: die <strong>Drehachse</strong>, die einzige Richtung, die bei der Drehung unverändert bleibt. \(\vec\omega\) zeigt entlang der Achse so, dass die Drehung von der Spitze aus gesehen im Gegenuhrzeigersinn erfolgt (<strong>Rechte-Hand-Regel</strong>: Finger in Drehrichtung, Daumen in Richtung \(\vec\omega\)). Für eine Drehung in der \(x\)-\(y\)-Ebene ist \(\vec\omega = \omega\hat z\).</p>
+<p>Das Kreuzprodukt mit \(\omega\hat z\) dreht jeden Vektor der Ebene um 90° im Gegenuhrzeigersinn und multipliziert ihn mit \(\omega\). Daher gilt für die Kreisbewegung</p>
+<div class="kern"><span class="etikett">Kreisbewegung mit Kreuzprodukt</span>
+$$\vec v = \vec\omega\times\vec r,\qquad \vec a = \vec\omega\times\vec v\ \ (\omega\text{ konstant}),\qquad \vec\omega = \frac{\vec r\times\vec v}{R^2}$$
+</div>
+<p>Bei einer Drehung wirkt «\(\vec\omega\times\)» wie die Zeitableitung. Das gilt allgemein:</p>
+<div class="kern"><span class="etikett">Rotierender Vektor</span>
+$$\dot{\vec A} = \vec\omega\times\vec A\qquad\text{für jeden starr mitrotierenden Vektor, insbesondere }\dot{\hat e}_i = \vec\omega\times\hat e_i$$
+</div>
+<details class="herleitung"><summary>Herleitung<span class="zusatz">geometrisch</span></summary><div class="inhalt">
+<p>Die Komponente von \(\vec A\) längs der Achse bleibt gleich; nur die senkrechte Komponente \(A_\perp = A\sin\theta\) dreht sich. In \(dt\) überstreicht sie \(d\varphi = \omega\,dt\), also \(|d\vec A| = A_\perp\,d\varphi\), senkrecht zu \(\vec A\) und zur Achse. Das Kreuzprodukt \(\vec\omega\,dt\times\vec A\) hat genau diesen Betrag \(\omega\,dt\,A\sin\theta\) und diese Richtung. Also \(d\vec A = \vec\omega\,dt\times\vec A\).</p>
+</div></details>
+<p>Dieser Satz ist die Grundlage der Mechanik in rotierenden Bezugssystemen (Kapitel 3).</p>
+
+<div class="kontrolle"><h4>Kontrollfragen zu 2.8</h4>
+<div class="mc" data-id="k2-6">
+<p class="f">Ein Körper rotiert mit \(\vec\omega = \omega\hat z\). Was ist \(\vec v\) im Punkt \(\vec r = (R,0,h)^\top\)?</p>
+<ul>
+<li data-richtig>\((0,\omega R,0)^\top\), unabhängig von \(h\)</li>
+<li data-hinweis="Die Komponente von r längs der Achse trägt zum Kreuzprodukt nichts bei.">\((0,\omega R,\omega h)^\top\)</li>
+<li data-hinweis="Prüfe die Richtung mit der Rechte-Hand-Regel: ẑ × x̂ = ŷ.">\((0,-\omega R,0)^\top\)</li>
+</ul>
+<div class="erklaerung"><p>\(\omega\hat z\times(R\hat x + h\hat z) = \omega R\,\hat y\). Der Punkt läuft auf einem Kreis vom Radius \(R\) um die Achse; seine Höhe ändert daran nichts.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="uebungen"><span class="nr">2.9</span>Übungsaufgaben</h2>
+
+<h3>Aufgabe 1 · Überholvorgang</h3>
+<p>Ein Auto fährt mit 25 m/s hinter einem Lastwagen (20 m/s) im Abstand 20 m. Es beschleunigt mit 2.0 m/s². (a) Wann hat es den Lastwagen eingeholt? (b) Welche Geschwindigkeit hat es dann?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>(a) Relativbewegung: Abstand \(20\,\mathrm m = 5t + \frac12\cdot2\,t^2\), also \(t^2+5t-20 = 0\), \(t = \frac{-5+\sqrt{105}}{2}\,\mathrm s = 2.62\) s.</p>
+<p>(b) \(v = 25 + 2\cdot2.62\) m/s \(= 30.2\) m/s. Im Bezugssystem des Lastwagens wird die Rechnung besonders einfach.</p>
+</div></details>
+
+<h3>Aufgabe 2 · Optimaler Winkel mit Starthöhe</h3>
+<p>Zeige, dass bei einer Abwurfhöhe \(y_0>0\) der optimale Wurfwinkel \(\sin\alpha^* = 1/\sqrt{2+2gy_0/v_0^2}\) beträgt, und prüfe den Grenzfall \(y_0\to0\).</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>Die Weite ist \(x = \frac{v_0\cos\alpha}{g}\bigl(v_0\sin\alpha + \sqrt{v_0^2\sin^2\alpha + 2gy_0}\bigr)\). Ableiten nach \(\alpha\) und Nullsetzen ergibt nach einiger Umformung \(\sin^2\alpha^* = \frac{v_0^2}{2(v_0^2+gy_0)}\). Für \(y_0\to0\) folgt \(\sin\alpha^* = 1/\sqrt2\), also 45°. Für \(y_0>0\) ist \(\alpha^*<45^\circ\).</p>
+</div></details>
+
+<h3>Aufgabe 3 · Riesenrad</h3>
+<p>Ein Riesenrad (\(R = 20\) m) dreht sich in 60 s einmal. Beim Anfahren erreicht es diese Drehzahl gleichmässig in 30 s. (a) Wie gross ist die Winkelbeschleunigung? (b) Wie gross ist die Beschleunigung einer Gondel nach 15 s?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>(a) \(\omega_\mathrm{end} = 2\pi/60\,\mathrm s = 0.105\,\mathrm{s^{-1}}\), \(\alpha = \omega_\mathrm{end}/30\,\mathrm s = 3.49\cdot10^{-3}\,\mathrm{s^{-2}}\).</p>
+<p>(b) Nach 15 s ist \(\omega = 0.0524\,\mathrm{s^{-1}}\): \(a_\perp = \omega^2R = 0.0548\,\mathrm{m/s^2}\), \(a_\parallel = \alpha R = 0.0698\,\mathrm{m/s^2}\), zusammen \(|\vec a| = 0.089\,\mathrm{m/s^2}\).</p>
+</div></details>
+
+<h3>Aufgabe 4 · Bogenlänge einer Schraubenlinie</h3>
+<p>Ein Teilchen bewegt sich auf \(\vec r(t) = (R\cos\omega t, R\sin\omega t, ut)^\top\). Bestimme \(|\vec v|\), \(|\vec a|\) und die Bogenlänge für einen Umlauf.</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>\(\vec v = (-R\omega\sin\omega t, R\omega\cos\omega t, u)^\top\), \(|\vec v| = \sqrt{R^2\omega^2+u^2}\) konstant. \(\vec a = -\omega^2R(\cos\omega t,\sin\omega t,0)^\top\), \(|\vec a| = \omega^2R\), zur Achse gerichtet. Bogenlänge: \(s = |\vec v|\cdot2\pi/\omega = 2\pi\sqrt{R^2+(u/\omega)^2}\), die Hypotenuse aus Umfang und Ganghöhe.</p>
+</div></details>
+
+<!-- ================================================================ -->
+<h2 id="zusammenfassung"><span class="nr">2.10</span>Zusammenfassung</h2>
+<table class="tabelle">
+<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
+<tbody>
+<tr><td>Grundgrössen</td><td>\(\vec v = \dot{\vec r}\), \(\vec a = \ddot{\vec r}\), \(|\vec v| = ds/dt\); \(\vec v\) tangential zur Bahn.</td></tr>
+<tr><td>Bogenlänge</td><td>\(s = \int|\dot{\vec r}|\,dt\ge|\Delta\vec r|\); Bogenmass \(\varphi = s/R\).</td></tr>
+<tr><td>Konstante Beschleunigung</td><td>\(v = v_0+a_0t\), \(z = z_0+v_0t+\frac12a_0t^2\), \(v^2 = v_0^2+2a_0\Delta z\).</td></tr>
+<tr><td>Superposition</td><td>Komponenten unabhängig, solange \(a_x\) nicht von \(y,z,\vec v\) abhängt.</td></tr>
+<tr><td>Schiefer Wurf</td><td>\(x = v_0\cos\alpha\,t\), \(y = y_0+v_0\sin\alpha\,t-\frac12gt^2\); Weite \(\frac{v_0^2}g\sin2\alpha\) für \(y_0 = 0\).</td></tr>
+<tr><td>Kreisbewegung</td><td>\(v = \omega R\), \(a_\perp = \omega^2R = v^2/R\) zum Zentrum, \(a_\parallel = \alpha R\), \(T = 2\pi/\omega\).</td></tr>
+<tr><td>Polarkoordinaten</td><td>\(\dot{\hat r} = \dot\varphi\hat\varphi\), \(\dot{\hat\varphi} = -\dot\varphi\hat r\); \(\ddot{\vec r} = (\ddot r-r\dot\varphi^2)\hat r + (r\ddot\varphi+2\dot r\dot\varphi)\hat\varphi\).</td></tr>
+<tr><td>Rotierender Vektor</td><td>\(\dot{\vec A} = \vec\omega\times\vec A\), \(\vec v = \vec\omega\times\vec r\).</td></tr>
+</tbody></table>
+<p>Offen bleibt, <em>welche</em> Beschleunigung ein Körper in einer gegebenen Situation tatsächlich erfährt. Die Antwort gibt die <a href="dynamik.html">Dynamik</a>: Die Beschleunigung ist durch die Kräfte bestimmt.</p>

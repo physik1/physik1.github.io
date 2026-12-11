@@ -6,7 +6,7 @@ export const C = {};
 function farbenLesen() {
   const s = getComputedStyle(document.documentElement);
   for (const k of ["ort", "v", "a", "F", "dreh", "energie", "hilf", "koerper", "koerper-rand",
-    "text", "text-2", "linie", "gitter", "bg-sim", "akzent"]) {
+    "text", "text-2", "text-3", "richtig", "linie", "linie-2", "gitter", "flaeche", "flaeche-2", "papier", "akzent"]) {
     C[k.replace("-", "_")] = s.getPropertyValue("--" + k).trim();
   }
 }
@@ -50,8 +50,10 @@ function hoch(e) {
 export function geruest(root, { titel, hinweis } = {}) {
   root.textContent = "";
   if (titel) {
-    root.append(el("div", { class: "sim-kopf" },
-      el("span", { class: "sim-titel", text: titel }),
+    const t = el("span", { class: "sim-titel" });
+    if (root.dataset.nr) t.append(el("span", { class: "n", text: "Simulation " + root.dataset.nr }));
+    t.append(titel);
+    root.append(el("div", { class: "sim-kopf" }, t,
       hinweis ? el("span", { class: "sim-hinweis", text: hinweis }) : null));
   }
   const buehne = el("div", { class: "sim-buehne" });
@@ -94,6 +96,23 @@ export class Steuerung {
     lab.innerHTML = label;
     this.feld.append(el("div", { class: "auswahl" }, lab, sel));
     return { get wert() { return sel.value; }, set wert(v) { sel.value = v; }, element: sel };
+  }
+
+  segment({ label, optionen, wert, onChange }) {
+    const box = el("div", { class: "auswahl" });
+    if (label) { const l = el("label"); l.innerHTML = label; box.append(l); }
+    const seg = el("div", { class: "segment", role: "group" });
+    const knoepfe = optionen.map(([w, t]) => {
+      const b = el("button", { type: "button", "aria-pressed": String(w === wert) });
+      b.innerHTML = t;
+      b.addEventListener("click", () => { setze(w); onChange && onChange(w); });
+      seg.append(b);
+      return [w, b];
+    });
+    function setze(w) { knoepfe.forEach(([x, b]) => b.setAttribute("aria-pressed", String(x === w))); }
+    box.append(seg);
+    this.feld.append(box);
+    return { setze };
   }
 
   schalter({ label, wert = false, onChange }) {
@@ -235,7 +254,7 @@ export class Ansicht {
 
 // ---------- Diagramm mit Achsen ----------
 export class Diagramm {
-  constructor(lw, { xmin, xmax, ymin, ymax, xlabel = "", ylabel = "", rand = [14, 16, 38, 52] }) {
+  constructor(lw, { xmin, xmax, ymin, ymax, xlabel = "", ylabel = "", rand = [16, 14, 40, 46] }) {
     // rand: oben, rechts, unten, links
     Object.assign(this, { lw, xmin, xmax, ymin, ymax, xlabel, ylabel, rand });
   }
@@ -257,26 +276,22 @@ export class Diagramm {
     for (const t of xticks) { const x = Math.round(this.X(t)) + .5; c.moveTo(x, this.y0); c.lineTo(x, this.y1); }
     for (const t of yticks) { const y = Math.round(this.Y(t)) + .5; c.moveTo(this.x0, y); c.lineTo(this.x1, y); }
     c.stroke();
-    c.strokeStyle = C.hilf;
+    c.strokeStyle = C.text_3;
     c.beginPath();
     c.moveTo(this.x0 + .5, this.y1); c.lineTo(this.x0 + .5, this.y0 + .5); c.lineTo(this.x1, this.y0 + .5);
     if (nullLinie && this.ymin < 0 && this.ymax > 0) {
       const y = Math.round(this.Y(0)) + .5; c.moveTo(this.x0, y); c.lineTo(this.x1, y);
     }
     c.stroke();
-    c.fillStyle = C.text_2;
-    c.font = "12px system-ui, sans-serif";
+    c.fillStyle = C.text_3;
+    c.font = SCHRIFT(11);
     c.textAlign = "center"; c.textBaseline = "top";
-    for (const t of xticks) c.fillText(xfmt(t), this.X(t), this.y0 + 5);
+    for (const t of xticks) c.fillText(xfmt(t), this.X(t), this.y0 + 6);
     c.textAlign = "right"; c.textBaseline = "middle";
-    for (const t of yticks) c.fillText(yfmt(t), this.x0 - 6, this.Y(t));
-    c.font = "italic 13px system-ui, sans-serif";
-    c.fillStyle = C.text;
-    c.textAlign = "right"; c.textBaseline = "bottom";
-    c.fillText(this.xlabel, this.x1, this.y0 + 34);
-    c.textAlign = "left"; c.textBaseline = "top";
-    c.fillText(this.ylabel, this.x0 + 6, this.y1);
+    for (const t of yticks) c.fillText(yfmt(t), this.x0 - 7, this.Y(t));
     c.restore();
+    formelText(c, this.xlabel, this.x1, this.y0 + 27, { farbe: C.text_2, ausrichtung: "right", groesse: 13 });
+    formelText(c, this.ylabel, this.x0 + 7, this.y1 + 8, { farbe: C.text_2, ausrichtung: "left", groesse: 13 });
   }
 
   kurve(xs, ys, farbe, breite = 2, strich = null) {
@@ -352,7 +367,90 @@ export function kreis(c, x, y, r, fuellung, rand, breite = 1.5) {
   if (rand) { c.strokeStyle = rand; c.lineWidth = breite; c.stroke(); }
 }
 
-export function beschriftung(c, text, x, y, farbe, { ausrichtung = "left", basis = "middle", schrift = "13px system-ui, sans-serif" } = {}) {
+export const SCHRIFT = (px, gewicht = 450) => `${gewicht} ${px}px "Inter Variable", Inter, system-ui, sans-serif`;
+export const SERIF_KURSIV = (px) => `italic 400 ${px}px "Source Serif 4 Variable", Georgia, serif`;
+export const SERIF = (px) => `400 ${px}px "Source Serif 4 Variable", Georgia, serif`;
+
+// Einfacher Formelsatz auf der Leinwand: einzelne Buchstaben (lateinisch und
+// griechisch) kursiv in Serifenschrift, Wörter und Zahlen aufrecht.
+// _x bzw. _{xy} tiefgestellt, ^x bzw. ^{xy} hochgestellt.
+export function formelText(c, text, x, y, { farbe = C.text, ausrichtung = "left", groesse = 14, basis = "middle" } = {}) {
+  const teile = [];
+  let i = 0;
+  const gruppe = () => {
+    if (text[i] === "{") { const e = text.indexOf("}", i); const g = text.slice(i + 1, e); i = e + 1; return g; }
+    return text[i++];
+  };
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === "_" || ch === "^") { i++; teile.push({ t: gruppe(), lage: ch === "_" ? "tief" : "hoch" }); continue; }
+    let j = i;
+    if (/[A-Za-zÄÖÜäöü]/.test(ch)) { while (j < text.length && /[A-Za-zÄÖÜäöü]/.test(text[j])) j++; }
+    else j = i + 1;
+    teile.push({ t: text.slice(i, j), lage: "" });
+    i = j;
+  }
+  const stuecke = teile.map((p) => {
+    const gr = p.lage ? groesse * 0.72 : groesse;
+    const tok = [];
+    // in Teilstücken mehrere Zeichen getrennt behandeln (z. B. «st» aufrecht, «0» aufrecht)
+    const re = /[A-Za-zÄÖÜäöü]+|./g;
+    let m;
+    while ((m = re.exec(p.t))) {
+      const w = m[0];
+      const einzeln = w.length === 1 && /[A-Za-z\u0370-\u03FF]/.test(w) && !p.lage;
+      const f = (w.length === 1 && /[A-Za-z]/.test(w) && p.lage) ? SERIF_KURSIV(gr * 1.1) : (einzeln || /^[\u0370-\u03FF]$/.test(w)) ? SERIF_KURSIV(gr * 1.12) : SCHRIFT(gr);
+      c.font = f;
+      tok.push({ w, f, b: c.measureText(w).width });
+    }
+    return { tok, dy: p.lage === "tief" ? groesse * 0.32 : p.lage === "hoch" ? -groesse * 0.42 : 0 };
+  });
+  let breite = 0;
+  for (const s of stuecke) for (const t of s.tok) breite += t.b;
+  let px = ausrichtung === "right" ? x - breite : ausrichtung === "center" ? x - breite / 2 : x;
+  c.save();
+  c.fillStyle = farbe; c.textAlign = "left"; c.textBaseline = basis;
+  for (const s of stuecke) for (const t of s.tok) { c.font = t.f; c.fillText(t.w, px, y + s.dy); px += t.b; }
+  c.restore();
+  return breite;
+}
+
+// Ziehen mit Maus oder Finger. treffer(x, y) entscheidet, ob ein Ziehen beginnt.
+export function ziehbar(lw, { treffer, bewegen, ende }) {
+  const cv = lw.canvas;
+  cv.classList.add("ziehbar");
+  let aktiv = false;
+  cv.addEventListener("pointerdown", (e) => {
+    const [x, y] = lw.zeiger(e);
+    if (!treffer(x, y)) return;
+    aktiv = true; cv.setPointerCapture(e.pointerId); e.preventDefault();
+    bewegen(x, y);
+  });
+  cv.addEventListener("pointermove", (e) => { if (aktiv) { const [x, y] = lw.zeiger(e); bewegen(x, y); } });
+  const stop = () => { if (aktiv) { aktiv = false; ende && ende(); } };
+  cv.addEventListener("pointerup", stop);
+  cv.addEventListener("pointercancel", stop);
+}
+
+// Energiebalken: liste = [[label, wert, farbe], …], skala = Wert für volle Höhe
+export function energieBalken(c, x, y, b, h, liste, skala, { titel } = {}) {
+  const n = liste.length, lueck = 10, bb = (b - lueck * (n - 1)) / n;
+  c.save();
+  c.strokeStyle = C.linie_2; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(x - 4, y + h + .5); c.lineTo(x + b + 4, y + h + .5); c.stroke();
+  liste.forEach(([label, wert, farbe], i) => {
+    const xi = x + i * (bb + lueck);
+    const hi = Math.max(0, Math.min(1.08, wert / skala)) * h;
+    c.fillStyle = farbe; c.globalAlpha = 0.85;
+    c.fillRect(xi, y + h - hi, bb, hi);
+    c.globalAlpha = 1;
+    formelText(c, label, xi + bb / 2, y + h + 13, { farbe: C.text_2, ausrichtung: "center", groesse: 12 });
+  });
+  if (titel) { c.font = SCHRIFT(11, 550); c.fillStyle = C.text_3; c.textAlign = "left"; c.textBaseline = "top"; c.fillText(titel, x - 4, y - 16); }
+  c.restore();
+}
+
+export function beschriftung(c, text, x, y, farbe, { ausrichtung = "left", basis = "middle", schrift = SCHRIFT(12) } = {}) {
   c.save();
   c.font = schrift; c.fillStyle = farbe; c.textAlign = ausrichtung; c.textBaseline = basis;
   c.fillText(text, x, y);

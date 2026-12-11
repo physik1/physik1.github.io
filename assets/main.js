@@ -1,6 +1,16 @@
-// Lädt jede Simulation erst, wenn sie in die Nähe des sichtbaren Bereichs kommt,
-// rendert die Formeln (KaTeX) und steuert das Menü auf kleinen Bildschirmen.
+// Seitenlogik: Simulationen bei Bedarf laden, Formeln setzen, Auswahlfragen
+// auswerten, Lernfortschritt speichern (nur lokal im Browser) und anzeigen.
 
+const SPEICHER = "physik1-fortschritt-v1";
+
+function fortschrittLesen() {
+  try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch { return {}; }
+}
+function fortschrittSchreiben(f) {
+  try { localStorage.setItem(SPEICHER, JSON.stringify(f)); } catch { /* privat: ignorieren */ }
+}
+
+// ---------- Simulationen ----------
 const geladen = new WeakSet();
 const beobachter = new IntersectionObserver((eintraege) => {
   for (const e of eintraege) {
@@ -9,40 +19,228 @@ const beobachter = new IntersectionObserver((eintraege) => {
     beobachter.unobserve(e.target);
     laden(e.target);
   }
-}, { rootMargin: "400px" });
+}, { rootMargin: "500px" });
 
 async function laden(root) {
-  const name = root.dataset.sim;
   try {
-    const modul = await import(`./sims/${name}.js`);
+    await document.fonts.ready;
+    const modul = await import(`./sims/${root.dataset.sim}.js`);
     modul.default(root);
   } catch (err) {
     console.error(err);
     root.textContent = "Die Simulation konnte nicht geladen werden.";
   }
 }
-
 document.querySelectorAll(".sim[data-sim]").forEach((s) => beobachter.observe(s));
 
+// ---------- Menü ----------
 const knopf = document.querySelector(".menue-knopf");
 const nav = document.querySelector(".kapitelnav");
-if (knopf && nav) {
-  knopf.addEventListener("click", () => {
-    const offen = nav.classList.toggle("offen");
-    knopf.setAttribute("aria-expanded", offen);
-  });
+if (knopf && nav) knopf.addEventListener("click", () => knopf.setAttribute("aria-expanded", nav.classList.toggle("offen")));
+
+// ---------- Auswahlfragen ----------
+// Markup: <div class="mc [vorhersage]" data-id="..."><p class="f">…</p>
+//   <ul><li data-richtig>…</li><li data-hinweis="…">…</li></ul>
+//   <div class="erklaerung">…</div></div>
+const BUCHSTABEN = "ABCDEFG";
+
+function abschnittVon(el) {
+  let n = el;
+  while (n && n.parentElement && !n.parentElement.classList.contains("raster")) n = n.parentElement;
+  for (let s = n; s; s = s.previousElementSibling) if (s.tagName === "H2" && s.id) return s.id;
+  return null;
 }
 
-function formeln() {
+function mcEinrichten(box) {
+  const id = box.dataset.id;
+  const vorhersage = box.classList.contains("vorhersage");
+  const optionen = [...box.querySelectorAll(":scope > ul > li")];
+  const erklaerung = box.querySelector(":scope > .erklaerung");
+  box.dataset.abschnitt = abschnittVon(box) || "";
+
+  const kopf = document.createElement("div");
+  kopf.className = "etikett";
+  kopf.innerHTML = vorhersage ? "<b>Vorhersage</b><span class=\"status\">zuerst überlegen, dann prüfen</span>" : "<span>Kontrollfrage</span><span class=\"status\"></span>";
+  box.prepend(kopf);
+
+  const rueck = document.createElement("div");
+  rueck.className = "rueckmeldung";
+  box.append(rueck);
+  if (erklaerung) erklaerung.remove();
+
+  const buttons = optionen.map((li, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<span class="bst">${BUCHSTABEN[i]}</span><span>${li.innerHTML}</span>`;
+    li.textContent = "";
+    li.append(b);
+    b.addEventListener("click", () => waehlen(i));
+    return b;
+  });
+
+  function waehlen(i, still = false) {
+    const ok = optionen[i].hasAttribute("data-richtig");
+    box.classList.add("beantwortet");
+    optionen.forEach((li, j) => {
+      buttons[j].disabled = true;
+      if (j === i) li.classList.add(ok ? "richtig" : "falsch");
+      if (!ok && !vorhersage && li.hasAttribute("data-richtig")) li.classList.remove("richtig");
+      if (vorhersage && li.hasAttribute("data-richtig")) li.classList.add("richtig");
+    });
+    const hinweis = optionen[i].dataset.hinweis;
+    rueck.innerHTML = "";
+    const kopfzeile = document.createElement("p");
+    if (vorhersage) {
+      kopfzeile.innerHTML = ok ? '<span class="urteil ja">Richtig vorhergesagt.</span>' : '<span class="urteil nein">Nicht ganz.</span>' + (hinweis ? " " + hinweis : "");
+    } else {
+      kopfzeile.innerHTML = ok ? '<span class="urteil ja">Richtig.</span>' : '<span class="urteil nein">Noch nicht.</span>' + (hinweis ? " " + hinweis : " Überlege noch einmal.");
+    }
+    rueck.append(kopfzeile);
+    // Bei Kontrollfragen gibt es die Erklärung erst nach der richtigen Antwort
+    if (erklaerung && (ok || vorhersage)) rueck.append(...[...erklaerung.cloneNode(true).childNodes]);
+    if (!ok && !vorhersage) {
+      const n = document.createElement("button");
+      n.type = "button"; n.className = "nochmal"; n.textContent = "Neuer Versuch";
+      n.addEventListener("click", zuruecksetzen);
+      rueck.append(n);
+    }
+    formelnSetzen(rueck);
+    if (!still && id) {
+      const f = fortschrittLesen();
+      if (ok || !(id in f)) f[id] = ok;
+      fortschrittSchreiben(f);
+      fortschrittAnzeigen();
+    }
+  }
+  function zuruecksetzen() {
+    box.classList.remove("beantwortet");
+    optionen.forEach((li, j) => { li.classList.remove("richtig", "falsch"); buttons[j].disabled = false; });
+    rueck.innerHTML = "";
+  }
+  // Bereits richtig beantwortete Kontrollfragen bleiben gelöst
+  const f = fortschrittLesen();
+  if (id && f[id] === true && !vorhersage) waehlen(optionen.findIndex((li) => li.hasAttribute("data-richtig")), true);
+}
+document.querySelectorAll(".mc").forEach(mcEinrichten);
+
+// ---------- Rechenaufgaben mit Zahleingabe ----------
+// Markup: <div class="zahl" data-id="..." data-wert="0.44" data-tol="0.03" data-einheit="s" data-hinweis="...">
+//   <p class="f">…</p><div class="erklaerung">…</div></div>   (tol = relative Toleranz)
+function zahlEinrichten(box) {
+  const id = box.dataset.id;
+  const soll = +box.dataset.wert, tol = +(box.dataset.tol || 0.02);
+  box.dataset.abschnitt = abschnittVon(box) || "";
+  const erklaerung = box.querySelector(":scope > .erklaerung");
+  if (erklaerung) erklaerung.remove();
+  const kopf = document.createElement("div");
+  kopf.className = "etikett";
+  kopf.innerHTML = "<span>Rechenaufgabe</span><span class=\"status\"></span>";
+  box.prepend(kopf);
+  const form = document.createElement("form");
+  form.className = "eingabe";
+  form.innerHTML = `<input type="text" inputmode="decimal" autocomplete="off" aria-label="Ergebnis" placeholder="Ergebnis">`
+    + (box.dataset.einheit ? `<span class="einheit">${box.dataset.einheit}</span>` : "")
+    + `<button type="submit" class="knopf primaer">Prüfen</button><button type="button" class="knopf zeigen">Lösung zeigen</button>`;
+  box.append(form);
+  const rueck = document.createElement("div");
+  rueck.className = "rueckmeldung";
+  box.append(rueck);
+  const inp = form.querySelector("input");
+  function auswerten(wert, still = false, gezeigt = false) {
+    const ok = !gezeigt && isFinite(wert) && Math.abs(wert - soll) <= Math.abs(soll) * tol + 1e-12;
+    box.classList.add("beantwortet");
+    box.classList.toggle("ok", ok);
+    rueck.innerHTML = "";
+    const p = document.createElement("p");
+    if (gezeigt) p.innerHTML = `<span class="urteil">Lösung:</span> ${String(soll).replace("-", "−")}${box.dataset.einheit ? " " + box.dataset.einheit : ""}`;
+    else if (ok) p.innerHTML = '<span class="urteil ja">Richtig.</span>';
+    else {
+      const richtung = wert > soll ? "zu gross" : "zu klein";
+      p.innerHTML = `<span class="urteil nein">Noch nicht.</span> Dein Ergebnis ist ${isFinite(wert) ? richtung : "keine Zahl"}.` + (box.dataset.hinweis ? " " + box.dataset.hinweis : "");
+    }
+    rueck.append(p);
+    if (erklaerung && (ok || gezeigt)) rueck.append(...[...erklaerung.cloneNode(true).childNodes]);
+    formelnSetzen(rueck);
+    if (ok) inp.disabled = true;
+    if (!still && id && ok) { const f = fortschrittLesen(); f[id] = true; fortschrittSchreiben(f); fortschrittAnzeigen(); }
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = inp.value.trim().replace(/\s/g, "").replace(",", ".").replace("−", "-").replace(/·10\^?/, "e").replace(/\*10\^/, "e");
+    auswerten(parseFloat(t));
+  });
+  form.querySelector(".zeigen").addEventListener("click", () => auswerten(NaN, false, true));
+  if (id && fortschrittLesen()[id] === true) { inp.value = String(soll); auswerten(soll, true); }
+}
+document.querySelectorAll(".zahl").forEach(zahlEinrichten);
+
+// ---------- Fortschritt ----------
+function fortschrittAnzeigen() {
+  const f = fortschrittLesen();
+  const proAbschnitt = {};
+  document.querySelectorAll(".mc:not(.vorhersage), .zahl").forEach((m) => {
+    const a = m.dataset.abschnitt; if (!a) return;
+    proAbschnitt[a] ??= { n: 0, ok: 0 };
+    proAbschnitt[a].n++;
+    if (f[m.dataset.id] === true) proAbschnitt[a].ok++;
+  });
+  document.querySelectorAll("[data-ziel]").forEach((li) => {
+    const p = proAbschnitt[li.dataset.ziel];
+    li.classList.toggle("erledigt", !!p && p.ok === p.n);
+  });
+  // Startseite: Anteil gelöster Kontrollfragen pro Kapitel
+  document.querySelectorAll("[data-kapitel-fragen]").forEach((el) => {
+    const ids = el.dataset.kapitelFragen.split(" ").filter(Boolean);
+    const ok = ids.filter((i) => f[i] === true).length;
+    el.textContent = ids.length ? (ok ? `${ok} von ${ids.length} Aufgaben gelöst` : `${ids.length} Kontrollfragen und Rechenaufgaben`) : "";
+  });
+}
+fortschrittAnzeigen();
+
+// ---------- Aktiver Abschnitt in der Seitenleiste ----------
+const leiste = document.querySelectorAll(".seitenleiste a");
+if (leiste.length) {
+  const ueberschriften = [...document.querySelectorAll("main h2[id]")];
+  const aktualisieren = () => {
+    let aktiv = ueberschriften[0];
+    for (const h of ueberschriften) if (h.getBoundingClientRect().top < 140) aktiv = h;
+    leiste.forEach((a) => a.classList.toggle("aktiv", aktiv && a.getAttribute("href") === "#" + aktiv.id));
+  };
+  addEventListener("scroll", aktualisieren, { passive: true });
+  aktualisieren();
+}
+
+// ---------- Formeln ----------
+function formelnSetzen(el) {
   if (!window.renderMathInElement) return;
-  window.renderMathInElement(document.body, {
-    delimiters: [
-      { left: "$$", right: "$$", display: true },
-      { left: "\\(", right: "\\)", display: false },
-    ],
+  window.renderMathInElement(el, {
+    delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }],
     ignoredClasses: ["sim"],
     throwOnError: false,
   });
 }
-if (window.renderMathInElement) formeln();
-else window.addEventListener("load", formeln);
+if (window.renderMathInElement) formelnSetzen(document.body);
+else addEventListener("load", () => formelnSetzen(document.body));
+
+// ---------- Lesefortschritt und sanftes Einblenden ----------
+const balken = document.querySelector(".lesebalken");
+if (balken) {
+  const setzen = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    balken.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  };
+  addEventListener("scroll", setzen, { passive: true });
+  addEventListener("resize", setzen);
+  setzen();
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const ziele = document.querySelectorAll(".raster > :not(.titelblock):not(.held)");
+  const einblenden = new IntersectionObserver((eintraege) => {
+    for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("da"); einblenden.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -6% 0px" });
+  ziele.forEach((z) => {
+    if (z.getBoundingClientRect().top < innerHeight) return;
+    z.classList.add("einblenden");
+    einblenden.observe(z);
+  });
+}

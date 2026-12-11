@@ -5,7 +5,7 @@ import { C, el, fmt, geruest, legende, Leinwand, Diagramm, Schleife, rk4 } from 
 export default function (root) {
   const { buehne, steuer } = geruest(root, {
     titel: "Erzwungene Schwingung und Resonanz",
-    hinweis: "ω₀ = 2π s⁻¹ fest; Auslenkung in Einheiten von x_st = F₀/(mω₀²)",
+    hinweis: "ω₀ = 2π s⁻¹ fest; Auslenkung bezogen auf die statische Auslenkung F₀/D",
   });
 
   const w0 = 2 * Math.PI;
@@ -39,6 +39,9 @@ export default function (root) {
     onInput: (v) => { p.eta = v; reset(); } });
   steuer.regler({ label: "Dämpfung ξ = δ/ω<sub>0</sub>", min: 0.03, max: 1, step: 0.01, wert: p.xi,
     onInput: (v) => { p.xi = v; reset(); } });
+  let ansicht = "A";
+  steuer.segment({ label: "Rechtes Diagramm", optionen: [["A", "Amplitude"], ["phi", "Phase"], ["P", "Leistung"]], wert: "A",
+    onChange: (k) => { ansicht = k; zeichnen(); } });
   steuer.auswahl({ label: "Zeitraffer", optionen: [["1", "1× (Echtzeit)"], ["3", "3×"], ["8", "8×"]], wert: "1",
     onChange: (v) => { p.tempo = +v; } });
   const schleife = new Schleife(root, schritt, zeichnen);
@@ -86,24 +89,51 @@ export default function (root) {
       const lw = lwT; lw.leeren();
       const ym = Math.max(1.3, Math.min(25, 1.25 * Math.max(At, ...spur.map((s) => Math.abs(s[1])))));
       const t0 = Math.max(0, t - FENSTER);
-      const d = new Diagramm(lw, { xmin: t0, xmax: t0 + FENSTER, ymin: -ym, ymax: ym, xlabel: "t / s", ylabel: "x / x_st" });
+      const d = new Diagramm(lw, { xmin: t0, xmax: t0 + FENSTER, ymin: -ym, ymax: ym, xlabel: "t / s", ylabel: "x / x_{st}" });
       d.achsen();
       d.kurve(spur.map((s) => s[0]), spur.map((s) => s[2]), C.F, 1.6, [6, 4]);
       d.kurve(spur.map((s) => s[0]), spur.map((s) => s[1]), C.ort, 2.2);
     }
-    // Resonanzkurve
+    // Resonanzkurven: Amplitude, Phase oder mittlere Leistung
     {
       const lw = lwR; lw.leeren();
-      const ymax = Math.min(28, Math.max(3, 1.2 * Atheo(Math.sqrt(Math.max(0, 1 - 2 * p.xi ** 2)), p.xi)));
-      const d = new Diagramm(lw, { xmin: 0, xmax: 2.5, ymin: 0, ymax, xlabel: "η = Ω/ω₀", ylabel: "A / x_st" });
-      d.achsen();
-      for (const xi of [0.05, 0.1, 0.2, 0.5, 1]) if (Math.abs(xi - p.xi) > 0.005) d.funktion((e) => Atheo(e, xi), C.linie, 1.2, 400);
-      d.funktion((e) => Atheo(e, p.xi), C.dreh, 2.2, 500);
       const c = lw.ctx;
-      c.strokeStyle = C.hilf; c.setLineDash([3, 4]); c.beginPath();
-      c.moveTo(d.X(p.eta), d.y0); c.lineTo(d.X(p.eta), d.y1); c.stroke(); c.setLineDash([]);
-      d.punkt(p.eta, At, C.dreh, 4);
-      if (eingeschwungen) d.punkt(p.eta, Am, C.ort, 6);
+      const marke = (d) => {
+        c.strokeStyle = C.hilf; c.setLineDash([3, 4]); c.beginPath();
+        c.moveTo(d.X(p.eta), d.y0); c.lineTo(d.X(p.eta), d.y1); c.stroke(); c.setLineDash([]);
+      };
+      if (ansicht === "A") {
+        const ymax = Math.min(28, Math.max(3, 1.2 * Atheo(Math.sqrt(Math.max(0, 1 - 2 * p.xi ** 2)), p.xi)));
+        const d = new Diagramm(lw, { xmin: 0, xmax: 2.5, ymin: 0, ymax, xlabel: "η = Ω/ω_0", ylabel: "A / x_{st}" });
+        d.achsen();
+        for (const xi of [0.05, 0.1, 0.2, 0.5, 1]) if (Math.abs(xi - p.xi) > 0.005) d.funktion((e) => Atheo(e, xi), C.linie_2, 1.1, 400);
+        d.funktion((e) => Atheo(e, p.xi), C.dreh, 2.2, 500);
+        marke(d);
+        d.punkt(p.eta, At, C.dreh, 4);
+        if (eingeschwungen) d.punkt(p.eta, Am, C.ort, 6);
+      } else if (ansicht === "phi") {
+        const ph = (e, xi) => -Math.atan2(2 * xi * e, 1 - e * e) * 180 / Math.PI;
+        const d = new Diagramm(lw, { xmin: 0, xmax: 2.5, ymin: -180, ymax: 0, xlabel: "η = Ω/ω_0", ylabel: "φ_0 / °" });
+        d.achsen({ yticks: [-180, -135, -90, -45, 0] });
+        for (const xi of [0.05, 0.1, 0.2, 0.5, 1]) if (Math.abs(xi - p.xi) > 0.005) d.funktion((e) => ph(e, xi), C.linie_2, 1.1, 400);
+        d.funktion((e) => ph(e, p.xi), C.dreh, 2.2, 500);
+        marke(d);
+        d.punkt(p.eta, ph(p.eta, p.xi), C.dreh, 5);
+      } else {
+        // mittlere Leistung bezogen auf ihr Maximum bei η = 1
+        const P = (e, xi) => 4 * xi * xi * e * e / ((1 - e * e) ** 2 + 4 * xi * xi * e * e);
+        const d = new Diagramm(lw, { xmin: 0, xmax: 2.5, ymin: 0, ymax: 1.1, xlabel: "η = Ω/ω_0", ylabel: "⟨P⟩ / ⟨P⟩_{max}" });
+        d.achsen();
+        d.funktion((e) => P(e, p.xi), C.energie, 2.2, 600);
+        const em = Math.sqrt(1 + p.xi ** 2) - p.xi, ep = Math.sqrt(1 + p.xi ** 2) + p.xi;
+        c.strokeStyle = C.text_2; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(d.X(em), d.Y(0.5)); c.lineTo(d.X(ep), d.Y(0.5)); c.stroke();
+        for (const e of [em, ep]) { c.beginPath(); c.moveTo(d.X(e), d.Y(0.5) - 5); c.lineTo(d.X(e), d.Y(0.5) + 5); c.stroke(); }
+        c.font = "500 11px Inter Variable, system-ui, sans-serif"; c.fillStyle = C.text_2; c.textAlign = "left"; c.textBaseline = "middle";
+        c.fillText(`Breite Δη = 2ξ = ${fmt(2 * p.xi, 2)}`, d.X(ep) + 8, d.Y(0.5));
+        marke(d);
+        d.punkt(p.eta, P(p.eta, p.xi), C.energie, 5);
+      }
     }
   }
 

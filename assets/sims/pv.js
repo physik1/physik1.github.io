@@ -48,7 +48,7 @@ export default function (root) {
   const schleife = new Schleife(root, schritt, zeichnen);
   steuer.laufKnoepfe(schleife, neu);
   const anz = steuer.anzeige([
-    ["z2", "Endzustand"],
+    ["z2", "Endzustand p<sub>2</sub>, V<sub>2</sub>"], ["t2", "Endtemperatur T<sub>2</sub>"],
     ["dU", "ΔU = ν C<sub>V,mol</sub> ΔT"],
     ["W", "W = −∫p dV (am Gas)"],
     ["Wn", "W numerisch integriert"],
@@ -97,7 +97,7 @@ export default function (root) {
 
   function zeichnen() {
     const b = bilanz();
-    anz.z2(`${fmt(b.p2 / 1e5, 2)} bar | ${fmt(b.V2 * 1e3, 1)} L | ${fmt(b.T2, 0)} K`);
+    anz.z2(`${fmt(b.p2 / 1e5, 2)} bar, ${fmt(b.V2 * 1e3, 1)} L`); anz.t2(`${fmt(b.T2, 0)} K`);
     anz.dU(fmt(b.dU / 1000, 3) + " kJ");
     anz.W(fmt(b.W / 1000, 3) + " kJ");
     anz.Wn(fmt(b.Wn / 1000, 3) + " kJ");

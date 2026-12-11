@@ -1,23 +1,437 @@
-<p class="lead">Ein starrer Körper hat sechs Freiheitsgrade: drei der Translation seines Schwerpunkts und drei der Rotation. Bei Drehung um eine feste Achse übernimmt das Trägheitsmoment die Rolle, die bei der Translation die Masse spielt.</p>
-<ul class="inhalt-liste"><li><a href="#traegheit">Trägheitsmoment</a></li><li><a href="#rollen">Rollende Körper</a></li></ul>
-</section>
+<p class="lead">Ein starrer Körper ist ein System von Massenpunkten mit festen Abständen. Er kann sich verschieben und drehen. Wie er auf Kräfte reagiert, hängt davon ab, wo sie angreifen und wie seine Masse verteilt ist.</p>
 
-<h2 id="traegheit"><span class="nummer">5.1</span>Trägheitsmoment</h2>
-<div class="text">
-<p>Für die Drehung um eine feste Achse ist die kinetische Energie \(\tfrac12 I\omega^2\) mit</p>
-<div class="formel">$$I = \int r_\perp^2\,\mathrm dm ,$$</div>
-<p>wobei \(r_\perp\) der Abstand des Massenelements von der Achse ist. Massen weit aussen tragen quadratisch mehr bei. Für Körper mit Radius \(r\) und Masse \(m\) um die Symmetrieachse gilt \(I_S = k\,mr^2\) mit \(k = \tfrac25\) (Vollkugel), \(\tfrac12\) (Vollzylinder), \(\tfrac23\) (dünne Hohlkugel) und \(1\) (dünner Hohlzylinder).</p>
+<!--UEBERSICHT-->
+
+<p>Die Mechanik baut ihre Modelle schrittweise auf: vom Massenpunkt über Systeme von Massenpunkten zum starren Körper, dessen Form sich nicht ändert. Man denkt ihn sich aus Volumenelementen \(dV\) mit den Massen \(dm = \rho\,dV\) zusammengesetzt; für einen homogenen Körper ist \(\rho\) konstant und \(M = \rho V\). Alle Ergebnisse für Systeme von Massenpunkten übertragen sich, indem man Summen \(\sum_im_i(\dots)\) durch Integrale \(\int(\dots)\,dm\) ersetzt.</p>
+<p>Ein starrer Körper hat sechs <strong>Freiheitsgrade</strong>: drei für die Lage des Schwerpunkts und drei für die Orientierung. Entsprechend genügen zwei Vektorgleichungen, um seine Bewegung zu beschreiben: der Schwerpunktsatz \(M\dot{\vec v}_S = \vec F\) und der Drallsatz \(\dot{\vec L} = \vec M\).</p>
+
+<!-- ================================================================ -->
+<h2 id="schwerpunkt"><span class="nr">5.1</span>Schwerpunkt</h2>
+
+<div class="kern"><span class="etikett">Schwerpunkt eines starren Körpers</span>
+$$\vec r_S = \frac1M\int\vec r\,dm\ \overset{\rho\,=\,\text{const}}{=}\ \frac1V\int\vec r\,dV$$
+</div>
+<p>Für homogene Körper liefert oft die <strong>Symmetrie</strong> den Schwerpunkt ohne Rechnung: Er liegt auf jeder Symmetrieachse und in jeder Symmetrieebene, bei Kugel, Quader und Zylinder also im Mittelpunkt. Im homogenen Schwerefeld greift die Gewichtskraft im Schwerpunkt an; deshalb heisst er so. Bezüglich des Schwerpunkts gilt \(\int\vec r^{\,\prime}dm = 0\).</p>
+<details class="loesung"><summary>Beispiel: Schwerpunkt eines Kreiskegels<span class="zusatz">Zerlegung in Scheiben</span></summary><div class="inhalt">
+<p><span class="schritt">Idee</span>Aus Symmetrie liegt \(S\) auf der Achse. Man zerlegt den Kegel (Höhe \(h\), Grundradius \(R_0\), Basis bei \(z = 0\)) in Scheiben der Dicke \(dz\). Nach dem Strahlensatz hat die Scheibe in der Höhe \(z\) den Radius \(R(z) = \frac{h-z}{h}R_0\) und das Volumen \(dV = \pi R(z)^2dz\).</p>
+<p><span class="schritt">Volumen</span>\(V = \frac{\pi R_0^2}{h^2}\int_0^h(h-z)^2dz = \frac13\pi R_0^2h\).</p>
+<p><span class="schritt">Schwerpunkt</span>\(z_S = \frac1V\int_0^hz\,\pi R(z)^2dz = \frac{3}{h^3}\int_0^h(h-z)^2z\,dz = \frac{3}{h^3}\Bigl[\frac{h^2z^2}{2} - \frac{2hz^3}{3} + \frac{z^4}{4}\Bigr]_0^h = \frac h4\).</p>
+<p><span class="schritt">Kontrolle</span>\(z_S\) liegt unter der halben Höhe, weil die breiten Scheiben unten mehr Masse tragen. \(R_0\) fällt heraus: Schlanke und breite Kegel gleicher Höhe haben denselben Schwerpunkt.</p>
+</div></details>
+
+<!-- ================================================================ -->
+<h2 id="statik"><span class="nr">5.2</span>Statisches Gleichgewicht</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Eine Leiter lehnt an einer glatten Wand. Warum rutscht sie meist erst weg, wenn jemand weit oben steht?</p></div>
+
+<p>Beim Massenpunkt genügt für Ruhe, dass sich die Kräfte aufheben. Beim ausgedehnten Körper kommt es zusätzlich darauf an, <em>wo</em> die Kräfte angreifen: Zwei entgegengesetzt gleiche Kräfte auf verschiedenen Wirkungslinien drehen ihn.</p>
+<div class="kern"><span class="etikett">Gleichgewichtsbedingungen</span>
+$$\sum_i\vec F_i = \vec 0\qquad\text{und}\qquad\sum_i\vec M_i = \vec 0$$
+<p>Die erste Bedingung hält den Schwerpunkt in Ruhe (Schwerpunktsatz), die zweite verhindert eine Drehung (Drallsatz).</p>
+</div>
+<p>Das sind sechs skalare Gleichungen, in der Ebene drei (zwei Kraftkomponenten, ein Drehmoment). Sie bestimmen höchstens ebenso viele unbekannte Zwangskräfte. Ist das der Fall, heisst das System <strong>statisch bestimmt</strong>. Gibt es mehr Unbekannte, ist es <strong>statisch unbestimmt</strong>: Die vier Beinkräfte eines Tischs lassen sich aus drei Gleichungen nicht ermitteln; ihre Verteilung hängt von winzigen Verformungen ab, die das Modell des starren Körpers nicht kennt. Deshalb wackeln vierbeinige Tische und dreibeinige nie.</p>
+
+<h3><span class="nr">5.2.1</span>Kräfte und Drehmomente</h3>
+<p>Eine Kraft greift in einem Punkt an; die Gerade durch ihn in Kraftrichtung heisst <strong>Wirkungslinie</strong>. Zerlegt man den Ortsvektor \(\vec r\) vom Drehpunkt zum Angriffspunkt in Anteile senkrecht und parallel zu \(\vec F\), trägt nur der senkrechte bei: \(\vec M = \vec r_\perp\times\vec F\), \(|\vec M| = r_\perp F\). Daraus folgt eine nützliche Regel: Eine Kraft darf längs ihrer Wirkungslinie verschoben werden, ohne dass sich ihr Drehmoment ändert.</p>
+
+<figure class="abb">
+<svg viewBox="0 0 700 250" role="img" aria-label="Hebelgesetz und Kräftepaar">
+  <defs><marker id="hk-F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--F)"/></marker><marker id="hk-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ort)"/></marker></defs>
+  <rect class="koerper" x="30" y="100" width="300" height="12" rx="2"/>
+  <polygon class="wand" points="210,112 196,140 224,140"/>
+  <line class="duenn" x1="180" y1="140" x2="240" y2="140"/>
+  <line x1="40.0" y1="51.0" x2="40.0" y2="98.0" stroke="var(--F)" stroke-width="2.2" marker-end="url(#hk-F)"/>
+  <line x1="310.0" y1="18.0" x2="310.0" y2="98.0" stroke="var(--F)" stroke-width="2.2" marker-end="url(#hk-F)"/>
+  <text class="fm" x="48" y="64" style="fill:var(--F)">F<tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <text class="fm" x="318" y="40" style="fill:var(--F)">F<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+  <line class="duenn" x1="40" y1="160" x2="210" y2="160"/><line class="duenn" x1="40" y1="154" x2="40" y2="166"/><line class="duenn" x1="210" y1="154" x2="210" y2="166"/>
+  <line class="duenn" x1="210" y1="160" x2="310" y2="160"/><line class="duenn" x1="310" y1="154" x2="310" y2="166"/>
+  <text class="fm" x="118" y="182">d<tspan baseline-shift="sub" font-size="11">1</tspan></text><text class="fm" x="254" y="182">d<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+  <text x="30" y="226">Hebelgesetz: F₁d₁ = F₂d₂</text>
+  <g transform="translate(470,120) rotate(-20)"><rect class="koerper" x="-110" y="-7" width="220" height="14" rx="2"/></g>
+  <line x1="376.0" y1="154.2" x2="376.0" y2="84.2" stroke="var(--F)" stroke-width="2.2" marker-end="url(#hk-F)"/>
+  <line x1="564.0" y1="85.8" x2="564.0" y2="155.8" stroke="var(--F)" stroke-width="2.2" marker-end="url(#hk-F)"/>
+  <text class="fm" x="384.0" y="102.2" style="fill:var(--F)">F</text>
+  <text class="fm" x="572.0" y="145.8" style="fill:var(--F)">−F</text>
+  <line class="gestr" x1="376.0" y1="174.2" x2="376.0" y2="194.2"/><line class="gestr" x1="564.0" y1="194.2" x2="564.0" y2="165.8"/>
+  <line class="duenn" x1="376.0" y1="188.2" x2="564.0" y2="188.2"/>
+  <text class="fm" x="466.0" y="182.2">d</text>
+  <path d="M452 84 A40 40 0 0 0 432 128" class="strich" stroke="var(--dreh)" fill="none"/><path d="M430 135 l-3 -11 l9 4 z" fill="var(--dreh)"/>
+  <text x="400" y="226">Kräftepaar: ΣF = 0, M = Fd für jeden Bezugspunkt</text>
+</svg>
+<figcaption>Links: Am Hebel herrscht Gleichgewicht, wenn die Drehmomente um den Drehpunkt gleich sind, \(F_1d_1 = F_2d_2\). Rechts: Ein Kräftepaar hat die Kraftsumme null, dreht den Körper aber mit dem Drehmoment \(Fd\), unabhängig vom Bezugspunkt.</figcaption>
+</figure>
+
+<p>Zwei entgegengesetzt gleiche Kräfte auf parallelen, verschiedenen Wirkungslinien bilden ein <strong>Kräftepaar</strong>. Sein Drehmoment \(\vec M = -\vec r_{12}\times\vec F_1\) hängt nur vom Verbindungsvektor ab und hat den Betrag \(Fd\) mit dem Abstand \(d\) der Wirkungslinien. Ein Kräftepaar dreht einen Körper, ohne seinen Schwerpunkt zu beschleunigen, etwa beim Aufdrehen eines Wasserhahns.</p>
+<p><strong>Wahl des Bezugspunkts.</strong> Verschiebt man den Bezugspunkt um \(\vec d\), ändert sich das Gesamtdrehmoment um \(-\vec d\times\sum\vec F_i\). Im Gleichgewicht ist die Kraftsumme null, also gilt \(\sum\vec M_i = 0\) bezüglich <em>jedes</em> Punkts. Man wählt ihn so, dass möglichst viele unbekannte Kräfte kein Drehmoment haben: den Lagerpunkt, den Fusspunkt, den Schnittpunkt möglichst vieler Wirkungslinien.</p>
+
+<details class="loesung" open><summary>Beispiel: Angelehnte Leiter<span class="zusatz">erst die Drehmomente legen die Kräfte fest</span></summary><div class="inhalt">
+<p><span class="schritt">Kräfte</span>Am Boden wirken die Normalkraft \(F_N\) und die Haftreibung \(F_H\), an der glatten Wand nur die waagrechte Kraft \(F_W\), dazu das Gewicht \(mg\) der Leiter (Länge \(l\), Winkel \(\alpha\) zum Boden).</p>
+<p><span class="schritt">Kräftegleichgewicht</span>Senkrecht \(F_N = mg\), waagrecht \(F_H = F_W\). Das genügt nicht, um \(F_W\) zu bestimmen.</p>
+<p><span class="schritt">Drehmomente um den Fusspunkt</span>Dort haben \(F_N\) und \(F_H\) keinen Hebelarm. Die Wandkraft hat den Hebelarm \(l\sin\alpha\), das Gewicht (in der Mitte) \(\frac l2\cos\alpha\):</p>
+$$F_W\,l\sin\alpha = mg\,\frac l2\cos\alpha\quad\Longrightarrow\quad F_W = \frac{mg}{2\tan\alpha}.$$
+<p><span class="schritt">Rutschbedingung</span>Die Leiter rutscht, sobald \(F_W>\mu_HF_N = \mu_Hmg\), also für \(\tan\alpha&lt;\frac{1}{2\mu_H}\).</p>
+<p><span class="schritt">Deutung</span>Masse und Länge fallen heraus. Je steiler die Leiter, desto kleiner die nötige Reibung; ohne Reibung rutscht sie bei jedem Winkel. Steigt eine Person hinauf, wächst das Drehmoment um den Fuss mit ihrer Höhe und damit \(F_W\), während \(F_N\) nur einmal um ihr Gewicht zunimmt. Darum rutschen Leitern, wenn man oben steht.</p>
+</div></details>
+
+<div class="sim" data-sim="leiter" data-nr="5.1"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Die Kräfte auf die Leiter, massstäblich. Die violette Haftreibung ist jene, die für das Gleichgewicht <em>nötig</em> wäre; die graue Marke zeigt, wie viel der Boden höchstens liefern kann. <strong>Ausprobieren.</strong> Lass die Person hinaufsteigen und beobachte, wie \(F_W\) wächst, bis die Leiter rutscht. Wie steil muss sie stehen, damit man bei \(\mu_H = 0.4\) bis ganz oben steigen kann? Der angezeigte Grenzwinkel beantwortet es.</p>
+
+<h3><span class="nr">5.2.2</span>Stabilität</h3>
+<p>Die Gleichgewichtsbedingungen sagen nur, ob ein Körper in einer Lage ruhen <em>kann</em>. Ob er nach einer kleinen Störung zurückkehrt, ist eine zweite Frage:</p>
+<ul>
+<li><strong>stabil:</strong> Eine kleine Auslenkung erzeugt eine Kraft oder ein Drehmoment zurück (Kegel auf der Grundfläche).</li>
+<li><strong>labil:</strong> Eine kleine Auslenkung führt weiter weg (Kegel auf der Spitze).</li>
+<li><strong>indifferent:</strong> Nach einer Auslenkung ist der Körper wieder im Gleichgewicht (Kegel auf dem Mantel).</li>
+</ul>
+<p>Mit der potentiellen Energie lässt sich das präzise fassen (vgl. Abschnitt 4.5.2): Gleichgewicht herrscht bei \(U' = 0\), stabil ist es bei \(U''>0\) (Minimum), labil bei \(U''&lt;0\) (Maximum). Im Schwerefeld ist \(U = mgz_S\). Eine Lage ist also stabil, wenn jede kleine Auslenkung den Schwerpunkt <em>anhebt</em>. Beschreibt man die Auslenkung durch einen Kippwinkel \(\vartheta\), ist das rücktreibende Drehmoment \(M = -dU/d\vartheta = -mg\,dz_S/d\vartheta\).</p>
+<p>Das Gleichgewicht geht auf zwei Arten verloren: durch <strong>Rutschen oder Reissen</strong>, wenn eine Zwangskraft ihre Grenze erreicht (Haftreibung, Reissfestigkeit), oder durch <strong>Kippen</strong>, wenn die nötigen Zwangskräfte nicht mehr aufgebracht werden können. Ein aufliegender Körper kippt, sobald die Wirkungslinie der Gewichtskraft die Auflagefläche verlässt, das heisst, sobald der Schwerpunkt nicht mehr über ihr liegt. Ein drehbar gelagerter Körper ist stabil, wenn sein Schwerpunkt senkrecht unter dem Lager liegt.</p>
+
+<div class="mc vorhersage" data-id="k5-v-kippen">
+<p class="f">Ein Quader mit Breite 0.5 m und Höhe 1 m wird um seine Kante um 25° gekippt und losgelassen. Was passiert?</p>
+<ul>
+<li data-richtig>er fällt in die Ausgangslage zurück</li>
+<li data-hinweis="Vergleiche 25° mit arctan(b/h).">er kippt um</li>
+<li data-hinweis="Eine Gleichgewichtslage gibt es nur bei genau einem Winkel.">er bleibt schräg stehen</li>
+</ul>
+<div class="erklaerung"><p>Der Kippwinkel ist \(\arctan(0.5/1) = 26.6^\circ\). Bei 25° liegt der Schwerpunkt noch knapp links der Kante, das Drehmoment richtet den Quader auf. Ein Grad mehr, und er fällt um. Im Diagramm der Simulation ist \(\theta_k\) das Maximum von \(z_S(\theta)\): eine labile Gleichgewichtslage zwischen zwei stabilen.</p></div>
 </div>
 
-<h2 id="rollen"><span class="nummer">5.2</span>Rollen ohne Gleiten auf der schiefen Ebene</h2>
-<div class="text">
-<p>Beim Rollen ohne Gleiten ruht der Auflagepunkt momentan; daraus folgt die Rollbedingung \(v_S = \omega r\). Die Energiebilanz nach dem Höhenverlust \(\Delta h\) lautet</p>
-<div class="formel">$$mg\,\Delta h = \tfrac12 m v_S^2 + \tfrac12 I_S\omega^2 = \tfrac12 m v_S^2\,(1 + k) .$$</div>
-<p>Ein Teil der potentiellen Energie geht in die Rotation. Leitet man nach der Zeit ab (oder stellt Kraft- und Momentengleichung um den Schwerpunkt auf), erhält man eine konstante Beschleunigung längs der Ebene:</p>
-<div class="formel">$$a = \frac{g\sin\beta}{1 + I_S/(mr^2)} = \frac{g\sin\beta}{1+k} .$$</div>
-<p>Masse und Radius kürzen sich heraus; es zählt nur die Massenverteilung, ausgedrückt durch \(k\). Die Haftreibungskraft, die das Rollen erzwingt, verrichtet keine Arbeit, weil ihr Angriffspunkt ruht. Ein reibungsfrei gleitender Klotz (\(k = 0\)) ist schneller als jeder rollende Körper.</p>
+<div class="sim" data-sim="kippen" data-nr="5.2"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Links ein Quader, um seine rechte untere Kante gekippt. Rechts die Höhe seines Schwerpunkts als Funktion des Kippwinkels; bis auf den Faktor \(mg\) ist das die potentielle Energie. <strong>Ausprobieren.</strong> Lass den Quader knapp unter und knapp über \(\theta_k\) los. Mach ihn breiter oder niedriger: \(\theta_k\) wächst, die Kurve wird flacher und das Maximum rückt nach rechts. Ein niedriger Schwerpunkt und eine breite Standfläche machen einen Körper standfest; darum stehen Rennwagen tief und breit.</p>
+
+<h3><span class="nr">5.2.3</span>Schwimmende Körper</h3>
+<p>Bei einem schwimmenden Körper greift die Gewichtskraft im Schwerpunkt \(S\) des Körpers an, der Auftrieb im Schwerpunkt \(B\) des verdrängten Wassers, dem <strong>Verdrängungsschwerpunkt</strong>. Kippt der Körper, taucht eine Seite tiefer ein, und \(B\) wandert zu dieser Seite. Wandert er weiter als die Projektion von \(S\), entsteht ein aufrichtendes Kräftepaar (stabil), sonst ein kippendes.</p>
+
+<figure class="abb">
+<svg viewBox="0 0 700 260" role="img" aria-label="Schwimmstabilität: Schwerpunkt und Verdrängungsschwerpunkt">
+  <defs><marker id="sw-F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--F)"/></marker><marker id="sw-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ort)"/></marker></defs>
+  <rect x="10" y="120" width="320" height="110" fill="var(--ort)" opacity="0.08"/>
+  <line x1="10" y1="120" x2="330" y2="120" stroke="var(--ort)" stroke-width="1.2"/>
+  <g transform="translate(170,120) rotate(0)"><rect class="koerper" x="-90" y="-50" width="180" height="100" rx="3"/></g>
+  <line x1="170.0" y1="120.0" x2="170.0" y2="190.0" stroke="var(--F)" stroke-width="2.2" marker-end="url(#sw-F)"/>
+  <line x1="170.0" y1="145.0" x2="170.0" y2="65.0" stroke="var(--ort)" stroke-width="2.2" marker-end="url(#sw-o)"/>
+  <circle cx="170" cy="120" r="4" fill="var(--text)"/><text class="fm" x="150" y="114">S</text>
+  <circle cx="170" cy="145" r="4" fill="var(--ort)"/><text class="fm" x="178" y="161" style="fill:var(--ort)">B</text>
+  <text class="fm" x="140" y="190" style="fill:var(--F)">F<tspan baseline-shift="sub" font-size="11">G</tspan></text><text class="fm" x="178" y="79" style="fill:var(--ort)">F<tspan baseline-shift="sub" font-size="11">A</tspan></text>
+  <text x="20" y="252">aufrecht: Gleichgewicht</text>
+  <rect x="360" y="120" width="320" height="110" fill="var(--ort)" opacity="0.08"/>
+  <line x1="360" y1="120" x2="680" y2="120" stroke="var(--ort)" stroke-width="1.2"/>
+  <g transform="translate(520,120) rotate(-16)"><rect class="koerper" x="-90" y="-50" width="180" height="100" rx="3"/></g>
+  <line x1="520.0" y1="120.0" x2="520.0" y2="190.0" stroke="var(--F)" stroke-width="2.2" marker-end="url(#sw-F)"/>
+  <line x1="542.0" y1="148.0" x2="542.0" y2="68.0" stroke="var(--ort)" stroke-width="2.2" marker-end="url(#sw-o)"/>
+  <circle cx="520" cy="120" r="4" fill="var(--text)"/><text class="fm" x="500" y="114">S</text>
+  <circle cx="542" cy="148" r="4" fill="var(--ort)"/><text class="fm" x="550" y="164" style="fill:var(--ort)">B</text>
+  <text class="fm" x="490" y="190" style="fill:var(--F)">F<tspan baseline-shift="sub" font-size="11">G</tspan></text><text class="fm" x="550" y="82" style="fill:var(--ort)">F<tspan baseline-shift="sub" font-size="11">A</tspan></text>
+  <text x="370" y="252">gekippt: Auftrieb wandert zur tieferen Seite</text>
+  <path d="M560 60 A60 60 0 0 1 586 92" class="strich" stroke="var(--dreh)"/><path d="M590 98 l-10 -4 l7 -6 z" fill="var(--dreh)"/>
+</svg>
+<figcaption>Ein flacher Körper schwimmt stabil, obwohl sein Schwerpunkt \(S\) über dem Verdrängungsschwerpunkt \(B\) liegt: Beim Kippen wandert \(B\) zur eingetauchten Seite, und Gewicht und Auftrieb bilden ein aufrichtendes Kräftepaar. Ein hoher, schmaler Körper derselben Dichte schwimmt dagegen nicht aufrecht.</figcaption>
+</figure>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 5.2</h4>
+<div class="zahl" data-id="k5-z1" data-wert="51.3" data-tol="0.02" data-einheit="°">
+<p class="f">Eine Leiter (ohne Person) steht auf einem Boden mit \(\mu_H = 0.40\) an einer glatten Wand. Wie gross ist der kleinste Anstellwinkel, bei dem sie nicht rutscht?</p>
+<div class="erklaerung"><p>\(\tan\alpha = \frac{1}{2\mu_H} = 1.25\), \(\alpha = 51.3^\circ\).</p></div>
 </div>
-<div class="sim" data-sim="rollen"></div>
-<div class="text aufgabe">
-<p><strong>Zum Ausprobieren.</strong> Die Reihenfolge im Ziel ist bei jedem Neigungswinkel dieselbe, nur die Zeiten skalieren mit \(1/\sqrt{\sin\beta}\). Das Zeitverhältnis zweier Körper beträgt \(\sqrt{(1+k_1)/(1+k_2)}\), zum Beispiel \(\sqrt{2/1.4}\approx1.20\) zwischen Hohlzylinder und Vollkugel.</p>
+<div class="mc" data-id="k5-1">
+<p class="f">Ein Brett liegt auf einer Tischkante und ragt hinaus. Wann kippt es?</p>
+<ul>
+<li data-hinweis="Die Länge allein entscheidet nicht; auf die Massenverteilung kommt es an.">sobald mehr als die Hälfte der Länge hinausragt</li>
+<li data-richtig>sobald sein Schwerpunkt jenseits der Kante liegt</li>
+<li data-hinweis="Die Haftreibung verhindert Rutschen, nicht Kippen.">sobald die Haftreibung überschritten ist</li>
+</ul>
+<div class="erklaerung"><p>Die Auflagekraft kann nur innerhalb der Auflagefläche angreifen. Liegt der Schwerpunkt jenseits der Kante, kann kein Drehmoment um die Kante mehr kompensiert werden. Bei einem homogenen Brett ist das die halbe Länge; legt man ein Gewicht auf das innere Ende, darf mehr hinausragen.</p></div>
 </div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="bewegung"><span class="nr">5.3</span>Bewegung starrer Körper</h2>
+
+<p>Jede Bewegung eines starren Körpers setzt sich zusammen aus der <strong>Translation des Schwerpunkts</strong> und einer <strong>Rotation um den Schwerpunkt</strong>:</p>
+<div class="formel">$$\vec v = \vec v_S + \vec\omega\times\vec r^{\,\prime}.$$</div>
+<p>Die Schwerpunktsbewegung folgt aus \(M\ddot{\vec r}_S = \vec F\), unabhängig davon, wo die Kraft angreift. Geht die Wirkungslinie nicht durch den Schwerpunkt, setzt zusätzlich eine Drehung ein. Ein geworfener Hammer dreht sich um seinen Schwerpunkt, während dieser eine saubere Wurfparabel beschreibt.</p>
+
+<h3><span class="nr">5.3.1</span>Rotationsenergie und Trägheitsmoment</h3>
+<p>Dreht sich ein Körper um eine feste Achse, so bewegen sich alle Massenelemente mit demselben \(\omega\), aber mit verschiedenen Geschwindigkeiten \(v_i = \omega r_{i\perp}\), je nach Abstand von der Achse. Die kinetische Energie ist</p>
+<div class="formel">$$T_\mathrm{rot} = \sum_i\tfrac12m_i\omega^2r_{i\perp}^2 = \tfrac12I\omega^2 .$$</div>
+<div class="kern"><span class="etikett">Trägheitsmoment</span>
+$$I_A = \sum_im_ir_{i\perp}^2 = \int r_\perp^2\,dm$$
+<p>\(r_\perp\) ist der Abstand von der Drehachse \(A\). Das Trägheitsmoment hängt von der Wahl der Achse ab.</p>
+</div>
+<p>Warum geht der Abstand <em>quadratisch</em> ein? Ein Massenelement im doppelten Abstand bewegt sich bei gleichem \(\omega\) doppelt so schnell und hat die vierfache Energie. Dynamisch betrachtet: Um es mit derselben Winkelbeschleunigung mitzunehmen, braucht es die doppelte Kraft, und diese wirkt mit dem doppelten Hebelarm. Das Trägheitsmoment misst also nicht nur, <em>wie viel</em> Masse ein Körper hat, sondern vor allem, <em>wie weit aussen</em> sie sitzt.</p>
+<div class="kern"><span class="etikett">Kinetische Energie des starren Körpers</span>
+$$T = \tfrac12Mv_S^2 + \tfrac12I_S\,\omega^2$$
+<p>\(I_S\): Trägheitsmoment bezüglich der Achse durch den Schwerpunkt. Das ist die Zerlegung \(T = \frac12Mv_S^2 + T'\) aus Abschnitt 4.9, angewandt auf eine reine Drehung um \(S\).</p>
+</div>
+
+<h3><span class="nr">5.3.2</span>Drehimpuls und Drallsatz</h3>
+<p>Für die Drehung um eine Symmetrieachse \(z\) trägt jedes Massenelement \(L_{i,z} = m_ir_{i\perp}^2\omega\) bei. Summiert:</p>
+<div class="kern"><span class="etikett">Drehung um eine feste Achse</span>
+$$L_z = I_z\,\omega,\qquad M_z = \dot L_z = I_z\,\alpha = I_z\ddot\varphi$$
+<p>in Analogie zu \(p = mv\) und \(F = ma\).</p>
+</div>
+<p>Im Allgemeinen ist \(\vec L\) <em>nicht</em> parallel zu \(\vec\omega\); das gilt nur bei Drehung um eine Hauptträgheitsachse (Abschnitt 5.5). Ist die Achse in einem Lager fest, zählen nur die Komponenten längs der Achse; die anderen nimmt das Lager auf.</p>
+<p>Mit \(L = I\omega\) wird die Drehimpulserhaltung zu \(I\omega = \text{const}\), auch wenn sich \(I\) durch innere Kräfte ändert. Zieht eine Person auf einem Drehstuhl die Hanteln an, sinkt \(I\) und \(\omega\) steigt. Die Energie \(L^2/(2I)\) wächst dabei um die Arbeit, die die Arme gegen die Zentripetalkraft verrichten.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 5.3</h4>
+<div class="zahl" data-id="k5-z2" data-wert="0.42" data-tol="0.03" data-einheit="N m">
+<p class="f">Ein Schwungrad (\(I = 0.20\,\mathrm{kg\,m^2}\)) soll in 3.0 s gleichmässig von 0 auf 60 Umdrehungen pro Minute gebracht werden. Welches Drehmoment ist nötig?</p>
+<div class="erklaerung"><p>\(\omega = 2\pi\,\mathrm{s^{-1}}\), \(\alpha = \omega/t = 2.09\,\mathrm{s^{-2}}\), \(M = I\alpha = 0.42\) N m.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="traegheitsmomente"><span class="nr">5.4</span>Trägheitsmomente und Satz von Steiner</h2>
+
+<p>Das Trägheitsmoment ist ein Volumenintegral, das für jede Form und Achse neu zu berechnen ist. Die Kunst liegt darin, das Volumenelement passend zur Symmetrie zu wählen: kartesisch \(dV = dx\,dy\,dz\) oder in Zylinderkoordinaten \(dV = r\,dr\,d\varphi\,dz\). Das Ergebnis hat stets die Form \(I = k\,mR^2\) mit einer Zahl \(k\), die nur von der Form abhängt.</p>
+<details class="loesung"><summary>Dünner Stab<span class="zusatz">eindimensionales Integral</span></summary><div class="inhalt">
+<p>Zerlegung in Scheibchen \(dm = \rho A\,dr\), \(m = \rho Al\). Achse senkrecht durch ein Ende: \(I = \rho A\int_0^lr^2dr = \frac13ml^2\). Durch die Mitte: \(I = 2\rho A\int_0^{l/2}r^2dr = \frac1{12}ml^2\), viermal kleiner, weil die Masse im Mittel näher an der Achse liegt.</p>
+</div></details>
+<details class="loesung"><summary>Kreiskegel um die Symmetrieachse<span class="zusatz">Zylinderkoordinaten</span></summary><div class="inhalt">
+<p>\(I = \rho\int_0^h\int_0^{2\pi}\int_0^{R(z)}r^2\,r\,dr\,d\varphi\,dz = 2\pi\rho\int_0^h\frac{R(z)^4}{4}dz = \frac{\pi\rho R_0^4}{2h^4}\int_0^h(h-z)^4dz = \frac{1}{10}\pi\rho R_0^4h\). Mit \(m = \frac13\pi\rho R_0^2h\) folgt \(I = \frac3{10}mR_0^2\), kleiner als beim Vollzylinder (\(\frac12\)), weil die Masse nach oben zur Achse hin zusammenläuft.</p>
+</div></details>
+<details class="loesung"><summary>Quader<span class="zusatz">kartesische Koordinaten</span></summary><div class="inhalt">
+<p>Kanten \(a,b,c\), Achse parallel zu \(c\) durch die Mitte, \(r_\perp^2 = x^2+y^2\):</p>
+$$I_z = \rho c\int_{-b/2}^{b/2}\int_{-a/2}^{a/2}(x^2+y^2)\,dx\,dy = \rho c\Bigl(\frac{a^3b}{12} + \frac{ab^3}{12}\Bigr) = \frac1{12}m(a^2+b^2).$$
+<p>Für \(b\to0\) folgt der Stab, \(\frac1{12}ma^2\); die Kante \(c\) längs der Achse spielt keine Rolle.</p>
+</div></details>
+
+<table class="tabelle">
+<thead><tr><th>Körper (homogen, Masse \(m\))</th><th>Achse durch \(S\)</th><th>\(I\)</th></tr></thead>
+<tbody>
+<tr><td>Ring, dünnwandiger Hohlzylinder (Radius \(R\))</td><td>Symmetrieachse</td><td>\(mR^2\)</td></tr>
+<tr><td>Vollzylinder, Scheibe</td><td>Symmetrieachse</td><td>\(\frac12mR^2\)</td></tr>
+<tr><td>dicker Hohlzylinder (\(R_1\), \(R_2\))</td><td>Symmetrieachse</td><td>\(\frac12m(R_1^2+R_2^2)\)</td></tr>
+<tr><td>Vollkugel</td><td>durch den Mittelpunkt</td><td>\(\frac25mR^2\)</td></tr>
+<tr><td>dünne Kugelschale</td><td>durch den Mittelpunkt</td><td>\(\frac23mR^2\)</td></tr>
+<tr><td>Kreiskegel (Grundradius \(R_0\))</td><td>Symmetrieachse</td><td>\(\frac3{10}mR_0^2\)</td></tr>
+<tr><td>dünner Stab (Länge \(l\))</td><td>senkrecht zum Stab</td><td>\(\frac1{12}ml^2\)</td></tr>
+<tr><td>Quader (\(a,b,c\))</td><td>parallel zu \(c\)</td><td>\(\frac1{12}m(a^2+b^2)\)</td></tr>
+</tbody></table>
+<p>Trägheitsmomente bezüglich derselben Achse addieren sich, so dass man zusammengesetzte Körper stückweise behandeln kann.</p>
+
+<h3><span class="nr">5.4.1</span>Satz von Steiner</h3>
+<p>Die Tabelle gilt für Achsen durch den Schwerpunkt. Eine Tür oder ein Pendel dreht sich aber um eine Achse am Rand. Man muss das Integral nicht neu berechnen:</p>
+<div class="kern"><span class="etikett">Satz von Steiner</span>
+$$I_A = I_S + m\,a^2$$
+<p>\(A\) ist eine Achse parallel zur Schwerpunktsachse im Abstand \(a\).</p>
+</div>
+<details class="herleitung"><summary>Herleitung</summary><div class="inhalt">
+<p>Der senkrechte Abstand eines Massenelements von \(A\) ist \(\vec r_\perp^{\,\prime}+\vec a\). Ausquadrieren:</p>
+$$I_A = \int(\vec r_\perp^{\,\prime}+\vec a)^2dm = \underbrace{\int r_\perp'^2dm}_{I_S} + 2\vec a\cdot\underbrace{\int\vec r_\perp^{\,\prime}dm}_{=\,0} + a^2\int dm = I_S + ma^2 .$$
+<p>Der gemischte Term verschwindet nach der Definition des Schwerpunkts.</p>
+</div></details>
+<p><strong>Deutung.</strong> Dreht sich ein Körper um eine Achse ausserhalb des Schwerpunkts, läuft der Schwerpunkt auf einem Kreis vom Radius \(a\) (Beitrag \(ma^2\) wie eine Punktmasse), und gleichzeitig dreht sich der Körper einmal um sich selbst (Beitrag \(I_S\)). Weil \(ma^2\ge0\), hat von allen parallelen Achsen jene durch den Schwerpunkt das kleinste Trägheitsmoment. Kontrolle am Stab: \(\frac1{12}ml^2 + m(l/2)^2 = \frac13ml^2\).</p>
+
+<h3><span class="nr">5.4.2</span>Physikalisches Pendel</h3>
+<p>Ein starrer Körper, der um eine Achse im Abstand \(a\) vom Schwerpunkt schwingt, erfährt das Drehmoment \(-mga\sin\varphi\). Mit dem Drallsatz und \(\sin\varphi\approx\varphi\):</p>
+<div class="formel">$$I_A\ddot\varphi = -mga\,\varphi\quad\Longrightarrow\quad T = 2\pi\sqrt{\frac{I_A}{mga}} = 2\pi\sqrt{\frac{I_S+ma^2}{mga}}.$$</div>
+<p>Es schwingt wie ein Fadenpendel der <strong>reduzierten Länge</strong> \(l_r = I_A/(ma)\). Die Periode hat ein Minimum: Bei kleinem \(a\) ist das rücktreibende Drehmoment klein, bei grossem \(a\) wird \(I_A\) gross. Ableiten nach \(a\) ergibt das Minimum bei \(a = \sqrt{I_S/m}\).</p>
+
+<div class="sim" data-sim="steiner" data-nr="5.3"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Ein Stab schwingt um eine Achse \(A\), die du verschieben kannst; rechts die Periode in Abhängigkeit vom Achsabstand. Die gemessene Periode (aus der Simulation) stimmt mit der Formel überein, solange die Amplitude klein ist. <strong>Ausprobieren.</strong> Schiebe die Achse zum Schwerpunkt: Die Periode wird sehr lang, bei \(a = 0\) gibt es kein rücktreibendes Drehmoment mehr. Am Ende des Stabs (\(a = 0.5\) m) ist \(l_r = \frac23l\). Suche das Minimum: Dort ändert sich die Periode bei kleinen Verschiebungen der Achse kaum, was Pendeluhren mit Stabpendeln ausnutzen.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 5.4</h4>
+<div class="zahl" data-id="k5-z3" data-wert="0.00605" data-tol="0.03" data-einheit="kg m²">
+<p class="f">Eine Vollkugel (\(m = 1.2\) kg, \(R = 6.0\) cm) dreht sich um eine Achse, die ihre Oberfläche berührt. Wie gross ist das Trägheitsmoment?</p>
+<div class="erklaerung"><p>Steiner mit \(a = R\): \(I = \frac25mR^2 + mR^2 = \frac75mR^2 = 1.4\cdot1.2\cdot(0.06)^2\,\mathrm{kg\,m^2} = 6.05\cdot10^{-3}\,\mathrm{kg\,m^2}\), dreieinhalbmal so viel wie um den Mittelpunkt.</p></div>
+</div>
+<div class="mc" data-id="k5-2">
+<p class="f">Ein Hohlzylinder und ein Vollzylinder haben gleiche Masse und gleichen Radius. Welcher ist schwerer in Drehung zu versetzen?</p>
+<ul>
+<li data-richtig>der Hohlzylinder</li>
+<li data-hinweis="Die Masse ist gleich, die Verteilung nicht.">der Vollzylinder</li>
+<li data-hinweis="Das Trägheitsmoment hängt von der Verteilung der Masse ab.">beide gleich</li>
+</ul>
+<div class="erklaerung"><p>Beim Hohlzylinder sitzt alle Masse im Abstand \(R\): \(I = mR^2\) statt \(\frac12mR^2\). Er braucht für dieselbe Winkelbeschleunigung das doppelte Drehmoment.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="kreisel"><span class="nr">5.5</span>Kreisel</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein rotierender Kreisel, dessen Achse waagrecht an einem Ende aufliegt, fällt nicht herunter. Stattdessen dreht sich seine Achse langsam im Kreis. Warum?</p></div>
+
+<p>Bisher lag die Drehachse fest. Kann sie sich frei einstellen, sind \(\vec L\) und \(\vec\omega\) im Allgemeinen nicht parallel, und \(\dot{\vec L} = \vec M\) ändert auch die Richtung der Achse. Ein <strong>Kreisel</strong> ist ein starrer Körper, der sich um eine Hauptträgheitsachse dreht und in einem Punkt der Achse unterstützt, frei schwebend oder kardanisch aufgehängt ist. Kreisel sind keine Spielerei: Satelliten und Weltraumteleskope werden mit ihnen ausgerichtet, und die Magnetresonanztomographie beruht auf atomaren Kreiseln.</p>
+
+<h3><span class="nr">5.5.1</span>Hauptträgheitsachsen und Unwucht</h3>
+<p>Für beliebige Drehachsen hängen \(\vec L\) und \(\vec\omega\) über den <strong>Trägheitstensor</strong> zusammen, eine symmetrische \(3\times3\)-Matrix: \(\vec L = \mathsf I\,\vec\omega\). Nach dem Spektralsatz hat sie drei aufeinander senkrechte Eigenvektoren, die <strong>Hauptträgheitsachsen</strong>, mit den Hauptträgheitsmomenten \(I_1, I_2, I_3\) als Eigenwerten. Nur bei Drehung um eine Hauptachse ist \(\vec L\parallel\vec\omega\). Häufig sind die Hauptachsen Symmetrieachsen.</p>
+<p><strong>Stabilität der freien Drehung.</strong> Ohne äusseres Drehmoment sind \(L^2 = L_1^2+L_2^2+L_3^2\) und \(2T = L_1^2/I_1 + L_2^2/I_2 + L_3^2/I_3\) erhalten. Der Vektor \((L_1,L_2,L_3)\) im körperfesten System liegt also auf einer Kugel und zugleich auf einem Ellipsoid, und er kann nur längs ihrer Schnittkurve wandern. Um die Achsen des grössten und des kleinsten Trägheitsmoments sind diese Schnittkurven kleine geschlossene Kurven: Die Drehung ist stabil. Um die mittlere Achse kreuzen sich die Kurven, und eine kleine Störung lässt die Achse umklappen. Wirft man ein Buch oder einen Ziegelstein mit Drehung um die mittlere Achse, beginnt er zu taumeln.</p>
+<p>Ist eine gelagerte Drehachse nicht durch den Schwerpunkt geführt, spricht man von <strong>statischer Unwucht</strong>; ist sie keine Hauptachse, von <strong>dynamischer Unwucht</strong>. Bei dynamischer Unwucht läuft \(\vec L\) mit dem Körper um, und die Lager müssen dauernd das Drehmoment \(\dot{\vec L}\) aufbringen. Deshalb werden Autoräder ausgewuchtet.</p>
+
+<h3><span class="nr">5.5.2</span>Kräftefreier und schwerer Kreisel</h3>
+<p>Wirkt kein äusseres Drehmoment, ist \(\vec L\) konstant, und die Achse eines Kreisels, der um eine Hauptachse rotiert, behält ihre Richtung im Raum. Darauf beruhen Kreiselkompasse und die Lageregelung von Satelliten.</p>
+<p>Ist der Kreisel nicht im Schwerpunkt unterstützt, erzeugt die Gewichtskraft bezüglich des Auflagepunkts das Drehmoment \(\vec M = \vec r_S\times\vec F_G\). Es steht senkrecht auf der Achse, also senkrecht auf \(\vec L\). Wegen \(\dot{\vec L} = \vec M\perp\vec L\) ändert sich nur die Richtung von \(\vec L\), nicht der Betrag: Die Achse wird im Kreis herumgeführt. Das ist die <strong>Präzession</strong>.</p>
+<div class="kern"><span class="etikett">Präzessionsfrequenz</span>
+$$d\varphi = \frac{|d\vec L|}{L} = \frac{M\,dt}{L}\quad\Longrightarrow\quad\omega_P = \frac{M}{L} = \frac{mgd}{I\omega}$$
+<p>Gültig für den schnellen Kreisel, \(\omega_P\ll\omega\); \(d\) ist der Abstand des Schwerpunkts vom Auflagepunkt.</p>
+</div>
+<p>Das beantwortet die Ausgangsfrage, und zwar mit derselben Logik wie bei der gleichförmigen Kreisbewegung. Dort steht die Kraft senkrecht auf dem Impuls und ändert nur seine Richtung: Der Körper fällt nicht ins Zentrum, sondern läuft im Kreis. Hier steht das Drehmoment senkrecht auf dem Drehimpuls und ändert nur dessen Richtung: Die Achse kippt nicht, sondern läuft im Kreis. Je schneller der Kreisel rotiert, desto langsamer präzediert er; ohne Eigendrehung kippt er einfach. Ein Stoss gegen die Achse erzeugt zusätzlich eine Nickbewegung, die <strong>Nutation</strong>: Danach sind \(\vec L\) und \(\vec\omega\) nicht mehr parallel, und die momentane Drehachse läuft um \(\vec L\) um.</p>
+
+<div class="sim" data-sim="kreisel" data-nr="5.4"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Ein Kreisel mit waagrechter Achse, links auf einer Säule unterstützt. Der Drehimpuls (violett) zeigt längs der Achse, das Drehmoment der Schwerkraft (orange) waagrecht und quer zur Achse; es zeigt dorthin, wohin sich die Spitze von \(\vec L\) im nächsten Augenblick bewegt. <strong>Ausprobieren.</strong> Halbiere die Eigendrehung: Die Präzession wird doppelt so schnell. Vergrössere den Abstand \(d\): Das Drehmoment und mit ihm \(\omega_P\) wachsen. Achte auf das Verhältnis \(\omega_P/\omega\): Die Formel gilt nur, solange es klein ist.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 5.5</h4>
+<div class="mc" data-id="k5-3">
+<p class="f">Wie ändert sich die Präzessionsfrequenz, wenn man die Eigendrehung des Kreisels verdoppelt?</p>
+<ul>
+<li data-hinweis="Mehr Drehimpuls bedeutet: dasselbe Drehmoment dreht ihn langsamer.">sie verdoppelt sich</li>
+<li data-richtig>sie halbiert sich</li>
+<li data-hinweis="ω_P hängt vom Drehimpuls ab.">sie bleibt gleich</li>
+</ul>
+<div class="erklaerung"><p>\(\omega_P = M/(I\omega)\). Dasselbe \(d\vec L = \vec M\,dt\) dreht einen doppelt so langen Vektor um den halben Winkel.</p></div>
+</div>
+<div class="zahl" data-id="k5-z4" data-wert="0.65" data-tol="0.03" data-einheit="s⁻¹">
+<p class="f">Ein Kreisel (\(m = 0.50\) kg, \(I = 2.0\cdot10^{-3}\,\mathrm{kg\,m^2}\)) dreht sich mit \(\omega = 300\,\mathrm{s^{-1}}\); sein Schwerpunkt liegt 8.0 cm vom Auflagepunkt. Wie gross ist \(\omega_P\)?</p>
+<div class="erklaerung"><p>\(\omega_P = \frac{mgd}{I\omega} = \frac{0.5\cdot9.81\cdot0.08}{2\cdot10^{-3}\cdot300}\,\mathrm{s^{-1}} = 0.65\,\mathrm{s^{-1}}\), eine Präzessionsumdrehung in knapp 10 s. \(\omega_P\ll\omega\), die Näherung ist gut.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="rollen"><span class="nr">5.6</span>Rollende Körper</h2>
+
+<p>Rollen verbindet Translation und Rotation durch eine Zwangsbedingung. Für ein Rad vom Radius \(R\) ist \(\vec v = \vec v_S + \vec\omega\times\vec r^{\,\prime}\). Am Kontaktpunkt zeigt \(\vec\omega\times\vec r^{\,\prime}\) entgegen \(\vec v_S\) und hat den Betrag \(\omega R\).</p>
+<div class="kern"><span class="etikett">Rollbedingung (Rollen ohne Gleiten)</span>
+$$v_S = \omega R,\qquad a_S = \alpha R,\qquad v_\mathrm{Kontakt} = 0,\qquad v_\mathrm{oben} = 2v_S$$
+</div>
+
+<figure class="abb">
+<svg viewBox="0 0 720 220" role="img" aria-label="Rollen als Überlagerung von Translation und Rotation">
+  <defs><marker id="ro-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--v)"/></marker></defs>
+  <circle cx="100" cy="110" r="55" class="koerper"/>
+  <line class="duenn" x1="20" y1="165" x2="180" y2="165"/>
+  <circle cx="100" cy="110" r="3" fill="var(--text)"/>
+  <line x1="100.0" y1="55.0" x2="140.0" y2="55.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="100.0" y1="165.0" x2="140.0" y2="165.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="155.0" y1="110.0" x2="195.0" y2="110.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="45.0" y1="110.0" x2="85.0" y2="110.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="100.0" y1="110.0" x2="140.0" y2="110.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <text x="60" y="205">Translation</text>
+  <circle cx="340" cy="110" r="55" class="koerper"/>
+  <line class="duenn" x1="260" y1="165" x2="420" y2="165"/>
+  <circle cx="340" cy="110" r="3" fill="var(--text)"/>
+  <line x1="340.0" y1="55.0" x2="380.0" y2="55.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="340.0" y1="165.0" x2="300.0" y2="165.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="395.0" y1="110.0" x2="395.0" y2="150.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="285.0" y1="110.0" x2="285.0" y2="70.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <circle cx="340" cy="110" r="3.5" fill="var(--v)"/>
+  <text x="300" y="205">Rotation um S</text>
+  <circle cx="590" cy="110" r="55" class="koerper"/>
+  <line class="duenn" x1="510" y1="165" x2="670" y2="165"/>
+  <circle cx="590" cy="110" r="3" fill="var(--text)"/>
+  <line x1="590.0" y1="55.0" x2="670.0" y2="55.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <circle cx="590" cy="165" r="3.5" fill="var(--v)"/>
+  <line x1="645.0" y1="110.0" x2="685.0" y2="150.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="535.0" y1="110.0" x2="575.0" y2="70.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <line x1="590.0" y1="110.0" x2="630.0" y2="110.0" stroke="var(--v)" stroke-width="2" marker-end="url(#ro-v)"/>
+  <text x="550" y="205">Rollen</text>
+  <text x="205" y="115" font-size="22">+</text><text x="455" y="115" font-size="22">=</text>
+  <text x="628" y="44" class="fm" style="font-size:13px">2v<tspan baseline-shift="sub" font-size="9">S</tspan></text><text x="596" y="182" style="font-size:12px">ruht</text>
+</svg>
+<figcaption>Rollen ohne Gleiten als Überlagerung: Bei der Translation bewegen sich alle Punkte mit \(\vec v_S\), bei der Rotation um \(S\) die Randpunkte mit \(\omega R = v_S\) tangential. Unten heben sich beide auf, oben addieren sie sich.</figcaption>
+</figure>
+
+<p>Weil der Kontaktpunkt ruht, kann man das Rollen auch als <strong>reine Drehung um den momentanen Kontaktpunkt</strong> auffassen: Jeder Punkt bewegt sich senkrecht zu seiner Verbindungslinie mit dem Kontaktpunkt, mit einer Geschwindigkeit proportional zum Abstand. Beide Bilder liefern dieselbe Energie, wie der Satz von Steiner bestätigt: \(\frac12(I_S+mR^2)\omega^2 = \frac12I_S\omega^2 + \frac12mv_S^2\). Eine Raupenkette zeigt dasselbe: Das untere Stück ruht auf dem Boden, das obere läuft mit \(2v_S\).</p>
+
+<div class="sim" data-sim="rad" data-nr="5.5"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Die Geschwindigkeiten von neun Punkten eines Rades und die Bahn eines markierten Randpunkts. <strong>Ausprobieren.</strong> Beim Rollen ruht der unterste Punkt, und der Randpunkt beschreibt eine Zykloide mit Spitzen am Boden. Beim Gleiten (blockierte Bremse auf Eis) haben alle Punkte dieselbe Geschwindigkeit. Beim Durchdrehen (Anfahren auf Eis) dreht sich das Rad am Ort. Bei Rollen mit Rutschen bewegt sich der Kontaktpunkt rückwärts, die Bahn bildet Schleifen. Schalte «zerlegen» ein, um die beiden Anteile zu sehen.</p>
+
+<h3><span class="nr">5.6.1</span>Rollen auf der schiefen Ebene</h3>
+
+<div class="mc vorhersage" data-id="k5-v-rollen">
+<p class="f">Eine Vollkugel, ein Vollzylinder und ein dünnwandiger Hohlzylinder rollen gleichzeitig aus derselben Höhe eine Ebene hinab. Welcher ist zuerst unten?</p>
+<ul>
+<li data-hinweis="Das Ergebnis hängt nicht von der Masse ab.">der schwerste</li>
+<li data-richtig>die Vollkugel</li>
+<li data-hinweis="Beim Hohlzylinder sitzt die ganze Masse aussen.">der Hohlzylinder</li>
+</ul>
+<div class="erklaerung"><p>Alle gewinnen pro Masse dieselbe Energie, müssen aber einen Teil in die Drehung stecken. Dieser Anteil ist umso grösser, je weiter aussen die Masse sitzt, also je grösser \(I_S/(mR^2)\): Kugel \(\frac25\), Zylinder \(\frac12\), Hohlzylinder 1.</p></div>
+</div>
+
+<p>Ein Körper (Masse \(m\), Radius \(R\), Trägheitsmoment \(I_S\)) rollt aus der Ruhe ohne Gleiten um die Höhe \(h\) hinunter. Die Haftreibung am Kontaktpunkt verrichtet keine Arbeit, weil dieser ruht; die Normalkraft steht senkrecht zum Weg. Also bleibt die mechanische Energie erhalten:</p>
+<div class="formel">$$mgh = \tfrac12mv_S^2 + \tfrac12I_S\frac{v_S^2}{R^2}\quad\Longrightarrow\quad v_S^2 = \frac{2gh}{1+I_S/(mR^2)}.$$</div>
+<div class="kern"><span class="etikett">Rollen auf der schiefen Ebene</span>
+$$a_S = \frac{g\sin\theta}{1 + k},\qquad k = \frac{I_S}{mR^2}$$
+<p>Kugel \(k = \frac25\), Vollzylinder \(\frac12\), Hohlkugel \(\frac23\), Hohlzylinder 1; reibungsfreies Gleiten entspricht \(k = 0\).</p>
+</div>
+<details class="herleitung"><summary>Dasselbe mit den Bewegungsgleichungen<span class="zusatz">und die nötige Haftreibung</span></summary><div class="inhalt">
+<p>Schwerpunktsatz längs der Ebene und Drallsatz um \(S\) (nur die Haftreibung hat einen Hebelarm):</p>
+$$ma_S = mg\sin\theta - F_H,\qquad I_S\alpha = F_HR .$$
+<p>Mit \(\alpha = a_S/R\) folgt \(F_H = kma_S\) und \(a_S = g\sin\theta/(1+k)\). Die nötige Haftreibung \(F_H = \frac{k}{1+k}mg\sin\theta\) darf \(\mu_Hmg\cos\theta\) nicht übersteigen, also \(\tan\theta\le\frac{1+k}{k}\mu_H\). Auf einer steileren Ebene rutscht der Körper. Ohne Reibung gibt es kein Drehmoment um \(S\), und der Körper gleitet ohne zu rotieren.</p>
+</div></details>
+
+<div class="sim" data-sim="rollen" data-nr="5.6"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Vier gleich grosse Körper rollen gleichzeitig los, dazu ein reibungsfrei gleitender Klotz als Vergleich. <strong>Ausprobieren.</strong> Die Reihenfolge ist bei jedem Winkel dieselbe, und sie würde sich auch bei anderen Massen und Radien nicht ändern: Nur \(k = I_S/(mR^2)\) zählt. Der Klotz ist immer am schnellsten, weil er keine Energie in Drehung stecken muss.</p>
+
+<h3><span class="nr">5.6.2</span>Rollreibung</h3>
+<p>Nach der Rollbedingung ruht der Kontaktpunkt, und die Haftreibung verrichtet keine Arbeit. Trotzdem kommt ein rollendes Rad zur Ruhe. Die Haftreibung ist nicht die Rollreibung: Ihr Grenzwert \(\mu_HF_N\) mit \(\mu_H\approx0.8\) bis 1 entspricht etwa der Gewichtskraft. Ein Auto mit blockierten Rädern lässt sich nicht schieben, im Leerlauf rollt es aus 5 km/h dagegen noch etwa 10 m weit.</p>
+<div class="kern"><span class="etikett">Rollreibung</span>
+$$\vec F_\mathrm{Roll} = -\mu_\mathrm{Roll}F_N\,\hat v,\qquad\mu_\mathrm{Roll}\approx0.01\ \text{(Autoreifen auf Asphalt)}$$
+</div>
+<p>Die Energie geht im Reifen verloren. Beim stehenden Rad ist die Normalkraft symmetrisch unter der Achse verteilt. Beim rollenden Rad verformt sich die Auflagefläche, die Verteilung verschiebt sich nach vorn, und es entsteht ein bremsendes Drehmoment; die Verformungsarbeit am Gummi wird zu Wärme. Stahlräder auf Schienen verformen sich viel weniger und haben eine kleinere Rollreibung, aber auch eine kleinere Haftreibung. Beim Bremsen auf rutschiger Strasse stellt das Antiblockiersystem immer wieder die Rollbedingung her, weil \(\mu_H>\mu_G\).</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 5.6</h4>
+<div class="zahl" data-id="k5-z5" data-wert="3.74" data-tol="0.02" data-einheit="m/s">
+<p class="f">Eine Vollkugel rollt aus der Ruhe 1.0 m Höhe hinunter. Wie schnell ist ihr Schwerpunkt unten?</p>
+<div class="erklaerung"><p>\(v = \sqrt{\frac{2gh}{1+2/5}} = \sqrt{\frac{19.62}{1.4}}\,\mathrm{m/s} = 3.74\) m/s, statt 4.43 m/s beim Gleiten. 2/7 der Energie stecken in der Rotation.</p></div>
+</div>
+<div class="mc" data-id="k5-4">
+<p class="f">Ein Rad rollt ohne zu gleiten. Welche Arbeit verrichtet die Haftreibung am Kontaktpunkt?</p>
+<ul>
+<li data-hinweis="Arbeit ist Kraft mal Verschiebung des Angriffspunkts.">sie bremst das Rad und verrichtet negative Arbeit</li>
+<li data-richtig>keine, weil der Kontaktpunkt ruht</li>
+<li data-hinweis="Sie überträgt Energie zwischen Translation und Rotation, erzeugt aber keine.">sie verrichtet positive Arbeit an der Rotation</li>
+</ul>
+<div class="erklaerung"><p>Die Leistung \(\vec F\cdot\vec v\) am Angriffspunkt ist null. Die Haftreibung koppelt Translation und Rotation und verteilt die Energie zwischen ihnen um, ohne die Gesamtenergie zu ändern.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="uebungen"><span class="nr">5.7</span>Übungsaufgaben</h2>
+
+<h3>Aufgabe 1 · Fallender Stab</h3>
+<p>Ein Stab (Masse \(m\), Länge \(l\)) ist an einem Ende reibungsfrei drehbar gelagert und wird aus der Waagrechten losgelassen. Wie schnell ist sein freies Ende beim Durchgang durch die Senkrechte?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>Der Schwerpunkt sinkt um \(l/2\): \(mg\frac l2 = \frac12\cdot\frac13ml^2\,\omega^2\), also \(\omega = \sqrt{3g/l}\) und \(v_\mathrm{Ende} = \omega l = \sqrt{3gl}\). Das ist mehr als die Geschwindigkeit \(\sqrt{2gl}\) eines Körpers, der um \(l\) frei fällt. Möglich wird das, weil der Stab Energie von innen nach aussen verlagert.</p>
+</div></details>
+
+<h3>Aufgabe 2 · Fadenrolle</h3>
+<p>Auf einer Spule (Trägheitsmoment \(I\), Durchmesser \(d\)) ist ein Faden aufgewickelt, an dem ein Gewicht \(m_2\) hängt. Auf einer Stange an der Achse sitzen zwei Massen \(m_1\) im Abstand \(r\). Wie hängt die Fallzeit über die Höhe \(\Delta h\) von \(r\) ab (Gewicht langsam, \(I\approx2m_1r^2\))?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>\(M = \frac d2m_2g = I\alpha\), also konstantes \(\alpha\) und \(\varphi = \frac12\alpha t^2\). Abwickeln: \(\Delta h = \frac d2\Delta\varphi\). Daraus \(\Delta t = \sqrt{\frac{4I\Delta\varphi}{dm_2g}}\approx r\cdot\frac4d\sqrt{\frac{m_1\Delta h}{m_2g}}\). Die Fallzeit wächst linear mit \(r\), weil \(I\propto r^2\) und \(\Delta t\propto\sqrt I\).</p>
+</div></details>
+
+<h3>Aufgabe 3 · Jojo</h3>
+<p>Ein Jojo (Vollzylinder, Masse \(m\), Radius \(R\)) rollt an seinem Faden ab, dessen oberes Ende festgehalten wird. Mit welcher Beschleunigung fällt es, und wie gross ist die Fadenkraft?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>\(ma = mg - F_S\), \(\frac12mR^2\alpha = F_SR\), \(a = \alpha R\). Daraus \(F_S = \frac12ma\) und \(a = \frac23g\), \(F_S = \frac13mg\). Es ist dieselbe Struktur wie beim Rollen auf der Ebene mit \(\sin\theta = 1\) und \(k = \frac12\).</p>
+</div></details>
+
+<h3>Aufgabe 4 · Billardkugel</h3>
+<p>In welcher Höhe über dem Tisch muss man eine Billardkugel (Radius \(R\)) waagrecht anstossen, damit sie sofort ohne zu gleiten rollt?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>Kraftstoss \(F\Delta t\) in der Höhe \(h\) über dem Tisch: \(mv = F\Delta t\), \(I_S\omega = F\Delta t\,(h-R)\). Rollbedingung \(v = \omega R\): \(\frac25mR^2\frac vR = mv(h-R)\), also \(h = \frac75R\). Stösst man tiefer, gleitet sie zuerst; höher, dreht sie sich anfangs zu schnell.</p>
+</div></details>
+
+<!-- ================================================================ -->
+<h2 id="zusammenfassung"><span class="nr">5.8</span>Zusammenfassung</h2>
+<table class="tabelle">
+<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
+<tbody>
+<tr><td>Schwerpunkt</td><td>\(\vec r_S = \frac1M\int\vec r\,dm\); Gewichtskraft greift dort an; Symmetrie nutzen.</td></tr>
+<tr><td>Statik</td><td>\(\sum\vec F_i = 0\) und \(\sum\vec M_i = 0\); Bezugspunkt frei wählbar; Kräftepaar: \(M = Fd\).</td></tr>
+<tr><td>Stabilität</td><td>stabil bei Minimum von \(U\), im Schwerefeld: Auslenkung hebt \(S\) an; Kippen, wenn \(S\) die Auflagefläche verlässt.</td></tr>
+<tr><td>Trägheitsmoment</td><td>\(I = \int r_\perp^2dm\); Zylinder \(\frac12mR^2\), Kugel \(\frac25mR^2\), Stab \(\frac1{12}ml^2\).</td></tr>
+<tr><td>Steiner</td><td>\(I_A = I_S + ma^2\); physikalisches Pendel \(T = 2\pi\sqrt{I_A/(mga)}\).</td></tr>
+<tr><td>Energie, Drallsatz</td><td>\(T = \frac12Mv_S^2 + \frac12I_S\omega^2\); feste Achse: \(L = I\omega\), \(M = I\alpha\).</td></tr>
+<tr><td>Kreisel</td><td>\(\vec L\parallel\vec\omega\) nur um Hauptachsen; freie Drehung stabil um \(I_\mathrm{max}\), \(I_\mathrm{min}\); Präzession \(\omega_P = mgd/(I\omega)\).</td></tr>
+<tr><td>Rollen</td><td>\(v_S = \omega R\), Kontaktpunkt ruht; \(a = g\sin\theta/(1+I_S/(mR^2))\); Rollreibung \(\mu_\mathrm{Roll}F_N\).</td></tr>
+</tbody></table>
+<p>Wird ein Körper aus einer stabilen Gleichgewichtslage ausgelenkt, entsteht eine rücktreibende Kraft, und er bewegt sich periodisch um diese Lage. Diese <a href="schwingungen.html">Schwingungen</a> sind das letzte Thema der Mechanik.</p>

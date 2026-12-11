@@ -158,7 +158,7 @@ export default function (root) {
       const Umin = -GM / (2 * g.halb);
       const ymin = Math.min(1.25 * Umin, g.E - 5);
       const ymax = Math.max(0.6 * -Umin, g.E + 0.4 * -Umin, 5);
-      const d = new Diagramm(lw, { xmin: 0, xmax: rmax, ymin, ymax, xlabel: "r / AE", ylabel: "U_eff/m, E/m  /  AE²a⁻²" });
+      const d = new Diagramm(lw, { xmin: 0, xmax: rmax, ymin, ymax, xlabel: "r / AE", ylabel: "U_{eff}/m,  E/m  /  AE² a⁻²" });
       d.achsen();
       d.funktion((r) => -GM / r, C.linie, 1.4, 300, [4, 4]);
       d.funktion((r) => L2 / (2 * r * r), C.linie, 1.4, 300, [4, 4]);

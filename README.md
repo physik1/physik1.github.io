@@ -1,4 +1,4 @@
-# Physik I interaktiv
+# Physik I
 
 Interaktive Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik): **https://physik1.github.io**
 

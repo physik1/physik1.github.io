@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7 Thermodynamik · Physik I interaktiv</title>
-<meta name="description" content="Kapitel 7: Thermodynamik, kinetische Gastheorie und Zustandsänderungen. Interaktive Simulationen.">
-<meta name="theme-color" content="#1c5496">
+<title>7 Thermodynamik · Physik I</title>
+<meta name="description" content="Temperatur und Wärme, das ideale Gas, kinetische Gastheorie, der erste Hauptsatz und Kreisprozesse.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script defer src="assets/katex/katex.min.js"></script>
@@ -15,64 +16,668 @@
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
-<a class="marke" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
-<ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ort)" stroke-width="1.8" transform="rotate(-25 16 16)"/>
-<circle cx="16" cy="16" r="3" fill="#f2b632"/><circle cx="27.2" cy="11" r="2.4" fill="var(--ort)"/></svg><span>Physik I interaktiv</span></a>
+<a class="marke" href="index.html">Physik I</a>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
-<a href="einfuehrung.html">1&nbsp;Einführung</a>
-<a href="kinematik.html">2&nbsp;Kinematik</a>
-<a href="dynamik.html">3&nbsp;Dynamik</a>
-<a href="erhaltungsgroessen.html">4&nbsp;Erhaltungsgrössen</a>
-<a href="starre-koerper.html">5&nbsp;Starre Körper</a>
-<a href="schwingungen.html">6&nbsp;Schwingungen</a>
-<a href="thermodynamik.html" aria-current="page">7&nbsp;Thermodynamik</a>
+<a href="einfuehrung.html"><span class="nr">1</span>Einführung</a>
+<a href="kinematik.html"><span class="nr">2</span>Kinematik</a>
+<a href="dynamik.html"><span class="nr">3</span>Dynamik</a>
+<a href="erhaltungsgroessen.html"><span class="nr">4</span>Erhaltungsgrössen</a>
+<a href="starre-koerper.html"><span class="nr">5</span>Starre Körper</a>
+<a href="schwingungen.html"><span class="nr">6</span>Schwingungen</a>
+<a href="thermodynamik.html" aria-current="page"><span class="nr">7</span>Thermodynamik</a>
 </nav>
-</div></header>
-<main>
-<section class="held"><p class="ueberzeile">Kapitel 7</p><h1>Thermodynamik</h1>
-<p class="lead">Die Thermodynamik beschreibt Systeme aus sehr vielen Teilchen durch wenige Zustandsgrössen wie Druck, Volumen und Temperatur. Die kinetische Gastheorie verbindet diese Grössen mit der Mechanik der einzelnen Teilchen.</p>
-<ul class="inhalt-liste"><li><a href="#gastheorie">Kinetische Gastheorie</a></li><li><a href="#prozesse">Zustandsänderungen</a></li></ul>
-</section>
+</div><div class="lesebalken" aria-hidden="true"></div></header>
+<nav class="seitenleiste" aria-label="Abschnitte"><div class="titel">Kapitel 7</div><ol>
+<li data-ziel="zustaende"><a href="#zustaende"><span class="nr">7.1</span><span>Zustände und Prozesse</span><span class="haken">✓</span></a></li>
+<li data-ziel="temperatur"><a href="#temperatur"><span class="nr">7.2</span><span>Temperatur und Wärme</span><span class="haken">✓</span></a></li>
+<li data-ziel="ideales-gas"><a href="#ideales-gas"><span class="nr">7.3</span><span>Das ideale Gas</span><span class="haken">✓</span></a></li>
+<li data-ziel="erster-hauptsatz"><a href="#erster-hauptsatz"><span class="nr">7.4</span><span>Erster Hauptsatz</span><span class="haken">✓</span></a></li>
+<li data-ziel="zustandsaenderungen"><a href="#zustandsaenderungen"><span class="nr">7.5</span><span>Zustandsänderungen idealer Gase</span><span class="haken">✓</span></a></li>
+<li data-ziel="uebungen"><a href="#uebungen"><span class="nr">7.6</span><span>Übungsaufgaben</span><span class="haken">✓</span></a></li>
+<li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">7.7</span><span>Zusammenfassung</span><span class="haken">✓</span></a></li>
+</ol></nav><main class="raster">
+<div class="titelblock"><p class="ueberzeile">Kapitel 7</p><h1>Thermodynamik</h1></div>
+<p class="lead">Ein Liter Luft enthält rund \(10^{22}\) Moleküle. Ihre Bewegung lässt sich weder berechnen noch messen, und doch verhält sich das Gas völlig gesetzmässig. Die Thermodynamik beschreibt solche Systeme durch wenige makroskopische Grössen und verbindet sie über die kinetische Gastheorie mit der Mechanik.</p>
 
-<h2 id="gastheorie"><span class="nummer">7.1</span>Kinetische Gastheorie</h2>
-<div class="text">
-<p>Der Druck eines Gases entsteht durch den Impulsübertrag der Teilchen auf die Wand: Ein Teilchen, das elastisch reflektiert wird, überträgt \(2mv_\perp\). Mittelt man über alle Teilchen, erhält man in drei Dimensionen</p>
-<div class="formel">$$pV = \tfrac13 Nm\langle v^2\rangle = \tfrac23 N\langle E_\text{kin}\rangle .$$</div>
-<p>Der Vergleich mit der Zustandsgleichung \(pV = Nk_\text{B}T\) zeigt, was Temperatur mikroskopisch ist: \(\langle E_\text{kin}\rangle = \tfrac32 k_\text{B}T\), also \(\tfrac12 k_\text{B}T\) pro Freiheitsgrad der Translation (Gleichverteilungssatz).</p>
-<p>Die Simulation zeigt ein zweidimensionales Gas aus harten Scheiben, weil sich dort die einzelnen Teilchen gut verfolgen lassen. In zwei Dimensionen gibt es zwei Translationsfreiheitsgrade, und die entsprechenden Beziehungen lauten</p>
-<div class="formel">$$\langle E_\text{kin}\rangle = k_\text{B}T,\qquad pA = Nk_\text{B}T,\qquad f(v) = \frac{mv}{k_\text{B}T}\,\exp\Bigl(-\frac{mv^2}{2k_\text{B}T}\Bigr),$$</div>
-<p>wobei \(p\) hier Kraft pro Wandlänge und \(A\) die Fläche ist. Der Druck wird in der Simulation direkt aus dem Impulsübertrag auf die Wände gemessen.</p>
-</div>
-<div class="sim" data-sim="gas"></div>
-<div class="text aufgabe">
-<p><strong>Zum Ausprobieren.</strong> Starte mit gleich schnellen Teilchen: Durch die Stösse stellt sich innerhalb kurzer Zeit die Maxwell-Verteilung ein, ohne dass die Gesamtenergie sich ändert. Bei kleinen Teilchen ist \(pA/(Nk_\text{B}T)\approx1\). Vergrössere den Radius: Weil die Scheiben selbst Fläche beanspruchen, steigt der Druck über den Wert des idealen Gases; das ist der Eigenvolumen-Term der Van-der-Waals-Gleichung. Das rot markierte Teilchen führt eine Zufallsbewegung aus.</p>
-</div>
+<ol class="uebersicht">
+<li data-ziel="zustaende"><a href="#zustaende"><span class="nr">7.1</span><span class="t">Zustände und Prozesse</span><span class="haken">✓</span></a></li>
+<li data-ziel="temperatur"><a href="#temperatur"><span class="nr">7.2</span><span class="t">Temperatur und Wärme</span><span class="haken">✓</span></a></li>
+<li data-ziel="ideales-gas"><a href="#ideales-gas"><span class="nr">7.3</span><span class="t">Das ideale Gas</span><span class="haken">✓</span></a></li>
+<li data-ziel="erster-hauptsatz"><a href="#erster-hauptsatz"><span class="nr">7.4</span><span class="t">Erster Hauptsatz</span><span class="haken">✓</span></a></li>
+<li data-ziel="zustandsaenderungen"><a href="#zustandsaenderungen"><span class="nr">7.5</span><span class="t">Zustandsänderungen idealer Gase</span><span class="haken">✓</span></a></li>
+<li data-ziel="uebungen"><a href="#uebungen"><span class="nr">7.6</span><span class="t">Übungsaufgaben</span><span class="haken">✓</span></a></li>
+<li data-ziel="zusammenfassung"><a href="#zusammenfassung"><span class="nr">7.7</span><span class="t">Zusammenfassung</span><span class="haken">✓</span></a></li>
+</ol>
 
-<h2 id="prozesse"><span class="nummer">7.2</span>Zustandsänderungen des idealen Gases</h2>
-<div class="text">
-<p>Der erste Hauptsatz ist die Energieerhaltung, ergänzt um die Wärme:</p>
-<div class="formel">$$\Delta U = Q + W,\qquad W = -\int p\,\mathrm dV ,$$</div>
-<p>wobei \(Q\) und \(W\) positiv zählen, wenn sie dem Gas Energie zuführen. Für das ideale Gas mit \(f\) Freiheitsgraden ist \(U = \tfrac f2\nu RT\), also \(C_{V,\text{mol}} = \tfrac f2R\), \(C_{p,\text{mol}} = C_{V,\text{mol}} + R\) und \(\kappa = C_p/C_V = (f+2)/f\).</p>
+<p>Die Mechanik beschreibt einen Körper durch wenige Koordinaten: drei für einen Massenpunkt, sechs für einen starren Körper. Ein makroskopisches Stück Materie besteht aber aus Atomen oder Molekülen, deren Zahl von der Grössenordnung der <strong>Avogadro-Konstanten</strong> \(N_A = 6.022\cdot10^{23}\,\mathrm{mol^{-1}}\) ist. Ein Luftwürfel von 30 cm Kantenlänge enthält etwa \(7\cdot10^{23}\) Moleküle, jedes mit mindestens drei Freiheitsgraden. Die Bewegungsgleichungen aller Teilchen lassen sich weder aufstellen noch lösen, und selbst die Anfangsbedingungen wären nicht messbar.</p>
+<p>Die Thermodynamik geht deshalb einen anderen Weg. Sie beschreibt ein System durch wenige <strong>makroskopische Grössen</strong> wie Druck, Volumen und Temperatur, die Mittelwerte über die mikroskopische Bewegung sind, und stellt Gesetze für diese Grössen auf. Die Brücke zur Mechanik schlägt die kinetische Gastheorie: Der Druck eines Gases ist der mittlere Impulsübertrag der Teilchen auf die Wand, und die Temperatur ist ein Mass für ihre mittlere kinetische Energie.</p>
+<p class="merke"><strong>Bezeichnungen.</strong> In diesem Kapitel ist \(T\) die absolute Temperatur und \(U\) die innere Energie. Die kinetische und potentielle Energie eines Teilchens heissen \(E_\mathrm{kin}\) und \(E_\mathrm{pot}\). Das entspricht der üblichen Formelsammlung; in den Kapiteln zur Mechanik standen \(T\) und \(U\) für kinetische und potentielle Energie.</p>
+
+<!-- ================================================================ -->
+<h2 id="zustaende"><span class="nr">7.1</span>Zustände und Prozesse</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Liter Wasser von 23 °C wird in ein Aquarium mit 99 Litern Wasser von 18 °C gegossen. Die Energieerhaltung erlaubt, dass sich der Liter weiter erwärmt und das Aquarium abkühlt. Warum geschieht das nie?</p></div>
+
+<p>Bevor Gesetze formuliert werden können, ist festzulegen, wodurch ein thermodynamisches System beschrieben wird und was ein Vorgang in ihm ist. Die Mechanik beschreibt einen Zustand durch Orte und Geschwindigkeiten. Die Thermodynamik braucht Grössen, die sich nicht ändern, obwohl sich die Teilchen ständig bewegen.</p>
+
+<div class="kern"><span class="etikett">Gleichgewichtszustand und Zustandsgrösse</span>
+<p>Ein System ist im <strong>thermodynamischen Gleichgewicht</strong>, wenn sich seine makroskopischen Eigenschaften zeitlich nicht ändern und keine Netto-Ströme von Energie oder Materie fliessen. Die Grössen, die einen solchen Zustand kennzeichnen, heissen <strong>Zustandsgrössen</strong>. Ihr Wert hängt nur vom Zustand ab, nicht davon, wie das System in ihn gelangt ist.</p>
+</div>
+<p>Im Gleichgewicht ruht die Materie nur makroskopisch; die Teilchen bewegen sich weiter und tauschen dauernd Energie aus. Davon zu unterscheiden ist ein <strong>stationärer Nichtgleichgewichtszustand</strong>: Auch dort sind die makroskopischen Grössen konstant, aber nur, weil ein dauernder Energiestrom durch das System fliesst. Ein Beispiel ist der getriebene, gedämpfte Oszillator im eingeschwungenen Zustand: Seine Amplitude ist konstant, doch die äussere Kraft führt dauernd Energie zu, die durch Reibung abgeführt wird.</p>
+<p>Ein <strong>Prozess</strong> überführt ein System von einem Gleichgewichtszustand in einen anderen. Die wichtigsten Zustandsgrössen sind:</p>
 <ul>
-<li><strong>Isochor</strong> (\(V\) const): \(W = 0\), \(Q = \Delta U = \nu C_{V,\text{mol}}\Delta T\).</li>
-<li><strong>Isobar</strong> (\(p\) const): \(W = -p\,\Delta V\), \(Q = \nu C_{p,\text{mol}}\Delta T\).</li>
-<li><strong>Isotherm</strong> (\(T\) const): \(\Delta U = 0\), \(W = -\nu RT\ln(V_2/V_1) = -Q\).</li>
-<li><strong>Adiabatisch</strong> (\(Q = 0\)): \(pV^\kappa = \text{const}\), \(W = \Delta U\).</li>
+<li>die Masse \(m\), die Teilchenzahl \(N\), die Stoffmenge \(\nu = N/N_A\) in Mol, das Volumen \(V\) und die Dichte \(\rho = m/V\);</li>
+<li>der <strong>Druck</strong> \(p = F/A\), die Normalkraft pro Fläche, in Pascal: \(1\,\mathrm{Pa} = 1\,\mathrm{N/m^2}\), \(1\,\mathrm{bar} = 10^5\,\mathrm{Pa}\);</li>
+<li>die <strong>Temperatur</strong> \(T\) (Abschnitt 7.2);</li>
+<li>die <strong>innere Energie</strong> \(U = \sum_iE_{\mathrm{kin},i} + \sum_iE_{\mathrm{pot},i}\), die Summe aller kinetischen und potentiellen Energien der Teilchen, gemessen im Schwerpunktsystem;</li>
+<li>die <strong>Entropie</strong> \(S\), die mit dem zweiten Hauptsatz eingeführt wird.</li>
 </ul>
-<p>In der \(pV\)-Ebene ist der Betrag der Arbeit die Fläche unter dem Prozessweg. Die Adiabate ist steiler als die Isotherme, weil bei adiabatischer Kompression die Arbeit vollständig in innere Energie geht und die Temperatur steigt.</p>
+<p>Teilt man ein homogenes System in zwei gleiche Hälften, so halbieren sich die <strong>extensiven</strong> Grössen \(m\), \(N\), \(V\), \(U\), während die <strong>intensiven</strong> Grössen \(p\), \(T\), \(\rho\) gleich bleiben. Ein Quotient zweier extensiver Grössen ist intensiv.</p>
+
+<div class="kern"><span class="etikett">Prozessgrössen: Wärme und Arbeit</span>
+<p>Energie kann auf zwei Arten zwischen Systemen ausgetauscht werden. <strong>Wärme</strong> \(Q\) ist die Energie, die allein aufgrund eines Temperaturunterschieds übertragen wird. <strong>Arbeit</strong> \(W\) umfasst alle anderen Formen, etwa die Volumenarbeit beim Komprimieren eines Gases. Wärme und Arbeit sind Eigenschaften eines <em>Prozesses</em>, nicht eines Zustands: Sie hängen vom Weg ab, auf dem das System von einem Zustand in den anderen gelangt.</p>
 </div>
-<div class="sim" data-sim="pv"></div>
-<div class="text aufgabe">
-<p><strong>Zum Ausprobieren.</strong> Komprimiere dasselbe Gas einmal isotherm und einmal adiabatisch auf 10 L: Die adiabatische Kompression erfordert mehr Arbeit und endet bei höherem Druck. Wechsle die Gasart: Je mehr Freiheitsgrade, desto kleiner \(\kappa\), und die Adiabate nähert sich der Isotherme. Die Zeile «W numerisch integriert» berechnet \(-\int p\,\mathrm dV\) unabhängig von der geschlossenen Formel.</p>
+<p>Aufgabe der Thermodynamik ist es, <strong>Zustandsgleichungen</strong> zu finden, die die Zustandsgrössen eines Systems verknüpfen. Für das wichtigste Modellsystem, das <strong>ideale Gas</strong>, lautet sie \(pV = Nk_BT\) (Abschnitt 7.3). Ein ideales Gas besteht aus Punktmassen, die nur elastisch miteinander und mit den Wänden stossen und sonst nicht wechselwirken; verdünnte reale Gase kommen diesem Modell nahe.</p>
+
+<h3><span class="nr">7.1.1</span>Wozu mehr als Energieerhaltung?</h3>
+<p>Zurück zum Aquarium. Die Wärme, die der Liter abgibt, ist gleich der Wärme, die die 99 Liter aufnehmen. Bei gleicher Wärmekapazität pro Liter gilt</p>
+<div class="formel">$$1\cdot(23\,{}^\circ\mathrm C - \vartheta_m) = 99\cdot(\vartheta_m - 18\,{}^\circ\mathrm C)\quad\Longrightarrow\quad\vartheta_m = 18.05\,{}^\circ\mathrm C .$$</div>
+<p>Mit der Energieerhaltung wäre aber ebenso vereinbar, dass sich der Liter auf 28 °C erwärmt und die 99 Liter auf 17.95 °C abkühlen. Das beobachtet man nie. Die Energieerhaltung legt fest, welche Prozesse <em>möglich</em> sind, aber nicht, welche <em>von selbst ablaufen</em>. Dafür braucht es ein weiteres Gesetz. Die Thermodynamik beruht auf vier Hauptsätzen:</p>
+<ol start="0">
+<li><strong>Nullter Hauptsatz:</strong> Die Temperatur ist eine universell vergleichbare Zustandsgrösse.</li>
+<li><strong>Erster Hauptsatz:</strong> Ein Prozess ist energetisch möglich, wenn die Gesamtenergie erhalten bleibt.</li>
+<li><strong>Zweiter Hauptsatz:</strong> Energetisch mögliche Prozesse laufen spontan ab, wenn dabei die Entropie zunimmt.</li>
+<li><strong>Dritter Hauptsatz:</strong> Der absolute Nullpunkt der Temperatur ist nicht erreichbar.</li>
+</ol>
+<p>Dieses Kapitel behandelt den nullten und den ersten Hauptsatz und alles, was daraus für das ideale Gas folgt.</p>
+
+<div class="sim" data-sim="waermeaustausch" data-nr="7.1"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Zwei Wassermengen in thermischem Kontakt. Der Wärmestrom ist proportional zur Temperaturdifferenz und fliesst stets vom wärmeren zum kälteren Körper; rechts die beiden Temperaturen über der Zeit. Die gestrichelte Linie ist die Mischtemperatur \(\vartheta_m = (C_1\vartheta_1 + C_2\vartheta_2)/(C_1 + C_2)\) aus der Energiebilanz. <strong>Ausprobieren.</strong> Die Voreinstellung ist das Aquarium: Der kleine Körper ändert seine Temperatur stark, der grosse kaum. Mach beide Massen gleich: \(\vartheta_m\) liegt dann genau in der Mitte. Die Zeile «Bilanz» bleibt stets null. Die Simulation hält beides fest, was die Thermodynamik verlangt: Energie bleibt erhalten (erster Hauptsatz), und die Richtung des Ausgleichs ist festgelegt (zweiter Hauptsatz). Im Endzustand fliesst nichts mehr: thermisches Gleichgewicht.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.1</h4>
+<div class="mc" data-id="k7-1">
+<p class="f">Ein Metallstab wird an einem Ende auf 100 °C, am anderen auf 0 °C gehalten. Nach einiger Zeit ändert sich die Temperatur an keiner Stelle mehr. Ist der Stab im thermodynamischen Gleichgewicht?</p>
+<ul>
+<li data-hinweis="Konstante Grössen allein genügen nicht. Fliesst noch etwas?">ja, denn alle Temperaturen sind konstant</li>
+<li data-richtig>nein, es ist ein stationärer Zustand mit dauerndem Wärmestrom</li>
+<li data-hinweis="Die Temperatur ist an jeder Stelle definiert und zeitlich konstant.">nein, weil die Temperatur nicht definiert ist</li>
+</ul>
+<div class="erklaerung"><p>Durch den Stab fliesst dauernd Wärme vom heissen zum kalten Ende. Die Temperaturverteilung ist nur deshalb konstant, weil ebenso viel Wärme zu- wie abfliesst. Isoliert man beide Enden, gleicht sich die Temperatur aus; erst dann ist der Stab im Gleichgewicht.</p></div>
 </div>
+<div class="mc" data-id="k7-2">
+<p class="f">Welche der folgenden Grössen ist intensiv?</p>
+<ul>
+<li data-hinweis="Zwei gleiche Hälften haben je die halbe innere Energie.">die innere Energie \(U\)</li>
+<li data-hinweis="Das Volumen halbiert sich bei der Teilung.">das Volumen \(V\)</li>
+<li data-richtig>die innere Energie pro Teilchen \(U/N\)</li>
+</ul>
+<div class="erklaerung"><p>\(U\) und \(N\) halbieren sich beide; ihr Quotient bleibt gleich. Beim idealen Gas ist \(U/N\) bis auf einen Faktor die Temperatur.</p></div>
+</div>
+<div class="zahl" data-id="k7-z1" data-wert="31.4" data-tol="0.02" data-einheit="°C">
+<p class="f">Man mischt 2.0 kg Wasser von 80 °C mit 5.0 kg Wasser von 12 °C. Welche Mischtemperatur stellt sich ein (ohne Wärmeverluste)?</p>
+<div class="erklaerung"><p>\(\vartheta_m = \frac{2.0\cdot80 + 5.0\cdot12}{7.0}\,{}^\circ\mathrm C = 31.4\,{}^\circ\mathrm C\). Die Wärmekapazitäten sind proportional zu den Massen, die spezifische Wärmekapazität kürzt sich.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="temperatur"><span class="nr">7.2</span>Temperatur und Wärme</h2>
+
+<p>Die Temperatur ist die Grösse, die keine Entsprechung in der Mechanik hat. Um sie als physikalische Grösse zu verwenden, muss zweierlei geklärt sein: dass zwei Systeme überhaupt eine gemeinsame, vergleichbare Temperatur besitzen können, und wie man sie misst.</p>
+
+<h3><span class="nr">7.2.1</span>Thermisches Gleichgewicht: nullter Hauptsatz</h3>
+<p>Bringt man zwei Körper in thermischen Kontakt, so tauschen sie Wärme aus, bis der Austausch aufhört. Sie sind dann im <strong>thermischen Gleichgewicht</strong>, und man sagt, sie haben dieselbe Temperatur. Dass dies eine sinnvolle Definition ist, ist eine Erfahrungstatsache:</p>
+<div class="kern"><span class="etikett">Nullter Hauptsatz</span>
+<p>Ist System 1 mit System 2 und System 1 mit System 3 im thermischen Gleichgewicht, so sind auch System 2 und System 3 miteinander im thermischen Gleichgewicht.</p>
+</div>
+<p>Die Relation «im thermischen Gleichgewicht» ist also transitiv. Erst damit ist die Temperatur eine universelle Zustandsgrösse: System 1 kann als <strong>Thermometer</strong> dienen, und zwei Systeme, an denen es denselben Wert anzeigt, sind miteinander im Gleichgewicht, ohne dass man sie je in Kontakt bringen muss. Ohne diese Eigenschaft wäre eine Temperaturmessung bedeutungslos.</p>
+
+<h3><span class="nr">7.2.2</span>Gasthermometer</h3>
+<p>Ein Thermometer braucht eine Messgrösse, die sich mit der Temperatur eindeutig und reproduzierbar ändert. Gase eignen sich besonders, weil ihr Verhalten bei geringer Dichte nicht vom Stoff abhängt.</p>
+<p><strong>Konstanter Druck.</strong> Eine abgeschlossene Gasmenge steht unter dem Atmosphärendruck; man beobachtet, dass ihr Volumen linear mit der Temperatur zunimmt. Im Versuch schliesst eine Flüssigkeitssäule das Gas ab. Ihr Höhenunterschied \(\Delta h\) bewirkt eine Druckkorrektur \(\Delta p = \rho g\Delta h\), für 1 cm Wasser also \(1000\,\mathrm{kg/m^3}\cdot10\,\mathrm{N/kg}\cdot0.01\,\mathrm m = 100\,\mathrm{Pa}\). Gegenüber \(10^5\,\mathrm{Pa}\) ist das ein relativer Fehler von \(10^{-3}\); der Druck ist in guter Näherung konstant.</p>
+<p><strong>Konstantes Volumen.</strong> Hält man \(V\) und \(N\) fest, so steigt der Druck linear mit der Temperatur. Das führt zu einer bemerkenswerten Beobachtung.</p>
+
+<div class="mc vorhersage" data-id="k7-v-gasthermo">
+<p class="f">Man misst \(p(\vartheta)\) bei konstantem Volumen für drei verschiedene Gasmengen und verlängert die drei Geraden zu tiefen Temperaturen. Was erwartest du?</p>
+<ul>
+<li data-hinweis="Die Steigungen sind verschieden, aber die Geraden sind nicht parallel verschoben.">Die Geraden verlaufen parallel und erreichen \(p = 0\) bei verschiedenen Temperaturen.</li>
+<li data-richtig>Alle drei erreichen \(p = 0\) bei derselben Temperatur.</li>
+<li data-hinweis="Bei 0 °C ist der Druck eines Gases keineswegs null.">Alle drei gehen durch den Punkt \(\vartheta = 0\,{}^\circ\mathrm C\), \(p = 0\).</li>
+</ul>
+<div class="erklaerung"><p>Jede Gasmenge und jedes verdünnte Gas extrapoliert auf denselben Punkt \(\vartheta = -273.15\,{}^\circ\mathrm C\). Da ein negativer Druck für ein Gas nicht möglich ist, ist das eine untere Grenze der Temperatur, ein natürlicher Nullpunkt.</p></div>
+</div>
+
+<div class="sim" data-sim="gasthermometer" data-nr="7.2"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Links ein starres Gefäss mit Gas und Manometer; die Teilchen bewegen sich umso schneller, je höher die Temperatur. Rechts der Druck über der Celsius-Temperatur für drei Gasmengen. Unterhalb von etwa \(-180\,{}^\circ\mathrm C\) würden reale Gase (ausser Helium und Wasserstoff) flüssig; dort gibt es keine Messwerte mehr, nur die gestrichelte Extrapolation. <strong>Ausprobieren.</strong> Vergleiche die beiden letzten Zeilen der Anzeige: \(p/T\) ist für eine Gasmenge konstant, \(p/\vartheta\) dagegen nicht und bei 0 °C sogar unbestimmt. Eine Proportionalität gilt nur mit der richtigen Nullpunktwahl. Schalte die Verlängerung aus und wieder ein: Die Geraden schneiden sich im selben Punkt.</p>
+
+<h3><span class="nr">7.2.3</span>Absolute Temperatur</h3>
+<p>Die Extrapolation legt einen natürlichen Nullpunkt nahe. Er ist praktisch nicht erreichbar, denn jedes reale Gas wird vorher flüssig (Helium bei 4 K), und nach dem dritten Hauptsatz auch prinzipiell nicht. Trotzdem eignet er sich als Bezugspunkt einer Temperaturskala.</p>
+<div class="kern"><span class="etikett">Absolute Temperatur</span>
+$$T/\mathrm K = \vartheta/{}^\circ\mathrm C + 273.15$$
+<p>Die absolute Temperatur \(T\) wird in Kelvin gemessen. Ihr Nullpunkt liegt bei \(-273.15\,{}^\circ\mathrm C\); ein Schritt von 1 K ist gleich gross wie einer von 1 °C.</p>
+</div>
+<p>Temperatur<em>differenzen</em> sind in beiden Skalen gleich, \(\Delta T = 10\,{}^\circ\mathrm C = 10\,\mathrm K\). In Gesetzen, die die Temperatur selbst enthalten, etwa \(p\propto T\), ist dagegen stets die absolute Temperatur einzusetzen. Eine «Verdoppelung» von 10 °C auf 20 °C erhöht den Druck eines Gases nicht auf das Doppelte, sondern um den Faktor \(293/283\approx1.035\).</p>
+
+<h3><span class="nr">7.2.4</span>Wärmekapazität</h3>
+<p>Führt man einem Körper Wärme zu, so steigt seine Temperatur, je nach Körper verschieden stark. Diese Eigenschaft ist die erste messbare Grösse, an der sich zeigt, wie sich zugeführte Energie auf die mikroskopischen Freiheitsgrade verteilt.</p>
+<div class="kern"><span class="etikett">Wärmekapazität</span>
+$$C = \frac{\Delta Q}{\Delta T},\qquad c = \frac1m\,\frac{\Delta Q}{\Delta T},\qquad C_\mathrm{mol} = \frac1\nu\,\frac{\Delta Q}{\Delta T}$$
+<p>\(C\) in J/K; die <strong>spezifische</strong> Wärmekapazität \(c\) in J/(kg K), die <strong>molare</strong> \(C_\mathrm{mol}\) in J/(mol K).</p>
+</div>
+<details class="loesung"><summary>Beispiel: Tauchsieder<span class="zusatz">Wärmekapazität von Wasser</span></summary><div class="inhalt">
+<p>Ein Tauchsieder von 600 W erwärmt einen Liter Wasser in 73 s um 10 K. Zugeführt wird \(\Delta Q = P\,\Delta t = 600\,\mathrm W\cdot73\,\mathrm s\approx44\,\mathrm{kJ}\), also \(C\approx4.4\,\mathrm{kJ/K}\). Der Literaturwert ist \(4.19\,\mathrm{kJ/K}\); die alte Einheit Kilokalorie ist genau die Wärme, die einen Liter Wasser um 1 K erwärmt, \(1\,\mathrm{kcal}\approx4.19\,\mathrm{kJ}\). Der Messwert liegt etwas höher, weil ein Teil der Wärme an Gefäss und Umgebung geht.</p>
+</div></details>
+<p>Bei der Messung ist anzugeben, unter welchen Bedingungen die Wärme zugeführt wird. Dehnt sich der Körper aus, so verrichtet er Arbeit gegen den äusseren Druck, und ein Teil der Wärme erhöht nicht seine Temperatur. Bei Festkörpern ist dieser Unterschied vernachlässigbar, bei Gasen erheblich. Man unterscheidet daher \(C_p\) (konstanter Druck) und \(C_V\) (konstantes Volumen).</p>
+<figure>
+<table class="tabelle">
+<thead><tr><th>Festkörper</th><th>\(C_{p,\mathrm{mol}}\)</th><th>Flüssigkeit</th><th>\(C_{p,\mathrm{mol}}\)</th><th>Gas</th><th>\(C_{V,\mathrm{mol}}\)</th><th>\(C_{p,\mathrm{mol}}\)</th></tr></thead>
+<tbody>
+<tr><td>Aluminium</td><td>24.2</td><td>Quecksilber</td><td>28.0</td><td>Helium</td><td>12.5</td><td>20.8</td></tr>
+<tr><td>Kupfer</td><td>24.4</td><td>Wasser</td><td>75.3</td><td>Argon</td><td>12.5</td><td>20.8</td></tr>
+<tr><td>Eisen</td><td>25.1</td><td>Methanol</td><td>81</td><td>Wasserstoff</td><td>20.5</td><td>28.8</td></tr>
+<tr><td>Gold</td><td>25.4</td><td>Ethanol</td><td>112</td><td>Stickstoff</td><td>20.8</td><td>29.1</td></tr>
+<tr><td>Blei</td><td>26.7</td><td>Benzol</td><td>136</td><td>Sauerstoff</td><td>21.1</td><td>29.4</td></tr>
+<tr><td>Silizium</td><td>19.8</td><td></td><td></td><td>Kohlendioxid</td><td>28.8</td><td>37.1</td></tr>
+<tr><td>Diamant</td><td>6.1</td><td></td><td></td><td>Methan</td><td>27.4</td><td>35.7</td></tr>
+</tbody></table>
+<figcaption>Molare Wärmekapazitäten in J/(mol K) bei Raumtemperatur.</figcaption>
+</figure>
+<p>Die Tabelle zeigt auffällige Regelmässigkeiten. Viele Metalle haben nahezu dieselbe molare Wärmekapazität, etwa 25 J/(mol K) (<strong>Regel von Dulong-Petit</strong>), obwohl sich ihre Atommassen um einen Faktor zehn unterscheiden. Bezogen auf eine feste <em>Zahl</em> von Atomen ist die Wärmekapazität also eine Eigenschaft der Atomzahl, nicht der Masse. Ebenso haben alle einatomigen Gase \(C_{V,\mathrm{mol}} = 12.5\,\mathrm{J/(mol\,K)}\) und die meisten zweiatomigen etwa 20.8 J/(mol K). Diese Werte hängen offenbar davon ab, wie viele Freiheitsgrade ein Teilchen hat. Verständlich wird das erst mit der mikroskopischen Deutung der Temperatur in Abschnitt 7.3.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.2</h4>
+<div class="zahl" data-id="k7-z2" data-wert="1.068" data-tol="0.004" data-einheit="">
+<p class="f">Ein Gas wird bei konstantem Volumen von 20 °C auf 40 °C erwärmt. Um welchen Faktor steigt der Druck?</p>
+<div class="erklaerung"><p>\(p_2/p_1 = T_2/T_1 = 313.15/293.15 = 1.068\). Die Antwort ist nicht 2, weil die Proportionalität nur für die absolute Temperatur gilt.</p></div>
+</div>
+<div class="zahl" data-id="k7-z3" data-wert="279" data-tol="0.02" data-einheit="s">
+<p class="f">Wie lange braucht ein Wasserkocher mit 1.8 kW, um 1.5 L Wasser von 20 °C auf 100 °C zu erwärmen (ohne Verluste, \(c = 4.19\,\mathrm{kJ/(kg\,K)}\))?</p>
+<div class="erklaerung"><p>\(\Delta Q = cm\,\Delta T = 4190\cdot1.5\cdot80\,\mathrm J = 503\,\mathrm{kJ}\), also \(\Delta t = \Delta Q/P = 503\,\mathrm{kJ}/1.8\,\mathrm{kW} = 279\,\mathrm s\), knapp fünf Minuten.</p></div>
+</div>
+<div class="mc" data-id="k7-3">
+<p class="f">Warum ist die Wärmekapazität pro Kilogramm von Blei rund achtmal kleiner als die von Aluminium, die pro Mol aber fast gleich?</p>
+<ul>
+<li data-hinweis="Die Bindungen spielen nach Dulong-Petit keine Rolle.">weil Blei weicher ist</li>
+<li data-richtig>weil ein Kilogramm Blei rund achtmal weniger Atome enthält</li>
+<li data-hinweis="Die Dichte hängt nicht mit der Wärme pro Atom zusammen.">weil Blei eine grössere Dichte hat</li>
+</ul>
+<div class="erklaerung"><p>Die Molmassen sind 207 g/mol und 27 g/mol. Die zugeführte Wärme verteilt sich auf die Atome, und jedes Atom nimmt bei gleicher Temperaturerhöhung im Mittel gleich viel Energie auf. Pro Mol, also pro feste Atomzahl, ist \(C\) deshalb nahezu gleich.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="ideales-gas"><span class="nr">7.3</span>Das ideale Gas</h2>
+
+<p>Das Gasthermometer liefert je eine Proportionalität für zwei Fälle. Ziel dieses Abschnitts ist eine einzige Gleichung, die Druck, Volumen, Temperatur und Teilchenzahl verknüpft, und ihre Begründung aus der Mechanik der Teilchen.</p>
+
+<h3><span class="nr">7.3.1</span>Empirische Zustandsgleichung</h3>
+<p>Für ein verdünntes Gas mit fester Teilchenzahl beobachtet man:</p>
+<div class="formel">$$V = \text{const}:\ p\propto T,\qquad p = \text{const}:\ V\propto T,\qquad T = \text{const}:\ p\propto\frac1V .$$</div>
+<p>Die drei Beobachtungen sind gleichwertig zur Aussage, dass \(pV/T\) für eine feste Gasmenge konstant ist: Hält man in \(pV/T = \text{const}\) eine Grösse fest, folgt jeweils die entsprechende Proportionalität. Da \(V\) bei festem \(p\) und \(T\) proportional zur Teilchenzahl ist (das Volumen ist extensiv), ist die Konstante proportional zu \(N\).</p>
+<div class="kern"><span class="etikett">Thermische Zustandsgleichung des idealen Gases</span>
+$$pV = Nk_BT = \nu RT$$
+<p>Boltzmann-Konstante \(k_B = 1.381\cdot10^{-23}\,\mathrm{J/K}\), allgemeine Gaskonstante \(R = N_Ak_B = 8.314\,\mathrm{J/(mol\,K)}\).</p>
+</div>
+<p>Die Gleichung enthält keine Eigenschaft des Gases: Bei gleichem Druck, Volumen und gleicher Temperatur enthalten alle idealen Gase <em>gleich viele Teilchen</em>. Ein Mol nimmt bei 0 °C und 1.013 bar das Volumen \(V = RT/p\approx22.4\,\mathrm L\) ein. Die Einheit von \(pV\) ist \(\mathrm{N/m^2}\cdot\mathrm{m^3} = \mathrm{N\,m} = \mathrm J\), dieselbe wie die von \(k_BT\): Das Produkt \(pV\) hat die Dimension einer Energie. Das ist ein erster Hinweis auf die mikroskopische Deutung.</p>
+
+<h3><span class="nr">7.3.2</span>Kinetische Gastheorie</h3>
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Warum gilt \(pV\propto T\), und was ist Temperatur mikroskopisch?</p></div>
+<p>Die kinetische Gastheorie beantwortet beide Fragen allein mit der Mechanik. Der Druck ist die mittlere Kraft pro Fläche, die die Teilchen durch Stösse auf die Wand ausüben. Wir berechnen ihn für \(N\) Teilchen der Masse \(m\) in einem Würfel der Kantenlänge \(l\) und betrachten die Wand bei \(x = l\).</p>
+
+<figure class="abb">
+<svg viewBox="0 0 700 290" role="img" aria-label="Teilchen im Würfel und elastischer Stoss mit der Wand">
+  <defs><marker id="gw-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--v)"/></marker><marker id="gw-F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--F)"/></marker><marker id="gw-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-2)"/></marker></defs>
+  <polygon points="260,60 320,20 320,220 260,260" fill="var(--F)" opacity="0.12"/>
+  <polygon class="duenn" points="60,60 260,60 260,260 60,260" fill="none"/>
+  <polyline class="duenn" points="60,60 120,20 320,20 320,220 260,260" fill="none"/>
+  <line class="duenn" x1="260" y1="60" x2="320" y2="20"/>
+  <line class="gestr" x1="60" y1="260" x2="120" y2="220"/><line class="gestr" x1="120" y1="220" x2="320" y2="220"/><line class="gestr" x1="120" y1="220" x2="120" y2="20"/>
+  <circle cx="200" cy="150" r="5" fill="var(--ort)"/>
+  <line x1="200" y1="150" x2="250" y2="125" stroke="var(--v)" stroke-width="2.2" marker-end="url(#gw-v)"/>
+  <text class="fm" x="214" y="124" style="fill:var(--v)">v<tspan baseline-shift="sub" font-size="11">i</tspan></text>
+  <circle cx="140" cy="186" r="3.5" fill="var(--ort)" opacity="0.5"/><circle cx="110" cy="100" r="3.5" fill="var(--ort)" opacity="0.5"/><circle cx="230" cy="220" r="3.5" fill="var(--ort)" opacity="0.5"/><circle cx="170" cy="80" r="3.5" fill="var(--ort)" opacity="0.5"/><circle cx="90" cy="230" r="3.5" fill="var(--ort)" opacity="0.5"/>
+  <line x1="60" y1="282" x2="260" y2="282" class="duenn"/><line class="duenn" x1="60" y1="276" x2="60" y2="288"/><line class="duenn" x1="260" y1="276" x2="260" y2="288"/>
+  <text class="fm" x="156" y="276">l</text>
+  <line x1="60" y1="260" x2="350" y2="260" stroke="var(--text-2)" stroke-width="1" marker-end="url(#gw-h)"/><text class="fm" x="352" y="276">x</text>
+  <text x="270" y="200" style="fill:var(--F)">Wand x = l,</text><text x="270" y="216" style="fill:var(--F)">Fläche A = l²</text>
+  <!-- Ausschnitt Stoss -->
+  <line x1="600" y1="40" x2="600" y2="250" stroke="var(--text)" stroke-width="3"/>
+  <line x1="606" y1="40" x2="606" y2="250" stroke="var(--F)" stroke-width="10" opacity="0.12"/>
+  <line x1="470" y1="220" x2="594" y2="148" stroke="var(--v)" stroke-width="2.2" marker-end="url(#gw-v)"/>
+  <line x1="596" y1="144" x2="472" y2="72" stroke="var(--v)" stroke-width="2.2" marker-end="url(#gw-v)"/>
+  <circle cx="598" cy="146" r="5" fill="var(--ort)"/>
+  <text class="fm" x="500" y="216" style="fill:var(--v)">v</text>
+  <text class="fm" x="500" y="86" style="fill:var(--v)">v′</text>
+  <line class="gestr" x1="480" y1="146" x2="590" y2="146"/>
+  <text x="440" y="266">Normalkomponente kehrt sich um,</text><text x="440" y="284">Tangentialkomponente bleibt</text>
+  <line x1="612" y1="146" x2="668" y2="146" stroke="var(--F)" stroke-width="2.4" marker-end="url(#gw-F)"/>
+  <text x="612" y="174" style="fill:var(--F)">Impuls an</text><text x="612" y="190" style="fill:var(--F)">die Wand:</text><text x="612" y="206" style="fill:var(--F)">2m|v<tspan baseline-shift="sub" font-size="10">x</tspan>|</text>
+</svg>
+<figcaption>Links: \(N\) Teilchen in einem Würfel der Kantenlänge \(l\); betrachtet wird die Wand \(x = l\). Rechts: Beim elastischen Stoss kehrt sich nur die Normalkomponente der Geschwindigkeit um. Die Wand erhält den Impuls \(2m|v_x|\).</figcaption>
+</figure>
+
+<p>Die Rechnung hat vier Schritte: Impulsübertrag pro Stoss, Häufigkeit der Stösse, Mittelung über alle Teilchen und Isotropie.</p>
+<details class="herleitung" open><summary>Herleitung<span class="zusatz">vom Impulsübertrag zum Druck</span></summary><div class="inhalt">
+<p><span class="schritt">Impulsübertrag pro Stoss</span>Das Teilchen \(i\) habe die Geschwindigkeit \(\vec v_i = (v_{i,x}, v_{i,y}, v_{i,z})\). Beim elastischen Stoss mit der (unendlich schweren) Wand kehrt sich die Normalkomponente um, die Tangentialkomponenten bleiben. Die Impulsänderung des Teilchens ist \(-2mv_{i,x}\hat x\); nach dem Reaktionsprinzip erhält die Wand den Impuls \(2m|v_{i,x}|\).</p>
+<p><span class="schritt">Stosshäufigkeit</span>Zwischen zwei Stössen mit derselben Wand legt das Teilchen in \(x\)-Richtung die Strecke \(2l\) zurück, hin zur gegenüberliegenden Wand und zurück. Stösse mit den übrigen Wänden ändern \(|v_{i,x}|\) nicht. Die Zeit zwischen zwei Stössen ist daher \(\Delta t_i = 2l/|v_{i,x}|\).</p>
+<p><span class="schritt">Mittlere Kraft eines Teilchens</span>Im zeitlichen Mittel überträgt das Teilchen pro Zeit den Impuls</p>
+$$\langle F_i\rangle = \frac{2m|v_{i,x}|}{2l/|v_{i,x}|} = \frac ml\,v_{i,x}^2 .$$
+<p>Die Kraft wächst quadratisch mit \(v_{i,x}\): Ein schnelleres Teilchen überträgt bei jedem Stoss mehr Impuls <em>und</em> stösst häufiger.</p>
+<p><span class="schritt">Alle Teilchen</span>Mit dem mittleren Geschwindigkeitsquadrat \(\langle v_x^2\rangle = \frac1N\sum_iv_{i,x}^2\) und der Wandfläche \(A = l^2\):</p>
+$$F = \sum_{i=1}^N\frac ml\,v_{i,x}^2 = \frac{Nm}{l}\,\langle v_x^2\rangle,\qquad p = \frac FA = \frac{Nm}{l^3}\,\langle v_x^2\rangle = \frac NV\,m\,\langle v_x^2\rangle .$$
+<p><span class="schritt">Isotropie</span>Hat die Bewegung keine Vorzugsrichtung, so ist \(\langle v_x^2\rangle = \langle v_y^2\rangle = \langle v_z^2\rangle\). Wegen \(v^2 = v_x^2 + v_y^2 + v_z^2\) folgt \(\langle v_x^2\rangle = \frac13\langle v^2\rangle\) und damit</p>
+$$pV = \tfrac13Nm\langle v^2\rangle = \tfrac23N\langle E_\mathrm{kin}\rangle,\qquad\langle E_\mathrm{kin}\rangle = \tfrac12m\langle v^2\rangle .$$
+<p><span class="schritt">Vergleich</span>Mit der empirischen Gleichung \(pV = Nk_BT\) folgt \(\frac23\langle E_\mathrm{kin}\rangle = k_BT\).</p>
+</div></details>
+<div class="kern"><span class="etikett">Temperatur und mittlere kinetische Energie</span>
+$$\langle E_\mathrm{kin}\rangle = \tfrac32k_BT$$
+<p>Die absolute Temperatur ist ein Mass für die mittlere kinetische Energie der ungeordneten Translationsbewegung eines Teilchens.</p>
+</div>
+<p>Damit wird der absolute Nullpunkt verständlich: Bei \(T = 0\) verschwindet die Translationsbewegung und mit ihr der Druck. Auch die Struktur von \(p = \frac NV\,m\langle v_x^2\rangle\) ist jetzt durchsichtig: Der Druck hängt von der Teilchendichte \(N/V\) ab und nicht von der Grösse des Behälters; eine grössere Wand wird von mehr Teilchen getroffen, aber jedes trifft sie seltener.</p>
+<p>Die Herleitung zeigt, welche Annahmen eingehen: Die Teilchen stossen elastisch, ihr Eigenvolumen ist vernachlässigbar, und zwischen den Stössen wirken keine Kräfte. Stösse der Teilchen untereinander ändern das Ergebnis nicht, denn sie erhalten Impuls und Energie und lassen die Verteilung im Mittel unverändert. Bei hoher Dichte oder tiefer Temperatur, wenn Eigenvolumen und Anziehung der Teilchen eine Rolle spielen, gilt die Gleichung nicht mehr.</p>
+
+<div class="sim" data-sim="wandstoss" data-nr="7.3"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Teilchen in einem Würfel, ohne Stösse untereinander (gezeigt ist die Projektion auf eine Seitenfläche). Jeder Treffer auf die rote Wand ist rechts ein kurzer Kraftstoss, dessen Höhe dem Impulsübertrag \(2m|v_x|\) entspricht. Die blaue Linie ist die über die ganze Laufzeit gemittelte Kraft, die gestrichelte die Vorhersage \((Nm/l)\langle v_x^2\rangle\). <strong>Ausprobieren.</strong> Mit einem einzigen Teilchen ist die «Kraft» eine Folge einzelner Schläge; erst der zeitliche Mittelwert ist eine sinnvolle Grösse, und er stimmt mit der Vorhersage überein. Erhöhe \(N\): Die Stösse folgen so dicht, dass die Wand eine nahezu konstante Kraft spürt. Das ist der Druck. Verdopple die Geschwindigkeitsskala: Die Kraft vervierfacht sich. Schalte «nur Bewegung in x-Richtung» ein: Dann gilt \(\langle v_x^2\rangle = \langle v^2\rangle\), und die Isotropie, die den Faktor \(\frac13\) liefert, ist verletzt.</p>
+
+<details class="loesung"><summary>Beispiel: Geschwindigkeit der Luftmoleküle<span class="zusatz">Grössenordnung</span></summary><div class="inhalt">
+<p>Für Stickstoff (\(m = 28\,u = 4.65\cdot10^{-26}\,\mathrm{kg}\)) bei \(T = 293\,\mathrm K\) folgt aus \(\frac12m\langle v^2\rangle = \frac32k_BT\)</p>
+$$v_\mathrm{rms} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\frac{3\cdot1.381\cdot10^{-23}\cdot293}{4.65\cdot10^{-26}}}\,\mathrm{\frac ms}\approx510\,\mathrm{\frac ms},$$
+<p>von der Grössenordnung der Schallgeschwindigkeit in Luft (343 m/s). Das ist konsistent: Schall breitet sich durch Stösse der Moleküle aus und kann nicht schneller sein als deren typische Geschwindigkeit.</p>
+</div></details>
+
+<p>In einem realen Gas stossen die Teilchen auch untereinander. Dadurch stellt sich eine charakteristische Verteilung der Geschwindigkeiten ein, die <strong>Maxwell-Verteilung</strong>, ganz gleich, wie die Geschwindigkeiten am Anfang verteilt waren. Die folgende Simulation zeigt das für ein zweidimensionales Gas aus harten Scheiben. In zwei Dimensionen gibt es nur zwei Translationsfreiheitsgrade; entsprechend gilt dort \(\langle E_\mathrm{kin}\rangle = k_BT\) und \(pA = Nk_BT\), wobei \(p\) eine Kraft pro Wandlänge und \(A\) die Fläche ist.</p>
+
+<div class="sim" data-sim="gas" data-nr="7.4"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Links das Gas, rechts das Histogramm der Geschwindigkeitsbeträge und die Maxwell-Verteilung \(f(v) = \frac{mv}{k_BT}\,e^{-mv^2/(2k_BT)}\) (in 2D). Der Druck wird direkt aus dem Impulsübertrag auf die Wände gemessen. <strong>Ausprobieren.</strong> Starte mit gleich schnellen Teilchen: Durch die Stösse stellt sich in kurzer Zeit die Maxwell-Verteilung ein, ohne dass sich die Gesamtenergie ändert. Bei kleinen Teilchen ist \(pA/(Nk_BT)\approx1\), das Gas ist ideal. Vergrössere den Teilchenradius: Weil die Scheiben selbst Fläche beanspruchen, steigt der Druck über den Wert des idealen Gases. Das rot markierte Teilchen führt eine Zufallsbewegung aus.</p>
+
+<p>Bei einem einatomigen idealen Gas haben die Teilchen keine potentielle Energie und keine inneren Freiheitsgrade. Die innere Energie ist die Summe der kinetischen Energien der Translation:</p>
+<div class="kern"><span class="etikett">Kalorische Zustandsgleichung</span>
+$$U = \tfrac32Nk_BT = \tfrac32\nu RT\quad\text{(einatomig)},\qquad U = \tfrac f2Nk_BT = \tfrac f2\nu RT\quad\text{(allgemein)}$$
+<p>\(f\) ist die Zahl der verfügbaren Freiheitsgrade. In beiden Fällen hängt \(U\) nur von \(T\) ab, nicht von \(V\) oder \(p\).</p>
+</div>
+
+<h3><span class="nr">7.3.3</span>Gleichverteilungssatz</h3>
+<p>Die Herleitung liefert \(\frac32k_BT\) für drei Freiheitsgrade der Translation, also \(\frac12k_BT\) für jede Raumrichtung. Gilt diese Aufteilung auch für Rotation und Schwingung? Die statistische Mechanik beantwortet das mit der Boltzmann-Verteilung; hier wird das Ergebnis als Postulat übernommen.</p>
+<div class="kern"><span class="etikett">Gleichverteilungssatz</span>
+$$\langle\varepsilon\rangle = \tfrac12k_BT\quad\text{je Freiheitsgrad}$$
+<p>Im thermischen Gleichgewicht verteilt sich die Energie gleichmässig auf alle verfügbaren Freiheitsgrade. Auf jeden Freiheitsgrad, der quadratisch in die Energie eingeht, entfällt im Mittel \(\frac12k_BT\).</p>
+</div>
+<p>Daraus folgen die innere Energie \(U = \frac f2Nk_BT\) und, weil bei konstantem Volumen keine Arbeit verrichtet wird, die molare Wärmekapazität \(C_{V,\mathrm{mol}} = \frac f2R\). Die Zahl \(f\) hängt vom Aufbau der Teilchen ab:</p>
+<ul>
+<li><strong>Einatomige Gase</strong> (He, Ne, Ar): drei Freiheitsgrade der Translation, \(f = 3\), \(C_{V,\mathrm{mol}} = \frac32R = 12.5\,\mathrm{J/(mol\,K)}\).</li>
+<li><strong>Zweiatomige Gase</strong> (N₂, O₂): zusätzlich Rotation um die zwei Achsen senkrecht zur Molekülachse, \(f = 5\), \(C_{V,\mathrm{mol}} = \frac52R = 20.8\,\mathrm{J/(mol\,K)}\). Das Trägheitsmoment um die Molekülachse selbst ist so klein, dass diese Rotation nicht angeregt wird.</li>
+<li><strong>Mehratomige Gase:</strong> Lineare Moleküle wie CO₂ haben wie zweiatomige zwei Rotationsfreiheitsgrade; nichtlineare wie H₂O können um drei Achsen rotieren, \(f = 6\), \(C_{V,\mathrm{mol}} = 3R\) (ohne Schwingungen).</li>
+<li><strong>Heisse zweiatomige Gase:</strong> zusätzlich die Schwingung der Atome gegeneinander. Sie zählt doppelt, weil sowohl die kinetische als auch die potentielle Energie quadratisch sind (beim harmonischen Oszillator sind beide im Mittel gleich gross); \(f = 7\).</li>
+<li><strong>Festkörper:</strong> Jedes Atom schwingt um seine Ruhelage in drei Raumrichtungen mit je zwei quadratischen Termen, \(f = 6\), \(C_\mathrm{mol} = 3R = 24.9\,\mathrm{J/(mol\,K)}\). Das ist die Regel von Dulong-Petit.</li>
+</ul>
+<p>Die Übereinstimmung mit der Tabelle in 7.2.4 ist für einatomige und die meisten zweiatomigen Gase sowie für viele Metalle sehr gut. Die Abweichungen zeigen die Grenzen des klassischen Modells: Ein Freiheitsgrad ist nur dann verfügbar, wenn \(k_BT\) gross ist gegen den Energieabstand seiner quantenmechanischen Niveaus. Die Molekülschwingung von N₂ wird erst oberhalb von etwa 1000 K angeregt, und bei Festkörpern mit leichten, fest gebundenen Atomen wie Diamant ist die Gitterschwingung bei Raumtemperatur nur teilweise angeregt.</p>
+
+<div class="sim" data-sim="freiheitsgrade" data-nr="7.5"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Links das Teilchen mit seinen Bewegungsformen; die Balken zeigen, zu welchem Anteil Translation, Rotation und Schwingung bei der gewählten Temperatur angeregt sind. Rechts die molare Wärmekapazität über der Temperatur (logarithmische Achse); die gestrichelten Linien sind die klassischen Stufen \(\frac32\), \(\frac52\), \(\frac72\). Das Modell ist vereinfacht, gibt aber die Lage der Stufen richtig wieder. <strong>Ausprobieren.</strong> Wasserstoff ist das klassische Beispiel: Unter etwa 50 K verhält er sich wie ein einatomiges Gas, bei Raumtemperatur ist \(C_V\approx\frac52R\), und erst bei einigen tausend Kelvin kommt die Schwingung hinzu. Vergleiche Kupfer und Diamant bei 293 K: Kupfer erreicht den Wert von Dulong-Petit, Diamant nur etwa ein Viertel davon. Die Zeile \(\kappa\) zeigt, dass der Adiabatenkoeffizient (Abschnitt 7.5) mit der Zahl der angeregten Freiheitsgrade sinkt.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.3</h4>
+<div class="mc" data-id="k7-4">
+<p class="f">Helium und Argon (\(m_\mathrm{Ar}/m_\mathrm{He} = 10\)) haben dieselbe Temperatur. Wie verhalten sich die quadratisch gemittelten Geschwindigkeiten \(v_\mathrm{rms}\)?</p>
+<ul>
+<li data-hinweis="Gleich sind die mittleren kinetischen Energien, nicht die Geschwindigkeiten.">gleich</li>
+<li data-hinweis="Die Geschwindigkeit geht quadratisch in die Energie ein.">Helium ist zehnmal schneller</li>
+<li data-richtig>Helium ist \(\sqrt{10}\approx3.2\)-mal schneller</li>
+</ul>
+<div class="erklaerung"><p>\(\frac12m\langle v^2\rangle = \frac32k_BT\) ist für beide gleich. Also \(v_\mathrm{rms}\propto1/\sqrt m\).</p></div>
+</div>
+<div class="zahl" data-id="k7-z4" data-wert="1368" data-tol="0.02" data-einheit="m/s">
+<p class="f">Wie gross ist \(v_\mathrm{rms}\) von Heliumatomen (\(m = 6.646\cdot10^{-27}\,\mathrm{kg}\)) bei 300 K?</p>
+<div class="erklaerung"><p>\(v_\mathrm{rms} = \sqrt{3k_BT/m} = \sqrt{3\cdot1.381\cdot10^{-23}\cdot300/6.646\cdot10^{-27}}\,\mathrm{m/s} = 1368\,\mathrm{m/s}\).</p></div>
+</div>
+<div class="zahl" data-id="k7-z5" data-wert="2.5e25" data-tol="0.03" data-einheit="">
+<p class="f">Wie viele Moleküle enthält ein Kubikmeter Luft bei 1.013 bar und 20 °C?</p>
+<div class="erklaerung"><p>\(N = pV/(k_BT) = 1.013\cdot10^5/(1.381\cdot10^{-23}\cdot293.15) = 2.50\cdot10^{25}\). Eingabe etwa als 2.5e25.</p></div>
+</div>
+<div class="mc" data-id="k7-5">
+<p class="f">Warum hat Diamant bei Raumtemperatur eine viel kleinere molare Wärmekapazität als die Metalle?</p>
+<ul>
+<li data-hinweis="Pro Mol zählt die Atomzahl, nicht die Masse.">weil Kohlenstoff leicht ist</li>
+<li data-richtig>weil die Gitterschwingungen der fest gebundenen, leichten Atome bei Raumtemperatur noch kaum angeregt sind</li>
+<li data-hinweis="Die freien Elektronen der Metalle tragen bei Raumtemperatur nur wenig bei.">weil Diamant keine freien Elektronen hat</li>
+</ul>
+<div class="erklaerung"><p>Die Schwingungsfrequenz ist bei steifer Bindung und kleiner Masse hoch (\(\omega = \sqrt{D/m}\)); der Energieabstand der Schwingungsniveaus ist gross gegen \(k_BT\). Diese Freiheitsgrade sind «eingefroren». Bei sehr hoher Temperatur erreicht auch Diamant \(3R\).</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="erster-hauptsatz"><span class="nr">7.4</span>Erster Hauptsatz</h2>
+
+<p>In der Mechanik ändert sich die Energie eines Systems um die Arbeit der äusseren Kräfte. In der Thermodynamik kommt die Wärme als zweiter Weg hinzu, auf dem Energie über die Systemgrenze fliessen kann. Die Energieerhaltung muss beide enthalten.</p>
+<div class="kern"><span class="etikett">Erster Hauptsatz</span>
+$$\Delta U = \Delta Q + \Delta W,\qquad dU = \delta Q + \delta W$$
+<p>Die innere Energie ändert sich durch Zufuhr oder Abfuhr von Wärme und durch Arbeit. \(\Delta Q\) und \(\Delta W\) zählen positiv, wenn dem System Energie <em>zugeführt</em> bzw. <em>am</em> System Arbeit verrichtet wird.</p>
+</div>
+<p>Die Schreibweise unterscheidet zwei Arten von Grössen. Die innere Energie ist eine Zustandsgrösse: \(\Delta U = U_E - U_A\) hängt nur von Anfangs- und Endzustand ab, und für jeden geschlossenen Prozess ist \(\oint dU = 0\). Deshalb ist \(dU\) ein totales Differential, etwa \(dU = (\partial U/\partial T)_V\,dT + (\partial U/\partial V)_T\,dV\). Wärme und Arbeit sind Prozessgrössen; ihre Werte hängen vom Weg ab, und ihre infinitesimalen Beiträge \(\delta Q\), \(\delta W\) sind keine Differentiale einer Zustandsfunktion. Erst ihre Summe ist wegunabhängig. Es gibt also keine «Wärme in einem Körper», sondern nur Wärme, die bei einem Prozess übertragen wird.</p>
+
+<h3><span class="nr">7.4.1</span>Volumenarbeit</h3>
+<p>Die wichtigste Form der Arbeit an einem Gas ist die Volumenarbeit. Ein Gas befinde sich in einem Zylinder unter einem reibungsfreien, dichten Kolben der Fläche \(A\), der mit der Masse \(m\) belastet ist. Im Gleichgewicht ist der Druck \(p = mg/A\) (der äussere Luftdruck sei in \(m\) enthalten).</p>
+<figure class="abb">
+<svg viewBox="0 0 700 300" role="img" aria-label="Volumenarbeit eines Gases unter einem belasteten Kolben">
+  <defs><marker id="va-F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--F)"/></marker><marker id="va-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ort)"/></marker></defs>
+  <!-- vorher -->
+  <rect x="90" y="170" width="140" height="80" fill="var(--ort)" opacity="0.10"/>
+  <polyline points="90,60 90,250 230,250 230,60" fill="none" stroke="var(--text-2)" stroke-width="3"/>
+  <rect x="92" y="160" width="136" height="10" fill="var(--koerper-rand)"/>
+  <rect class="koerper" x="125" y="120" width="70" height="40"/><text class="fm" x="154" y="146">m</text>
+  <text x="128" y="214">p, V, T</text>
+  <text x="105" y="285">vorher</text>
+  <!-- nachher -->
+  <rect x="380" y="120" width="140" height="130" fill="var(--F)" opacity="0.10"/>
+  <polyline points="380,60 380,250 520,250 520,60" fill="none" stroke="var(--text-2)" stroke-width="3"/>
+  <rect x="382" y="110" width="136" height="10" fill="var(--koerper-rand)"/>
+  <rect class="koerper" x="415" y="70" width="70" height="40"/><text class="fm" x="444" y="96">m</text>
+  <text x="404" y="190">p, V + ΔV, T′</text>
+  <text x="395" y="285">nach Erwärmung</text>
+  <path d="M410 268 q8 -14 16 0 M440 268 q8 -14 16 0 M470 268 q8 -14 16 0" fill="none" stroke="var(--F)" stroke-width="2"/>
+  <line class="gestr" x1="230" y1="160" x2="560" y2="160"/>
+  <line x1="545" y1="160" x2="545" y2="113" stroke="var(--ort)" stroke-width="2" marker-end="url(#va-o)"/><text class="fm" x="553" y="142" style="fill:var(--ort)">Δh</text>
+  <line x1="450" y1="20" x2="450" y2="64" stroke="var(--F)" stroke-width="2.2" marker-end="url(#va-F)"/><text class="fm" x="458" y="40" style="fill:var(--F)">mg</text>
+  <text x="590" y="90">p = mg/A</text>
+  <text x="590" y="116">ΔV = AΔh</text>
+  <text x="590" y="142">Arbeit des Gases:</text>
+  <text x="590" y="162">mgΔh = pΔV</text>
+</svg>
+<figcaption>Ein Gas unter einem reibungsfreien, mit der Masse \(m\) belasteten Kolben (Fläche \(A\)) steht unter dem konstanten Druck \(p = mg/A\). Erwärmt man es, so dehnt es sich aus und hebt die Last: Es verrichtet die Arbeit \(p\,\Delta V\).</figcaption>
+</figure>
+<p>Wird das Gas langsam erwärmt, so dehnt es sich bei konstantem Druck aus und hebt den Kolben um \(\Delta h\). Die vom Gas verrichtete Arbeit ist die Hubarbeit</p>
+<div class="formel">$$W_\mathrm{Gas} = mg\,\Delta h = mg\,\frac{\Delta V}{A} = p\,\Delta V .$$</div>
+<p>Für eine infinitesimale Volumenänderung verrichtet das Gas die Arbeit \(p\,dV\). In der Bilanz des Gases, in der am System verrichtete Arbeit positiv zählt, steht deshalb \(\delta W = -p\,dV\). Bei einer Kompression (\(dV &lt; 0\)) wird dem Gas Energie zugeführt.</p>
+<div class="kern"><span class="etikett">Erster Hauptsatz mit Volumenarbeit</span>
+$$dU = \delta Q - p\,dV$$
+</div>
+<p>Damit lassen sich alle Zustandsänderungen des idealen Gases berechnen. Das ist der Gegenstand des nächsten Abschnitts.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.4</h4>
+<div class="mc" data-id="k7-6">
+<p class="f">Ein Gas wird in einer Fahrradpumpe schnell zusammengedrückt, ohne dass Wärme abfliesst. Welche Vorzeichen haben \(\Delta Q\), \(\Delta W\) und \(\Delta U\) (Konvention: zugeführt positiv)?</p>
+<ul>
+<li data-richtig>\(\Delta Q = 0\), \(\Delta W &gt; 0\), \(\Delta U &gt; 0\)</li>
+<li data-hinweis="Bei der Kompression ist dV negativ, also −p dV positiv.">\(\Delta Q = 0\), \(\Delta W &lt; 0\), \(\Delta U &lt; 0\)</li>
+<li data-hinweis="Ohne Wärmeaustausch ist ΔQ null.">\(\Delta Q &gt; 0\), \(\Delta W &gt; 0\), \(\Delta U &gt; 0\)</li>
+</ul>
+<div class="erklaerung"><p>Am Gas wird Arbeit verrichtet, \(\Delta W = -\int p\,dV &gt; 0\). Ohne Wärmeaustausch geht sie vollständig in innere Energie über; das Gas wird warm, was man an der Pumpe spürt.</p></div>
+</div>
+<div class="mc" data-id="k7-7">
+<p class="f">Warum schreibt man \(dU\), aber \(\delta Q\)?</p>
+<ul>
+<li data-hinweis="Die Grösse der Beiträge spielt keine Rolle.">weil \(\delta Q\) immer kleiner ist als \(dU\)</li>
+<li data-richtig>weil \(U\) eine Zustandsgrösse ist, \(Q\) aber vom Weg abhängt</li>
+<li data-hinweis="Auch Wärme kann zu- oder abgeführt werden; das ändert nichts an der Schreibweise.">weil Wärme nur zugeführt werden kann</li>
+</ul>
+<div class="erklaerung"><p>Zwischen denselben Zuständen kann man ein Gas etwa erst isochor erwärmen und dann isobar ausdehnen, oder umgekehrt. Die zugeführte Wärme ist verschieden, \(\Delta U\) dasselbe. Es gibt keine Funktion \(Q(p,V)\), deren Differential \(\delta Q\) wäre.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="zustandsaenderungen"><span class="nr">7.5</span>Zustandsänderungen idealer Gase</h2>
+
+<p>Der erste Hauptsatz bilanziert Wärme und Arbeit, legt aber nicht fest, wie sich die Zustandsgrössen während eines Prozesses ändern. Das hängt von den äusseren Bedingungen ab: Ein Gas kann in einem starren Gefäss, unter einem frei beweglichen Kolben, in gutem Wärmekontakt mit der Umgebung oder thermisch isoliert verändert werden. Für das ideale Gas lassen sich alle diese Fälle mit drei Gleichungen vollständig berechnen:</p>
+<div class="formel">$$pV = \nu RT,\qquad U = \tfrac f2\nu RT,\qquad dU = \delta Q - p\,dV .$$</div>
+<p>Der Zustand einer festen Gasmenge ist durch zwei der drei Grössen \(p\), \(V\), \(T\) bestimmt; die dritte folgt aus der Zustandsgleichung. Eine zusätzliche Bedingung, etwa \(V = \text{const}\), legt eine Kurve fest. Man zeichnet diese Kurven meist in der <strong>\(pV\)-Ebene</strong>, weil dort die Volumenarbeit als Fläche unter der Kurve erscheint: \(|W| = |\int p\,dV|\).</p>
+<p>Alle folgenden Rechnungen setzen <strong>quasistatische</strong> Prozesse voraus: Das Gas ist zu jedem Zeitpunkt im inneren Gleichgewicht, so dass \(p\) und \(T\) überall definiert sind und der Prozess als Kurve in der \(pV\)-Ebene dargestellt werden kann.</p>
+
+<h3><span class="nr">7.5.1</span>Wärmekapazitäten des idealen Gases</h3>
+<div class="mc vorhersage" data-id="k7-v-kolben">
+<p class="f">Ein Mol Gas soll um 10 K erwärmt werden, einmal in einem starren Gefäss und einmal unter einem frei beweglichen, belasteten Kolben. Wo braucht es mehr Wärme?</p>
+<ul>
+<li data-hinweis="Die innere Energie steigt in beiden Fällen gleich, denn sie hängt nur von T ab.">gleich viel in beiden Fällen</li>
+<li data-richtig>unter dem beweglichen Kolben</li>
+<li data-hinweis="Im starren Gefäss wird keine Arbeit verrichtet.">im starren Gefäss</li>
+</ul>
+<div class="erklaerung"><p>Unter dem Kolben dehnt sich das Gas aus und hebt die Last. Ein Teil der Wärme geht als Arbeit nach aussen und erhöht die Temperatur nicht. Für dieselbe Temperaturerhöhung braucht es daher mehr Wärme: \(C_p &gt; C_V\).</p></div>
+</div>
+<p><strong>(i) Isochore Erwärmung</strong>, \(V = \text{const}\). Die molare Wärmekapazität bei konstantem Volumen ist durch \(\delta Q = \nu C_{V,\mathrm{mol}}\,dT\) definiert. Wegen \(dV = 0\) wird keine Arbeit verrichtet, und der erste Hauptsatz ergibt \(dU = \delta Q = \nu C_{V,\mathrm{mol}}\,dT\). Die kalorische Zustandsgleichung liefert andererseits \(dU = \frac f2\nu R\,dT\). Der Vergleich ergibt</p>
+<div class="formel">$$C_{V,\mathrm{mol}} = \frac f2\,R .$$</div>
+<p>Da \(U\) beim idealen Gas nur von \(T\) abhängt, gilt \(\Delta U = \nu C_{V,\mathrm{mol}}\Delta T\) nicht nur bei konstantem Volumen, sondern für <em>jeden</em> Prozess. Die Isochore dient nur dazu, den Koeffizienten zu bestimmen.</p>
+<p><strong>(ii) Isobare Erwärmung</strong>, \(p = \text{const}\). Nun ist \(\delta Q = \nu C_{p,\mathrm{mol}}\,dT\), und der erste Hauptsatz lautet nach \(\delta Q\) aufgelöst \(\delta Q = dU + p\,dV\). Bei konstantem Druck folgt aus \(pV = \nu RT\) durch Differenzieren \(p\,dV = \nu R\,dT\). Einsetzen und Division durch \(dT\):</p>
+<div class="formel">$$\nu C_{p,\mathrm{mol}} = \frac{\delta Q}{dT} = \underbrace{\frac{dU}{dT}}_{\nu C_{V,\mathrm{mol}}} + \nu R\quad\Longrightarrow\quad C_{p,\mathrm{mol}} = C_{V,\mathrm{mol}} + R = \frac{f+2}{2}\,R .$$</div>
+<p><strong>Deutung.</strong> Bei konstantem Druck wird ein Teil der Wärme als Volumenarbeit an die Umgebung abgegeben; deshalb ist \(C_p &gt; C_V\). Die Differenz \(R\) ist für alle idealen Gase gleich, weil die Arbeit \(p\,dV = \nu R\,dT\) nicht vom Aufbau der Moleküle abhängt. Die Tabelle in 7.2.4 bestätigt das: Für alle Gase ist \(C_{p,\mathrm{mol}} - C_{V,\mathrm{mol}}\approx8.3\,\mathrm{J/(mol\,K)}\). Bei Festkörpern und Flüssigkeiten ist \(p\,dV\) wegen der geringen Ausdehnung vernachlässigbar, und \(C_p\approx C_V\).</p>
+<div class="kern"><span class="etikett">Adiabatenkoeffizient</span>
+$$\kappa = \frac{C_p}{C_V} = \frac{f+2}{f}$$
+<p>Einatomig \(\kappa = \frac53\approx1.67\), zweiatomig \(\frac75 = 1.40\), nichtlinear mehratomig \(\frac43\). Stets ist \(\kappa &gt; 1\), und \(\kappa\) sinkt mit der Zahl der Freiheitsgrade. Eine Messung von \(\kappa\) ist deshalb eine Messung von \(f\).</p>
+</div>
+
+<div class="sim" data-sim="kolben" data-nr="7.6"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Ein Mol Gas unter einem Kolben, darunter eine Heizung mit konstanter Leistung. Rechts die Energiebilanz: zugeführte Wärme \(Q\), am Gas verrichtete Arbeit \(W\) (negativ, wenn das Gas Arbeit abgibt) und Änderung der inneren Energie \(\Delta U\). <strong>Ausprobieren.</strong> Heize bei festgehaltenem Kolben: \(W = 0\), \(\Delta U = Q\), und \(Q/(\nu\Delta T)\) ergibt \(C_{V,\mathrm{mol}} = 12.5\,\mathrm{J/(mol\,K)}\) für das einatomige Gas. Löse den Kolben und heize erneut: Das Gas hebt die Last, \(W\) wird negativ, und für dieselbe Temperaturerhöhung braucht es mehr Wärme, nämlich \(C_{p,\mathrm{mol}} = 20.8\,\mathrm{J/(mol\,K)}\). Prüfe, dass \(-W/Q = R/C_{p,\mathrm{mol}}\) ist: beim einatomigen Gas 40 %, beim zweiatomigen nur 29 %.</p>
+
+<h3><span class="nr">7.5.2</span>Isochore und isobare Prozesse</h3>
+<p>Experimentell sind das die einfachsten Randbedingungen: Ein festgesetzter Kolben hält das Volumen konstant, eine konstante Last auf einem frei beweglichen Kolben den Druck. In der \(pV\)-Ebene sind Isochoren senkrechte, Isobaren waagrechte Geraden.</p>
+<p><strong>Isochor</strong>, \(V = \text{const}\): Aus \(pV = \nu RT\) folgt \(p_2/p_1 = T_2/T_1\). Es wird keine Arbeit verrichtet, die gesamte Wärme ändert die innere Energie:</p>
+<div class="formel">$$W_{12} = 0,\qquad Q_{12} = \Delta U = \nu C_{V,\mathrm{mol}}(T_2 - T_1) .$$</div>
+<p><strong>Isobar</strong>, \(p = \text{const}\): Hier ist \(V_2/V_1 = T_2/T_1\) und</p>
+<div class="formel">$$W_{12} = -\int_{V_1}^{V_2}p\,dV = -p\,(V_2 - V_1),\qquad Q_{12} = \nu C_{p,\mathrm{mol}}(T_2 - T_1) .$$</div>
+<p>\(W_{12}\) ist negativ bei Expansion (das Gas verrichtet Arbeit) und positiv bei Kompression. Kontrolle mit dem ersten Hauptsatz: Mit \(p\,(V_2 - V_1) = \nu R\,(T_2 - T_1)\) ist \(Q_{12} + W_{12} = \nu(C_{p,\mathrm{mol}} - R)(T_2 - T_1) = \nu C_{V,\mathrm{mol}}(T_2 - T_1) = \Delta U\).</p>
+
+<h3><span class="nr">7.5.3</span>Isotherme und adiabatische Prozesse</h3>
+<p>Wird ein Gas in einer Luftpumpe komprimiert, ändern sich \(p\) und \(V\) gleichzeitig. Wie viel Wärme dabei mit der Umgebung ausgetauscht wird, hängt davon ab, wie schnell der Prozess im Vergleich zum Wärmeaustausch abläuft. Es gibt zwei Grenzfälle:</p>
+<ul>
+<li><strong>isotherm:</strong> Das Gas steht in gutem Wärmekontakt mit einem Reservoir, das die Temperatur konstant hält; dann ist \(dT = 0\) und beim idealen Gas \(dU = 0\);</li>
+<li><strong>adiabatisch:</strong> Es findet kein Wärmeaustausch statt, \(\delta Q = 0\).</li>
+</ul>
+<p><strong>Zeitskalen.</strong> Welcher Fall vorliegt, entscheiden drei Zeiten: die Zeit \(\tau_\mathrm{intern}\), in der sich im Gas Druck und Temperatur ausgleichen (bestimmt durch die Schallgeschwindigkeit), die Zeit \(\tau_\mathrm{Austausch}\) für den Temperaturausgleich mit der Umgebung und die Dauer \(\tau_\mathrm{Prozess}\) des Vorgangs. Für einen Zylinder von 20 cm Länge ist \(\tau_\mathrm{intern}\approx0.2\,\mathrm m/(340\,\mathrm{m/s})\approx1\,\mathrm{ms}\) und \(\tau_\mathrm{Austausch}\approx1\,\mathrm s\). Damit gilt</p>
+<div class="formel">$$\text{adiabatisch:}\ \ \tau_\mathrm{intern}\ll\tau_\mathrm{Prozess}\ll\tau_\mathrm{Austausch},\qquad\text{isotherm:}\ \ \tau_\mathrm{intern},\,\tau_\mathrm{Austausch}\ll\tau_\mathrm{Prozess} .$$</div>
+<p>Ein Kolbenhub in 0.1 s ist also adiabatisch, einer in 10 s isotherm. In beiden Fällen muss der Prozess langsam gegen \(\tau_\mathrm{intern}\) sein, damit er quasistatisch ist.</p>
+
+<p><strong>Isotherm</strong>, \(T = \text{const}\): Aus \(pV = \nu RT\) folgt \(p = \nu RT/V\); Isothermen sind Hyperbeln in der \(pV\)-Ebene. Wegen \(dU = 0\) verlangt der erste Hauptsatz \(\delta Q = -\delta W = p\,dV\): Die gesamte am Gas verrichtete Arbeit geht als Wärme an das Reservoir und umgekehrt.</p>
+<div class="formel">$$W_{12} = -\int_{V_1}^{V_2}\frac{\nu RT}{V}\,dV = -\nu RT\ln\frac{V_2}{V_1},\qquad Q_{12} = -W_{12} = \nu RT\ln\frac{V_2}{V_1} .$$</div>
+<p>Bei isothermer Expansion nimmt das Gas Wärme auf und gibt dieselbe Energie als Arbeit ab; bei Kompression ist es umgekehrt.</p>
+
+<p><strong>Adiabatisch</strong>, \(\delta Q = 0\): Nun ändert die Arbeit die innere Energie direkt, \(dU = -p\,dV\). Bei Kompression steigt die Temperatur, bei Expansion sinkt sie. Daraus folgt die Form der Adiabate.</p>
+<details class="herleitung" open><summary>Herleitung der Adiabatengleichungen<span class="zusatz">Trennung der Variablen</span></summary><div class="inhalt">
+<p><span class="schritt">Differentialgleichung</span>Mit \(dU = \nu C_{V,\mathrm{mol}}\,dT\) und \(p = \nu RT/V\):</p>
+$$\nu C_{V,\mathrm{mol}}\,dT = -\nu R\,\frac TV\,dV .$$
+<p><span class="schritt">Trennung der Variablen</span>Division durch \(\nu C_{V,\mathrm{mol}}T\) und \(R/C_{V,\mathrm{mol}} = (C_{p,\mathrm{mol}} - C_{V,\mathrm{mol}})/C_{V,\mathrm{mol}} = \kappa - 1\):</p>
+$$\frac{dT}{T} = -(\kappa - 1)\,\frac{dV}{V} .$$
+<p><span class="schritt">Integration</span>von \((T_1, V_1)\) bis \((T_2, V_2)\):</p>
+$$\ln\frac{T_2}{T_1} = -(\kappa - 1)\ln\frac{V_2}{V_1}\quad\Longleftrightarrow\quad\frac{T_2}{T_1} = \Bigl(\frac{V_1}{V_2}\Bigr)^{\kappa-1},$$
+<p>also \(TV^{\kappa-1} = \text{const}\).</p>
+<p><span class="schritt">Andere Variablen</span>Mit \(T = pV/(\nu R)\) wird daraus \(pV\cdot V^{\kappa-1} = pV^\kappa = \text{const}\); mit \(V = \nu RT/p\) entsprechend \(T^\kappa p^{1-\kappa} = \text{const}\). Konstante Faktoren wandern jeweils in die Konstante.</p>
+</div></details>
+<div class="kern"><span class="etikett">Adiabatengleichungen (Poisson)</span>
+$$pV^\kappa = \text{const},\qquad TV^{\kappa-1} = \text{const},\qquad T^\kappa p^{1-\kappa} = \text{const}$$
+<p>Für quasistatische adiabatische Prozesse des idealen Gases. Die am Gas verrichtete Arbeit ist \(W_{12} = \Delta U = \nu C_{V,\mathrm{mol}}(T_2 - T_1)\).</p>
+</div>
+<details class="loesung"><summary>Beispiel: Feuerpumpe<span class="zusatz">adiabatische Kompression</span></summary><div class="inhalt">
+<p><span class="schritt">Gesucht</span>Die Endtemperatur, wenn Luft (\(\kappa = 1.4\)) von 293 K schnell auf ein Zehntel ihres Volumens verdichtet wird.</p>
+<p><span class="schritt">Rechnung</span>\(T_2 = T_1(V_1/V_2)^{\kappa-1} = 293\,\mathrm K\cdot10^{0.4}\approx736\,\mathrm K\approx460\,{}^\circ\mathrm C\). Das genügt, um ein Stück Zunder zu entzünden; nach demselben Prinzip zündet der Dieselmotor ohne Zündkerze.</p>
+<p><span class="schritt">Vergleich</span>Isotherm bliebe die Temperatur bei 293 K, und der Druck stiege nur auf das Zehnfache statt auf das \(10^{1.4}\approx25\)-fache.</p>
+<p><span class="schritt">Kontrolle</span>Für \(\kappa\to1\) (sehr viele Freiheitsgrade) geht das Ergebnis in den isothermen Fall über: Die zugeführte Energie verteilt sich auf so viele Freiheitsgrade, dass \(T\) kaum steigt.</p>
+</div></details>
+<p><strong>Isotherme und Adiabate im Vergleich.</strong> Die Steigungen in der \(pV\)-Ebene folgen durch Differenzieren von \(pV = \text{const}\) bzw. \(pV^\kappa = \text{const}\):</p>
+<div class="formel">$$\text{Isotherme: }\frac{dp}{dV} = -\frac pV,\qquad\text{Adiabate: }\frac{dp}{dV} = -\kappa\,\frac pV .$$</div>
+<p>Wegen \(\kappa &gt; 1\) ist die Adiabate durch denselben Punkt steiler. Physikalisch: Bei adiabatischer Expansion sinkt zusätzlich die Temperatur, deshalb fällt der Druck stärker als bei konstanter Temperatur.</p>
+
+<div class="mc vorhersage" data-id="k7-v-adiabate">
+<p class="f">Ein Gas wird vom selben Anfangszustand einmal isotherm und einmal adiabatisch auf das halbe Volumen komprimiert. Welche Kompression erfordert mehr Arbeit?</p>
+<ul>
+<li data-hinweis="Vergleiche die Flächen unter den beiden Kurven.">die isotherme</li>
+<li data-richtig>die adiabatische</li>
+<li data-hinweis="Die Kurven verlaufen verschieden steil.">beide gleich viel</li>
+</ul>
+<div class="erklaerung"><p>Bei der adiabatischen Kompression steigt die Temperatur und damit der Druck stärker; die Adiabate liegt beim Verdichten über der Isotherme, die Fläche darunter ist grösser. Bei der isothermen Kompression fliesst die zugeführte Energie laufend als Wärme ab.</p></div>
+</div>
+
+<div class="sim" data-sim="pv" data-nr="7.7"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Links der Prozessweg in der \(pV\)-Ebene, zum Vergleich die Isotherme und die Adiabate durch den Startpunkt; die getönte Fläche ist der Betrag der Arbeit. Rechts die Bilanz des ersten Hauptsatzes. <strong>Ausprobieren.</strong> Komprimiere dasselbe Gas isotherm und adiabatisch auf 10 L: Die adiabatische Kompression endet bei höherem Druck und erfordert mehr Arbeit. Wechsle die Gasart: Je mehr Freiheitsgrade, desto kleiner \(\kappa\), und die Adiabate nähert sich der Isotherme. Die Zeile «W numerisch integriert» berechnet \(-\int p\,dV\) unabhängig von der geschlossenen Formel; beide stimmen überein.</p>
+
+<h3><span class="nr">7.5.4</span>Rüchardt-Versuch</h3>
+<p>Eine Kugel der Masse \(m\) schliesst den senkrechten Hals (Querschnitt \(A\)) einer Flasche mit dem Gasvolumen \(V_0\) dicht ab. In der Ruhelage trägt der Gasdruck \(p_0 = p_L + mg/A\) das Gewicht der Kugel und den äusseren Luftdruck. Ausgelenkt schwingt die Kugel auf dem Gaspolster wie auf einer Feder. Ihre Frequenz verrät \(\kappa\).</p>
+<details class="herleitung" open><summary>Herleitung der Schwingungsfrequenz<span class="zusatz">Adiabate linearisieren</span></summary><div class="inhalt">
+<p><span class="schritt">Modell</span>Die Schwingung ist schnell gegen den Wärmeaustausch, also adiabatisch; die Auslenkung \(x\) ist klein, \(Ax\ll V_0\). Wir ersetzen die Adiabate durch ihre Tangente im Ruhepunkt: \(dp/dV = -\kappa\,p/V\approx-\kappa\,p_0/V_0\).</p>
+<p><span class="schritt">Druckänderung</span>Hebt sich die Kugel um \(x\), wächst das Volumen um \(Ax\), und</p>
+$$p(x) - p_0 = -\kappa\,\frac{p_0}{V_0}\,Ax .$$
+<p><span class="schritt">Kraft</span>Die Druckänderung wirkt auf die Kugelfläche \(A\):</p>
+$$F = \bigl(p(x) - p_0\bigr)A = -\underbrace{\kappa\,\frac{p_0A^2}{V_0}}_{D_\mathrm{Luft}}\,x .$$
+<p>Das ist eine lineare Rückstellkraft. Die Kugel schwingt harmonisch mit \(\omega_0^2 = D_\mathrm{Luft}/m\).</p>
+<p><span class="schritt">Kontrolle der Einheit</span>\([p_0A^2/(mV_0)] = \mathrm{N/m^2}\cdot\mathrm{m^4}/(\mathrm{kg\,m^3}) = \mathrm{s^{-2}}\).</p>
+</div></details>
+<div class="kern"><span class="etikett">Rüchardt-Versuch</span>
+$$\omega_0^2 = \kappa\,\frac{p_0A^2}{mV_0}\qquad\Longrightarrow\qquad\kappa = \frac{4\pi^2mV_0}{p_0A^2T^2},\qquad f = \frac{2}{\kappa - 1}$$
+</div>
+<p>Unter isothermer Annahme fehlte der Faktor \(\kappa\); die Periode wäre um \(\sqrt\kappa\) länger. Die Messung bestätigt den adiabatischen Wert und liefert für Luft \(\kappa\approx1.4\), also \(f = 5\): Die Moleküle der Luft sind zweiatomig, und ihre Schwingung ist bei Raumtemperatur eingefroren.</p>
+
+<div class="sim" data-sim="ruechardt" data-nr="7.8"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Die Kugel schwingt im Flaschenhals (Auslenkung im Bild stark überhöht); darunter der momentane Überdruck im Gas. Rechts die gemessene Auslenkung und gestrichelt die Vorhersage unter isothermer Annahme. <strong>Ausprobieren.</strong> Die beiden Kurven laufen schnell auseinander; die Messung folgt der adiabatischen. Halbiere das Volumen: Die «Luftfeder» wird doppelt so steif, die Periode sinkt um \(\sqrt2\). Fülle die Flasche mit Argon: \(\kappa\) steigt auf \(\frac53\), die Periode wird kürzer, und aus ihr folgt \(f = 3\). Die letzte Zeile rechnet aus der Periode rückwärts auf die Zahl der Freiheitsgrade, genau wie im Experiment.</p>
+
+<p>Die Energiebilanz der Rüchardt-Schwingung führt zum nächsten Begriff. Bei jeder Kompression wird am Gas Arbeit verrichtet, bei der folgenden Expansion gibt es sie wieder ab. Das Gas läuft in der \(pV\)-Ebene dieselbe Adiabate hin und zurück: ein geschlossener Prozess, der keine Fläche umschliesst, mit der Nettoarbeit null. Heizt man das Gas jedoch jeweils im Zustand grösster Kompression und kühlt es im Zustand grösster Expansion, so laufen Hin- und Rückweg auf verschiedenen Adiabaten. Der Prozess umschliesst eine Fläche, und pro Umlauf wird Arbeit gewonnen; umgekehrt durchlaufen, wird Wärme gepumpt.</p>
+
+<h3><span class="nr">7.5.5</span>Kreisprozesse</h3>
+<p>Ein <strong>Kreisprozess</strong> führt ein System über eine Folge von Zustandsänderungen in seinen Anfangszustand zurück. Alle Zustandsgrössen nehmen wieder ihren Anfangswert an:</p>
+<div class="formel">$$\oint dU = \oint dV = \oint dp = \oint dT = 0 .$$</div>
+<p>Für die Prozessgrössen gilt das nicht. Aus \(\oint dU = 0\) und dem ersten Hauptsatz folgt aber</p>
+<div class="formel">$$Q_\mathrm{zu} - Q_\mathrm{ab} = \oint\delta Q = -\oint\delta W = \oint p\,dV ,$$</div>
+<p>wobei \(Q_\mathrm{zu}\) und \(Q_\mathrm{ab}\) die Beträge der pro Umlauf aufgenommenen und abgegebenen Wärme sind. \(\oint p\,dV\) ist die vom Gas pro Umlauf netto abgegebene Arbeit: die in der \(pV\)-Ebene umschlossene Fläche, positiv bei Umlauf im Uhrzeigersinn. Ein Kreisprozess wandelt also die Differenz \(Q_\mathrm{zu} - Q_\mathrm{ab}\) in Arbeit um, oder umgekehrt.</p>
+<p>Technisch arbeitet ein Kreisprozess zwischen zwei <strong>Wärmereservoirs</strong> der Temperaturen \(T_\mathrm{hoch}\) und \(T_\mathrm{tief}\). Je nach Umlaufsinn unterscheidet man:</p>
+<ul>
+<li>Die <strong>Wärmekraftmaschine</strong> (WKM) soll möglichst viel Arbeit abgeben. Man erwärmt das komprimierte Gas weiter und kühlt das expandierte weiter ab. Die Expansion verläuft dann bei höherem Druck als die Kompression, und es bleibt Arbeit übrig.</li>
+<li>Die <strong>Wärmepumpe</strong> (WP) soll möglichst viel Wärme \(Q_\mathrm{ab}\) an das warme Reservoir abgeben, der <strong>Kühlschrank</strong> (KS) möglichst viel Wärme \(Q_\mathrm{zu}\) aus dem kalten Reservoir entnehmen. Beide durchlaufen den Prozess im umgekehrten Sinn und benötigen Arbeit: Die Kompression erwärmt das Gas, so dass es Wärme an das warme Reservoir abgeben kann; die Expansion kühlt es, so dass es Wärme aus dem kalten Reservoir aufnehmen kann.</li>
+</ul>
+<figure class="abb">
+<svg viewBox="0 0 700 260" role="img" aria-label="Energieflüsse von Wärmekraftmaschine und Wärmepumpe">
+  <defs><marker id="ef-F" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--F)"/></marker><marker id="ef-o" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ort)"/></marker><marker id="ef-e" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--energie)"/></marker></defs>
+  <rect x="40" y="16" width="260" height="34" fill="var(--F)" opacity="0.12"/><text x="170" y="38" text-anchor="middle" style="fill:var(--F)">warmes Reservoir, T<tspan baseline-shift="sub" font-size="10">hoch</tspan></text>
+  <rect x="40" y="210" width="260" height="34" fill="var(--ort)" opacity="0.12"/><text x="170" y="232" text-anchor="middle" style="fill:var(--ort)">kaltes Reservoir, T<tspan baseline-shift="sub" font-size="10">tief</tspan></text>
+  <circle cx="170" cy="130" r="32" fill="var(--papier)" stroke="var(--text)" stroke-width="2"/><text x="170" y="135" text-anchor="middle">WKM</text>
+  <line x1="170" y1="52" x2="170" y2="94" stroke="var(--F)" stroke-width="7" marker-end="url(#ef-F)"/><text class="fm" x="184" y="78">Q<tspan baseline-shift="sub" font-size="11">zu</tspan></text>
+  <line x1="170" y1="164" x2="170" y2="204" stroke="var(--ort)" stroke-width="4" marker-end="url(#ef-o)"/><text class="fm" x="184" y="190">Q<tspan baseline-shift="sub" font-size="11">ab</tspan></text>
+  <line x1="204" y1="130" x2="272" y2="130" stroke="var(--energie)" stroke-width="4" marker-end="url(#ef-e)"/><text class="fm" x="282" y="135" style="fill:var(--energie)">W</text>
+  <rect x="400" y="16" width="260" height="34" fill="var(--F)" opacity="0.12"/><text x="530" y="38" text-anchor="middle" style="fill:var(--F)">warmes Reservoir (Haus)</text>
+  <rect x="400" y="210" width="260" height="34" fill="var(--ort)" opacity="0.12"/><text x="530" y="232" text-anchor="middle" style="fill:var(--ort)">kaltes Reservoir (Aussenluft)</text>
+  <circle cx="530" cy="130" r="32" fill="var(--papier)" stroke="var(--text)" stroke-width="2"/><text x="530" y="135" text-anchor="middle">WP, KS</text>
+  <line x1="530" y1="96" x2="530" y2="56" stroke="var(--F)" stroke-width="7" marker-end="url(#ef-F)"/><text class="fm" x="544" y="80">Q<tspan baseline-shift="sub" font-size="11">ab</tspan></text>
+  <line x1="530" y1="206" x2="530" y2="168" stroke="var(--ort)" stroke-width="4" marker-end="url(#ef-o)"/><text class="fm" x="544" y="192">Q<tspan baseline-shift="sub" font-size="11">zu</tspan></text>
+  <line x1="632" y1="130" x2="566" y2="130" stroke="var(--energie)" stroke-width="4" marker-end="url(#ef-e)"/><text class="fm" x="640" y="135" style="fill:var(--energie)">W</text>
+</svg>
+<figcaption>Energieflüsse pro Umlauf, Pfeilbreite proportional zur Energie. Links die Wärmekraftmaschine: Sie nimmt \(Q_\mathrm{zu}\) vom warmen Reservoir auf, gibt \(Q_\mathrm{ab}\) an das kalte ab und liefert die Differenz als Arbeit. Rechts Wärmepumpe und Kühlschrank: derselbe Prozess rückwärts, angetrieben durch die Arbeit \(W\); es gilt \(Q_\mathrm{ab} = Q_\mathrm{zu} + W\).</figcaption>
+</figure>
+<p>Die Güte einer Maschine misst man mit dem Verhältnis von Nutzen zu Aufwand. \(W\) bezeichnet den Betrag der pro Umlauf abgegebenen bzw. aufgewendeten Arbeit.</p>
+<div class="kern"><span class="etikett">Wirkungsgrad und Leistungszahlen</span>
+$$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{ab}}{Q_\mathrm{zu}} &lt; 1,\qquad\varepsilon_\mathrm{WP} = \frac{Q_\mathrm{ab}}{W},\qquad\varepsilon_\mathrm{KS} = \frac{Q_\mathrm{zu}}{W}$$
+</div>
+<ul>
+<li>Der <strong>Wirkungsgrad</strong> \(\eta\) ist kleiner als eins, solange Wärme an das kalte Reservoir abgegeben wird.</li>
+<li>Die <strong>Leistungszahlen</strong> \(\varepsilon\) können grösser als eins sein, denn sie setzen die <em>transportierte</em> Wärme ins Verhältnis zur Arbeit, die nur den Transport antreibt. Das widerspricht der Energieerhaltung nicht.</li>
+<li>Wegen \(Q_\mathrm{ab} = Q_\mathrm{zu} + W\) gilt \(\varepsilon_\mathrm{WP} = \varepsilon_\mathrm{KS} + 1\).</li>
+</ul>
+
+<div class="sim" data-sim="kreisprozess" data-nr="7.9"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Links ein Kreisprozess von einem Mol Luft in der \(pV\)-Ebene. Rot sind die Teilwege, auf denen das Gas Wärme aufnimmt, blau jene, auf denen es Wärme abgibt, grau die adiabatischen; die getönte Fläche ist die Nettoarbeit. Rechts die Energieflüsse pro Umlauf. <strong>Ausprobieren.</strong> Beim Stirling-Prozess wird Wärme auf der heissen Isotherme aufgenommen und auf der kalten abgegeben; auch auf den Isochoren wird Wärme ausgetauscht. Kehre den Umlaufsinn um: Alle Pfeile kehren sich um, aus der Wärmekraftmaschine wird eine Wärmepumpe, und die Leistungszahl ist grösser als eins. Vergrössere beim Otto-Prozess das Volumenverhältnis \(r\): Der Wirkungsgrad steigt nach \(\eta = 1 - r^{1-\kappa}\), unabhängig von \(T_\mathrm{hoch}\). Bei keinem Prozess und keiner Einstellung erreicht \(\eta\) den Wert eins: \(Q_\mathrm{ab}\) bleibt stets positiv.</p>
+
+<p>Ob sich \(Q_\mathrm{ab}\) bei einer Wärmekraftmaschine durch eine geschicktere Prozessführung beliebig klein machen lässt, beantwortet der erste Hauptsatz nicht. Das ist die Frage des zweiten Hauptsatzes.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.5</h4>
+<div class="zahl" data-id="k7-z6" data-wert="208" data-tol="0.02" data-einheit="J">
+<p class="f">Ein Mol eines einatomigen idealen Gases wird bei konstantem Druck um 10 K erwärmt. Welche Wärme ist zuzuführen?</p>
+<div class="erklaerung"><p>\(Q = \nu C_{p,\mathrm{mol}}\Delta T = \frac52\cdot8.314\cdot10\,\mathrm J = 208\,\mathrm J\). Davon erhöhen \(\frac32R\Delta T = 125\,\mathrm J\) die innere Energie, \(R\Delta T = 83\,\mathrm J\) gehen als Volumenarbeit an die Umgebung.</p></div>
+</div>
+<div class="zahl" data-id="k7-z7" data-wert="1.73" data-tol="0.02" data-einheit="kJ">
+<p class="f">Welche Arbeit ist nötig, um ein Mol Gas bei 300 K isotherm auf das halbe Volumen zu komprimieren?</p>
+<div class="erklaerung"><p>\(W = -\nu RT\ln(V_2/V_1) = 8.314\cdot300\cdot\ln2\,\mathrm J = 1.73\,\mathrm{kJ}\). Dieselbe Energie wird als Wärme an das Reservoir abgegeben.</p></div>
+</div>
+<div class="zahl" data-id="k7-z8" data-wert="2.64" data-tol="0.02" data-einheit="">
+<p class="f">Um welchen Faktor steigt der Druck, wenn Luft (\(\kappa = 1.4\)) adiabatisch auf die Hälfte komprimiert wird?</p>
+<div class="erklaerung"><p>\(p_2/p_1 = (V_1/V_2)^\kappa = 2^{1.4} = 2.64\); isotherm wäre es der Faktor 2.</p></div>
+</div>
+<div class="mc" data-id="k7-8">
+<p class="f">Beim Rüchardt-Versuch mit Luft ist die gemessene Periode um den Faktor \(\sqrt{1.4}\) kürzer als die unter isothermer Annahme berechnete. Was folgt daraus?</p>
+<ul>
+<li data-hinweis="Isotherm wäre die Periode gerade die berechnete.">Der Prozess ist isotherm, und die Luft ist einatomig.</li>
+<li data-richtig>Der Prozess ist adiabatisch, und die Luftmoleküle haben fünf angeregte Freiheitsgrade.</li>
+<li data-hinweis="Reibung verlängert die Periode allenfalls geringfügig und erklärt keinen festen Faktor.">Die Kugel wird durch Reibung beschleunigt.</li>
+</ul>
+<div class="erklaerung"><p>Die Luftfeder ist um \(\kappa = 1.4\) steifer als isotherm; \(f = 2/(\kappa - 1) = 5\): drei Translationen und zwei Rotationen zweiatomiger Moleküle.</p></div>
+</div>
+<div class="zahl" data-id="k7-z9" data-wert="3" data-tol="0.01" data-einheit="kJ">
+<p class="f">Eine Wärmepumpe gibt pro Umlauf 4 kJ Wärme an ein Haus ab und benötigt dafür 1 kJ Arbeit. Wie viel Wärme entnimmt sie dem kalten Reservoir?</p>
+<div class="erklaerung"><p>\(Q_\mathrm{zu} = Q_\mathrm{ab} - W = 3\,\mathrm{kJ}\). Die Leistungszahl ist \(\varepsilon_\mathrm{WP} = 4\): Die Arbeit wird nicht in Wärme «vervielfacht», sondern transportiert Wärme aus der Umgebung ins Haus.</p></div>
+</div>
+<div class="mc" data-id="k7-9">
+<p class="f">Ein Kreisprozess wird in der \(pV\)-Ebene im Gegenuhrzeigersinn durchlaufen. Was gilt?</p>
+<ul>
+<li data-hinweis="Bei Umlauf im Uhrzeigersinn gibt das Gas Arbeit ab.">Das Gas gibt netto Arbeit ab.</li>
+<li data-richtig>Am Gas wird netto Arbeit verrichtet, und es transportiert Wärme vom kalten zum warmen Reservoir.</li>
+<li data-hinweis="Die umschlossene Fläche ist nicht null.">Die Nettoarbeit ist null, weil das Gas in den Anfangszustand zurückkehrt.</li>
+</ul>
+<div class="erklaerung"><p>Die Kompression verläuft nun bei höherem Druck als die Expansion; die umschlossene Fläche ist die aufgewendete Arbeit. Das ist der Betrieb als Wärmepumpe oder Kühlschrank.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="uebungen"><span class="nr">7.6</span>Übungsaufgaben</h2>
+
+<h3>Aufgabe 1 · Ballon in flüssigem Stickstoff</h3>
+<p>Ein Luftballon von 5 L wird bei 20 °C in flüssigen Stickstoff (77 K) getaucht. Welches Volumen hätte er, wenn die Luft ein ideales Gas bliebe? Was beobachtet man tatsächlich?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>Der Druck im schlaffen Ballon bleibt etwa gleich, also \(V_2 = V_1T_2/T_1 = 5\,\mathrm L\cdot77/293 = 1.3\,\mathrm L\). Tatsächlich schrumpft er noch stärker, weil Sauerstoff (Siedepunkt 90 K) kondensiert: Das Modell des idealen Gases versagt nahe der Verflüssigung. Herausgenommen bläht sich der Ballon wieder auf.</p>
+</div></details>
+
+<h3>Aufgabe 2 · Reifendruck</h3>
+<p>Ein Autoreifen wird bei 10 °C auf einen Überdruck von 2.2 bar gepumpt (Luftdruck 1.0 bar). Nach schneller Fahrt hat die Luft im Reifen 40 °C. Wie gross ist nun der Überdruck, wenn das Volumen konstant bleibt?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>Massgebend ist der absolute Druck: \(p_1 = 3.2\,\mathrm{bar}\). Isochor: \(p_2 = p_1T_2/T_1 = 3.2\cdot313/283\,\mathrm{bar} = 3.54\,\mathrm{bar}\), also ein Überdruck von 2.54 bar. Mit Überdrücken gerechnet erhielte man fälschlich 2.43 bar.</p>
+</div></details>
+
+<h3>Aufgabe 3 · Luft im Zimmer</h3>
+<p>Ein Zimmer misst 5 m × 4 m × 2.5 m. Wie viel Luft (Molmasse 29 g/mol) entweicht durch die Ritzen, wenn die Heizung es bei konstantem Druck 1.0 bar von 15 °C auf 22 °C erwärmt? Ändert sich die innere Energie der Luft im Zimmer?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>\(\nu = pV/(RT)\): bei 288 K sind es 2088 mol, bei 295 K 2038 mol. Es entweichen 49 mol, also 1.4 kg Luft. Die innere Energie der Luft im Zimmer ist \(U = \frac52\nu RT = \frac52pV\) und bleibt bei konstantem \(p\) und \(V\) gleich: Die Heizung erhöht die Temperatur, aber die zugeführte Energie verlässt das Zimmer mit der entweichenden Luft.</p>
+</div></details>
+
+<h3>Aufgabe 4 · Dieselmotor</h3>
+<p>Ein Dieselmotor verdichtet Luft (\(\kappa = 1.4\)) von 1 bar und 50 °C adiabatisch im Verhältnis 18 : 1. Wie hoch sind Endtemperatur und Enddruck? Wie viel Arbeit erfordert das pro Mol?</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>\(T_2 = 323\,\mathrm K\cdot18^{0.4} = 1026\,\mathrm K\) (rund 750 °C, über der Selbstzündtemperatur von Dieselkraftstoff), \(p_2 = 1\,\mathrm{bar}\cdot18^{1.4} = 57\,\mathrm{bar}\). Arbeit \(W = \nu C_{V,\mathrm{mol}}\Delta T = \frac52\cdot8.314\cdot703\,\mathrm J = 14.6\,\mathrm{kJ}\) pro Mol.</p>
+</div></details>
+
+<h3>Aufgabe 5 · Rechteckprozess</h3>
+<p>Ein Mol eines einatomigen idealen Gases durchläuft im Uhrzeigersinn ein Rechteck in der \(pV\)-Ebene zwischen 1 bar und 2 bar sowie 10 L und 20 L. Bestimme die Nettoarbeit, die aufgenommene Wärme und den Wirkungsgrad.</p>
+<details class="loesung"><summary>Lösung</summary><div class="inhalt">
+<p>Nettoarbeit = Fläche: \(W = 1\,\mathrm{bar}\cdot10\,\mathrm L = 1000\,\mathrm J\). Wärme wird aufgenommen auf der Isochore bei 10 L (von 1 auf 2 bar) und der Isobare bei 2 bar (von 10 auf 20 L). Mit \(pV = \nu RT\): \(Q_1 = \frac32V\Delta p = \frac32\cdot10\,\mathrm L\cdot1\,\mathrm{bar} = 1500\,\mathrm J\), \(Q_2 = \frac52p\Delta V = \frac52\cdot2\,\mathrm{bar}\cdot10\,\mathrm L = 5000\,\mathrm J\). Also \(Q_\mathrm{zu} = 6500\,\mathrm J\) und \(\eta = 1000/6500 = 15\,\%\).</p>
+</div></details>
+
+<!-- ================================================================ -->
+<h2 id="zusammenfassung"><span class="nr">7.7</span>Zusammenfassung</h2>
+<table class="tabelle">
+<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
+<tbody>
+<tr><td>Zustand, Prozess</td><td>Zustandsgrössen (\(p, V, T, U\)) hängen nur vom Zustand ab; Wärme \(Q\) und Arbeit \(W\) vom Weg. Extensiv: \(m, N, V, U\); intensiv: \(p, T, \rho\).</td></tr>
+<tr><td>Nullter Hauptsatz</td><td>Thermisches Gleichgewicht ist transitiv; die Temperatur ist universell vergleichbar.</td></tr>
+<tr><td>Absolute Temperatur</td><td>\(T/\mathrm K = \vartheta/{}^\circ\mathrm C + 273.15\); in Gesetzen stets \(T\) in Kelvin.</td></tr>
+<tr><td>Wärmekapazität</td><td>\(Q = C\Delta T = cm\Delta T = \nu C_\mathrm{mol}\Delta T\); hängt von den Bedingungen ab (\(C_p\), \(C_V\)).</td></tr>
+<tr><td>Ideales Gas</td><td>\(pV = Nk_BT = \nu RT\), \(R = 8.314\,\mathrm{J/(mol\,K)}\).</td></tr>
+<tr><td>Kinetische Gastheorie</td><td>\(pV = \frac23N\langle E_\mathrm{kin}\rangle\), \(\langle E_\mathrm{kin}\rangle = \frac32k_BT\), \(v_\mathrm{rms} = \sqrt{3k_BT/m}\).</td></tr>
+<tr><td>Gleichverteilung</td><td>\(\frac12k_BT\) je quadratischem Freiheitsgrad; \(U = \frac f2Nk_BT\), \(C_{V,\mathrm{mol}} = \frac f2R\); Festkörper \(3R\); eingefrorene Freiheitsgrade zählen nicht.</td></tr>
+<tr><td>Erster Hauptsatz</td><td>\(dU = \delta Q + \delta W\), Volumenarbeit \(\delta W = -p\,dV\); zugeführte Energie positiv.</td></tr>
+<tr><td>Wärmekapazitäten</td><td>\(C_{p,\mathrm{mol}} = C_{V,\mathrm{mol}} + R\), \(\kappa = (f+2)/f\); \(\Delta U = \nu C_{V,\mathrm{mol}}\Delta T\) für jeden Prozess.</td></tr>
+<tr><td>Isochor, isobar</td><td>\(W = 0\), \(Q = \nu C_{V,\mathrm{mol}}\Delta T\); \(W = -p\Delta V\), \(Q = \nu C_{p,\mathrm{mol}}\Delta T\).</td></tr>
+<tr><td>Isotherm</td><td>\(\Delta U = 0\), \(Q = -W = \nu RT\ln(V_2/V_1)\).</td></tr>
+<tr><td>Adiabatisch</td><td>\(pV^\kappa\), \(TV^{\kappa-1}\), \(T^\kappa p^{1-\kappa}\) konstant; \(W = \Delta U\); Adiabate steiler als Isotherme.</td></tr>
+<tr><td>Rüchardt</td><td>\(\omega_0^2 = \kappa p_0A^2/(mV_0)\); misst \(\kappa\) und damit \(f\).</td></tr>
+<tr><td>Kreisprozess</td><td>\(Q_\mathrm{zu} - Q_\mathrm{ab} = \oint p\,dV\) = Fläche; \(\eta = W/Q_\mathrm{zu} &lt; 1\), \(\varepsilon_\mathrm{WP} = Q_\mathrm{ab}/W = \varepsilon_\mathrm{KS} + 1\).</td></tr>
+</tbody></table>
+<p>Offen bleiben zwei Fragen: Warum fliesst Wärme von selbst nur vom wärmeren zum kälteren Körper, und warum lässt sich die abgegebene Wärme einer Wärmekraftmaschine nicht beliebig klein machen? Die Antwort gibt der zweite Hauptsatz mit dem Begriff der Entropie.</p>
+
 <nav class="kapitelwechsel" aria-label="Kapitelwechsel">
-<a href="schwingungen.html"><small>← Kapitel 6</small>Schwingungen</a>
-</nav></main>
+<a href="schwingungen.html"><small>Kapitel 6</small>Schwingungen</a>
+</nav>
+</main>
 <footer><div class="innen">
-<p>Physik I interaktiv: Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik).
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material der Vorlesung oder der Hochschule.
-Alle Simulationen rechnen live im Browser.</p>
+<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
+Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
+<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
 </div></footer>
 </body>
 </html>

@@ -1,25 +1,205 @@
-<p class="lead">Physikalische Aussagen sind Gleichungen zwischen Grössen, und jede Grösse ist ein Zahlenwert mal eine Einheit. Schon die Forderung, dass beide Seiten einer Gleichung dieselbe Dimension haben, schränkt mögliche Gesetze stark ein.</p>
-<ul class="inhalt-liste"><li><a href="#dimensionsanalyse">Dimensionsanalyse</a></li><li><a href="#pendel">Fadenpendel</a></li></ul>
-</section>
+<p class="lead">Physik beschreibt Naturvorgänge in Zahlen. Bevor es um Bewegungen geht, klärt dieses Kapitel die Werkzeuge: was ein Modell ist und wann es gilt, wie Grössen angegeben werden und wie man ein Ergebnis prüft, noch bevor man es mit einem Experiment vergleicht.</p>
 
-<h2 id="dimensionsanalyse"><span class="nummer">1.1</span>Dimensionsanalyse</h2>
-<div class="text">
-<p>Jede mechanische Grösse lässt sich auf die Basisdimensionen Länge \(\mathsf L\), Masse \(\mathsf M\) und Zeit \(\mathsf T\) zurückführen, zum Beispiel \([v] = \mathsf{L\,T^{-1}}\) und \([F] = \mathsf{M\,L\,T^{-2}}\). Eine physikalisch sinnvolle Gleichung muss in jedem Term dieselbe Dimension haben.</p>
-<p><strong>Frage:</strong> Wovon kann die Periodendauer \(T\) eines Fadenpendels abhängen? Als Kandidaten kommen die Fadenlänge \(l\), die Masse \(m\), die Fallbeschleunigung \(g\) und die Amplitude \(\varphi_0\) in Frage. Mit dem Ansatz \(T = C\,l^\alpha m^\beta g^\gamma\) folgt aus dem Dimensionsvergleich</p>
-<div class="formel">$$\mathsf T^1 = \mathsf L^{\alpha}\,\mathsf M^{\beta}\,(\mathsf L\,\mathsf T^{-2})^{\gamma}
-\quad\Longrightarrow\quad
-\alpha + \gamma = 0,\quad \beta = 0,\quad -2\gamma = 1 .$$</div>
-<p>Also \(\gamma = -\tfrac12\), \(\alpha = \tfrac12\), \(\beta = 0\):</p>
-<div class="formel">$$T = C(\varphi_0)\,\sqrt{\frac lg} .$$</div>
-<p>Die Masse kann gar nicht vorkommen, weil keine andere Grösse die Dimension \(\mathsf M\) kompensieren könnte. Der Winkel \(\varphi_0\) ist dimensionslos; die Dimensionsanalyse kann daher über die Funktion \(C(\varphi_0)\) nichts aussagen. Sie folgt erst aus der Bewegungsgleichung.</p>
+<!--UEBERSICHT-->
+
+<p>Gegenstand dieses Kurses ist die <strong>klassische Mechanik</strong>: die Beschreibung der Bewegung von Körpern und die Frage nach ihren Ursachen. Den Abschluss bildet eine Einführung in die <strong>Thermodynamik</strong>. Alles, was folgt, stützt sich auf die drei Grundlagen dieses Kapitels: Modelle mit Gültigkeitsbereich, Grössen mit Einheiten und die Kontrolle durch Dimensionen.</p>
+
+<!-- ================================================================ -->
+<h2 id="methoden"><span class="nr">1.1</span>Methoden der Physik</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Darf man die Erde als Punkt behandeln? Für ihre Bahn um die Sonne ja, für Ebbe und Flut nein. Was entscheidet darüber?</p></div>
+
+<p>Die Physik verbindet <strong>Experiment</strong> und <strong>Theorie</strong>. Messungen liefern Zahlenwerte physikalischer Grössen. Modelle stellen zwischen diesen Grössen mathematische Zusammenhänge her. Die Vorhersagen der Modelle werden wiederum experimentell geprüft, und wo sie versagen, wird das Modell verfeinert.</p>
+<p>Ein <strong>Modell</strong> ist stets eine Idealisierung. Es vernachlässigt bewusst Effekte, und zwar solche, deren relative Grösse durch einen <strong>kleinen dimensionslosen Parameter</strong> beschrieben wird. Zu jedem Ergebnis gehört deshalb die Angabe seiner Voraussetzungen und des Parameters, der klein sein muss.</p>
+
+<div class="merke"><span class="etikett">Beispiel: die Erde als Massenpunkt</span>
+<p>Für die Bahn der Erde um die Sonne ist der massgebende Parameter das Verhältnis von Erdradius zu Bahnradius:</p>
+$$\frac{r_E}{1\,\mathrm{AE}} = \frac{6.4\cdot10^{6}\,\mathrm m}{1.5\cdot10^{11}\,\mathrm m}\approx 4\cdot10^{-5} .$$
+<p>Er ist winzig, und die Erde darf als Punkt behandelt werden. Für Ebbe und Flut dagegen ist gerade die Änderung der Gravitation über den Erddurchmesser entscheidend; das Punktmodell kann sie prinzipiell nicht beschreiben.</p>
 </div>
 
-<h2 id="pendel"><span class="nummer">1.2</span>Überprüfung am Fadenpendel</h2>
-<div class="text">
-<p>Die Bewegungsgleichung des mathematischen Pendels lautet \(\ddot\varphi = -\frac gl\sin\varphi\). Für kleine Ausschläge (\(\sin\varphi\approx\varphi\)) ist sie die Gleichung des harmonischen Oszillators mit \(T_0 = 2\pi\sqrt{l/g}\), also \(C = 2\pi\). Für grosse Amplituden wächst die Periode; die exakte Lösung lässt sich mit dem arithmetisch-geometrischen Mittel (AGM) schreiben:</p>
-<div class="formel">$$\frac{T}{T_0} = \frac{1}{\operatorname{AGM}\bigl(1,\cos\frac{\varphi_0}{2}\bigr)} = 1 + \frac{\varphi_0^2}{16} + \dots$$</div>
+<p>Ein Modell ist also nicht «richtig» oder «falsch», sondern für eine bestimmte Frage gut oder schlecht. Dieselbe Erde ist für die eine Frage ein Punkt, für die andere ein ausgedehnter Körper. Die Kunst besteht darin, für jede Frage das einfachste Modell zu finden, das sie noch beantwortet.</p>
+
+<div class="kontrolle"><h4>Kontrollfragen zu 1.1</h4>
+<div class="mc" data-id="k1-1">
+<p class="f">Ein Stein fällt aus 10 m Höhe. Man rechnet mit konstanter Fallbeschleunigung \(g\), obwohl die Gravitation mit dem Abstand vom Erdmittelpunkt abnimmt. Welcher Parameter rechtfertigt das?</p>
+<ul>
+<li data-hinweis="Die Masse des Steins kürzt sich im freien Fall heraus; sie entscheidet nicht über die Konstanz von g.">das Verhältnis von Steinmasse zu Erdmasse</li>
+<li data-richtig>das Verhältnis \(h/r_E\approx1.6\cdot10^{-6}\)</li>
+<li data-hinweis="Die Fallzeit hat eine Einheit; ein Modellparameter muss dimensionslos sein.">die Fallzeit von etwa 1.4 s</li>
+</ul>
+<div class="erklaerung"><p>\(g\propto1/r^2\) ändert sich über die Fallhöhe relativ um etwa \(2h/r_E\approx3\cdot10^{-6}\). Das ist weit unter jeder Messgenauigkeit im Hörsaal.</p></div>
 </div>
-<div class="sim" data-sim="pendel"></div>
-<div class="text aufgabe">
-<p><strong>Zum Ausprobieren.</strong> Verändere \(m\) bei festen \(l\), \(g\): Die gemessene Periode bleibt gleich. Vervierfache \(l\): \(T\) verdoppelt sich. Erhöhe dann \(\varphi_0\) schrittweise und sammle Messpunkte: Bis etwa 20° weicht \(T\) um weniger als 1 % von \(T_0\) ab; gegen 180° divergiert \(T\), weil das Pendel nahe der instabilen oberen Lage beliebig lange verweilt.</p>
 </div>
+
+<!-- ================================================================ -->
+<h2 id="groessen"><span class="nr">1.2</span>Physikalische Grössen und Einheiten</h2>
+
+<p>Ein quantitatives Modell setzt voraus, dass die beteiligten Grössen als Zahlen angegeben werden können. Eine Zahl allein ist aber nicht aussagekräftig: «1» kann einen Meter oder einen Kilometer bedeuten. Jede Messung ist ein Vergleich mit einer vereinbarten Referenz, der <strong>Einheit</strong>.</p>
+
+<div class="kern"><span class="etikett">Physikalische Grösse</span>
+$$X = \{X\}\cdot[X]\qquad\text{Grösse = Zahlenwert × Einheit}$$
+<p>Beispiel: \(\ell = 1\,\mathrm m\) hat den Zahlenwert 1 und die Einheit \([\ell] = \mathrm m\); eine Flugzeit \(t = 10.1\,\mathrm{ms}\) hat die Einheit Sekunde mit dem Präfix milli (\(10^{-3}\)).</p>
+</div>
+
+<p>Formeln verknüpfen Grössen, etwa \(v = \ell/t\) mit \([v] = \mathrm{m/s}\). Einheiten werden dabei wie algebraische Faktoren behandelt: Sie werden multipliziert, dividiert und gekürzt.</p>
+
+<h3><span class="nr">1.2.1</span>Das Internationale Einheitensystem</h3>
+<p>Grundlage ist das SI mit sieben Basiseinheiten. Seit 2019 sind sie über festgelegte Werte von Naturkonstanten definiert, etwa die Sekunde über eine Übergangsfrequenz des Cäsiumatoms und der Meter über die Lichtgeschwindigkeit. Damit ist jede Einheit in jedem Labor reproduzierbar, ohne Urmeter oder Urkilogramm.</p>
+<table class="tabelle">
+<thead><tr><th>Grösse</th><th>Einheit</th><th>Zeichen</th><th>festgelegt über</th></tr></thead>
+<tbody>
+<tr><td>Zeit</td><td>Sekunde</td><td>s</td><td>Cäsium-Übergangsfrequenz \(\Delta\nu_\mathrm{Cs}\)</td></tr>
+<tr><td>Länge</td><td>Meter</td><td>m</td><td>Lichtgeschwindigkeit \(c\)</td></tr>
+<tr><td>Masse</td><td>Kilogramm</td><td>kg</td><td>Plancksches Wirkungsquantum \(h\)</td></tr>
+<tr><td>Stromstärke</td><td>Ampere</td><td>A</td><td>Elementarladung \(e\)</td></tr>
+<tr><td>Temperatur</td><td>Kelvin</td><td>K</td><td>Boltzmann-Konstante \(k_B\)</td></tr>
+<tr><td>Stoffmenge</td><td>Mol</td><td>mol</td><td>Avogadro-Konstante \(N_A\)</td></tr>
+<tr><td>Lichtstärke</td><td>Candela</td><td>cd</td><td>Lichtausbeute \(K_\mathrm{cd}\)</td></tr>
+</tbody></table>
+<p>Alle anderen Einheiten sind abgeleitet, etwa das Newton \(1\,\mathrm N = 1\,\mathrm{kg\,m/s^2}\), das Joule \(1\,\mathrm J = 1\,\mathrm{N\,m}\) und das Watt \(1\,\mathrm W = 1\,\mathrm{J/s}\).</p>
+
+<h3><span class="nr">1.2.2</span>Grössen hängen nicht von der Einheit ab</h3>
+<p>Der Zahlenwert hängt von der Einheit ab, die Grösse selbst nicht: Ersetzt man \([X]\) durch \(k[X]\), so wird \(\{X\}\to\{X\}/k\), und das Produkt bleibt gleich. 1 km und 1000 m sind dieselbe Länge. Physikalische Gesetze verknüpfen <em>Grössen</em>, nicht Zahlenwerte, und müssen deshalb bei jeder Wahl der Einheiten gelten.</p>
+<div class="merke"><span class="etikett">Arbeitsregel</span><p>Rechne mit Grössen samt Einheit und setze Zahlen erst am Schluss ein. So bleiben die Einheiten bis zum Ende kontrollierbar, und man sieht an der Formel, wie das Ergebnis von den Eingangsgrössen abhängt.</p></div>
+<p>Grössen sind <em>immer</em> mit Einheit anzugeben. Die Verwechslung von Einheiten hat wiederholt zu folgenschweren Fehlern geführt; bekannt ist der Verlust einer Marssonde im Jahr 1999, bei dem zwei Teams unterschiedliche Einheitensysteme verwendeten.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 1.2</h4>
+<div class="zahl" data-id="k1-z1" data-wert="25" data-tol="0.01" data-einheit="m/s">
+<p class="f">Ein Auto fährt mit 90 km/h. Wie gross ist seine Geschwindigkeit in m/s?</p>
+<div class="erklaerung"><p>\(90\,\frac{\mathrm{km}}{\mathrm h} = 90\cdot\frac{1000\,\mathrm m}{3600\,\mathrm s} = 25\,\mathrm{m/s}\). Merkregel: durch 3.6 teilen.</p></div>
+</div>
+<div class="zahl" data-id="k1-z2" data-wert="7.9e3" data-tol="0.02" data-einheit="kg/m³">
+<p class="f">Die Dichte von Eisen beträgt 7.9 g/cm³. Gib sie in kg/m³ an.</p>
+<div class="erklaerung"><p>\(1\,\mathrm{g/cm^3} = \frac{10^{-3}\,\mathrm{kg}}{10^{-6}\,\mathrm{m^3}} = 10^3\,\mathrm{kg/m^3}\), also \(7.9\cdot10^3\,\mathrm{kg/m^3}\). Eingaben wie 7900 oder 7.9e3 werden akzeptiert.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="dimension"><span class="nr">1.3</span>Dimensionsanalyse</h2>
+
+<div class="frage"><span class="etikett">Ausgangsfrage</span><p>Wie lange braucht ein Pendel für eine Schwingung? Lässt sich die Form der Antwort finden, ohne eine einzige Bewegungsgleichung zu lösen?</p></div>
+
+<p>Die Wahl der Einheit ist Konvention; dass eine Länge eine Länge ist, ist es nicht. Die <strong>Dimension</strong> einer Grösse gibt an, von welcher Art sie ist, unabhängig von der gewählten Einheit. So hat \(\ell\) die Dimension einer Länge; als Einheit kommen Meter, Meilen oder Lichtjahre in Frage.</p>
+
+<h3><span class="nr">1.3.1</span>Drei Regeln</h3>
+<p>Jede physikalisch sinnvolle Gleichung muss dimensionell konsistent sein:</p>
+<div class="kern"><span class="etikett">Dimensionelle Konsistenz</span>
+<ol>
+<li>Beide Seiten einer Gleichung haben dieselbe Dimension.</li>
+<li>Alle Summanden haben dieselbe Dimension.</li>
+<li>Argumente von \(e^{(\cdot)}\), \(\sin(\cdot)\), \(\ln(\cdot)\) und ähnlichen Funktionen sind dimensionslos.</li>
+</ol>
+</div>
+<p>Regel 2 folgt aus der Unabhängigkeit von der Einheitenwahl: Ändert man die Längeneinheit um den Faktor \(k\), so ändert sich der Zahlenwert eines Summanden in Metern, der eines Summanden in Sekunden aber nicht. Die Summe hinge dann von der Einheitenwahl ab und beschriebe keine physikalische Grösse.</p>
+<p>Regel 3 folgt aus Regel 2, denn \(e^x = 1 + x + \frac12x^2 + \dots\) ist eine Summe von Potenzen von \(x\). Hätte \(x\) eine Einheit, so hätten die Summanden verschiedene Einheiten. Deshalb steht in einer Exponentialfunktion immer ein Verhältnis, etwa \(e^{-t/\tau}\) mit einer charakteristischen Zeit \(\tau\), und im Sinus ein Winkel, etwa \(\sin(\omega t)\) mit \([\omega] = \mathrm{s^{-1}}\).</p>
+
+<h3><span class="nr">1.3.2</span>Die Form eines Ergebnisses erraten</h3>
+<p>Die Dimensionsanalyse prüft nicht nur, sie verrät oft schon die <em>Form</em> eines Ergebnisses. Hängt die Schwingungsdauer \(T\) eines Fadenpendels nur von der Fadenlänge \(l\) (m), der Masse \(m\) (kg) und der Fallbeschleunigung \(g\) (m/s²) ab, so macht man den Ansatz</p>
+<div class="formel">$$T = C\,m^\alpha\,l^\beta\,g^\gamma$$</div>
+<p>mit einer dimensionslosen Zahl \(C\). Die Einheiten beider Seiten müssen übereinstimmen:</p>
+<div class="formel">$$\mathrm s = \mathrm{kg}^\alpha\cdot\mathrm m^\beta\cdot\mathrm m^{\gamma}\,\mathrm s^{-2\gamma}\quad\Longrightarrow\quad \alpha = 0,\quad \beta+\gamma = 0,\quad -2\gamma = 1 .$$</div>
+<p>Also \(\gamma = -\frac12\), \(\beta = \frac12\) und</p>
+<div class="kern"><span class="etikett">Ergebnis der Dimensionsanalyse</span>$$T = C\sqrt{\frac lg}$$</div>
+<p>Zwei Dinge sind bemerkenswert. Die Masse kommt nicht vor, weil keine andere Grösse die Einheit Kilogramm kompensieren könnte. Und die Konstante \(C\) bleibt unbestimmt: Erst die Lösung der Bewegungsgleichung (Kapitel 6) liefert \(C = 2\pi\) für kleine Ausschläge. Hängt \(T\) zusätzlich von der dimensionslosen Amplitude \(\varphi_0\) ab, so kann diese in beliebiger Form auftreten: \(T = \sqrt{l/g}\,f(\varphi_0)\).</p>
+
+<div class="sim" data-sim="dimension" data-nr="1.1"></div>
+
+<p class="aufgabe"><strong>Ausprobieren.</strong> Suche die Exponenten so, dass rechts genau die Einheit Sekunde entsteht. Es gibt nur eine Lösung. Wechsle dann zur Fluchtgeschwindigkeit: Auch dort legen die Einheiten das Ergebnis bis auf einen Zahlenfaktor fest.</p>
+
+<div class="mc vorhersage" data-id="k1-v-pendel">
+<p class="f">Ein Pendel wird nicht mit 5°, sondern mit 90° ausgelenkt. Die Dimensionsanalyse sagt \(T = \sqrt{l/g}\,f(\varphi_0)\). Was erwartest du für die Periode?</p>
+<ul>
+<li data-hinweis="Das gilt nur für kleine Ausschläge, wo die Rückstellkraft proportional zum Winkel ist.">Sie ist gleich wie bei 5°.</li>
+<li data-richtig>Sie ist merklich länger.</li>
+<li data-hinweis="Bei grossem Ausschlag ist die Rückstellkraft kleiner als im linearen Gesetz angenommen.">Sie ist merklich kürzer.</li>
+</ul>
+<div class="erklaerung"><p>Die Rückstellkraft wächst wie \(\sin\varphi\), also langsamer als \(\varphi\). Das Pendel wird in den grossen Ausschlägen schwächer zurückgetrieben und braucht länger: Bei 90° beträgt die Periode etwa das 1.18-fache. Die Simulation misst \(f(\varphi_0)/2\pi\) direkt.</p></div>
+</div>
+
+<div class="sim" data-sim="pendel" data-nr="1.2"></div>
+
+<p class="aufgabe"><strong>Beobachten.</strong> Die gemessenen Punkte liegen alle auf derselben Kurve \(T/T_0\), unabhängig von der Länge \(l\). Das ist genau die Aussage der Dimensionsanalyse: Die Länge steckt nur in \(T_0 = 2\pi\sqrt{l/g}\), die Abhängigkeit von der Amplitude nur in der dimensionslosen Funktion \(f\).</p>
+
+<h3><span class="nr">1.3.3</span>Einheiten unbekannter Grössen</h3>
+<p>Durch Koeffizientenvergleich lassen sich auch unbekannte Einheiten bestimmen. Die Luftreibungskraft auf einen Körper mit Querschnittsfläche \(A\), der sich mit der Geschwindigkeit \(v\) durch Luft der Dichte \(\rho\) bewegt, ist</p>
+<div class="formel">$$F_\mathrm{L} = \tfrac12\,c_w\,\rho\,A\,v^2 .$$</div>
+<p>Welche Einheit hat der Beiwert \(c_w\)? Einsetzen der bekannten Einheiten ergibt</p>
+<div class="formel">$$\frac{\mathrm{kg\,m}}{\mathrm s^2} = [c_w]\cdot\frac{\mathrm{kg}}{\mathrm m^3}\cdot\mathrm m^2\cdot\frac{\mathrm m^2}{\mathrm s^2} = [c_w]\cdot\frac{\mathrm{kg\,m}}{\mathrm s^2}\quad\Longrightarrow\quad [c_w] = 1 .$$</div>
+<p>Der Beiwert ist dimensionslos. Das passt zu seiner Rolle: Er enthält nur die <em>Form</em> des Körpers, nicht seine Grösse, die bereits in \(A\) steckt.</p>
+
+<h3><span class="nr">1.3.4</span>Grössenordnungen abschätzen</h3>
+<p>Aus den charakteristischen Grössen eines Problems bildet man die einzige Kombination mit der richtigen Dimension und erhält so den Wert bis auf einen Faktor der Ordnung eins. Für die Fallzeit aus der Höhe \(h\) ist das \(\sqrt{h/g}\), bei \(h = 1\) m also etwa 0.3 s; exakt ist es \(\sqrt{2h/g}\approx0.45\) s. Ein Ergebnis, das um Zehnerpotenzen davon abweicht, ist sicher falsch.</p>
+<div class="gueltig"><span class="etikett">Grenzen der Methode</span>
+<p>Ein Ergebnis, das die Dimensionsprobe nicht besteht, ist sicher falsch. Eines, das sie besteht, ist nur plausibel: Dimensionslose Faktoren (\(2\pi\), \(\frac12\)), Vorzeichen und die Form dimensionsloser Funktionen bleiben unbestimmt. Deshalb endet jede Rechnung mit einer vollständigen <strong>Kontrolle</strong>: Dimension, Vorzeichen, Grenzfälle und Grössenordnung.</p>
+</div>
+
+<div class="kontrolle"><h4>Kontrollfragen zu 1.3</h4>
+<div class="mc" data-id="k1-2">
+<p class="f">Die Fluchtgeschwindigkeit hängt nur von \(G\) (\(\mathrm{m^3\,kg^{-1}\,s^{-2}}\)), der Masse \(M\) des Himmelskörpers und dem Startabstand \(r\) ab. Welche Form hat sie?</p>
+<ul>
+<li data-hinweis="Prüfe die Einheit: m³ kg⁻¹ s⁻² · kg / m = m² s⁻², also muss noch die Wurzel gezogen werden.">\(v\propto GM/r\)</li>
+<li data-richtig>\(v\propto\sqrt{GM/r}\)</li>
+<li data-hinweis="Mit r im Zähler ergibt sich m⁴/s², nicht m²/s².">\(v\propto\sqrt{GMr}\)</li>
+</ul>
+<div class="erklaerung"><p>\([GM/r] = \mathrm{m^2/s^2}\), also \(v = C\sqrt{GM/r}\). Die Rechnung mit der Energieerhaltung (Kapitel 4) liefert \(C = \sqrt2\).</p></div>
+</div>
+<div class="mc" data-id="k1-3">
+<p class="f">Jemand erhält für den Wurf nach oben \(z(t) = v_0t + gt^2\). Die Gleichung ist dimensionell konsistent. Was ist falsch, und warum findet die Dimensionsanalyse es nicht?</p>
+<ul>
+<li data-richtig>Vorzeichen und Faktor des zweiten Terms; dimensionslose Faktoren prüft sie nicht.</li>
+<li data-hinweis="Beide Summanden haben die Einheit Meter.">Die Summanden haben verschiedene Einheiten.</li>
+<li data-hinweis="Die Gleichung ist zwar konsistent, aber trotzdem falsch.">Nichts, die Gleichung ist richtig.</li>
+</ul>
+<div class="erklaerung"><p>Richtig ist \(z = v_0t - \frac12gt^2\). Den Fehler zeigt ein Grenzfall: Mit \(+gt^2\) stiege der Körper immer schneller, statt umzukehren. Vorzeichen und Zahlenfaktoren liegen ausserhalb dessen, was Einheiten festlegen können.</p></div>
+</div>
+<div class="mc" data-id="k1-4">
+<p class="f">Warum muss \(\omega\) in \(\sin(\omega t)\) die Einheit \(\mathrm s^{-1}\) haben?</p>
+<ul>
+<li data-hinweis="Die Konvention betrifft nur die Wahl zwischen Grad und Bogenmass, nicht die Dimension.">Das ist eine Konvention.</li>
+<li data-richtig>Weil das Argument des Sinus dimensionslos sein muss und \(t\) in Sekunden gemessen wird.</li>
+<li data-hinweis="Frequenz und Kreisfrequenz haben beide die Einheit 1/s; der Grund ist ein anderer.">Weil \(\omega\) eine Frequenz ist.</li>
+</ul>
+<div class="erklaerung"><p>\(\sin x = x - x^3/6 + \dots\) ist eine Summe verschiedener Potenzen von \(x\); diese können nur dann addiert werden, wenn \(x\) dimensionslos ist. Mit \([t] = \mathrm s\) folgt \([\omega] = \mathrm{s^{-1}}\).</p></div>
+</div>
+<div class="zahl" data-id="k1-z3" data-wert="0.45" data-tol="0.03" data-einheit="s">
+<p class="f">Ein Stein fällt aus 1.0 m Höhe aus der Ruhe. Berechne die exakte Fallzeit mit \(t = \sqrt{2h/g}\), \(g = 9.81\,\mathrm{m/s^2}\).</p>
+<div class="erklaerung"><p>\(t = \sqrt{2\cdot1.0/9.81}\,\mathrm s = 0.45\,\mathrm s\). Die Abschätzung \(\sqrt{h/g} = 0.32\) s lag um den Faktor \(\sqrt2\) daneben, in der richtigen Grössenordnung.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="aufbau"><span class="nr">1.4</span>Aufbau der klassischen Mechanik</h2>
+<p>Mit Modell, Grösse und Dimension sind die Werkzeuge bereit. Die Mechanik fragt, <em>wie</em> und <em>warum</em> sich Körper bewegen. Der Kurs folgt drei Stufen:</p>
+<table class="tabelle">
+<thead><tr><th>Stufe</th><th>Frage</th><th>Inhalt</th></tr></thead>
+<tbody>
+<tr><td><a href="kinematik.html">Kinematik</a></td><td>Wie bewegt sich ein Körper?</td><td>Ort, Geschwindigkeit, Beschleunigung; Würfe, Kreisbewegungen</td></tr>
+<tr><td><a href="dynamik.html">Dynamik</a></td><td>Warum bewegt er sich so?</td><td>Newtonsche Axiome, Kraftgesetze, Bezugssysteme, Gravitation</td></tr>
+<tr><td><a href="erhaltungsgroessen.html">Erhaltungsgrössen</a></td><td>Was bleibt dabei gleich?</td><td>Energie, Impuls, Drehimpuls; Stösse, Raketen, Planetenbahnen</td></tr>
+</tbody></table>
+<p>Die Dynamik führt auf die <strong>Bewegungsgleichung</strong> \(m\ddot{\vec r} = \vec F(\vec r,\dot{\vec r},t)\), eine Differentialgleichung, deren Lösung zusammen mit den Anfangsbedingungen die Bahn festlegt. Nicht jede solche Gleichung lässt sich geschlossen lösen. Die Erhaltungssätze umgehen dieses Problem oft: Statt den ganzen Verlauf zu berechnen, vergleicht man nur Anfang und Ende.</p>
+<p>Die Modelle werden schrittweise verfeinert: vom Massenpunkt über Systeme von Massenpunkten zu ausgedehnten <a href="starre-koerper.html">starren Körpern</a>. Darauf bauen die Anwendungen auf, die <a href="schwingungen.html">Schwingungen</a> und die <a href="thermodynamik.html">Thermodynamik</a>, in der die Mechanik sehr vieler Teilchen zur Wärmelehre wird.</p>
+<p>Je nach Problem verwendet man verschiedene <strong>Koordinatensysteme</strong> (kartesisch, polar, Zylinder- und Kugelkoordinaten) und <strong>Bezugssysteme</strong> (Inertialsystem, Laborsystem, mitbewegtes, beschleunigtes oder Schwerpunktsystem). Eine geschickte Wahl vereinfacht die Rechnung oft erheblich.</p>
+
+<div class="merke"><span class="etikett">So lernt man mit diesem Kurs</span>
+<ol>
+<li>Lies einen Abschnitt und lege dich bei jeder Vorhersage fest, bevor du die Simulation startest.</li>
+<li>Vollziehe jede Herleitung einmal selbst auf Papier nach, ohne Vorlage.</li>
+<li>Löse die Kontrollfragen und Rechenaufgaben. Ein Häkchen im Inhaltsverzeichnis zeigt, welche Abschnitte vollständig gelöst sind.</li>
+<li>Bearbeite am Kapitelende die Übungsaufgaben und prüfe mit der Zusammenfassung, ob du jede Formel herleiten und ihre Gültigkeit begründen kannst.</li>
+</ol>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="zusammenfassung"><span class="nr">1.5</span>Zusammenfassung</h2>
+<table class="tabelle">
+<thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
+<tbody>
+<tr><td>Modell</td><td>Idealisierung mit Gültigkeitsbereich, angegeben durch einen kleinen dimensionslosen Parameter.</td></tr>
+<tr><td>Grösse</td><td>\(X = \{X\}[X]\); Gesetze verknüpfen Grössen und gelten in jedem Einheitensystem.</td></tr>
+<tr><td>Konsistenz</td><td>Gleiche Dimension beider Seiten und aller Summanden; Argumente von \(e^x\), \(\sin x\), \(\ln x\) dimensionslos.</td></tr>
+<tr><td>Dimensionsanalyse</td><td>Ansatz \(X = C\,a^\alpha b^\beta c^\gamma\), Exponentenvergleich; liefert Potenzgesetze bis auf dimensionslose Faktoren, z. B. \(T\propto\sqrt{l/g}\).</td></tr>
+<tr><td>Kontrolle</td><td>Dimension, Vorzeichen, Grenzfälle, Grössenordnung.</td></tr>
+<tr><td>Aufbau</td><td>Kinematik, Dynamik, Erhaltungsgrössen; Massenpunkt, System, starrer Körper.</td></tr>
+</tbody></table>

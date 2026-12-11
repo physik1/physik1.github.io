@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physik I interaktiv: Mechanik und Thermodynamik in Simulationen</title>
-<meta name="description" content="Interaktive Simulationen zur Vorlesung Physik I: Kinematik, Dynamik, Erhaltungssätze, starre Körper, Schwingungen und Thermodynamik.">
-<meta name="theme-color" content="#1c5496">
+<title>Physik I: Klassische Mechanik und Thermodynamik</title>
+<meta name="description" content="Ein Kurs zur klassischen Mechanik und Thermodynamik mit Herleitungen, Simulationen und Kontrollfragen.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script defer src="assets/katex/katex.min.js"></script>
@@ -15,51 +16,50 @@
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
-<a class="marke" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
-<ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ort)" stroke-width="1.8" transform="rotate(-25 16 16)"/>
-<circle cx="16" cy="16" r="3" fill="#f2b632"/><circle cx="27.2" cy="11" r="2.4" fill="var(--ort)"/></svg><span>Physik I interaktiv</span></a>
+<a class="marke" href="index.html">Physik I</a>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
-<a href="einfuehrung.html">1&nbsp;Einführung</a>
-<a href="kinematik.html">2&nbsp;Kinematik</a>
-<a href="dynamik.html">3&nbsp;Dynamik</a>
-<a href="erhaltungsgroessen.html">4&nbsp;Erhaltungsgrössen</a>
-<a href="starre-koerper.html">5&nbsp;Starre Körper</a>
-<a href="schwingungen.html">6&nbsp;Schwingungen</a>
-<a href="thermodynamik.html">7&nbsp;Thermodynamik</a>
+<a href="einfuehrung.html"><span class="nr">1</span>Einführung</a>
+<a href="kinematik.html"><span class="nr">2</span>Kinematik</a>
+<a href="dynamik.html"><span class="nr">3</span>Dynamik</a>
+<a href="erhaltungsgroessen.html"><span class="nr">4</span>Erhaltungsgrössen</a>
+<a href="starre-koerper.html"><span class="nr">5</span>Starre Körper</a>
+<a href="schwingungen.html"><span class="nr">6</span>Schwingungen</a>
+<a href="thermodynamik.html"><span class="nr">7</span>Thermodynamik</a>
 </nav>
-</div></header>
-<main>
+</div><div class="lesebalken" aria-hidden="true"></div></header>
+<main class="raster">
 <section class="held">
 <p class="ueberzeile">Klassische Mechanik und Thermodynamik</p>
-<h1>Physik I interaktiv</h1>
-<p class="lead">Simulationen zu den zentralen Modellen der Vorlesung Physik I. Jede Simulation löst die Bewegungsgleichungen numerisch im Browser; die Parameter lassen sich mit Reglern verändern, und gemessene Grössen werden laufend mit den analytischen Ergebnissen verglichen.</p>
-<p class="text">Die Seiten folgen dem Aufbau der Vorlesung. Zu jedem Thema stehen die tragenden Gleichungen, ihre Herkunft in Kurzform und Hinweise, worauf man beim Experimentieren achten sollte. Sie ersetzen kein Skript, sondern sollen zeigen, wie sich die Lösungen verhalten, wenn man die Parameter variiert.</p>
+<h1>Physik I</h1>
+<p class="lead">Der vollständige Stoff einer einsemestrigen Einführung in die Physik für Studierende der Physik und Mathematik: hergeleitet, erklärt und an Simulationen erprobt, mit Fragen und Rechenaufgaben zu jedem Abschnitt.</p>
 </section>
 
-<div class="sim" data-sim="kepler"></div>
+<h2 id="aufbau">So ist der Kurs aufgebaut</h2>
+<p>Jeder Abschnitt beginnt mit einer Frage, die sich ohne das neue Wissen nicht beantworten lässt. Bevor eine Simulation das Ergebnis zeigt, legst du dich auf eine <strong>Vorhersage</strong> fest; gerade die falschen Vorhersagen zeigen, wo die eigene Vorstellung noch nicht stimmt. Danach folgen die Begriffe, die tragenden Gleichungen und ihre Herleitungen, jeweils mit den Grenzen ihrer Gültigkeit.</p>
+<p>Die <strong>Simulationen</strong> lösen die Bewegungsgleichungen im Browser, während du die Parameter veränderst. Sie zeigen, was die Gleichungen bedeuten: welche Grösse wovon abhängt, was in Grenzfällen geschieht und wann eine Näherung versagt. Die <strong>Kontrollfragen</strong> und <strong>Rechenaufgaben</strong> am Ende jedes Abschnitts prüfen, ob das Verständnis trägt; jede Antwort wird erklärt. Am Kapitelende stehen Übungsaufgaben im Umfang von Prüfungsaufgaben und eine Zusammenfassung.</p>
+<p>Längere Herleitungen und Beispiele lassen sich auf- und zuklappen, damit der Gedankengang lesbar bleibt. Für die Prüfung sollte man sie alle einmal selbst nachvollzogen haben.</p>
 
-<h2>Kapitel</h2>
-<div class="karten">
-<a class="karte" href="einfuehrung.html"><span class="kn">Kapitel 1</span><h3>Einführung</h3><p>Physikalische Grössen, Einheiten und Dimensionsanalyse.</p><div class="sims"><span>Fadenpendel</span></div></a>
-<a class="karte" href="kinematik.html"><span class="kn">Kapitel 2</span><h3>Kinematik</h3><p>Ort, Geschwindigkeit und Beschleunigung als Vektoren; Superposition von Bewegungen.</p><div class="sims"><span>Schiefer Wurf</span></div></a>
-<a class="karte" href="dynamik.html"><span class="kn">Kapitel 3</span><h3>Dynamik</h3><p>Newtonsche Axiome, Reibung, rotierende Bezugssysteme und Trägheitskräfte.</p><div class="sims"><span>Coriolis- und Zentrifugalkraft</span></div></a>
-<a class="karte" href="erhaltungsgroessen.html"><span class="kn">Kapitel 4</span><h3>Erhaltungsgrössen</h3><p>Energie, Impuls und Drehimpuls; Stossprozesse und das Keplerproblem.</p><div class="sims"><span>Gerader Stoss</span><span>Keplerbahnen</span></div></a>
-<a class="karte" href="starre-koerper.html"><span class="kn">Kapitel 5</span><h3>Starre Körper</h3><p>Trägheitsmoment, Drehimpuls und rollende Körper.</p><div class="sims"><span>Rollen auf der schiefen Ebene</span></div></a>
-<a class="karte" href="schwingungen.html"><span class="kn">Kapitel 6</span><h3>Schwingungen</h3><p>Harmonischer Oszillator mit Dämpfung und Antrieb, Resonanz, Normalmoden.</p><div class="sims"><span>Gedämpfter Oszillator</span><span>Resonanz</span><span>Gekoppelte Pendel</span></div></a>
-<a class="karte" href="thermodynamik.html"><span class="kn">Kapitel 7</span><h3>Thermodynamik</h3><p>Temperatur als mittlere kinetische Energie, ideales Gas, erster Hauptsatz.</p><div class="sims"><span>Kinetische Gastheorie</span><span>pV-Diagramm</span></div></a>
-</div>
+<h2 id="kapitel">Inhalt</h2>
+<ol class="inhalt">
+<li><span class="knr">1</span><div><h3><a href="einfuehrung.html">Einführung</a></h3><p>Was Physik misst und wie man ihre Gleichungen prüft: Grössen, Einheiten, Dimensionen und der Aufbau der Mechanik.</p><div class="abschnitte">1.1 Methoden der Physik · 1.2 Physikalische Grössen und Einheiten · 1.3 Dimensionsanalyse · 1.4 Aufbau der klassischen Mechanik · 1.5 Zusammenfassung</div><div class="stand" data-kapitel-fragen="k1-1 k1-z1 k1-z2 k1-2 k1-3 k1-4 k1-z3"></div></div></li>
+<li><span class="knr">2</span><div><h3><a href="kinematik.html">Kinematik</a></h3><p>Die Beschreibung von Bewegungen: Ort, Geschwindigkeit und Beschleunigung als Vektoren, Würfe, Kreisbewegungen.</p><div class="abschnitte">2.1 Ort, Bahn und Verschiebung · 2.2 Geschwindigkeit · 2.3 Beschleunigung · 2.4 Geradlinige Bewegungen · 2.5 Würfe: Superposition von Bewegungen · 2.6 Kreisbewegungen · 2.7 Allgemeine Bewegung in Polarkoordinaten · 2.8 Winkelgeschwindigkeit als Vektor · 2.9 Übungsaufgaben · 2.10 Zusammenfassung</div><div class="stand" data-kapitel-fragen="k2-z1 k2-1 k2-2 k2-z2 k2-z3 k2-z4 k2-3 k2-4 k2-z5 k2-5 k2-6"></div></div></li>
+<li><span class="knr">3</span><div><h3><a href="dynamik.html">Dynamik</a></h3><p>Warum sich Körper bewegen: die Newtonschen Axiome, Kräfte, Reibung, beschleunigte Bezugssysteme und Gravitation.</p><div class="abschnitte">3.1 Trägheitsgesetz und Inertialsysteme · 3.2 Kraft, Masse und Impuls · 3.3 Kräfte in der Mechanik · 3.4 Reibung · 3.5 Das Reaktionsprinzip · 3.6 Beschleunigte Bezugssysteme · 3.7 Rotierende Bezugssysteme · 3.8 Gravitation · 3.9 Übungsaufgaben · 3.10 Zusammenfassung</div><div class="stand" data-kapitel-fragen="k3-1 k3-2 k3-3 k3-z1 k3-z2 k3-4 k3-z3 k3-5 k3-z4 k3-z5 k3-6 k3-7 k3-z6 k3-8 k3-9 k3-z7 k3-z8 k3-10"></div></div></li>
+<li><span class="knr">4</span><div><h3><a href="erhaltungsgroessen.html">Erhaltungsgrössen</a></h3><p>Energie, Impuls und Drehimpuls, Stösse, Raketen und das Zweikörperproblem mit den Keplerschen Gesetzen.</p><div class="abschnitte">4.1 Erhaltungssätze und Symmetrien · 4.2 Energie · 4.3 Arbeit und Leistung · 4.4 Kinetische Energie und Arbeitssatz · 4.5 Konservative Kräfte und potentielle Energie · 4.6 Energiesatz der Mechanik · 4.7 Impuls und Schwerpunkt · 4.8 Stösse · 4.9 Das Schwerpunktsystem · 4.10 Systeme veränderlicher Masse: die Rakete · 4.11 Drehimpuls · 4.12 Zweikörperproblem und Keplersche Gesetze · 4.13 Übungsaufgaben · 4.14 Zusammenfassung</div><div class="stand" data-kapitel-fragen="k4-z1 k4-1 k4-z2 k4-2 k4-3 k4-z3 k4-z4 k4-z5 k4-z6 k4-4 k4-z7 k4-5 k4-z8 k4-z9 k4-6 k4-z10 k4-7"></div></div></li>
+<li><span class="knr">5</span><div><h3><a href="starre-koerper.html">Starre Körper</a></h3><p>Schwerpunkt, Gleichgewicht, Trägheitsmoment, Drehimpuls, Kreisel und rollende Körper.</p><div class="abschnitte">5.1 Schwerpunkt · 5.2 Statisches Gleichgewicht · 5.3 Bewegung starrer Körper · 5.4 Trägheitsmomente und Satz von Steiner · 5.5 Kreisel · 5.6 Rollende Körper · 5.7 Übungsaufgaben · 5.8 Zusammenfassung</div><div class="stand" data-kapitel-fragen="k5-z1 k5-1 k5-z2 k5-z3 k5-2 k5-3 k5-z4 k5-z5 k5-4"></div></div></li>
+<li><span class="knr">6</span><div><h3><a href="schwingungen.html">Schwingungen</a></h3><p>Der harmonische Oszillator mit Dämpfung und Antrieb, Resonanz, Überlagerung und gekoppelte Schwingungen.</p><div class="abschnitte">6.1 Der harmonische Oszillator · 6.2 Gedämpfte Schwingungen · 6.3 Erzwungene Schwingungen und Resonanz · 6.4 Überlagerung von Schwingungen · 6.5 Gekoppelte Schwingungen · 6.6 Übungsaufgaben · 6.7 Zusammenfassung</div><div class="stand" data-kapitel-fragen="k6-1 k6-2 k6-3 k6-4 k6-5 k6-6 k6-7 k6-8 k6-9 k6-10 k6-11 k6-12 k6-13 k6-14"></div></div></li>
+<li><span class="knr">7</span><div><h3><a href="thermodynamik.html">Thermodynamik</a></h3><p>Temperatur und Wärme, das ideale Gas, kinetische Gastheorie, der erste Hauptsatz und Kreisprozesse.</p><div class="abschnitte">7.1 Zustände und Prozesse · 7.2 Temperatur und Wärme · 7.3 Das ideale Gas · 7.4 Erster Hauptsatz · 7.5 Zustandsänderungen idealer Gase · 7.6 Übungsaufgaben · 7.7 Zusammenfassung</div><div class="stand" data-kapitel-fragen="k7-1 k7-2 k7-z1 k7-z2 k7-z3 k7-3 k7-4 k7-z4 k7-z5 k7-5 k7-6 k7-7 k7-z6 k7-z7 k7-z8 k7-8 k7-z9 k7-9"></div></div></li>
+</ol>
 
-<h2>Zur Darstellung</h2>
-<div class="text">
-<p>Alle Abbildungen verwenden denselben Farbcode: <span style="color:var(--ort)">Ort</span> blau, <span style="color:var(--v)">Geschwindigkeit</span> grün, <span style="color:var(--a)">Beschleunigung</span> orange, <span style="color:var(--F)">Kraft</span> rot und <span style="color:var(--dreh)">Drehgrössen</span> violett. Grössen werden in SI-Einheiten angegeben, sofern nicht ausdrücklich anders vermerkt.</p>
-<p>Integriert wird mit dem klassischen Runge-Kutta-Verfahren vierter Ordnung, beim Keplerproblem mit einem symplektischen Leapfrog-Verfahren, das die Energie über viele Umläufe hinweg nicht systematisch verfälscht. Die Simulationen laufen nur, solange sie sichtbar sind.</p>
-</div>
+<h2 id="darstellung">Darstellung</h2>
+<p>Alle Abbildungen und Simulationen verwenden denselben Farbcode: <span style="color:var(--ort)">Ort</span> blau, <span style="color:var(--v)">Geschwindigkeit</span> grün, <span style="color:var(--a)">Beschleunigung</span> orange, <span style="color:var(--F)">Kraft</span> rot, <span style="color:var(--dreh)">Drehgrössen</span> violett und <span style="color:var(--energie)">Energie</span> petrol. Grössen stehen in SI-Einheiten, Dezimalstellen werden mit Punkt geschrieben.</p>
+<p>Integriert wird mit dem klassischen Runge-Kutta-Verfahren vierter Ordnung, beim Keplerproblem mit einem symplektischen Verfahren, das die Energie auch über viele Umläufe nicht systematisch verfälscht. Wo eine analytische Lösung existiert, wird die Simulation laufend mit ihr verglichen.</p>
+
 </main>
 <footer><div class="innen">
-<p>Physik I interaktiv: Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik).
-Inoffizielles Lernangebot von Studierenden, kein offizielles Material der Vorlesung oder der Hochschule.
-Alle Simulationen rechnen live im Browser.</p>
+<p>Physik I. Klassische Mechanik und Thermodynamik als Kurs mit Simulationen.
+Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule.</p>
+<p>Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>
 </div></footer>
 </body>
 </html>
