@@ -1,0 +1,186 @@
+=== Atwoodsche Maschine
+ziel: Für gekoppelte Körper je eine Bewegungsgleichung aufstellen und das System lösen.
+Zwei Körper mit \(m_1 = 2.0\,\mathrm{kg}\) und \(m_2 = 3.0\,\mathrm{kg}\) hängen an einem masselosen, nicht dehnbaren Seil, das reibungsfrei über eine masselose Rolle läuft. Das System wird aus der Ruhe losgelassen.
+abb: k3/atwood 0.66 | Kräfte auf die beiden Körper. Weil das Seil nicht dehnbar ist, haben beide denselben Beschleunigungsbetrag \(a\).
+--- Leite die Beschleunigung \(a\) und die Seilkraft \(T\) allgemein her.
+tipp: Schreibe für jeden Körper das zweite Axiom längs seiner Bewegungsrichtung auf. Wähle die Vorzeichen so, dass \(a > 0\) bedeutet: \(m_2\) sinkt.
+tipp: Addiere die beiden Gleichungen; dann fällt \(T\) heraus.
+loesung:
+Körper 1 | \(m_1a = T - m_1g\) (steigt).
+Körper 2 | \(m_2a = m_2g - T\) (sinkt).
+Addieren | \((m_1+m_2)\,a = (m_2-m_1)\,g\), also
+$$a = \frac{m_2-m_1}{m_1+m_2}\,g .$$
+Seilkraft | Aus Körper 1: \(T = m_1(g+a) = \dfrac{2m_1m_2}{m_1+m_2}\,g\).
+Grenzfälle | Für \(m_1 = m_2\) ist \(a = 0\) und \(T = mg\); für \(m_1 \to 0\) fällt \(m_2\) frei und \(T \to 0\).
+--- Wie gross ist die Beschleunigung?
+zahl: 1.96 | m/s² | 0.02
+loesung:
+Einsetzen | \(a = \frac{1.0}{5.0}\cdot 9.81\,\mathrm{m/s^2} = 1.96\,\mathrm{m/s^2}\).
+--- Wie gross ist die Seilkraft?
+zahl: 23.5 | N | 0.02
+loesung:
+Einsetzen | \(T = \frac{2\cdot2.0\cdot3.0}{5.0}\cdot9.81\,\mathrm N = 23.5\,\mathrm N\). Sie liegt zwischen den Gewichten \(19.6\,\mathrm N\) und \(29.4\,\mathrm N\), wie es sein muss: \(m_1\) wird nach oben, \(m_2\) nach unten beschleunigt.
+--- Nach welcher Zeit ist \(m_2\) um 1.0 m gesunken?
+zahl: 1.01 | s | 0.02
+loesung:
+Gleichförmig beschleunigt | \(s = \tfrac12at^2\) ergibt \(t = \sqrt{2s/a} = \sqrt{2\cdot1.0/1.96}\,\mathrm s = 1.01\,\mathrm s\).
+
+=== Grenzwinkel auf dem Kippbrett
+ziel: Haft- und Gleitreibung an der schiefen Ebene unterscheiden.
+Ein Holzklotz liegt auf einem Brett, dessen eines Ende langsam angehoben wird. Bei einer Höhe von 30 cm über einer horizontalen Länge von 60 cm beginnt der Klotz zu rutschen.
+--- Zeige, dass der Haftreibungskoeffizient gleich dem Tangens des Grenzwinkels ist.
+tipp: Zerlege die Gewichtskraft parallel und senkrecht zur Ebene. Haften heisst: Die Haftreibung kann die Parallelkomponente gerade noch kompensieren.
+loesung:
+Senkrecht | \(F_N = mg\cos\alpha\).
+Parallel | Haften verlangt \(mg\sin\alpha \le \mu_H F_N = \mu_H mg\cos\alpha\).
+Grenze | Gleichheit beim Grenzwinkel: \(\tan\alpha_\mathrm{max} = \mu_H\). Masse und \(g\) kürzen sich; der Winkel ist eine reine Materialeigenschaft der Paarung.
+--- Wie gross ist \(\mu_H\)?
+zahl: 0.50 | | 0.02
+loesung:
+Geometrie | \(\tan\alpha_\mathrm{max} = 30/60 = 0.50\), also \(\mu_H = 0.50\) und \(\alpha_\mathrm{max} = 26.6^\circ\).
+--- Der Gleitreibungskoeffizient ist \(\mu_G = 0.35\). Mit welcher Beschleunigung gleitet der Klotz unmittelbar nach dem Losrutschen?
+tipp: Der Winkel ist noch \(26.6^\circ\); jetzt wirkt die Gleitreibung \(\mu_G F_N\).
+zahl: 1.32 | m/s² | 0.03
+loesung:
+Bewegungsgleichung | \(ma = mg\sin\alpha - \mu_G mg\cos\alpha\).
+Einsetzen | \(a = 9.81\,(0.447 - 0.35\cdot0.894)\,\mathrm{m/s^2} = 1.32\,\mathrm{m/s^2}\). Weil \(\mu_G < \mu_H\), setzt die Bewegung mit endlicher Beschleunigung ein, statt langsam anzulaufen.
+--- Klopft man beim Anheben leicht gegen das Brett, rutscht der Klotz schon bei kleinerem Winkel. Welche Erklärung ist richtig?
+wahl: Das Klopfen erhöht die Masse des Klotzes kurzzeitig. || Die Masse ändert sich nicht, und sie kürzt sich im Grenzwinkel ohnehin heraus.
+wahl: *Die Erschütterungen verringern kurzzeitig die Normalkraft oder versetzen den Klotz in kleine Bewegungen; dann gilt die kleinere Gleitreibung. ||
+wahl: Durch das Klopfen wird \(\mu_H\) dauerhaft grösser. || Ein grösseres \(\mu_H\) würde den Grenzwinkel vergrössern, nicht verkleinern.
+loesung:
+Deutung | Die Bedingung \(mg\sin\alpha \le \mu_HF_N\) wird verletzt, sobald \(F_N\) während eines Stosses kurz abnimmt. Hat der Klotz einmal eine kleine Geschwindigkeit, wirkt nur noch \(\mu_G < \mu_H\), und bei \(\tan\alpha > \mu_G\) gleitet er weiter.
+
+=== Floss im Wasser
+ziel: Das archimedische Prinzip auf einen schwimmenden Körper anwenden.
+Ein Floss aus Holz \((\rho_H = 600\,\mathrm{kg/m^3})\) ist ein Quader von 2.0 m Länge, 1.5 m Breite und 0.20 m Höhe. Es schwimmt in Süsswasser \((\rho_W = 1000\,\mathrm{kg/m^3})\).
+--- Wie tief taucht das unbeladene Floss ein?
+tipp: Schwimmen heisst: Auftrieb gleich Gewicht. Der Auftrieb ist das Gewicht des verdrängten Wassers.
+zahl: 0.12 | m | 0.02
+loesung:
+Gleichgewicht | \(\rho_W\,A\,d\,g = \rho_H\,A\,H\,g\) mit Grundfläche \(A\), Eintauchtiefe \(d\), Höhe \(H\).
+Ergebnis | \(d = \frac{\rho_H}{\rho_W}\,H = 0.60\cdot0.20\,\mathrm m = 0.12\,\mathrm m\). Die Grundfläche kürzt sich: Ein Quader taucht immer zum Bruchteil \(\rho_H/\rho_W\) ein.
+--- Welche Last kann es höchstens tragen, bevor die Oberseite das Wasser erreicht?
+zahl: 240 | kg | 0.02
+loesung:
+Ganz eingetaucht | Auftrieb \(\rho_W A H g\) muss Holz und Last tragen: \(m_\mathrm{Last} = (\rho_W - \rho_H)\,A\,H\).
+Einsetzen | \(m_\mathrm{Last} = 400\,\mathrm{kg/m^3}\cdot3.0\,\mathrm{m^2}\cdot0.20\,\mathrm m = 240\,\mathrm{kg}\).
+
+=== Kurvenfahrt mit Haftreibung
+ziel: Die Zentripetalkraft einer realen Kraft zuordnen.
+Ein Motorrad fährt auf ebener Strasse durch eine Kurve mit Radius \(r = 40\,\mathrm m\). Der Haftreibungskoeffizient zwischen Reifen und Asphalt ist \(\mu_H = 0.80\).
+abb: k3/kurve 0.5 | Auf ebener Strasse liefert allein die Haftreibung die zum Kurvenmittelpunkt gerichtete Kraft.
+--- Welche Kraft hält das Motorrad auf der Kreisbahn, und wie gross ist die höchste Geschwindigkeit?
+tipp: Die Zentripetalkraft \(mv^2/r\) ist keine eigene Kraft. Hier muss die Haftreibung sie aufbringen.
+zahl: 17.7 | m/s | 0.02
+loesung:
+Bedingung | \(\frac{mv^2}{r} \le \mu_H\,mg\).
+Ergebnis | \(v_\mathrm{max} = \sqrt{\mu_Hgr} = \sqrt{0.80\cdot9.81\cdot40}\,\mathrm{m/s} = 17.7\,\mathrm{m/s} \approx 64\,\mathrm{km/h}\). Die Masse kürzt sich.
+--- Um welchen Winkel gegen die Vertikale muss sich der Fahrer bei dieser Geschwindigkeit neigen?
+tipp: Die Resultierende aus Normalkraft und Haftreibung muss durch den Schwerpunkt gehen, sonst entsteht ein kippendes Drehmoment.
+zahl: 38.7 | ° | 0.02
+loesung:
+Richtung | \(\tan\theta = \frac{F_R}{F_N} = \frac{mv^2/r}{mg} = \frac{v^2}{gr}\).
+Einsetzen | An der Haftgrenze ist \(v^2/(gr) = \mu_H = 0.80\), also \(\theta = 38.7^\circ\).
+
+=== Zwei Federn
+ziel: Federkonstanten für Reihen- und Parallelschaltung herleiten.
+Ein Körper mit \(m = 1.5\,\mathrm{kg}\) hängt an zwei masselosen Federn mit \(D_1 = 200\,\mathrm{N/m}\) und \(D_2 = 300\,\mathrm{N/m}\).
+--- Die Federn hängen hintereinander. Um wie viele Zentimeter wird die Anordnung insgesamt gedehnt?
+tipp: In einer Reihe übertragen beide Federn dieselbe Kraft; die Dehnungen addieren sich.
+zahl: 12.3 | cm | 0.02
+loesung:
+Kräfte | Beide Federn tragen \(F = mg = 14.7\,\mathrm N\).
+Dehnungen | \(x = \frac F{D_1} + \frac F{D_2}\), also \(\frac1{D} = \frac1{D_1} + \frac1{D_2}\), \(D = 120\,\mathrm{N/m}\).
+Ergebnis | \(x = 14.7/120\,\mathrm m = 0.123\,\mathrm m = 12.3\,\mathrm{cm}\).
+--- Die Federn hängen nebeneinander und greifen am selben Punkt an. Wie gross ist jetzt die Dehnung?
+tipp: Jetzt ist die Dehnung gleich, und die Kräfte addieren sich.
+zahl: 2.94 | cm | 0.02
+loesung:
+Kräfte | \(F = D_1x + D_2x\), also \(D = D_1 + D_2 = 500\,\mathrm{N/m}\).
+Ergebnis | \(x = 14.7/500\,\mathrm m = 2.94\,\mathrm{cm}\). Parallel ist die Anordnung steifer als jede einzelne Feder, in Reihe weicher.
+
+=== Geostationäre Bahn
+ziel: Gravitation als Zentripetalkraft einer Kreisbahn einsetzen.
+Ein geostationärer Satellit steht über einem festen Punkt des Äquators. Verwende \(GM_E = 3.986\cdot10^{14}\,\mathrm{m^3/s^2}\), \(R_E = 6371\,\mathrm{km}\) und die siderische Tageslänge \(T = 86\,164\,\mathrm s\).
+--- Warum ist \(T\) die siderische und nicht die Sonnentageslänge von 86 400 s?
+wahl: Weil der Satellit sich gegenüber der Sonne nicht bewegen darf. || Er soll über einem Punkt der Erde stehen, nicht relativ zur Sonne ruhen.
+wahl: *Weil die Erde sich in 86 164 s einmal gegenüber den Fixsternen, also gegenüber einem Inertialsystem, dreht. ||
+wahl: Weil der Satellit wegen der Höhe schneller altert. || Relativistische Effekte sind hier vernachlässigbar.
+loesung:
+Deutung | Die Bewegungsgleichung gilt im Inertialsystem. Dort muss der Satellit mit derselben Winkelgeschwindigkeit umlaufen wie die Erde, und die Erde dreht sich in \(86\,164\,\mathrm s\) einmal um \(2\pi\).
+--- In welcher Höhe über der Erdoberfläche kreist er (in km)?
+tipp: Setze \(GM_Em/r^2 = m\omega^2r\) mit \(\omega = 2\pi/T\) und löse nach \(r\).
+zahl: 35786 | km | 0.01
+loesung:
+Bahnradius | \(r^3 = \frac{GM_ET^2}{4\pi^2}\) ergibt \(r = 4.216\cdot10^7\,\mathrm m = 42\,164\,\mathrm{km}\).
+Höhe | \(h = r - R_E = 35\,786\,\mathrm{km}\), rund sechs Erdradien.
+--- Wie gross ist seine Bahngeschwindigkeit?
+zahl: 3.07 | km/s | 0.02
+loesung:
+Einsetzen | \(v = \omega r = 2\pi r/T = 3.07\,\mathrm{km/s}\), deutlich weniger als die \(7.9\,\mathrm{km/s}\) einer erdnahen Bahn.
+
+=== Gezeitenkräfte von Mond und Sonne
+ziel: Gravitationskräfte und ihre räumliche Änderung abschätzen.
+Mond: \(M_M = 7.35\cdot10^{22}\,\mathrm{kg}\), Abstand \(d_M = 3.84\cdot10^8\,\mathrm m\). Sonne: \(M_S = 1.99\cdot10^{30}\,\mathrm{kg}\), Abstand \(d_S = 1.496\cdot10^{11}\,\mathrm m\). \(G = 6.674\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}\), \(R_E = 6.371\cdot10^6\,\mathrm m\).
+--- Mit welcher Kraft zieht der Mond an einem Menschen von 70 kg (in mN)?
+zahl: 2.33 | mN | 0.02
+loesung:
+Einsetzen | \(F = \frac{GM_Mm}{d_M^2} = \frac{6.674\cdot10^{-11}\cdot7.35\cdot10^{22}\cdot70}{(3.84\cdot10^8)^2}\,\mathrm N = 2.33\cdot10^{-3}\,\mathrm N\), etwa drei Millionstel seines Gewichts.
+--- Die Gezeiten entstehen aus dem Unterschied der Anziehung zwischen erdnaher Seite und Erdmittelpunkt. Zeige, dass dieser Unterschied der Beschleunigung näherungsweise \(\Delta a \approx 2GMR_E/d^3\) ist, und berechne ihn für den Mond.
+tipp: Entwickle \(a(d - R_E) = GM/(d-R_E)^2\) bis zur ersten Ordnung in \(R_E/d\).
+zahl: 1.10e-6 | m/s² | 0.03
+loesung:
+Entwicklung | \(\frac{GM}{(d-R_E)^2} = \frac{GM}{d^2}\Bigl(1-\frac{R_E}{d}\Bigr)^{-2} \approx \frac{GM}{d^2}\Bigl(1+\frac{2R_E}{d}\Bigr)\).
+Differenz | \(\Delta a \approx \frac{2GMR_E}{d^3}\). Die Gezeitenwirkung fällt mit \(d^{-3}\), schneller als die Anziehung selbst.
+Mond | \(\Delta a_M = \frac{2\cdot4.905\cdot10^{12}\cdot6.371\cdot10^6}{5.662\cdot10^{25}}\,\mathrm{m/s^2} = 1.10\cdot10^{-6}\,\mathrm{m/s^2}\).
+--- Um welchen Faktor ist die Gezeitenwirkung des Mondes grösser als die der Sonne?
+tipp: Bilde das Verhältnis \(\frac{M_M/d_M^3}{M_S/d_S^3}\).
+zahl: 2.2 | | 0.03
+loesung:
+Verhältnis | \(\frac{M_M}{M_S}\Bigl(\frac{d_S}{d_M}\Bigr)^3 = 3.69\cdot10^{-8}\cdot(389.6)^3 = 2.2\).
+Deutung | Die Sonne zieht die Erde rund 180-mal stärker an als der Mond, ihre Gezeitenwirkung ist aber kleiner, weil sie wegen \(d^{-3}\) vom Abstand dominiert wird. Stehen beide in einer Linie, addieren sich die Wirkungen (Springflut).
+
+=== Konisches Pendel
+ziel: Eine gleichförmige Kreisbewegung aus dem Kräftegleichgewicht in zwei Richtungen bestimmen.
+Eine Kugel mit \(m = 0.20\,\mathrm{kg}\) hängt an einem Faden der Länge \(L = 0.50\,\mathrm m\) und läuft auf einem horizontalen Kreis um, wobei der Faden den Winkel \(\theta = 30^\circ\) mit der Vertikalen einschliesst.
+abb: k3/konisch 0.62 | Fadenkraft und Gewicht. Die Horizontalkomponente der Fadenkraft liefert die Zentripetalbeschleunigung.
+--- Wie gross ist die Fadenkraft?
+tipp: Vertikal gibt es keine Beschleunigung.
+zahl: 2.27 | N | 0.02
+loesung:
+Vertikal | \(T\cos\theta = mg\), also \(T = \frac{mg}{\cos\theta} = \frac{0.20\cdot9.81}{0.866}\,\mathrm N = 2.27\,\mathrm N\).
+--- Mit welcher Winkelgeschwindigkeit läuft sie um?
+zahl: 4.76 | rad/s | 0.02
+loesung:
+Horizontal | \(T\sin\theta = m\omega^2r\) mit \(r = L\sin\theta\).
+Kombinieren | Division durch die vertikale Gleichung: \(\omega^2 = \frac{g}{L\cos\theta}\).
+Einsetzen | \(\omega = \sqrt{9.81/0.433}\,\mathrm{s^{-1}} = 4.76\,\mathrm{rad/s}\), Umlaufdauer \(1.32\,\mathrm s\).
+--- An einer gemeinsamen Drehachse hängen mehrere Kugeln an Fäden verschiedener Länge und drehen sich alle mit derselben Winkelgeschwindigkeit. Was gilt?
+wahl: Alle Fäden sind gleich weit ausgelenkt. || Der Winkel hängt nach \(\cos\theta = g/(\omega^2L)\) von der Länge ab.
+wahl: *Alle Kugeln laufen in derselben Höhe unterhalb des Aufhängepunkts um. ||
+wahl: Die schweren Kugeln hängen tiefer. || Die Masse kürzt sich heraus.
+loesung:
+Höhe | \(L\cos\theta = g/\omega^2\) hängt weder von \(L\) noch von \(m\) ab. Bei \(\omega = 4.76\,\mathrm{rad/s}\) liegen alle Kugeln \(0.433\,\mathrm m\) unter dem Aufhängepunkt.
+
+=== Pendel im Zug
+ziel: Dasselbe Problem im Inertialsystem und im beschleunigten System lösen.
+An der Decke eines Eisenbahnwagens hängt eine Lampe an einer Schnur.
+--- Der Zug fährt geradeaus an mit \(a = 1.5\,\mathrm{m/s^2}\). Um welchen Winkel ist die Schnur gegen die Vertikale ausgelenkt?
+tipp: Im Wagensystem wirkt zusätzlich die Trägheitskraft \(-m\vec a\). Die Schnur stellt sich in Richtung der Summe aus Gewicht und Trägheitskraft.
+zahl: 8.69 | ° | 0.02
+loesung:
+Wagensystem | Die Lampe ruht; Schnurkraft, Gewicht \(mg\) und Trägheitskraft \(ma\) (nach hinten) heben sich auf.
+Winkel | \(\tan\theta = a/g = 0.153\), \(\theta = 8.69^\circ\), nach hinten.
+Inertialsystem | Dieselbe Gleichung folgt aus \(T\sin\theta = ma\), \(T\cos\theta = mg\): Die Schnurkraft beschleunigt die Lampe mit dem Zug.
+--- Nun fährt der Zug mit 30 km/h durch eine Kurve mit \(r = 45\,\mathrm m\). Wie gross ist jetzt die Auslenkung?
+zahl: 8.94 | ° | 0.02
+loesung:
+Zentripetal | \(a = v^2/r = (8.33\,\mathrm{m/s})^2/45\,\mathrm m = 1.54\,\mathrm{m/s^2}\).
+Winkel | \(\tan\theta = 1.54/9.81\), \(\theta = 8.94^\circ\).
+--- In welche Richtung ist die Lampe in der Kurve ausgelenkt?
+wahl: Zum Kurvenmittelpunkt hin. || Dann zeigte die Schnurkraft nach aussen; sie muss aber die nach innen gerichtete Beschleunigung liefern.
+wahl: *Vom Kurvenmittelpunkt weg. ||
+wahl: Gar nicht, weil der Betrag der Geschwindigkeit konstant ist. || Auch eine Richtungsänderung ist eine Beschleunigung.
+loesung:
+Deutung | Im Wagensystem wirkt die Zentrifugalkraft nach aussen. Im Inertialsystem muss die Horizontalkomponente der Schnurkraft nach innen zeigen, also hängt die Lampe aussen.

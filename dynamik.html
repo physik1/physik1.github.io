@@ -672,40 +672,206 @@ $$\begin{gathered}\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_
 
 <!-- ================================================================ -->
 <h2 id="uebungen"><span class="nr">3.9</span>Übungsaufgaben</h2>
+<p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
+<section class="uebung" id="ue-3-1">
+<h3><span class="nr">Aufgabe 3.1</span>Atwoodsche Maschine</h3>
+<p class="ziel">Für gekoppelte Körper je eine Bewegungsgleichung aufstellen und das System lösen.</p>
+<p>Zwei Körper mit \(m_1 = 2.0\,\mathrm{kg}\) und \(m_2 = 3.0\,\mathrm{kg}\) hängen an einem masselosen, nicht dehnbaren Seil, das reibungsfrei über eine masselose Rolle läuft. Das System wird aus der Ruhe losgelassen.</p>
+<figure class="abb im" data-abb="k3/atwood" data-verh="0.66"><figcaption><b>Abbildung 3.19</b> Kräfte auf die beiden Körper. Weil das Seil nicht dehnbar ist, haben beide denselben Beschleunigungsbetrag \(a\).</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Leite die Beschleunigung \(a\) und die Seilkraft \(T\) allgemein her.</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Schreibe für jeden Körper das zweite Axiom längs seiner Bewegungsrichtung auf. Wähle die Vorzeichen so, dass \(a > 0\) bedeutet: \(m_2\) sinkt.</p></div></details>
+<details class="tipp"><summary>Hinweis 2</summary><div class="inhalt"><p>Addiere die beiden Gleichungen; dann fällt \(T\) heraus.</p></div></details>
+<details class="loesung"><summary>Lösungsweg (a)</summary><div class="inhalt"><p><span class="schritt">Körper 1</span>\(m_1a = T - m_1g\) (steigt).</p>
+<p><span class="schritt">Körper 2</span>\(m_2a = m_2g - T\) (sinkt).</p>
+<p><span class="schritt">Addieren</span>\((m_1+m_2)\,a = (m_2-m_1)\,g\), also</p>
+$$a = \frac{m_2-m_1}{m_1+m_2}\,g .$$
+<p><span class="schritt">Seilkraft</span>Aus Körper 1: \(T = m_1(g+a) = \dfrac{2m_1m_2}{m_1+m_2}\,g\).</p>
+<p><span class="schritt">Grenzfälle</span>Für \(m_1 = m_2\) ist \(a = 0\) und \(T = mg\); für \(m_1 \to 0\) fällt \(m_2\) frei und \(T \to 0\).</p></div></details>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie gross ist die Beschleunigung?</p>
+<div class="zahl" data-id="ue3-1b" data-wert="1.96" data-tol="0.02" data-einheit="m/s²" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(a = \frac{1.0}{5.0}\cdot 9.81\,\mathrm{m/s^2} = 1.96\,\mathrm{m/s^2}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie gross ist die Seilkraft?</p>
+<div class="zahl" data-id="ue3-1c" data-wert="23.5" data-tol="0.02" data-einheit="N" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(T = \frac{2\cdot2.0\cdot3.0}{5.0}\cdot9.81\,\mathrm N = 23.5\,\mathrm N\). Sie liegt zwischen den Gewichten \(19.6\,\mathrm N\) und \(29.4\,\mathrm N\), wie es sein muss: \(m_1\) wird nach oben, \(m_2\) nach unten beschleunigt.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(d)</b> Nach welcher Zeit ist \(m_2\) um 1.0 m gesunken?</p>
+<div class="zahl" data-id="ue3-1d" data-wert="1.01" data-tol="0.02" data-einheit="s" data-titel="Ergebnis (d)"><div class="erklaerung"><p><span class="schritt">Gleichförmig beschleunigt</span>\(s = \tfrac12at^2\) ergibt \(t = \sqrt{2s/a} = \sqrt{2\cdot1.0/1.96}\,\mathrm s = 1.01\,\mathrm s\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 1 · Zwei Klötze am Seil</h3>
-<p>Ein Klotz \(m_1 = 2.0\) kg liegt auf einem waagrechten Tisch (\(\mu_G = 0.20\)). Ein Seil führt über eine masselose Rolle an der Tischkante zu einem frei hängenden Klotz \(m_2 = 1.0\) kg. Bestimme die Beschleunigung und die Seilkraft.</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p><span class="schritt">Freikörperbilder</span>Klotz 1 (waagrecht): \(m_1a = F_S - \mu_Gm_1g\). Klotz 2 (senkrecht, nach unten positiv): \(m_2a = m_2g - F_S\). Das Seil koppelt beide: gleiche Beschleunigung, gleiche Seilkraft.</p>
-<p><span class="schritt">Addieren</span>\((m_1+m_2)a = (m_2-\mu_Gm_1)g\), also \(a = \frac{1.0-0.4}{3.0}\cdot9.81\,\mathrm{m/s^2} = 1.96\,\mathrm{m/s^2}\).</p>
-<p><span class="schritt">Seilkraft</span>\(F_S = m_2(g-a) = 7.85\) N, kleiner als \(m_2g\), weil Klotz 2 beschleunigt.</p>
-</div></details>
+<section class="uebung" id="ue-3-2">
+<h3><span class="nr">Aufgabe 3.2</span>Grenzwinkel auf dem Kippbrett</h3>
+<p class="ziel">Haft- und Gleitreibung an der schiefen Ebene unterscheiden.</p>
+<p>Ein Holzklotz liegt auf einem Brett, dessen eines Ende langsam angehoben wird. Bei einer Höhe von 30 cm über einer horizontalen Länge von 60 cm beginnt der Klotz zu rutschen.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Zeige, dass der Haftreibungskoeffizient gleich dem Tangens des Grenzwinkels ist.</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Zerlege die Gewichtskraft parallel und senkrecht zur Ebene. Haften heisst: Die Haftreibung kann die Parallelkomponente gerade noch kompensieren.</p></div></details>
+<details class="loesung"><summary>Lösungsweg (a)</summary><div class="inhalt"><p><span class="schritt">Senkrecht</span>\(F_N = mg\cos\alpha\).</p>
+<p><span class="schritt">Parallel</span>Haften verlangt \(mg\sin\alpha \le \mu_H F_N = \mu_H mg\cos\alpha\).</p>
+<p><span class="schritt">Grenze</span>Gleichheit beim Grenzwinkel: \(\tan\alpha_\mathrm{max} = \mu_H\). Masse und \(g\) kürzen sich; der Winkel ist eine reine Materialeigenschaft der Paarung.</p></div></details>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Wie gross ist \(\mu_H\)?</p>
+<div class="zahl" data-id="ue3-2b" data-wert="0.50" data-tol="0.02" data-einheit="" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Geometrie</span>\(\tan\alpha_\mathrm{max} = 30/60 = 0.50\), also \(\mu_H = 0.50\) und \(\alpha_\mathrm{max} = 26.6^\circ\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Der Gleitreibungskoeffizient ist \(\mu_G = 0.35\). Mit welcher Beschleunigung gleitet der Klotz unmittelbar nach dem Losrutschen?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Der Winkel ist noch \(26.6^\circ\); jetzt wirkt die Gleitreibung \(\mu_G F_N\).</p></div></details>
+<div class="zahl" data-id="ue3-2c" data-wert="1.32" data-tol="0.03" data-einheit="m/s²" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Bewegungsgleichung</span>\(ma = mg\sin\alpha - \mu_G mg\cos\alpha\).</p>
+<p><span class="schritt">Einsetzen</span>\(a = 9.81\,(0.447 - 0.35\cdot0.894)\,\mathrm{m/s^2} = 1.32\,\mathrm{m/s^2}\). Weil \(\mu_G < \mu_H\), setzt die Bewegung mit endlicher Beschleunigung ein, statt langsam anzulaufen.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(d)</b> Klopft man beim Anheben leicht gegen das Brett, rutscht der Klotz schon bei kleinerem Winkel. Welche Erklärung ist richtig?</p>
+<div class="mc" data-id="ue3-2d" data-titel="Auswahl (d)"><ul><li data-hinweis="Die Masse ändert sich nicht, und sie kürzt sich im Grenzwinkel ohnehin heraus.">Das Klopfen erhöht die Masse des Klotzes kurzzeitig.</li><li data-richtig>Die Erschütterungen verringern kurzzeitig die Normalkraft oder versetzen den Klotz in kleine Bewegungen; dann gilt die kleinere Gleitreibung. ||</li><li data-hinweis="Ein grösseres \(\mu_H\) würde den Grenzwinkel vergrössern, nicht verkleinern.">Durch das Klopfen wird \(\mu_H\) dauerhaft grösser.</li></ul><div class="erklaerung"><p><span class="schritt">Deutung</span>Die Bedingung \(mg\sin\alpha \le \mu_HF_N\) wird verletzt, sobald \(F_N\) während eines Stosses kurz abnimmt. Hat der Klotz einmal eine kleine Geschwindigkeit, wirkt nur noch \(\mu_G < \mu_H\), und bei \(\tan\alpha > \mu_G\) gleitet er weiter.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 2 · Mindestneigung</h3>
-<p>Ein Klotz soll auf einer schiefen Ebene mit \(\mu_H = 0.60\) gerade nicht rutschen. Wie gross ist der grösste zulässige Neigungswinkel? Mit welcher Beschleunigung gleitet er bei \(40^\circ\) und \(\mu_G = 0.45\)?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(\alpha_\mathrm{max} = \arctan0.60 = 31.0^\circ\). Bei \(40^\circ\): \(a = g(\sin40^\circ - 0.45\cos40^\circ) = 9.81(0.643-0.345)\,\mathrm{m/s^2} = 2.92\,\mathrm{m/s^2}\).</p>
-</div></details>
+<section class="uebung" id="ue-3-3">
+<h3><span class="nr">Aufgabe 3.3</span>Floss im Wasser</h3>
+<p class="ziel">Das archimedische Prinzip auf einen schwimmenden Körper anwenden.</p>
+<p>Ein Floss aus Holz \((\rho_H = 600\,\mathrm{kg/m^3})\) ist ein Quader von 2.0 m Länge, 1.5 m Breite und 0.20 m Höhe. Es schwimmt in Süsswasser \((\rho_W = 1000\,\mathrm{kg/m^3})\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie tief taucht das unbeladene Floss ein?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Schwimmen heisst: Auftrieb gleich Gewicht. Der Auftrieb ist das Gewicht des verdrängten Wassers.</p></div></details>
+<div class="zahl" data-id="ue3-3a" data-wert="0.12" data-tol="0.02" data-einheit="m" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Gleichgewicht</span>\(\rho_W\,A\,d\,g = \rho_H\,A\,H\,g\) mit Grundfläche \(A\), Eintauchtiefe \(d\), Höhe \(H\).</p>
+<p><span class="schritt">Ergebnis</span>\(d = \frac{\rho_H}{\rho_W}\,H = 0.60\cdot0.20\,\mathrm m = 0.12\,\mathrm m\). Die Grundfläche kürzt sich: Ein Quader taucht immer zum Bruchteil \(\rho_H/\rho_W\) ein.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Welche Last kann es höchstens tragen, bevor die Oberseite das Wasser erreicht?</p>
+<div class="zahl" data-id="ue3-3b" data-wert="240" data-tol="0.02" data-einheit="kg" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Ganz eingetaucht</span>Auftrieb \(\rho_W A H g\) muss Holz und Last tragen: \(m_\mathrm{Last} = (\rho_W - \rho_H)\,A\,H\).</p>
+<p><span class="schritt">Einsetzen</span>\(m_\mathrm{Last} = 400\,\mathrm{kg/m^3}\cdot3.0\,\mathrm{m^2}\cdot0.20\,\mathrm m = 240\,\mathrm{kg}\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 3 · Looping</h3>
-<p>Ein Wagen durchfährt einen senkrechten Kreis (Radius \(R\)) ohne Reibung. Wie gross muss seine Geschwindigkeit im höchsten Punkt mindestens sein? Welche Normalkraft spürt ein Fahrgast (Masse \(m\)) dort bei doppelter Mindestgeschwindigkeit?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Im höchsten Punkt zeigen Gewichts- und Normalkraft nach unten zum Zentrum: \(mv^2/R = mg + F_N\). Die Bahn hält nur, solange \(F_N\ge0\), also \(v\ge\sqrt{gR}\). Bei \(v = 2\sqrt{gR}\): \(F_N = m\cdot4g - mg = 3mg\), nach unten in den Sitz gedrückt, obwohl der Fahrgast kopfüber hängt.</p>
-</div></details>
+<section class="uebung" id="ue-3-4">
+<h3><span class="nr">Aufgabe 3.4</span>Kurvenfahrt mit Haftreibung</h3>
+<p class="ziel">Die Zentripetalkraft einer realen Kraft zuordnen.</p>
+<p>Ein Motorrad fährt auf ebener Strasse durch eine Kurve mit Radius \(r = 40\,\mathrm m\). Der Haftreibungskoeffizient zwischen Reifen und Asphalt ist \(\mu_H = 0.80\).</p>
+<figure class="abb im" data-abb="k3/kurve" data-verh="0.5"><figcaption><b>Abbildung 3.20</b> Auf ebener Strasse liefert allein die Haftreibung die zum Kurvenmittelpunkt gerichtete Kraft.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Welche Kraft hält das Motorrad auf der Kreisbahn, und wie gross ist die höchste Geschwindigkeit?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Die Zentripetalkraft \(mv^2/r\) ist keine eigene Kraft. Hier muss die Haftreibung sie aufbringen.</p></div></details>
+<div class="zahl" data-id="ue3-4a" data-wert="17.7" data-tol="0.02" data-einheit="m/s" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Bedingung</span>\(\frac{mv^2}{r} \le \mu_H\,mg\).</p>
+<p><span class="schritt">Ergebnis</span>\(v_\mathrm{max} = \sqrt{\mu_Hgr} = \sqrt{0.80\cdot9.81\cdot40}\,\mathrm{m/s} = 17.7\,\mathrm{m/s} \approx 64\,\mathrm{km/h}\). Die Masse kürzt sich.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Um welchen Winkel gegen die Vertikale muss sich der Fahrer bei dieser Geschwindigkeit neigen?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Die Resultierende aus Normalkraft und Haftreibung muss durch den Schwerpunkt gehen, sonst entsteht ein kippendes Drehmoment.</p></div></details>
+<div class="zahl" data-id="ue3-4b" data-wert="38.7" data-tol="0.02" data-einheit="°" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Richtung</span>\(\tan\theta = \frac{F_R}{F_N} = \frac{mv^2/r}{mg} = \frac{v^2}{gr}\).</p>
+<p><span class="schritt">Einsetzen</span>An der Haftgrenze ist \(v^2/(gr) = \mu_H = 0.80\), also \(\theta = 38.7^\circ\).</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 4 · Geostationäre Bahn</h3>
-<p>In welcher Höhe muss ein Satellit über dem Äquator kreisen, damit er relativ zur Erde stillsteht?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Die Umlaufzeit muss ein Sterntag sein, \(\omega = 7.29\cdot10^{-5}\,\mathrm{s^{-1}}\). Aus \(\omega^2r = Gm_E/r^2\) folgt \(r^3 = Gm_E/\omega^2 = 3.986\cdot10^{14}/(5.32\cdot10^{-9})\,\mathrm{m^3} = 7.50\cdot10^{22}\,\mathrm{m^3}\), \(r = 42\,200\) km, Höhe \(r - r_E\approx35\,800\) km. Im mitrotierenden System der Erde ruht der Satellit, weil sich Gravitation und Zentrifugalkraft genau aufheben.</p>
-</div></details>
+<section class="uebung" id="ue-3-5">
+<h3><span class="nr">Aufgabe 3.5</span>Zwei Federn</h3>
+<p class="ziel">Federkonstanten für Reihen- und Parallelschaltung herleiten.</p>
+<p>Ein Körper mit \(m = 1.5\,\mathrm{kg}\) hängt an zwei masselosen Federn mit \(D_1 = 200\,\mathrm{N/m}\) und \(D_2 = 300\,\mathrm{N/m}\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Die Federn hängen hintereinander. Um wie viele Zentimeter wird die Anordnung insgesamt gedehnt?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>In einer Reihe übertragen beide Federn dieselbe Kraft; die Dehnungen addieren sich.</p></div></details>
+<div class="zahl" data-id="ue3-5a" data-wert="12.3" data-tol="0.02" data-einheit="cm" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Kräfte</span>Beide Federn tragen \(F = mg = 14.7\,\mathrm N\).</p>
+<p><span class="schritt">Dehnungen</span>\(x = \frac F{D_1} + \frac F{D_2}\), also \(\frac1{D} = \frac1{D_1} + \frac1{D_2}\), \(D = 120\,\mathrm{N/m}\).</p>
+<p><span class="schritt">Ergebnis</span>\(x = 14.7/120\,\mathrm m = 0.123\,\mathrm m = 12.3\,\mathrm{cm}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Die Federn hängen nebeneinander und greifen am selben Punkt an. Wie gross ist jetzt die Dehnung?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Jetzt ist die Dehnung gleich, und die Kräfte addieren sich.</p></div></details>
+<div class="zahl" data-id="ue3-5b" data-wert="2.94" data-tol="0.02" data-einheit="cm" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Kräfte</span>\(F = D_1x + D_2x\), also \(D = D_1 + D_2 = 500\,\mathrm{N/m}\).</p>
+<p><span class="schritt">Ergebnis</span>\(x = 14.7/500\,\mathrm m = 2.94\,\mathrm{cm}\). Parallel ist die Anordnung steifer als jede einzelne Feder, in Reihe weicher.</p></div></div>
+</div>
+</section>
 
-<h3>Aufgabe 5 · Abbremsen mit Stokesreibung</h3>
-<p>Ein Körper der Masse \(m\) gleitet mit \(v_0\) in eine Flüssigkeit, die ihn mit \(F = -kv\) bremst (Schwerkraft vernachlässigt). Wie weit kommt er?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(v(t) = v_0e^{-t/\tau}\) mit \(\tau = m/k\). Der Weg ist \(\int_0^\infty v\,dt = v_0\tau = mv_0/k\). Er ist endlich, obwohl der Körper nie ganz zur Ruhe kommt: Die Geschwindigkeit nimmt exponentiell und damit schnell genug ab.</p>
-</div></details>
+<section class="uebung" id="ue-3-6">
+<h3><span class="nr">Aufgabe 3.6</span>Geostationäre Bahn</h3>
+<p class="ziel">Gravitation als Zentripetalkraft einer Kreisbahn einsetzen.</p>
+<p>Ein geostationärer Satellit steht über einem festen Punkt des Äquators. Verwende \(GM_E = 3.986\cdot10^{14}\,\mathrm{m^3/s^2}\), \(R_E = 6371\,\mathrm{km}\) und die siderische Tageslänge \(T = 86\,164\,\mathrm s\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Warum ist \(T\) die siderische und nicht die Sonnentageslänge von 86 400 s?</p>
+<div class="mc" data-id="ue3-6a" data-titel="Auswahl (a)"><ul><li data-hinweis="Er soll über einem Punkt der Erde stehen, nicht relativ zur Sonne ruhen.">Weil der Satellit sich gegenüber der Sonne nicht bewegen darf.</li><li data-richtig>Weil die Erde sich in 86 164 s einmal gegenüber den Fixsternen, also gegenüber einem Inertialsystem, dreht. ||</li><li data-hinweis="Relativistische Effekte sind hier vernachlässigbar.">Weil der Satellit wegen der Höhe schneller altert.</li></ul><div class="erklaerung"><p><span class="schritt">Deutung</span>Die Bewegungsgleichung gilt im Inertialsystem. Dort muss der Satellit mit derselben Winkelgeschwindigkeit umlaufen wie die Erde, und die Erde dreht sich in \(86\,164\,\mathrm s\) einmal um \(2\pi\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> In welcher Höhe über der Erdoberfläche kreist er (in km)?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Setze \(GM_Em/r^2 = m\omega^2r\) mit \(\omega = 2\pi/T\) und löse nach \(r\).</p></div></details>
+<div class="zahl" data-id="ue3-6b" data-wert="35786" data-tol="0.01" data-einheit="km" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Bahnradius</span>\(r^3 = \frac{GM_ET^2}{4\pi^2}\) ergibt \(r = 4.216\cdot10^7\,\mathrm m = 42\,164\,\mathrm{km}\).</p>
+<p><span class="schritt">Höhe</span>\(h = r - R_E = 35\,786\,\mathrm{km}\), rund sechs Erdradien.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Wie gross ist seine Bahngeschwindigkeit?</p>
+<div class="zahl" data-id="ue3-6c" data-wert="3.07" data-tol="0.02" data-einheit="km/s" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(v = \omega r = 2\pi r/T = 3.07\,\mathrm{km/s}\), deutlich weniger als die \(7.9\,\mathrm{km/s}\) einer erdnahen Bahn.</p></div></div>
+</div>
+</section>
 
-<!-- ================================================================ -->
+<section class="uebung" id="ue-3-7">
+<h3><span class="nr">Aufgabe 3.7</span>Gezeitenkräfte von Mond und Sonne</h3>
+<p class="ziel">Gravitationskräfte und ihre räumliche Änderung abschätzen.</p>
+<p>Mond: \(M_M = 7.35\cdot10^{22}\,\mathrm{kg}\), Abstand \(d_M = 3.84\cdot10^8\,\mathrm m\). Sonne: \(M_S = 1.99\cdot10^{30}\,\mathrm{kg}\), Abstand \(d_S = 1.496\cdot10^{11}\,\mathrm m\). \(G = 6.674\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}\), \(R_E = 6.371\cdot10^6\,\mathrm m\).</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Mit welcher Kraft zieht der Mond an einem Menschen von 70 kg (in mN)?</p>
+<div class="zahl" data-id="ue3-7a" data-wert="2.33" data-tol="0.02" data-einheit="mN" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Einsetzen</span>\(F = \frac{GM_Mm}{d_M^2} = \frac{6.674\cdot10^{-11}\cdot7.35\cdot10^{22}\cdot70}{(3.84\cdot10^8)^2}\,\mathrm N = 2.33\cdot10^{-3}\,\mathrm N\), etwa drei Millionstel seines Gewichts.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Die Gezeiten entstehen aus dem Unterschied der Anziehung zwischen erdnaher Seite und Erdmittelpunkt. Zeige, dass dieser Unterschied der Beschleunigung näherungsweise \(\Delta a \approx 2GMR_E/d^3\) ist, und berechne ihn für den Mond.</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Entwickle \(a(d - R_E) = GM/(d-R_E)^2\) bis zur ersten Ordnung in \(R_E/d\).</p></div></details>
+<div class="zahl" data-id="ue3-7b" data-wert="1.10e-6" data-tol="0.03" data-einheit="m/s²" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Entwicklung</span>\(\frac{GM}{(d-R_E)^2} = \frac{GM}{d^2}\Bigl(1-\frac{R_E}{d}\Bigr)^{-2} \approx \frac{GM}{d^2}\Bigl(1+\frac{2R_E}{d}\Bigr)\).</p>
+<p><span class="schritt">Differenz</span>\(\Delta a \approx \frac{2GMR_E}{d^3}\). Die Gezeitenwirkung fällt mit \(d^{-3}\), schneller als die Anziehung selbst.</p>
+<p><span class="schritt">Mond</span>\(\Delta a_M = \frac{2\cdot4.905\cdot10^{12}\cdot6.371\cdot10^6}{5.662\cdot10^{25}}\,\mathrm{m/s^2} = 1.10\cdot10^{-6}\,\mathrm{m/s^2}\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> Um welchen Faktor ist die Gezeitenwirkung des Mondes grösser als die der Sonne?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Bilde das Verhältnis \(\frac{M_M/d_M^3}{M_S/d_S^3}\).</p></div></details>
+<div class="zahl" data-id="ue3-7c" data-wert="2.2" data-tol="0.03" data-einheit="" data-titel="Ergebnis (c)"><div class="erklaerung"><p><span class="schritt">Verhältnis</span>\(\frac{M_M}{M_S}\Bigl(\frac{d_S}{d_M}\Bigr)^3 = 3.69\cdot10^{-8}\cdot(389.6)^3 = 2.2\).</p>
+<p><span class="schritt">Deutung</span>Die Sonne zieht die Erde rund 180-mal stärker an als der Mond, ihre Gezeitenwirkung ist aber kleiner, weil sie wegen \(d^{-3}\) vom Abstand dominiert wird. Stehen beide in einer Linie, addieren sich die Wirkungen (Springflut).</p></div></div>
+</div>
+</section>
+
+<section class="uebung" id="ue-3-8">
+<h3><span class="nr">Aufgabe 3.8</span>Konisches Pendel</h3>
+<p class="ziel">Eine gleichförmige Kreisbewegung aus dem Kräftegleichgewicht in zwei Richtungen bestimmen.</p>
+<p>Eine Kugel mit \(m = 0.20\,\mathrm{kg}\) hängt an einem Faden der Länge \(L = 0.50\,\mathrm m\) und läuft auf einem horizontalen Kreis um, wobei der Faden den Winkel \(\theta = 30^\circ\) mit der Vertikalen einschliesst.</p>
+<figure class="abb im" data-abb="k3/konisch" data-verh="0.62"><figcaption><b>Abbildung 3.21</b> Fadenkraft und Gewicht. Die Horizontalkomponente der Fadenkraft liefert die Zentripetalbeschleunigung.</figcaption></figure>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Wie gross ist die Fadenkraft?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Vertikal gibt es keine Beschleunigung.</p></div></details>
+<div class="zahl" data-id="ue3-8a" data-wert="2.27" data-tol="0.02" data-einheit="N" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Vertikal</span>\(T\cos\theta = mg\), also \(T = \frac{mg}{\cos\theta} = \frac{0.20\cdot9.81}{0.866}\,\mathrm N = 2.27\,\mathrm N\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Mit welcher Winkelgeschwindigkeit läuft sie um?</p>
+<div class="zahl" data-id="ue3-8b" data-wert="4.76" data-tol="0.02" data-einheit="rad/s" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Horizontal</span>\(T\sin\theta = m\omega^2r\) mit \(r = L\sin\theta\).</p>
+<p><span class="schritt">Kombinieren</span>Division durch die vertikale Gleichung: \(\omega^2 = \frac{g}{L\cos\theta}\).</p>
+<p><span class="schritt">Einsetzen</span>\(\omega = \sqrt{9.81/0.433}\,\mathrm{s^{-1}} = 4.76\,\mathrm{rad/s}\), Umlaufdauer \(1.32\,\mathrm s\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> An einer gemeinsamen Drehachse hängen mehrere Kugeln an Fäden verschiedener Länge und drehen sich alle mit derselben Winkelgeschwindigkeit. Was gilt?</p>
+<div class="mc" data-id="ue3-8c" data-titel="Auswahl (c)"><ul><li data-hinweis="Der Winkel hängt nach \(\cos\theta = g/(\omega^2L)\) von der Länge ab.">Alle Fäden sind gleich weit ausgelenkt.</li><li data-richtig>Alle Kugeln laufen in derselben Höhe unterhalb des Aufhängepunkts um. ||</li><li data-hinweis="Die Masse kürzt sich heraus.">Die schweren Kugeln hängen tiefer.</li></ul><div class="erklaerung"><p><span class="schritt">Höhe</span>\(L\cos\theta = g/\omega^2\) hängt weder von \(L\) noch von \(m\) ab. Bei \(\omega = 4.76\,\mathrm{rad/s}\) liegen alle Kugeln \(0.433\,\mathrm m\) unter dem Aufhängepunkt.</p></div></div>
+</div>
+</section>
+
+<section class="uebung" id="ue-3-9">
+<h3><span class="nr">Aufgabe 3.9</span>Pendel im Zug</h3>
+<p class="ziel">Dasselbe Problem im Inertialsystem und im beschleunigten System lösen.</p>
+<p>An der Decke eines Eisenbahnwagens hängt eine Lampe an einer Schnur.</p>
+<div class="teil">
+<p class="teilfrage"><b>(a)</b> Der Zug fährt geradeaus an mit \(a = 1.5\,\mathrm{m/s^2}\). Um welchen Winkel ist die Schnur gegen die Vertikale ausgelenkt?</p>
+<details class="tipp"><summary>Hinweis 1</summary><div class="inhalt"><p>Im Wagensystem wirkt zusätzlich die Trägheitskraft \(-m\vec a\). Die Schnur stellt sich in Richtung der Summe aus Gewicht und Trägheitskraft.</p></div></details>
+<div class="zahl" data-id="ue3-9a" data-wert="8.69" data-tol="0.02" data-einheit="°" data-titel="Ergebnis (a)"><div class="erklaerung"><p><span class="schritt">Wagensystem</span>Die Lampe ruht; Schnurkraft, Gewicht \(mg\) und Trägheitskraft \(ma\) (nach hinten) heben sich auf.</p>
+<p><span class="schritt">Winkel</span>\(\tan\theta = a/g = 0.153\), \(\theta = 8.69^\circ\), nach hinten.</p>
+<p><span class="schritt">Inertialsystem</span>Dieselbe Gleichung folgt aus \(T\sin\theta = ma\), \(T\cos\theta = mg\): Die Schnurkraft beschleunigt die Lampe mit dem Zug.</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(b)</b> Nun fährt der Zug mit 30 km/h durch eine Kurve mit \(r = 45\,\mathrm m\). Wie gross ist jetzt die Auslenkung?</p>
+<div class="zahl" data-id="ue3-9b" data-wert="8.94" data-tol="0.02" data-einheit="°" data-titel="Ergebnis (b)"><div class="erklaerung"><p><span class="schritt">Zentripetal</span>\(a = v^2/r = (8.33\,\mathrm{m/s})^2/45\,\mathrm m = 1.54\,\mathrm{m/s^2}\).</p>
+<p><span class="schritt">Winkel</span>\(\tan\theta = 1.54/9.81\), \(\theta = 8.94^\circ\).</p></div></div>
+</div>
+<div class="teil">
+<p class="teilfrage"><b>(c)</b> In welche Richtung ist die Lampe in der Kurve ausgelenkt?</p>
+<div class="mc" data-id="ue3-9c" data-titel="Auswahl (c)"><ul><li data-hinweis="Dann zeigte die Schnurkraft nach aussen; sie muss aber die nach innen gerichtete Beschleunigung liefern.">Zum Kurvenmittelpunkt hin.</li><li data-richtig>Vom Kurvenmittelpunkt weg. ||</li><li data-hinweis="Auch eine Richtungsänderung ist eine Beschleunigung.">Gar nicht, weil der Betrag der Geschwindigkeit konstant ist.</li></ul><div class="erklaerung"><p><span class="schritt">Deutung</span>Im Wagensystem wirkt die Zentrifugalkraft nach aussen. Im Inertialsystem muss die Horizontalkomponente der Schnurkraft nach innen zeigen, also hängt die Lampe aussen.</p></div></div>
+</div>
+</section>
+
 <h2 id="zusammenfassung"><span class="nr">3.10</span>Zusammenfassung</h2>
 <div class="tabrahmen"><table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>

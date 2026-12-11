@@ -616,40 +616,9 @@ $$\begin{gathered}\frac{mv^2}{r} = \frac{Gm_Em}{r^2}\quad\Longrightarrow\quad v_
 
 <!-- ================================================================ -->
 <h2 id="uebungen"><span class="nr">3.9</span>Übungsaufgaben</h2>
+<p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
+<!--UEBUNGEN-->
 
-<h3>Aufgabe 1 · Zwei Klötze am Seil</h3>
-<p>Ein Klotz \(m_1 = 2.0\) kg liegt auf einem waagrechten Tisch (\(\mu_G = 0.20\)). Ein Seil führt über eine masselose Rolle an der Tischkante zu einem frei hängenden Klotz \(m_2 = 1.0\) kg. Bestimme die Beschleunigung und die Seilkraft.</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p><span class="schritt">Freikörperbilder</span>Klotz 1 (waagrecht): \(m_1a = F_S - \mu_Gm_1g\). Klotz 2 (senkrecht, nach unten positiv): \(m_2a = m_2g - F_S\). Das Seil koppelt beide: gleiche Beschleunigung, gleiche Seilkraft.</p>
-<p><span class="schritt">Addieren</span>\((m_1+m_2)a = (m_2-\mu_Gm_1)g\), also \(a = \frac{1.0-0.4}{3.0}\cdot9.81\,\mathrm{m/s^2} = 1.96\,\mathrm{m/s^2}\).</p>
-<p><span class="schritt">Seilkraft</span>\(F_S = m_2(g-a) = 7.85\) N, kleiner als \(m_2g\), weil Klotz 2 beschleunigt.</p>
-</div></details>
-
-<h3>Aufgabe 2 · Mindestneigung</h3>
-<p>Ein Klotz soll auf einer schiefen Ebene mit \(\mu_H = 0.60\) gerade nicht rutschen. Wie gross ist der grösste zulässige Neigungswinkel? Mit welcher Beschleunigung gleitet er bei \(40^\circ\) und \(\mu_G = 0.45\)?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(\alpha_\mathrm{max} = \arctan0.60 = 31.0^\circ\). Bei \(40^\circ\): \(a = g(\sin40^\circ - 0.45\cos40^\circ) = 9.81(0.643-0.345)\,\mathrm{m/s^2} = 2.92\,\mathrm{m/s^2}\).</p>
-</div></details>
-
-<h3>Aufgabe 3 · Looping</h3>
-<p>Ein Wagen durchfährt einen senkrechten Kreis (Radius \(R\)) ohne Reibung. Wie gross muss seine Geschwindigkeit im höchsten Punkt mindestens sein? Welche Normalkraft spürt ein Fahrgast (Masse \(m\)) dort bei doppelter Mindestgeschwindigkeit?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Im höchsten Punkt zeigen Gewichts- und Normalkraft nach unten zum Zentrum: \(mv^2/R = mg + F_N\). Die Bahn hält nur, solange \(F_N\ge0\), also \(v\ge\sqrt{gR}\). Bei \(v = 2\sqrt{gR}\): \(F_N = m\cdot4g - mg = 3mg\), nach unten in den Sitz gedrückt, obwohl der Fahrgast kopfüber hängt.</p>
-</div></details>
-
-<h3>Aufgabe 4 · Geostationäre Bahn</h3>
-<p>In welcher Höhe muss ein Satellit über dem Äquator kreisen, damit er relativ zur Erde stillsteht?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>Die Umlaufzeit muss ein Sterntag sein, \(\omega = 7.29\cdot10^{-5}\,\mathrm{s^{-1}}\). Aus \(\omega^2r = Gm_E/r^2\) folgt \(r^3 = Gm_E/\omega^2 = 3.986\cdot10^{14}/(5.32\cdot10^{-9})\,\mathrm{m^3} = 7.50\cdot10^{22}\,\mathrm{m^3}\), \(r = 42\,200\) km, Höhe \(r - r_E\approx35\,800\) km. Im mitrotierenden System der Erde ruht der Satellit, weil sich Gravitation und Zentrifugalkraft genau aufheben.</p>
-</div></details>
-
-<h3>Aufgabe 5 · Abbremsen mit Stokesreibung</h3>
-<p>Ein Körper der Masse \(m\) gleitet mit \(v_0\) in eine Flüssigkeit, die ihn mit \(F = -kv\) bremst (Schwerkraft vernachlässigt). Wie weit kommt er?</p>
-<details class="loesung"><summary>Lösung</summary><div class="inhalt">
-<p>\(v(t) = v_0e^{-t/\tau}\) mit \(\tau = m/k\). Der Weg ist \(\int_0^\infty v\,dt = v_0\tau = mv_0/k\). Er ist endlich, obwohl der Körper nie ganz zur Ruhe kommt: Die Geschwindigkeit nimmt exponentiell und damit schnell genug ab.</p>
-</div></details>
-
-<!-- ================================================================ -->
 <h2 id="zusammenfassung"><span class="nr">3.10</span>Zusammenfassung</h2>
 <table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>

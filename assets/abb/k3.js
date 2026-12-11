@@ -297,4 +297,53 @@ export default {
     bogen(c, A[0], h * 0.9, 18, 0.3, Math.PI * 1.7, C.dreh, 1.4);
     f(c, "ω", A[0] + 24, h * 0.9, C.dreh, "left", 14);
   },
+  // Atwoodsche Maschine: zwei Massen an einem Seil über eine Rolle
+  atwood(c, w, h) {
+    const cx = w * 0.42, ry = h * 0.16, r = Math.min(w, h) * 0.09;
+    linie(c, [[cx - r * 2.2, h * 0.04], [cx + r * 2.2, h * 0.04]], C.text_3, 2);
+    linie(c, [[cx, h * 0.04], [cx, ry]], C.text_3, 1.4);
+    kreis(c, cx, ry, r, C.flaeche_2, C.text_3, 1.4);
+    punkt(c, cx, ry, C.text_3, 2.5);
+    const yl = h * 0.48, yr = h * 0.6, bb = r * 1.6;
+    linie(c, [[cx - r, ry], [cx - r, yl]], C.text, 1.4);
+    linie(c, [[cx + r, ry], [cx + r, yr]], C.text, 1.4);
+    rechteck(c, cx - r - bb / 2, yl, bb, bb * 0.85, C.koerper, C.koerper_rand, 3, 1.4);
+    rechteck(c, cx + r - bb / 2, yr, bb, bb * 1.15, C.koerper, C.koerper_rand, 3, 1.4);
+    f(c, "m_1", cx - r - bb / 2 - 8, yl + bb * 0.42, C.text, "right", 15);
+    f(c, "m_2", cx + r + bb / 2 + 8, yr + bb * 0.58, C.text, "left", 15);
+    pfeil(c, cx - r, yl - 6, cx - r, yl - 6 - h * 0.14, C.F, 2, 7);
+    f(c, "T", cx - r - 10, yl - h * 0.12, C.F, "right", 14);
+    pfeil(c, cx - r, yl + bb * 0.85 + 4, cx - r, yl + bb * 0.85 + 4 + h * 0.1, C.F, 2, 7);
+    f(c, "m_1g", cx - r - 14, yl + bb * 0.85 + h * 0.1, C.F, "right", 14);
+    pfeil(c, cx + r, yr - 6, cx + r, yr - 6 - h * 0.14, C.F, 2, 7);
+    f(c, "T", cx + r + 8, yr - h * 0.12, C.F, "left", 14);
+    pfeil(c, cx + r, yr + bb * 1.15 + 4, cx + r, yr + bb * 1.15 + 4 + h * 0.1, C.F, 2, 7);
+    f(c, "m_2g", cx + r + 10, yr + bb * 1.15 + h * 0.1, C.F, "left", 14);
+    pfeil(c, w * 0.7, h * 0.5, w * 0.7, h * 0.68, C.a, 2, 7);
+    f(c, "a", w * 0.7 + 8, h * 0.6, C.a, "left", 15);
+    t(c, "für m₂ > m₁", w * 0.7, h * 0.76, { ausr: "center" });
+  },
+
+  // Konisches Pendel: Kräfte im Inertialsystem
+  konisch(c, w, h) {
+    const A = [w * 0.38, h * 0.08], L = h * 0.7, th = 0.52;
+    const P = [A[0] + L * Math.sin(th), A[1] + L * Math.cos(th)];
+    linie(c, [[A[0] - 50, A[1]], [A[0] + 50, A[1]]], C.text_3, 2);
+    linie(c, [A, [A[0], P[1] + 10]], C.text_3, 1, [4, 4]);
+    linie(c, [A, P], C.text, 1.5);
+    bogen(c, A[0], A[1], 38, Math.PI / 2 - th, Math.PI / 2, C.text_2, 1.2);
+    f(c, "θ", A[0] + 12, A[1] + 52, C.text_2, "left", 14);
+    f(c, "L", (A[0] + P[0]) / 2 + 10, (A[1] + P[1]) / 2 - 6, C.text, "left", 15);
+    c.save(); c.strokeStyle = C.ort; c.lineWidth = 1.3; c.setLineDash([5, 4]);
+    c.beginPath(); c.ellipse(A[0], P[1], P[0] - A[0], h * 0.07, 0, 0, 2 * Math.PI); c.stroke(); c.restore();
+    f(c, "r", (A[0] + P[0]) / 2, P[1] + h * 0.1, C.ort, "center", 15);
+    kreis(c, P[0], P[1], 10, C.koerper, C.koerper_rand, 1.4);
+    const s = h * 0.24;
+    pfeil(c, P[0], P[1], P[0] - s * Math.sin(th), P[1] - s * Math.cos(th), C.F, 2, 7);
+    f(c, "T", P[0] - s * Math.sin(th) - 6, P[1] - s * Math.cos(th), C.F, "right", 14);
+    pfeil(c, P[0], P[1] + 10, P[0], P[1] + 10 + s * 0.8, C.F, 2, 7);
+    f(c, "mg", P[0] + 8, P[1] + 10 + s * 0.7, C.F, "left", 14);
+    pfeil(c, P[0] + 70, P[1] - 30, P[0] + 70 - s * 0.6, P[1] - 30, C.a, 2, 7);
+    f(c, "a = ω²r", P[0] + 76, P[1] - 30, C.a, "left", 14);
+  },
 };
