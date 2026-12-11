@@ -7,15 +7,23 @@
 
 <!-- ================================================================ -->
 <h2 id="schwerpunkt"><span class="nr">5.1</span>Schwerpunkt</h2>
+<figure class="abb rand" data-abb="k5/aufhaengen" data-verh="0.62"><figcaption>Ein Körper, der an einem Punkt frei hängt, dreht sich, bis der Schwerpunkt senkrecht unter dem Aufhängepunkt liegt. Hängt man ihn nacheinander an zwei Punkten auf, schneiden sich die beiden Lotlinien im Schwerpunkt.</figcaption></figure>
 
 <div class="kern"><span class="etikett">Schwerpunkt eines starren Körpers</span>
 $$\vec r_S = \frac1M\int\vec r\,dm\ \overset{\rho\,=\,\text{const}}{=}\ \frac1V\int\vec r\,dV$$
 </div>
 <p>Für homogene Körper liefert oft die <strong>Symmetrie</strong> den Schwerpunkt ohne Rechnung: Er liegt auf jeder Symmetrieachse und in jeder Symmetrieebene, bei Kugel, Quader und Zylinder also im Mittelpunkt. Im homogenen Schwerefeld greift die Gewichtskraft im Schwerpunkt an; deshalb heisst er so. Bezüglich des Schwerpunkts gilt \(\int\vec r^{\,\prime}dm = 0\).</p>
 <details class="loesung"><summary>Beispiel: Schwerpunkt eines Kreiskegels<span class="zusatz">Zerlegung in Scheiben</span></summary><div class="inhalt">
-<p><span class="schritt">Idee</span>Aus Symmetrie liegt \(S\) auf der Achse. Man zerlegt den Kegel (Höhe \(h\), Grundradius \(R_0\), Basis bei \(z = 0\)) in Scheiben der Dicke \(dz\). Nach dem Strahlensatz hat die Scheibe in der Höhe \(z\) den Radius \(R(z) = \frac{h-z}{h}R_0\) und das Volumen \(dV = \pi R(z)^2dz\).</p>
-<p><span class="schritt">Volumen</span>\(V = \frac{\pi R_0^2}{h^2}\int_0^h(h-z)^2dz = \frac13\pi R_0^2h\).</p>
-<p><span class="schritt">Schwerpunkt</span>\(z_S = \frac1V\int_0^hz\,\pi R(z)^2dz = \frac{3}{h^3}\int_0^h(h-z)^2z\,dz = \frac{3}{h^3}\Bigl[\frac{h^2z^2}{2} - \frac{2hz^3}{3} + \frac{z^4}{4}\Bigr]_0^h = \frac h4\).</p>
+<figure class="abb im" data-abb="k5/kegel" data-verh="0.7"><figcaption>Zerlegung des Kegels in dünne Scheiben. Die Scheibe in der Höhe \(z\) hat den Radius \(R(z)\); unten sind die Scheiben breit und schwer, oben schmal. Der Schwerpunkt liegt deshalb bei \(h/4\), deutlich unter der halben Höhe.</figcaption></figure>
+<p><span class="schritt">Idee</span>Aus Symmetrie liegt \(S\) auf der Achse. Zerlege den Kegel (Höhe \(h\), Grundradius \(R_0\), Basis bei \(z = 0\)) in Scheiben der Dicke \(dz\).</p>
+<p><span class="schritt">Scheibe</span>Nach dem Strahlensatz hat die Scheibe in der Höhe \(z\) den Radius und das Volumen</p>
+$$R(z) = \frac{h-z}{h}\,R_0,\qquad dV = \pi R(z)^2\,dz = \frac{\pi R_0^2}{h^2}\,(h-z)^2\,dz.$$
+<p><span class="schritt">Volumen</span></p>
+$$V = \frac{\pi R_0^2}{h^2}\int_0^h(h-z)^2\,dz = \frac{\pi R_0^2}{h^2}\cdot\frac{h^3}{3} = \tfrac13\pi R_0^2h.$$
+<p><span class="schritt">Schwerpunkt</span>Bei homogener Dichte ist \(z_S\) der Mittelwert von \(z\) über das Volumen. Die Vorfaktoren kürzen sich zu \(3/h^3\):</p>
+$$z_S = \frac1V\int_0^h z\,dV = \frac{3}{h^3}\int_0^h(h-z)^2\,z\,dz.$$
+<p><span class="schritt">Integral</span>Ausmultiplizieren, \((h-z)^2z = h^2z - 2hz^2 + z^3\), und gliedweise integrieren:</p>
+$$z_S = \frac{3}{h^3}\left[\frac{h^2z^2}{2} - \frac{2hz^3}{3} + \frac{z^4}{4}\right]_0^h = \frac{3}{h^3}\cdot h^4\left(\frac12-\frac23+\frac14\right) = \frac h4.$$
 <p><span class="schritt">Kontrolle</span>\(z_S\) liegt unter der halben Höhe, weil die breiten Scheiben unten mehr Masse tragen. \(R_0\) fällt heraus: Schlanke und breite Kegel gleicher Höhe haben denselben Schwerpunkt.</p>
 </div></details>
 
@@ -66,11 +74,14 @@ $$\sum_i\vec F_i = \vec 0\qquad\text{und}\qquad\sum_i\vec M_i = \vec 0$$
 <p><strong>Wahl des Bezugspunkts.</strong> Verschiebt man den Bezugspunkt um \(\vec d\), ändert sich das Gesamtdrehmoment um \(-\vec d\times\sum\vec F_i\). Im Gleichgewicht ist die Kraftsumme null, also gilt \(\sum\vec M_i = 0\) bezüglich <em>jedes</em> Punkts. Man wählt ihn so, dass möglichst viele unbekannte Kräfte kein Drehmoment haben: den Lagerpunkt, den Fusspunkt, den Schnittpunkt möglichst vieler Wirkungslinien.</p>
 
 <details class="loesung" open><summary>Beispiel: Angelehnte Leiter<span class="zusatz">erst die Drehmomente legen die Kräfte fest</span></summary><div class="inhalt">
-<p><span class="schritt">Kräfte</span>Am Boden wirken die Normalkraft \(F_N\) und die Haftreibung \(F_H\), an der glatten Wand nur die waagrechte Kraft \(F_W\), dazu das Gewicht \(mg\) der Leiter (Länge \(l\), Winkel \(\alpha\) zum Boden).</p>
-<p><span class="schritt">Kräftegleichgewicht</span>Senkrecht \(F_N = mg\), waagrecht \(F_H = F_W\). Das genügt nicht, um \(F_W\) zu bestimmen.</p>
-<p><span class="schritt">Drehmomente um den Fusspunkt</span>Dort haben \(F_N\) und \(F_H\) keinen Hebelarm. Die Wandkraft hat den Hebelarm \(l\sin\alpha\), das Gewicht (in der Mitte) \(\frac l2\cos\alpha\):</p>
-$$F_W\,l\sin\alpha = mg\,\frac l2\cos\alpha\quad\Longrightarrow\quad F_W = \frac{mg}{2\tan\alpha}.$$
-<p><span class="schritt">Rutschbedingung</span>Die Leiter rutscht, sobald \(F_W>\mu_HF_N = \mu_Hmg\), also für \(\tan\alpha&lt;\frac{1}{2\mu_H}\).</p>
+<p><span class="schritt">Kräfte</span>Am Boden wirken die Normalkraft \(F_N\) und die Haftreibung \(F_H\), an der glatten Wand nur die waagrechte Kraft \(F_W\). Dazu kommt das Gewicht \(mg\) der Leiter (Länge \(l\), Winkel \(\alpha\) zum Boden) in ihrer Mitte.</p>
+<p><span class="schritt">Kräftegleichgewicht</span></p>
+$$\text{senkrecht: } F_N = mg,\qquad\text{waagrecht: } F_H = F_W.$$
+<p>Das sind zwei Gleichungen für drei Unbekannte; \(F_W\) bleibt offen.</p>
+<p><span class="schritt">Drehmomente um den Fusspunkt</span>Dort haben \(F_N\) und \(F_H\) keinen Hebelarm. Die Wandkraft greift in der Höhe \(l\sin\alpha\) an, das Gewicht im waagrechten Abstand \(\tfrac l2\cos\alpha\):</p>
+$$F_W\,l\sin\alpha = mg\,\frac l2\cos\alpha\qquad\Longrightarrow\qquad F_W = \frac{mg}{2\tan\alpha}.$$
+<p><span class="schritt">Rutschbedingung</span>Die Leiter rutscht, sobald die nötige Haftreibung grösser ist als die grösstmögliche:</p>
+$$F_W > \mu_HF_N = \mu_Hmg\qquad\Longleftrightarrow\qquad\tan\alpha < \frac{1}{2\mu_H}.$$
 <p><span class="schritt">Deutung</span>Masse und Länge fallen heraus. Je steiler die Leiter, desto kleiner die nötige Reibung; ohne Reibung rutscht sie bei jedem Winkel. Steigt eine Person hinauf, wächst das Drehmoment um den Fuss mit ihrer Höhe und damit \(F_W\), während \(F_N\) nur einmal um ihr Gewicht zunimmt. Darum rutschen Leitern, wenn man oben steht.</p>
 </div></details>
 
@@ -79,6 +90,7 @@ $$F_W\,l\sin\alpha = mg\,\frac l2\cos\alpha\quad\Longrightarrow\quad F_W = \frac
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Kräfte auf die Leiter, massstäblich. Die violette Haftreibung ist jene, die für das Gleichgewicht <em>nötig</em> wäre; die graue Marke zeigt, wie viel der Boden höchstens liefern kann. <strong>Ausprobieren.</strong> Lass die Person hinaufsteigen und beobachte, wie \(F_W\) wächst, bis die Leiter rutscht. Wie steil muss sie stehen, damit man bei \(\mu_H = 0.4\) bis ganz oben steigen kann? Der angezeigte Grenzwinkel beantwortet es.</p>
 
 <h3><span class="nr">5.2.2</span>Stabilität</h3>
+<figure class="abb rand" data-abb="k5/gleichgewicht" data-verh="0.5"><figcaption>Drei Arten des Gleichgewichts. Entscheidend ist, wie sich die potentielle Energie bei einer kleinen Auslenkung ändert: Steigt sie (Minimum), ist das Gleichgewicht stabil; fällt sie (Maximum), ist es labil.</figcaption></figure>
 <p>Die Gleichgewichtsbedingungen sagen nur, ob ein Körper in einer Lage ruhen <em>kann</em>. Ob er nach einer kleinen Störung zurückkehrt, ist eine zweite Frage:</p>
 <ul>
 <li><strong>stabil:</strong> Eine kleine Auslenkung erzeugt eine Kraft oder ein Drehmoment zurück (Kegel auf der Grundfläche).</li>
@@ -168,6 +180,7 @@ $$T = \tfrac12Mv_S^2 + \tfrac12I_S\,\omega^2$$
 </div>
 
 <h3><span class="nr">5.3.2</span>Drehimpuls und Drallsatz</h3>
+<figure class="abb rand" data-abb="k5/unwucht" data-verh="0.9"><figcaption>Eine schräg auf der Achse montierte Hantel: Der Drehimpuls steht senkrecht zur Hantel und damit nicht parallel zu \(\vec\omega\). Er läuft mit der Drehung um die Achse; dafür braucht es ein Drehmoment, das die Lager aufbringen müssen.</figcaption></figure>
 <p>Für die Drehung um eine Symmetrieachse \(z\) trägt jedes Massenelement \(L_{i,z} = m_ir_{i\perp}^2\omega\) bei. Summiert:</p>
 <div class="kern"><span class="etikett">Drehung um eine feste Achse</span>
 $$L_z = I_z\,\omega,\qquad M_z = \dot L_z = I_z\,\alpha = I_z\ddot\varphi$$
@@ -185,18 +198,35 @@ $$L_z = I_z\,\omega,\qquad M_z = \dot L_z = I_z\,\alpha = I_z\ddot\varphi$$
 
 <!-- ================================================================ -->
 <h2 id="traegheitsmomente"><span class="nr">5.4</span>Trägheitsmomente und Satz von Steiner</h2>
+<figure class="abb breit" data-abb="k5/traegheit" data-verh="0.26"><figcaption>Trägheitsmomente einfacher homogener Körper um die gestrichelte Achse. Je weiter die Masse von der Achse entfernt ist, desto grösser der Vorfaktor: Beim Hohlzylinder sitzt alle Masse im Abstand \(R\).</figcaption></figure>
 
 <p>Das Trägheitsmoment ist ein Volumenintegral, das für jede Form und Achse neu zu berechnen ist. Die Kunst liegt darin, das Volumenelement passend zur Symmetrie zu wählen: kartesisch \(dV = dx\,dy\,dz\) oder in Zylinderkoordinaten \(dV = r\,dr\,d\varphi\,dz\). Das Ergebnis hat stets die Form \(I = k\,mR^2\) mit einer Zahl \(k\), die nur von der Form abhängt.</p>
 <details class="loesung"><summary>Dünner Stab<span class="zusatz">eindimensionales Integral</span></summary><div class="inhalt">
-<p>Zerlegung in Scheibchen \(dm = \rho A\,dr\), \(m = \rho Al\). Achse senkrecht durch ein Ende: \(I = \rho A\int_0^lr^2dr = \frac13ml^2\). Durch die Mitte: \(I = 2\rho A\int_0^{l/2}r^2dr = \frac1{12}ml^2\), viermal kleiner, weil die Masse im Mittel näher an der Achse liegt.</p>
+<p><span class="schritt">Zerlegung</span>Scheibchen der Dicke \(dr\) im Abstand \(r\) von der Achse:</p>
+$$dm = \rho A\,dr,\qquad m = \rho A\,l.$$
+<p><span class="schritt">Achse durch ein Ende</span></p>
+$$I = \rho A\int_0^l r^2\,dr = \rho A\,\frac{l^3}{3} = \tfrac13ml^2.$$
+<p><span class="schritt">Achse durch die Mitte</span>Zwei gleiche Hälften der Länge \(l/2\):</p>
+$$I = 2\rho A\int_0^{l/2}r^2\,dr = 2\rho A\,\frac{l^3}{24} = \tfrac1{12}ml^2.$$
+<p><span class="schritt">Deutung</span>Viermal kleiner, weil die Masse im Mittel näher an der Achse liegt.</p>
 </div></details>
 <details class="loesung"><summary>Kreiskegel um die Symmetrieachse<span class="zusatz">Zylinderkoordinaten</span></summary><div class="inhalt">
-<p>\(I = \rho\int_0^h\int_0^{2\pi}\int_0^{R(z)}r^2\,r\,dr\,d\varphi\,dz = 2\pi\rho\int_0^h\frac{R(z)^4}{4}dz = \frac{\pi\rho R_0^4}{2h^4}\int_0^h(h-z)^4dz = \frac{1}{10}\pi\rho R_0^4h\). Mit \(m = \frac13\pi\rho R_0^2h\) folgt \(I = \frac3{10}mR_0^2\), kleiner als beim Vollzylinder (\(\frac12\)), weil die Masse nach oben zur Achse hin zusammenläuft.</p>
+<p><span class="schritt">Ansatz</span>In Zylinderkoordinaten ist \(dV = r\,dr\,d\varphi\,dz\), der Abstand zur Achse ist \(r\). Die Scheibe in der Höhe \(z\) reicht bis \(R(z) = R_0\,(h-z)/h\):</p>
+$$I = \rho\int_0^h\int_0^{2\pi}\int_0^{R(z)}r^2\cdot r\,dr\,d\varphi\,dz.$$
+<p><span class="schritt">Innere Integrale</span>Über \(r\) und \(\varphi\):</p>
+$$I = 2\pi\rho\int_0^h\frac{R(z)^4}{4}\,dz = \frac{\pi\rho R_0^4}{2h^4}\int_0^h(h-z)^4\,dz.$$
+<p><span class="schritt">Äusseres Integral</span>\(\int_0^h(h-z)^4dz = h^5/5\):</p>
+$$I = \frac{1}{10}\,\pi\rho R_0^4h.$$
+<p><span class="schritt">Masse einsetzen</span>Mit \(m = \tfrac13\pi\rho R_0^2h\), also \(\pi\rho R_0^2h = 3m\):</p>
+$$I = \tfrac3{10}\,mR_0^2.$$
+<p><span class="schritt">Deutung</span>Kleiner als beim Vollzylinder (\(\tfrac12mR_0^2\)), weil die Masse nach oben zur Achse hin zusammenläuft.</p>
 </div></details>
 <details class="loesung"><summary>Quader<span class="zusatz">kartesische Koordinaten</span></summary><div class="inhalt">
-<p>Kanten \(a,b,c\), Achse parallel zu \(c\) durch die Mitte, \(r_\perp^2 = x^2+y^2\):</p>
-$$I_z = \rho c\int_{-b/2}^{b/2}\int_{-a/2}^{a/2}(x^2+y^2)\,dx\,dy = \rho c\Bigl(\frac{a^3b}{12} + \frac{ab^3}{12}\Bigr) = \frac1{12}m(a^2+b^2).$$
-<p>Für \(b\to0\) folgt der Stab, \(\frac1{12}ma^2\); die Kante \(c\) längs der Achse spielt keine Rolle.</p>
+<p><span class="schritt">Ansatz</span>Kanten \(a,b,c\), Achse parallel zu \(c\) durch die Mitte. Der Abstand eines Punktes zur Achse ist \(r_\perp^2 = x^2+y^2\); die Integration längs \(c\) gibt nur den Faktor \(c\):</p>
+$$I_z = \rho\,c\int_{-b/2}^{b/2}\int_{-a/2}^{a/2}\left(x^2+y^2\right)dx\,dy.$$
+<p><span class="schritt">Integrale</span>\(\int_{-a/2}^{a/2}x^2dx = a^3/12\), und das Integral über \(y\) gibt dabei den Faktor \(b\); ebenso für den zweiten Summanden:</p>
+$$I_z = \rho\,c\left(\frac{a^3b}{12} + \frac{ab^3}{12}\right) = \frac{\rho abc}{12}\left(a^2+b^2\right) = \tfrac1{12}\,m\left(a^2+b^2\right).$$
+<p><span class="schritt">Kontrolle</span>Für \(b\to0\) folgt der Stab, \(\tfrac1{12}ma^2\). Die Kante \(c\) längs der Achse spielt keine Rolle.</p>
 </div></details>
 
 <table class="tabelle">
@@ -214,19 +244,24 @@ $$I_z = \rho c\int_{-b/2}^{b/2}\int_{-a/2}^{a/2}(x^2+y^2)\,dx\,dy = \rho c\Bigl(
 <p>Trägheitsmomente bezüglich derselben Achse addieren sich, so dass man zusammengesetzte Körper stückweise behandeln kann.</p>
 
 <h3><span class="nr">5.4.1</span>Satz von Steiner</h3>
+<figure class="abb rand" data-abb="k5/steiner" data-verh="0.72"><figcaption>Satz von Steiner: Für eine Achse im Abstand \(a\) parallel zur Schwerpunktachse kommt zum Trägheitsmoment \(I_S\) der Anteil \(ma^2\) hinzu. Um die Schwerpunktachse ist das Trägheitsmoment deshalb unter allen parallelen Achsen am kleinsten.</figcaption></figure>
 <p>Die Tabelle gilt für Achsen durch den Schwerpunkt. Eine Tür oder ein Pendel dreht sich aber um eine Achse am Rand. Man muss das Integral nicht neu berechnen:</p>
 <div class="kern"><span class="etikett">Satz von Steiner</span>
 $$I_A = I_S + m\,a^2$$
 <p>\(A\) ist eine Achse parallel zur Schwerpunktsachse im Abstand \(a\).</p>
 </div>
 <details class="herleitung"><summary>Herleitung</summary><div class="inhalt">
-<p>Der senkrechte Abstand eines Massenelements von \(A\) ist \(\vec r_\perp^{\,\prime}+\vec a\). Ausquadrieren:</p>
-$$I_A = \int(\vec r_\perp^{\,\prime}+\vec a)^2dm = \underbrace{\int r_\perp'^2dm}_{I_S} + 2\vec a\cdot\underbrace{\int\vec r_\perp^{\,\prime}dm}_{=\,0} + a^2\int dm = I_S + ma^2 .$$
-<p>Der gemischte Term verschwindet nach der Definition des Schwerpunkts.</p>
+<p><span class="schritt">1</span>Sei \(\vec a\) der senkrechte Abstandsvektor der Achse \(A\) von der parallelen Achse durch \(S\). Ein Massenelement mit dem senkrechten Abstand \(\vec r_\perp^{\,\prime}\) von der Schwerpunktachse hat von \(A\) den Abstand \(\vec r_\perp^{\,\prime}+\vec a\):</p>
+$$I_A = \int\left(\vec r_\perp^{\,\prime}+\vec a\right)^2dm.$$
+<p><span class="schritt">2</span>Ausquadrieren:</p>
+$$I_A = \underbrace{\int r_\perp'^2\,dm}_{I_S} + 2\,\vec a\cdot\underbrace{\int\vec r_\perp^{\,\prime}\,dm}_{=\,\vec 0} + a^2\underbrace{\int dm}_{m}.$$
+<p><span class="schritt">3</span>Der gemischte Term verschwindet nach der Definition des Schwerpunkts: Bezüglich \(S\) ist der mittlere Ortsvektor null. Es bleibt</p>
+$$I_A = I_S + m\,a^2.$$
 </div></details>
 <p><strong>Deutung.</strong> Dreht sich ein Körper um eine Achse ausserhalb des Schwerpunkts, läuft der Schwerpunkt auf einem Kreis vom Radius \(a\) (Beitrag \(ma^2\) wie eine Punktmasse), und gleichzeitig dreht sich der Körper einmal um sich selbst (Beitrag \(I_S\)). Weil \(ma^2\ge0\), hat von allen parallelen Achsen jene durch den Schwerpunkt das kleinste Trägheitsmoment. Kontrolle am Stab: \(\frac1{12}ml^2 + m(l/2)^2 = \frac13ml^2\).</p>
 
 <h3><span class="nr">5.4.2</span>Physikalisches Pendel</h3>
+<figure class="abb rand" data-abb="k5/physpendel" data-verh="0.9"><figcaption>Physikalisches Pendel: Die Gewichtskraft greift im Schwerpunkt im Abstand \(s\) von der Drehachse an und erzeugt das rücktreibende Drehmoment \(-mgs\sin\varphi\).</figcaption></figure>
 <p>Ein starrer Körper, der um eine Achse im Abstand \(a\) vom Schwerpunkt schwingt, erfährt das Drehmoment \(-mga\sin\varphi\). Mit dem Drallsatz und \(\sin\varphi\approx\varphi\):</p>
 <div class="formel">$$I_A\ddot\varphi = -mga\,\varphi\quad\Longrightarrow\quad T = 2\pi\sqrt{\frac{I_A}{mga}} = 2\pi\sqrt{\frac{I_S+ma^2}{mga}}.$$</div>
 <p>Es schwingt wie ein Fadenpendel der <strong>reduzierten Länge</strong> \(l_r = I_A/(ma)\). Die Periode hat ein Minimum: Bei kleinem \(a\) ist das rücktreibende Drehmoment klein, bei grossem \(a\) wird \(I_A\) gross. Ableiten nach \(a\) ergibt das Minimum bei \(a = \sqrt{I_S/m}\).</p>
@@ -264,6 +299,7 @@ $$I_A = \int(\vec r_\perp^{\,\prime}+\vec a)^2dm = \underbrace{\int r_\perp'^2dm
 <p>Ist eine gelagerte Drehachse nicht durch den Schwerpunkt geführt, spricht man von <strong>statischer Unwucht</strong>; ist sie keine Hauptachse, von <strong>dynamischer Unwucht</strong>. Bei dynamischer Unwucht läuft \(\vec L\) mit dem Körper um, und die Lager müssen dauernd das Drehmoment \(\dot{\vec L}\) aufbringen. Deshalb werden Autoräder ausgewuchtet.</p>
 
 <h3><span class="nr">5.5.2</span>Kräftefreier und schwerer Kreisel</h3>
+<figure class="abb rand" data-abb="k5/praezession" data-verh="0.85"><figcaption>Schwerer Kreisel: Das Drehmoment der Gewichtskraft steht senkrecht auf \(\vec L\). Es ändert deshalb nur die Richtung von \(\vec L\), nicht den Betrag: Die Kreiselachse weicht seitlich aus und läuft auf einem Kegel um (Präzession), statt umzufallen.</figcaption></figure>
 <p>Wirkt kein äusseres Drehmoment, ist \(\vec L\) konstant, und die Achse eines Kreisels, der um eine Hauptachse rotiert, behält ihre Richtung im Raum. Darauf beruhen Kreiselkompasse und die Lageregelung von Satelliten.</p>
 <p>Ist der Kreisel nicht im Schwerpunkt unterstützt, erzeugt die Gewichtskraft bezüglich des Auflagepunkts das Drehmoment \(\vec M = \vec r_S\times\vec F_G\). Es steht senkrecht auf der Achse, also senkrecht auf \(\vec L\). Wegen \(\dot{\vec L} = \vec M\perp\vec L\) ändert sich nur die Richtung von \(\vec L\), nicht der Betrag: Die Achse wird im Kreis herumgeführt. Das ist die <strong>Präzession</strong>.</p>
 <div class="kern"><span class="etikett">Präzessionsfrequenz</span>
@@ -294,6 +330,7 @@ $$d\varphi = \frac{|d\vec L|}{L} = \frac{M\,dt}{L}\quad\Longrightarrow\quad\omeg
 
 <!-- ================================================================ -->
 <h2 id="rollen"><span class="nr">5.6</span>Rollende Körper</h2>
+<figure class="abb rand" data-abb="k5/zykloide" data-verh="0.55"><figcaption>Ein Punkt auf dem Rand eines rollenden Rades beschreibt eine Zykloide. Im Moment der Berührung steht er still; der Auflagepunkt ist das momentane Drehzentrum.</figcaption></figure>
 
 <p>Rollen verbindet Translation und Rotation durch eine Zwangsbedingung. Für ein Rad vom Radius \(R\) ist \(\vec v = \vec v_S + \vec\omega\times\vec r^{\,\prime}\). Am Kontaktpunkt zeigt \(\vec\omega\times\vec r^{\,\prime}\) entgegen \(\vec v_S\) und hat den Betrag \(\omega R\).</p>
 <div class="kern"><span class="etikett">Rollbedingung (Rollen ohne Gleiten)</span>
@@ -343,6 +380,7 @@ $$v_S = \omega R,\qquad a_S = \alpha R,\qquad v_\mathrm{Kontakt} = 0,\qquad v_\m
 <p class="aufgabe"><strong>Was du siehst.</strong> Die Geschwindigkeiten von neun Punkten eines Rades und die Bahn eines markierten Randpunkts. <strong>Ausprobieren.</strong> Beim Rollen ruht der unterste Punkt, und der Randpunkt beschreibt eine Zykloide mit Spitzen am Boden. Beim Gleiten (blockierte Bremse auf Eis) haben alle Punkte dieselbe Geschwindigkeit. Beim Durchdrehen (Anfahren auf Eis) dreht sich das Rad am Ort. Bei Rollen mit Rutschen bewegt sich der Kontaktpunkt rückwärts, die Bahn bildet Schleifen. Schalte «zerlegen» ein, um die beiden Anteile zu sehen.</p>
 
 <h3><span class="nr">5.6.1</span>Rollen auf der schiefen Ebene</h3>
+<figure class="abb rand" data-abb="k5/wettlauf" data-verh="0.55"><figcaption>Rollwettlauf auf der schiefen Ebene: \(a_S = g\sin\theta/(1+k)\) mit \(I_S = kmR^2\). Masse und Radius spielen keine Rolle, nur die Massenverteilung. Ein Teil der Lageenergie geht in die Rotation; je grösser \(k\), desto langsamer.</figcaption></figure>
 
 <div class="mc vorhersage" data-id="k5-v-rollen">
 <p class="f">Eine Vollkugel, ein Vollzylinder und ein dünnwandiger Hohlzylinder rollen gleichzeitig aus derselben Höhe eine Ebene hinab. Welcher ist zuerst unten?</p>
@@ -361,9 +399,17 @@ $$a_S = \frac{g\sin\theta}{1 + k},\qquad k = \frac{I_S}{mR^2}$$
 <p>Kugel \(k = \frac25\), Vollzylinder \(\frac12\), Hohlkugel \(\frac23\), Hohlzylinder 1; reibungsfreies Gleiten entspricht \(k = 0\).</p>
 </div>
 <details class="herleitung"><summary>Dasselbe mit den Bewegungsgleichungen<span class="zusatz">und die nötige Haftreibung</span></summary><div class="inhalt">
-<p>Schwerpunktsatz längs der Ebene und Drallsatz um \(S\) (nur die Haftreibung hat einen Hebelarm):</p>
-$$ma_S = mg\sin\theta - F_H,\qquad I_S\alpha = F_HR .$$
-<p>Mit \(\alpha = a_S/R\) folgt \(F_H = kma_S\) und \(a_S = g\sin\theta/(1+k)\). Die nötige Haftreibung \(F_H = \frac{k}{1+k}mg\sin\theta\) darf \(\mu_Hmg\cos\theta\) nicht übersteigen, also \(\tan\theta\le\frac{1+k}{k}\mu_H\). Auf einer steileren Ebene rutscht der Körper. Ohne Reibung gibt es kein Drehmoment um \(S\), und der Körper gleitet ohne zu rotieren.</p>
+<p><span class="schritt">1</span>Schwerpunktsatz längs der Ebene und Drallsatz um \(S\). Nur die Haftreibung hat bezüglich \(S\) einen Hebelarm:</p>
+$$ma_S = mg\sin\theta - F_H,\qquad I_S\,\alpha = F_H\,R.$$
+<p><span class="schritt">2</span>Rollbedingung \(\alpha = a_S/R\) und \(I_S = kmR^2\) in die zweite Gleichung:</p>
+$$F_H = \frac{I_S\,a_S}{R^2} = k\,m\,a_S.$$
+<p><span class="schritt">3</span>In die erste Gleichung eingesetzt:</p>
+$$ma_S = mg\sin\theta - kma_S\qquad\Longrightarrow\qquad a_S = \frac{g\sin\theta}{1+k}.$$
+<p><span class="schritt">4</span>Die nötige Haftreibung ist damit</p>
+$$F_H = \frac{k}{1+k}\,mg\sin\theta.$$
+<p><span class="schritt">Rollbedingung</span>Sie darf \(\mu_Hmg\cos\theta\) nicht übersteigen:</p>
+$$\tan\theta\le\frac{1+k}{k}\,\mu_H.$$
+<p>Auf einer steileren Ebene rutscht der Körper. Ohne Reibung gibt es kein Drehmoment um \(S\), und der Körper gleitet, ohne zu rotieren.</p>
 </div></details>
 
 <div class="sim" data-sim="rollen" data-nr="5.6"></div>
@@ -371,6 +417,7 @@ $$ma_S = mg\sin\theta - F_H,\qquad I_S\alpha = F_HR .$$
 <p class="aufgabe"><strong>Was du siehst.</strong> Vier gleich grosse Körper rollen gleichzeitig los, dazu ein reibungsfrei gleitender Klotz als Vergleich. <strong>Ausprobieren.</strong> Die Reihenfolge ist bei jedem Winkel dieselbe, und sie würde sich auch bei anderen Massen und Radien nicht ändern: Nur \(k = I_S/(mR^2)\) zählt. Der Klotz ist immer am schnellsten, weil er keine Energie in Drehung stecken muss.</p>
 
 <h3><span class="nr">5.6.2</span>Rollreibung</h3>
+<figure class="abb rand" data-abb="k5/rollreibung" data-verh="0.75"><figcaption>Rollreibung: Die Unterlage wird vor dem Rad eingedrückt, die Normalkraft greift deshalb um \(e\) vor dem Mittelpunkt an. Ihr Drehmoment bremst die Rotation.</figcaption></figure>
 <p>Nach der Rollbedingung ruht der Kontaktpunkt, und die Haftreibung verrichtet keine Arbeit. Trotzdem kommt ein rollendes Rad zur Ruhe. Die Haftreibung ist nicht die Rollreibung: Ihr Grenzwert \(\mu_HF_N\) mit \(\mu_H\approx0.8\) bis 1 entspricht etwa der Gewichtskraft. Ein Auto mit blockierten Rädern lässt sich nicht schieben, im Leerlauf rollt es aus 5 km/h dagegen noch etwa 10 m weit.</p>
 <div class="kern"><span class="etikett">Rollreibung</span>
 $$\vec F_\mathrm{Roll} = -\mu_\mathrm{Roll}F_N\,\hat v,\qquad\mu_\mathrm{Roll}\approx0.01\ \text{(Autoreifen auf Asphalt)}$$
