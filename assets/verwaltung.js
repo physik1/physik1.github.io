@@ -1,5 +1,5 @@
 // Verwaltung: Nutzungsstatistik und Rückmeldungen (nur mit Verwaltungsschlüssel oder Admin-Konto).
-import { api, konto, verwaltungsSchluessel } from "./konto.js?v=9462dc01";
+import { api, konto, verwaltungsSchluessel } from "./konto.js?v=adef89c4";
 
 const KAP = {
   index: "Startseite", einfuehrung: "1 Einführung", kinematik: "2 Kinematik", dynamik: "3 Dynamik",
@@ -220,6 +220,56 @@ async function meldungenLaden(neu = false) {
       <a class="vi-link" href="${esc(m.url)}" target="_blank" rel="noopener">Auf GitHub öffnen und bearbeiten ›</a></li>`).join("")}</ol>` : '<p class="vw-leer">Keine Einträge.</p>'}`;
 }
 
+// ---------- Admins ----------
+let neuerLink = "";
+async function adminsLaden() {
+  const box = $(".vw-admins");
+  const r = await api("/admin/admins").catch(() => null);
+  if (!r || !r.ok) { box.innerHTML = '<p class="vw-leer">Admins konnten nicht geladen werden.</p>'; return; }
+  const { admins = [], einladungen = [] } = await r.json();
+  const tag = (ts) => (ts ? new Date(ts).toLocaleDateString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", year: "numeric" }) : "–");
+  box.innerHTML = `<div class="vw-raster">
+    ${karte("Konten mit Verwaltungsrechten", (admins.length ? `<ol class="vw-admliste">${admins.map((a) => `<li>
+      <span class="va-name">${esc(a.notiz || "Ohne Bezeichnung")}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
+      <span class="va-knoepfe"><button type="button" class="knopf leise va-umbenennen" data-sub="${esc(a.sub)}" data-notiz="${esc(a.notiz || "")}">Umbenennen</button>
+      ${admins.length > 1 ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">${a.ich ? "Eigene Rechte abgeben" : "Rechte entziehen"}</button>` : ""}</span></li>`).join("")}</ol>`
+      : '<p class="vw-leer">Noch kein Konto mit Verwaltungsrechten. Melde dich auf diesem Gerät mit Google an; weil der Verwaltungsschlüssel hier gespeichert ist, erhält dein Konto die Rechte automatisch.</p>')
+      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Google-Kennung. Die Bezeichnung dient dazu, die Konten auseinanderzuhalten.</p>')}
+    ${karte("Neuen Admin einladen", `<form class="vw-einladen"><label class="rm-feld"><span>Bezeichnung (z. B. Vorname)</span><input name="notiz" maxlength="60" required></label>
+      <div class="rm-fuss"><button class="knopf primaer">Einladungslink erstellen</button></div></form>
+      ${neuerLink ? `<div class="vw-link"><p>Diesen Link an die Person schicken. Er gilt 7 Tage und nur einmal; beim Öffnen meldet sie sich mit Google an und erhält die Rechte.</p>
+        <div class="vw-kopie"><input readonly value="${esc(neuerLink)}"><button type="button" class="knopf va-kopieren">Kopieren</button></div></div>` : ""}
+      ${einladungen.length ? `<p class="vw-notiz">Offene Einladungen: ${einladungen.map((e) => `${esc(e.notiz || "ohne Bezeichnung")} (bis ${tag(e.ablauf)})`).join(", ")}</p>` : ""}`)}
+  </div>`;
+  box.querySelector(".vw-einladen").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const notiz = e.target.elements.notiz.value.trim();
+    const r2 = await api("/admin/einladung", { method: "POST", body: JSON.stringify({ notiz }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+    if (r2?.ok) { const j = await r2.json(); neuerLink = `${location.origin}/verwaltung.html#einladung=${j.code}`; }
+    adminsLaden();
+  });
+  box.querySelector(".va-kopieren")?.addEventListener("click", (e) => {
+    navigator.clipboard?.writeText(neuerLink).then(() => { e.target.textContent = "Kopiert"; }).catch(() => box.querySelector(".vw-kopie input").select());
+  });
+  box.querySelectorAll(".va-entziehen").forEach((b) => b.addEventListener("click", async () => {
+    if (b.dataset.sicher !== "1") { b.dataset.sicher = "1"; b.textContent = "Wirklich? Nochmals klicken"; return; }
+    const r3 = await api("/admin/entziehen", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+    if (r3 && !r3.ok) { const j = await r3.json().catch(() => ({})); alertText(j.fehler || "Nicht möglich."); }
+    adminsLaden();
+  }));
+  box.querySelectorAll(".va-umbenennen").forEach((b) => b.addEventListener("click", () => {
+    const li = b.closest("li"), name = li.querySelector(".va-name");
+    name.innerHTML = `<form class="va-form"><input maxlength="60" value="${esc(b.dataset.notiz)}"><button class="knopf">Speichern</button></form>`;
+    name.querySelector("input").focus();
+    name.querySelector("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await api("/admin/notiz", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub, notiz: e.target.querySelector("input").value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+      adminsLaden();
+    });
+  }));
+}
+function alertText(t) { const p = document.createElement("p"); p.className = "vw-warn"; p.textContent = t; $(".vw-admins").prepend(p); }
+
 // ---------- Steuerung ----------
 wurzel.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -230,11 +280,13 @@ wurzel.addEventListener("click", (e) => {
     wurzel.querySelectorAll("[data-reiter]").forEach((x) => x.classList.toggle("aktiv", x === b));
     wurzel.querySelectorAll("[data-teil]").forEach((t) => { t.hidden = t.dataset.teil !== b.dataset.reiter; });
     if (b.dataset.reiter === "meldungen") meldungenLaden();
+    if (b.dataset.reiter === "admins") adminsLaden();
   }
   else if (b.dataset.quelle != null) { filterQuelle = b.dataset.quelle; meldungenLaden(); }
   else if (b.dataset.zustand) { filterZustand = b.dataset.zustand; meldungenLaden(); }
 });
 addEventListener("storage", (e) => { if (e.key === "p1-konto" || e.key === "p1-verwaltung") laden(); });
+addEventListener("p1-konto-geaendert", () => laden());
 // Nach einer Anmeldung im Konto-Dialog neu laden
 document.getElementById("konto")?.addEventListener("close", () => setTimeout(laden, 300));
 laden();

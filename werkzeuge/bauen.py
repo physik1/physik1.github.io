@@ -573,10 +573,11 @@ def verwaltung() -> str:
 <div class="vw-steuer" hidden><div class="vw-seg" role="group" aria-label="Zeitraum">
 <button type="button" data-tage="1">24 h</button><button type="button" data-tage="7">7 Tage</button><button type="button" data-tage="30" class="aktiv">30 Tage</button><button type="button" data-tage="90">90 Tage</button><button type="button" data-tage="365">1 Jahr</button></div>
 <button type="button" class="knopf vw-neu">Aktualisieren</button></div></header>
-<nav class="vw-reiter" hidden><button type="button" class="aktiv" data-reiter="statistik">Statistik</button><button type="button" data-reiter="meldungen">Rückmeldungen und Issues</button></nav>
+<nav class="vw-reiter" hidden><button type="button" class="aktiv" data-reiter="statistik">Statistik</button><button type="button" data-reiter="meldungen">Rückmeldungen und Issues</button><button type="button" data-reiter="admins">Admins</button></nav>
 <div class="vw-zugang" hidden></div>
 <div class="vw-statistik" data-teil="statistik"></div>
 <div class="vw-meldungen" data-teil="meldungen" hidden></div>
+<div class="vw-admins" data-teil="admins" hidden></div>
 </div>
 <script type="module" src="assets/verwaltung.js"></script>"""
     k = kopf("Verwaltung · Physik I", "Verwaltung", None).replace('<meta name="description"', '<meta name="robots" content="noindex, nofollow">\n<meta name="description"', 1)

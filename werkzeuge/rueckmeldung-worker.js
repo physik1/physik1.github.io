@@ -9,6 +9,8 @@
 //   GET /ich               Anmeldestatus (admin ja/nein)
 //   POST /admin/beanspruchen  angemeldetes Konto mit Verwaltungsschlüssel zum Admin machen
 //   GET /admin/statistik?tage=N, GET /admin/issues   nur für Admins
+//   GET /admin/admins, POST /admin/einladung {notiz}, POST /admin/entziehen {sub}   Admins verwalten
+//   POST /einloesen {code}   angemeldetes Konto nimmt eine Admin-Einladung an (einmalig, 7 Tage gültig)
 //
 // Bindungen: DB (D1 «physik1»). Secrets: GITHUB_TOKEN (klassisch, public_repo),
 // SKRIPT_TOKEN (klassisch, repo). Variable: GOOGLE_CLIENT_ID (öffentlich).
@@ -47,7 +49,9 @@ async function schema(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS nutzer (sub TEXT PRIMARY KEY, erstellt INTEGER, admin INTEGER DEFAULT 0, zuletzt INTEGER)"),
     db.prepare("CREATE TABLE IF NOT EXISTS sitzungen (hash TEXT PRIMARY KEY, sub TEXT, ablauf INTEGER)"),
     db.prepare("CREATE TABLE IF NOT EXISTS fortschritt (sub TEXT PRIMARY KEY, daten TEXT, aktualisiert INTEGER)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS einladungen (hash TEXT PRIMARY KEY, notiz TEXT, ablauf INTEGER, erstellt INTEGER)"),
   ]);
+  try { await db.prepare("ALTER TABLE nutzer ADD COLUMN notiz TEXT").run(); } catch { /* Spalte existiert schon */ }
   schemaBereit = true;
 }
 
@@ -340,6 +344,18 @@ export default {
         await env.DB.prepare("UPDATE nutzer SET admin = 1 WHERE sub = ?").bind(nutzer.sub).run();
         return antwort(200, { ok: true, admin: true }, cors);
       }
+      if (pfad === "/einloesen" && req.method === "POST") {
+        if (!nutzer) return antwort(401, { ok: false }, cors);
+        const d = await req.json().catch(() => ({}));
+        const h = await sha256(String(d.code || ""));
+        const e = await env.DB.prepare("SELECT notiz FROM einladungen WHERE hash = ? AND ablauf > ?").bind(h, Date.now()).first();
+        if (!e) return antwort(404, { ok: false, fehler: "Einladung ungültig oder abgelaufen" }, cors);
+        await env.DB.batch([
+          env.DB.prepare("UPDATE nutzer SET admin = 1, notiz = COALESCE(notiz, ?) WHERE sub = ?").bind(e.notiz, nutzer.sub),
+          env.DB.prepare("DELETE FROM einladungen WHERE hash = ?").bind(h),
+        ]);
+        return antwort(200, { ok: true, admin: true }, cors);
+      }
       if (pfad.startsWith("/admin/")) {
         if (!(await istAdmin(req, env))) return antwort(403, { ok: false }, cors);
         if (pfad === "/admin/statistik") {
@@ -347,6 +363,32 @@ export default {
           return antwort(200, await statistik(env, tage), cors);
         }
         if (pfad === "/admin/issues") return antwort(200, { issues: await issues(env) }, cors);
+        if (pfad === "/admin/admins" && req.method === "GET") {
+          const r = await env.DB.prepare("SELECT sub, notiz, erstellt, zuletzt FROM nutzer WHERE admin = 1 ORDER BY erstellt").all();
+          const offen = await env.DB.prepare("SELECT notiz, ablauf, erstellt FROM einladungen WHERE ablauf > ? ORDER BY erstellt DESC").bind(Date.now()).all();
+          return antwort(200, { admins: r.results.map((a) => ({ ...a, ich: a.sub === nutzer?.sub })), einladungen: offen.results }, cors);
+        }
+        if (pfad === "/admin/einladung" && req.method === "POST") {
+          const d = await req.json().catch(() => ({}));
+          const code = zufall(12), jetzt = Date.now();
+          await env.DB.prepare("INSERT INTO einladungen (hash, notiz, ablauf, erstellt) VALUES (?, ?, ?, ?)")
+            .bind(await sha256(code), kurz(d.notiz, 60) || null, jetzt + 7 * 864e5, jetzt).run();
+          return antwort(200, { ok: true, code, ablauf: jetzt + 7 * 864e5 }, cors);
+        }
+        if (pfad === "/admin/entziehen" && req.method === "POST") {
+          const d = await req.json().catch(() => ({}));
+          const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE admin = 1").first();
+          if ((n?.n || 0) <= 1) return antwort(409, { ok: false, fehler: "Mindestens ein Admin muss bleiben" }, cors);
+          await env.DB.batch([
+            env.DB.prepare("UPDATE nutzer SET admin = 0 WHERE sub = ?").bind(kurz(d.sub, 64)),
+          ]);
+          return antwort(200, { ok: true }, cors);
+        }
+        if (pfad === "/admin/notiz" && req.method === "POST") {
+          const d = await req.json().catch(() => ({}));
+          await env.DB.prepare("UPDATE nutzer SET notiz = ? WHERE sub = ? AND admin = 1").bind(kurz(d.notiz, 60) || null, kurz(d.sub, 64)).run();
+          return antwort(200, { ok: true }, cors);
+        }
       }
       return antwort(404, { ok: false }, cors);
     } catch (e) {

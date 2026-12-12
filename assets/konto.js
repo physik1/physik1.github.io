@@ -45,7 +45,9 @@ async function abgleichen() {
   }
   if (neuServer) await hochladen(lokal);
   await verwaltungBeanspruchen();
+  await einladungEinloesen();
   anzeigen();
+  dispatchEvent(new Event("p1-konto-geaendert"));
 }
 addEventListener("p1-fortschritt-geaendert", () => {
   if (unterdrueckt || !konto()) return;
@@ -94,6 +96,7 @@ async function abmelden() {
   schreibenJSON(KONTO, null);
   try { window.google?.accounts.id.disableAutoSelect(); } catch {}
   anzeigen();
+  dispatchEvent(new Event("p1-konto-geaendert"));
 }
 async function kontoLoeschen() {
   const knopf = document.querySelector("#konto .konto-loeschen");
@@ -119,8 +122,9 @@ function anzeigen() {
   if (!box || !document.getElementById("konto")?.open) return;
   const verwaltung = k?.admin || verwaltungsSchluessel()
     ? '<p class="konto-verwaltung"><a class="knopf" href="verwaltung.html">Verwaltung: Statistik und Rückmeldungen</a></p>' : "";
+  const hinweis = einladungHinweis ? `<p class="konto-einladung">${einladungHinweis}</p>` : "";
   if (k) {
-    box.innerHTML = `<p>Du bist angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
+    box.innerHTML = `${hinweis}<p>Du bist angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
       ${verwaltung}
       <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button>
       <button type="button" class="knopf leise konto-loeschen">Konto und gespeicherten Fortschritt löschen</button></p>`;
@@ -128,7 +132,7 @@ function anzeigen() {
     box.querySelector(".konto-loeschen").addEventListener("click", kontoLoeschen);
     return;
   }
-  box.innerHTML = `<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
+  box.innerHTML = `${hinweis}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
     <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Google-Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
     <div class="konto-google"></div><p class="konto-status" role="status"></p>${verwaltung}`;
   if (!CLIENT_ID) { box.querySelector(".konto-status").textContent = "Die Anmeldung ist noch nicht eingerichtet."; return; }
@@ -138,11 +142,32 @@ function anzeigen() {
   }).catch(() => { box.querySelector(".konto-status").textContent = "Der Anmeldedienst von Google ist nicht erreichbar."; });
 }
 
-// Verwaltungsschlüssel aus dem Link übernehmen (#verwaltung=…) und aus der Adresse entfernen
+// Verwaltungsschlüssel (#verwaltung=…) bzw. Admin-Einladung (#einladung=…) aus dem Link übernehmen
+let einladungHinweis = "";
 {
   const m = location.hash.match(/verwaltung=([A-Za-z0-9]{16,64})/);
   if (m) { try { localStorage.setItem(VERWALTUNG, m[1]); } catch {} history.replaceState(null, "", location.pathname + location.search); }
+  const e = location.hash.match(/einladung=([0-9a-f]{24})/);
+  if (e) { try { sessionStorage.setItem("p1-einladung", e[1]); } catch {} history.replaceState(null, "", location.pathname + location.search); }
+}
+async function einladungEinloesen() {
+  let code = ""; try { code = sessionStorage.getItem("p1-einladung") || ""; } catch {}
+  if (!code) return;
+  if (!konto()) {
+    einladungHinweis = "Du wurdest als Admin eingeladen. Melde dich an, um die Einladung anzunehmen.";
+    const dlg = document.getElementById("konto");
+    if (dlg && !dlg.open) document.querySelector(".konto-knopf")?.click();
+    return;
+  }
+  try {
+    const r = await api("/einloesen", { method: "POST", body: JSON.stringify({ code }), headers: { "Content-Type": "text/plain" } });
+    try { sessionStorage.removeItem("p1-einladung"); } catch {}
+    if (r.ok) { const k = konto(); k.admin = true; schreibenJSON(KONTO, k); einladungHinweis = "Einladung angenommen: Dein Konto hat jetzt Zugang zur Verwaltung."; }
+    else einladungHinweis = "Die Einladung ist ungültig oder abgelaufen.";
+  } catch {}
+  anzeigen();
+  dispatchEvent(new Event("p1-konto-geaendert"));
 }
 document.querySelectorAll(".konto-oeffnen").forEach((b) => b.addEventListener("click", () => setTimeout(anzeigen, 0)));
 anzeigen();
-abgleichen();
+abgleichen().then(einladungEinloesen);

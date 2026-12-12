@@ -104,7 +104,7 @@ canvas, svg, img { display: block; max-width: 100%; }
 .kapitelnav a[aria-current="page"] { color: #fff; }
 .kapitelnav .nr { display: none; }
 .menue-knopf { display: none; margin-left: auto; font: 500 14px var(--sans); color: #f5f5f7; background: none; border: 0; padding: 6px 4px; cursor: pointer; }
-@media (max-width: 1000px) {
+@media (max-width: 1199px) {
   .menue-knopf { display: block; }
   .kapitelnav { display: none; position: absolute; left: 0; right: 0; top: 48px; flex-direction: column; background: rgba(14, 14, 16, 0.96); padding: 8px 20px 20px; margin: 0; }
   .kapitelnav.offen { display: flex; }
@@ -478,8 +478,8 @@ strong { font-weight: 600; }
 .kapitelnav a:hover { color: var(--akzent); text-decoration: none; }
 .kapitelnav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 .menue-knopf { color: var(--text); }
-@media (max-width: 1000px) {
-  .kapitelnav { top: 52px; background: var(--papier); border-bottom: 1px solid var(--linie); }
+@media (max-width: 1199px) {
+  .kapitelnav { top: 100%; background: var(--papier); border-bottom: 1px solid var(--linie); }
   .kapitelnav a { color: var(--text); border-bottom-color: var(--linie); font-size: 16px; }
   .kapitelnav .nr { color: var(--text-3); }
 }
@@ -1537,7 +1537,9 @@ html:not(.skrm-an) .skrm-nur { display: none !important; }
 .konto-knopf svg { width: 17px; height: 17px; }
 .konto-knopf:hover { color: var(--text); border-color: var(--text-3); }
 .konto-knopf.an { color: var(--akzent); border-color: var(--akzent-mittel); background: var(--akzent-hell); }
-@media (max-width: 1099px) { .konto-knopf { margin-left: auto; } .konto-knopf span { display: none; } .konto-knopf { padding: 6px; } .menue-knopf { margin-left: 8px; } }
+@media (max-width: 1199px) { .konto-knopf { margin-left: auto; } .menue-knopf { margin-left: 8px; } }
+@media (max-width: 1499px) { .konto-knopf span { display: none; } .konto-knopf { padding: 6px; } }
+@media (min-width: 1200px) { .kopf-innen { max-width: 1480px !important; } .konto-knopf { margin-left: 6px; } }
 .konto-dialog .ki-dinnen { max-width: 520px; }
 .konto-inhalt p { color: var(--text-2); }
 .konto-klein { font-size: 14px; }
@@ -1653,3 +1655,22 @@ body:has(.vw-seite) .rm-knopf { display: none; }
   .vw-seg { flex-wrap: wrap; } .vw-karte { padding: 14px 14px 16px; }
   .vw-balken li { grid-template-columns: minmax(0, 1.4fr) minmax(40px, 1fr) 40px; gap: 8px; }
 }
+.vw-admliste { list-style: none; margin: 0; padding: 0; }
+.vw-admliste li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+.vw-admliste li:last-child { border-bottom: 0; }
+.va-name { font-weight: 600; font-size: 14.5px; }
+.va-name small { display: block; font-weight: 400; color: var(--text-3); font-size: 12.5px; }
+.va-knoepfe { display: flex; gap: 4px; }
+.va-knoepfe .knopf { font-size: 13px; padding: 5px 10px; }
+.va-form { display: flex; gap: 8px; } .va-form input, .vw-kopie input { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--linie-2); border-radius: 8px; background: var(--papier); color: var(--text); min-width: 0; flex: 1; }
+.vw-link { margin-top: 14px; font-size: 14px; color: var(--text-2); }
+.vw-kopie { display: flex; gap: 8px; }
+.konto-einladung { background: var(--akzent-hell); color: var(--text) !important; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+@media (max-width: 1199px) {
+  .kapitelnav { padding: 6px 24px 14px !important; box-shadow: 0 12px 24px rgba(0,0,0,.06); }
+  .kapitelnav a { font-size: 16px !important; padding: 12px 4px !important; border-radius: 0 !important; opacity: 1 !important; border-bottom: 1px solid var(--linie); }
+  .kapitelnav a:last-child { border-bottom: 0; }
+  .kapitelnav .nav-formeln { margin-left: 0 !important; padding-left: 4px !important; border-left: 0 !important; }
+}
+.vw-einladen input { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; margin-top: 6px; }
+.vw-einladen .rm-fuss { margin-top: 12px; }
