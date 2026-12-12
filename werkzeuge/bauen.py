@@ -585,7 +585,7 @@ def datenschutz() -> str:
 <h2 id="ds-einstellungen">Einstellungen</h2>
 <p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>
 <h2 id="ds-forum">Forum</h2>
-<p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42», den du jederzeit neu erzeugen kannst. Gespeichert werden Text, Zeitpunkt, Kategorie und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
+<p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42» oder ein selbst gewählter Benutzername. Verwende dafür nicht deinen echten Namen. Einen eigenen Namen kannst du einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen. Unpassende Namen können Admins durch einen zufälligen ersetzen. Vor dem ersten Beitrag bestätigst du einmal die Forenregeln; gespeichert wird der Zeitpunkt. Gespeichert werden ausserdem Text, Zeitpunkt, Kategorie und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
 <h2 id="ds-rueckmeldung">Rückmeldungen</h2>
 <p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Bitte keine persönlichen Angaben in den Text schreiben.</p>
 </article>"""
@@ -596,7 +596,7 @@ def datenschutz() -> str:
 def forum() -> str:
     inhalt = """<div class="fo" id="forum">
 <header class="fo-kopf"><div><p class="kicker">Physik I</p><h1>Forum</h1>
-<p class="fo-lead">Fragen und Diskussionen zum Stoff und zur Vorlesung. Lesen kann jede und jeder, zum Schreiben braucht es eine Anmeldung. Namen werden automatisch vergeben.</p></div>
+<p class="fo-lead">Fragen und Diskussionen zum Stoff und zur Vorlesung. Lesen kann jede und jeder, zum Schreiben braucht es eine Anmeldung. Geschrieben wird unter einem Benutzernamen, nie unter dem echten Namen.</p></div>
 <button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neues Thema</button></header>
 <div class="fo-raster">
 <aside class="fo-seite"><p class="fo-seitentitel">Bereiche</p><ul class="fo-kategorien"></ul>

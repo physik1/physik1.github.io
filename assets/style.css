@@ -1823,3 +1823,19 @@ body:has(.fo) .rm-knopf { display: none; }
 .vw-bereiche small { display: block; color: var(--text-3); font-size: 12.5px; font-weight: 400; }
 .vw-bereichform { display: grid; gap: 10px; margin-top: 14px; }
 .vw-bereichform label.zeile { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+
+/* Forum: Freischaltung und Benutzername */
+.fo-freischalten { display: grid; gap: 14px; }
+.fo-freischalten > p { margin: 0; font-size: 14.5px; color: var(--text-2); }
+.fo-freiregeln { margin: 0; padding: 14px 18px 14px 36px; border-radius: 12px; background: var(--flaeche); font-size: 14px; color: var(--text-2); display: grid; gap: 6px; }
+.fo-freitrenn { font-size: 14px !important; }
+.fo-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--text); cursor: pointer; }
+.fo-check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--akzent); flex: none; }
+.fo-namenregeln { margin: -6px 0 0; font-size: 12.5px; color: var(--text-3); }
+.fo-namenform { display: grid; gap: 8px; padding: 14px 16px; border-radius: 12px; background: var(--flaeche); }
+.fo-namenform label { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.fo-namenzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fo-namenzeile input { font: 15px/1.4 var(--sans); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); width: 240px; max-width: 100%; }
+.fo-namenform .fo-namenregeln { margin: 0; }
+.fo-namenfehler { margin: 0; font-size: 13px; color: #c0392b; }
+.fo-namenfehler:empty { display: none; }

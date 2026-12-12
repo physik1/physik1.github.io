@@ -86,10 +86,38 @@ function kopfzeile() {
     box.innerHTML = 'Lesen ist offen. Zum Schreiben <button type="button" class="textknopf fo-anmelden">anmelden</button>.';
   } else if (ich?.gesperrt) {
     box.textContent = "Dein Konto ist für das Forum gesperrt.";
+  } else if (ich && !ich.freigeschaltet) {
+    box.innerHTML = 'Vor dem ersten Beitrag das Forum einmal <button type="button" class="textknopf fo-freischalten-knopf">freischalten</button>.';
   } else {
-    box.innerHTML = ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>. <button type="button" class="textknopf fo-name">Anderen Namen erzeugen</button>`
-      : "Beim ersten Beitrag erhältst du automatisch einen Namen.";
+    box.innerHTML = (ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>. ` : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
+      + `<button type="button" class="textknopf fo-name-wahl">${ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`;
   }
+}
+
+function namensformular() {
+  const box = wurzel.querySelector(".fo-ich");
+  box.innerHTML = `<form class="fo-namenform">
+    <label for="fo-name-eingabe">Benutzername im Forum</label>
+    <div class="fo-namenzeile">
+      <input id="fo-name-eingabe" name="name" maxlength="24" minlength="3" autocomplete="off" spellcheck="false" value="${esc(ich?.name || "")}" required>
+      <button type="submit" class="knopf primaer">Speichern</button>
+      <button type="button" class="knopf leise fo-name">Zufälligen Namen erzeugen</button>
+      <button type="button" class="textknopf fo-name-abbruch">Abbrechen</button>
+    </div>
+    <p class="fo-namenregeln">3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen und keine Rollen wie Admin, Dozent oder offiziell. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
+    <p class="fo-namenfehler" role="alert"></p>
+  </form>`;
+  const form = box.querySelector("form");
+  form.querySelector("input").focus();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fehler = form.querySelector(".fo-namenfehler");
+    fehler.textContent = "";
+    try {
+      const j = await post("/forum/ich", { name: form.name.value });
+      ich = { ...(ich || {}), name: j.name }; kopfzeile(); route();
+    } catch (err) { fehler.textContent = err.message; }
+  });
 }
 
 // ---------- Thema ----------
@@ -130,6 +158,7 @@ async function thema(id) {
 function schreibform(art) {
   if (!konto()) return `<div class="fo-hinweis"><p>${art === "antwort" ? "Zum Antworten" : "Zum Schreiben"} bitte anmelden. Dein Name im Forum wird automatisch erzeugt; dein echter Name erscheint nie.</p><button type="button" class="knopf primaer fo-anmelden">Anmelden</button></div>`;
   if (ich?.gesperrt) return '<div class="fo-hinweis"><p>Dein Konto ist für das Forum gesperrt.</p></div>';
+  if (!ich?.freigeschaltet) return freischaltform();
   const kat = art === "thema" ? `<label class="fo-feld"><span>Bereich</span><select name="kategorie">${BEREICHE.filter((b) => !b.nur_admin || admin).map((b) => `<option value="${esc(b.slug)}"${b.slug === (zustand.kategorie || "allgemein") ? " selected" : ""}>${esc(b.titel)}</option>`).join("")}</select></label>
     <label class="fo-feld"><span>Titel</span><input name="titel" maxlength="140" required placeholder="Worum geht es? Möglichst konkret."></label>` : "";
   return `<form class="fo-form" novalidate>${art === "antwort" ? '<h3 class="fo-formtitel">Antworten</h3>' : ""}${kat}
@@ -138,6 +167,48 @@ function schreibform(art) {
     <p class="fo-regeln-kurz">Sachlich und respektvoll, keine persönlichen Daten. <a href="#regeln">Regeln</a></p>
     <div class="fo-formfuss"><button type="submit" class="knopf primaer">${art === "thema" ? "Veröffentlichen" : "Antwort senden"}</button><button type="button" class="knopf fo-vorschau-knopf">Vorschau</button><p class="fo-status" role="status" aria-live="polite"></p></div></form>`;
 }
+// Einmalige Freischaltung: Regeln bestätigen, Namen wählen
+let vorschlag = "";
+function freischaltform() {
+  return `<form class="fo-freischalten">
+    <h3 class="fo-formtitel">Forum freischalten</h3>
+    <p>Vor dem ersten Beitrag einmal bestätigen. Danach schreibst du direkt.</p>
+    <ol class="fo-freiregeln">
+      <li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung.</li>
+      <li>Sachlich und respektvoll. Beleidigungen, Mobbing und Diskriminierung werden gelöscht und führen zur Sperre.</li>
+      <li>Keine persönlichen Daten, weder eigene noch fremde.</li>
+      <li>Bei Übungsaufgaben Lösungswege diskutieren, nicht nur Ergebnisse.</li>
+    </ol>
+    <p class="fo-freitrenn">Fehler und Vorschläge zur Website gehören in <button type="button" class="textknopf fo-rm-web" aria-haspopup="dialog">Rückmeldung geben</button>, solche zum Skript in <a href="index.html?rm=skript#skript-titel">Rückmeldung zum Skript</a>. So landen sie direkt bei der Überarbeitung. Ins Forum nur, wenn eine Diskussion nötig ist.</p>
+    <label class="fo-check"><input type="checkbox" name="regeln" required> Ich habe die Regeln gelesen und halte mich daran.</label>
+    <label class="fo-check"><input type="checkbox" name="rueckmeldung" required> Rückmeldungen zu Website und Skript gebe ich über die Rückmelde-Knöpfe.</label>
+    <label class="fo-feld"><span>Benutzername</span><input name="name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="${esc(ich?.name || vorschlag || "z. B. Ruhiges Pendel 42")}" value="${esc(ich?.name || "")}"></label>
+    <p class="fo-namenregeln">Leer lassen für einen zufälligen Namen. 3 bis 24 Zeichen, nicht der echte Name, keine Rollen wie Admin oder Dozent.</p>
+    <div class="fo-formfuss"><button type="submit" class="knopf primaer">Bestätigen und freischalten</button><p class="fo-status" role="status" aria-live="polite"></p></div>
+  </form>`;
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".fo-rm-web")) document.querySelector(".fuss-rm, .rm-knopf")?.click();
+  if (e.target.closest(".fo-freischalten-knopf")) {
+    const dlg = document.getElementById("fo-neu");
+    neuesThema();
+    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add("overlay-offen"); }
+  }
+});
+document.addEventListener("submit", async (e) => {
+  const form = e.target.closest(".fo-freischalten"); if (!form) return;
+  e.preventDefault();
+  const status = form.querySelector(".fo-status");
+  if (!form.regeln.checked || !form.rueckmeldung.checked) { status.textContent = "Bitte beide Punkte bestätigen."; return; }
+  const knopf = form.querySelector("[type=submit]"); knopf.disabled = true; status.textContent = "";
+  try {
+    const j = await post("/forum/freischalten", { regeln: true, rueckmeldung: true, name: form.name.value.trim() });
+    ich = { ...(ich || {}), name: j.name, freigeschaltet: true };
+    kopfzeile();
+    const dlg = form.closest("dialog");
+    if (dlg) neuesThema(); else if (aktuellesThema()) thema(aktuellesThema());
+  } catch (err) { status.textContent = err.message; knopf.disabled = false; }
+});
 function formularVerdrahten(form, senden) {
   if (!form) return;
   const status = form.querySelector(".fo-status"), vorschau = form.querySelector(".fo-vorschau");
@@ -173,6 +244,8 @@ wurzel.addEventListener("click", async (e) => {
   if (t.matches("[data-seite]")) { zustand.seite = Math.max(0, zustand.seite + +t.dataset.seite); liste(); scrollTo({ top: 0 }); return; }
   if (t.matches(".fo-anmelden")) { anmelden(); return; }
   if (t.matches(".fo-neu-knopf")) { neuesThema(); return; }
+  if (t.matches(".fo-name-wahl")) { namensformular(); return; }
+  if (t.matches(".fo-name-abbruch")) { kopfzeile(); return; }
   if (t.matches(".fo-name")) {
     try { const j = await post("/forum/ich", { neu: true }); ich = { ...(ich || {}), name: j.name }; kopfzeile(); } catch (err) { alert(err.message); }
     return;
