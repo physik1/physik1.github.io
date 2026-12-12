@@ -339,7 +339,7 @@ async function forumLaden() {
       <label class="zeile"><input type="checkbox" name="nur_admin"> Nur Admins dürfen hier Themen eröffnen (Antworten bleiben offen)</label>
       <div class="rm-fuss"><button class="knopf primaer">Speichern</button></div></form>
     <p class="vw-notiz">Beim Löschen werden die Themen nach «Allgemein» verschoben.</p>`)}
-  ${karte("Gesperrte Namen", gesperrt.length ? `<ul class="vw-admliste">${gesperrt.map((g) => `<li><span class="va-name">${esc(g.name || "ohne Namen")}</span><span class="va-knoepfe"><button type="button" class="knopf leise fa-akt" data-aktion="entsperren" data-name="${esc(g.name || "")}">Entsperren</button></span></li>`).join("")}</ul>`
+  ${karte("Gesperrte Namen", (gesperrt.length ? `<ul class="vw-admliste">${gesperrt.map((g) => `<li><span class="va-name">${esc(g.name || "ohne Namen")}</span><span class="va-knoepfe"><button type="button" class="knopf leise fa-akt" data-aktion="entsperren" data-name="${esc(g.name || "")}">Entsperren</button></span></li>`).join("")}</ul>`
     : '<p class="vw-leer">Niemand gesperrt.</p>') + '<p class="vw-notiz">Im Forum selbst können Admins jeden Beitrag löschen und Autoren sperren. Beiträge mit drei Meldungen werden automatisch ausgeblendet, bis sie hier überprüft sind. «Namen zurücksetzen» ersetzt einen unpassenden selbst gewählten Namen durch einen zufälligen; die Person kann danach eine Woche lang keinen eigenen Namen wählen.</p>')}
   </div>`;
   forumBereiche = bereiche; bereichFormular();
