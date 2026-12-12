@@ -172,7 +172,16 @@ function schreibform(art) {
 }
 // Einmalige Freischaltung: Regeln bestätigen, Namen wählen
 let vorschlag = "";
+async function vorschlagHolen(neu) {
+  const felder = [...document.querySelectorAll(".fo-freischalten input[name=name]")];
+  if (!felder.length) return;
+  try {
+    if (neu || !ich?.name) { const j = await post("/forum/ich", { neu: true }); ich = { ...(ich || {}), name: j.name }; }
+    felder.forEach((f) => { if (neu || !f.value) f.value = ich.name; });
+  } catch { /* Feld bleibt leer: dann vergibt der Server einen Namen */ }
+}
 function freischaltform() {
+  setTimeout(() => vorschlagHolen(false), 0);
   return `<form class="fo-freischalten">
     <h3 class="fo-formtitel">Forum freischalten</h3>
     <p>Vor dem ersten Beitrag einmal bestätigen. Danach schreibst du direkt.</p>
@@ -185,8 +194,8 @@ function freischaltform() {
     <p class="fo-freitrenn">Fehler und Vorschläge zur Website gehören in <button type="button" class="textknopf fo-rm-web" aria-haspopup="dialog">Rückmeldung geben</button>, solche zum Skript in <a href="index.html?rm=skript#skript-titel">Rückmeldung zum Skript</a>. So landen sie direkt bei der Überarbeitung. Ins Forum nur, wenn eine Diskussion nötig ist.</p>
     <label class="fo-check"><input type="checkbox" name="regeln" required> Ich habe die Regeln gelesen und halte mich daran.</label>
     <label class="fo-check"><input type="checkbox" name="rueckmeldung" required> Rückmeldungen zu Website und Skript gebe ich über die Rückmelde-Knöpfe.</label>
-    <label class="fo-feld"><span>Benutzername</span><input name="name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="${esc(ich?.name || vorschlag || "z. B. Ruhiges Pendel 42")}" value="${esc(ich?.name || "")}"></label>
-    <p class="fo-namenregeln">Leer lassen für einen zufälligen Namen. 3 bis 24 Zeichen, nicht der echte Name, keine Rollen wie Admin oder Dozent.</p>
+    <label class="fo-feld"><span>Benutzername</span><span class="fo-namenzeile"><input name="name" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(ich?.name || "")}" placeholder="Wird erzeugt …"><button type="button" class="knopf leise fo-vorschlag-neu">Anderer Vorschlag</button></span></label>
+    <p class="fo-namenregeln">Zufällig erzeugter Vorschlag; du kannst ihn übernehmen oder ändern, auch später noch. 3 bis 24 Zeichen, nicht der echte Name, keine Rollen wie Admin oder Dozent.</p>
     <div class="fo-formfuss"><button type="submit" class="knopf primaer">Bestätigen und freischalten</button><p class="fo-status" role="status" aria-live="polite"></p></div>
   </form>`;
 }
@@ -196,6 +205,7 @@ function regelnZeigen() {
 }
 document.addEventListener("click", (e) => {
   if (e.target.closest(".fo-regeln-zeigen")) regelnZeigen();
+  if (e.target.closest(".fo-vorschlag-neu")) vorschlagHolen(true);
   if (e.target.closest(".fo-rm-web")) document.querySelector(".fuss-rm, .rm-knopf")?.click();
   if (e.target.closest(".fo-freischalten-knopf")) {
     const dlg = document.getElementById("fo-neu");

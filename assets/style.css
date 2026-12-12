@@ -1909,3 +1909,6 @@ body:has(.fo) .rm-knopf { display: none; }
 @media (max-width: 640px) { .fo-frei-karte { flex-wrap: wrap; align-items: flex-start; } .fo-frei-karte .knopf { width: 100%; } }
 .kapitelnav .nk-mathe .nr { visibility: hidden; }
 .fo-kopf h1 { margin-bottom: 0; }
+.fo-feld .fo-namenzeile { display: flex; gap: 8px; }
+.fo-feld .fo-namenzeile input { flex: 1; width: auto; }
+.fo-feld .fo-namenzeile .knopf { flex: none; }
