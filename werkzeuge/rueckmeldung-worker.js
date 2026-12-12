@@ -385,7 +385,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
       .bind(...p, seite * 30).all();
     const zahlen = await env.DB.prepare(`SELECT kategorie, COUNT(*) AS n FROM forum_beitraege WHERE ${sichtbar} GROUP BY kategorie`).all();
     return antwort(200, { ok: true, beitraege: r.results.slice(0, 30), weiter: r.results.length > 30, zahlen: zahlen.results, bereiche: liste,
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, haupt: !!nutzer.haupt, nameSetzbar: !!(nutzer.admin && (nutzer.haupt || !nutzer.name_eigen)), rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null, admin }, cors);
+      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, haupt: !!nutzer.haupt, nameSetzbar: !!nutzer.admin, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null, admin }, cors);
   }
   let m = pfad.match(/^\/forum\/b\/(\d+)$/);
   if (m && req.method === "GET") {
@@ -398,7 +398,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (nutzer) gestimmt = (await env.DB.prepare("SELECT art || ziel AS k FROM forum_stimmen WHERE sub = ? AND ((art = 'b' AND ziel = ?) OR (art = 'a' AND ziel IN (SELECT id FROM forum_antworten WHERE beitrag = ?)))").bind(nutzer.sub, b.id, b.id).all()).results.map((x) => x.k);
     const ohne = (x) => { const { autor, ...rest } = x; return { ...rest, eigen: !!nutzer && autor === nutzer.sub }; };
     return antwort(200, { ok: true, beitrag: ohne(b), antworten: a.results.map(ohne), gestimmt, admin, bereiche: await bereiche(env),
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, haupt: !!nutzer.haupt, nameSetzbar: !!(nutzer.admin && (nutzer.haupt || !nutzer.name_eigen)), rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null }, cors);
+      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, haupt: !!nutzer.haupt, nameSetzbar: !!nutzer.admin, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null }, cors);
   }
   if (pfad === "/forum/freischalten" && req.method === "POST") {
     if (!nutzer) return antwort(401, { ok: false, fehler: "Zum Schreiben bitte anmelden." }, cors);
@@ -870,8 +870,8 @@ export default {
         if (pfad === "/admin/forumname" && req.method === "POST") {
           const d = await req.json().catch(() => ({}));
           const zielSub = d.sub ? kurz(d.sub, 64) : nutzer?.sub;
-          // Hauptadmin (oder Schlüssel) legt Namen aller Admins fest; ein Admin den eigenen nur, solange noch keiner gesetzt ist
-          const darf = (await schluesselOk(req)) || nutzer?.haupt || (nutzer && zielSub === nutzer.sub && !nutzer.name_eigen);
+          // Jeder Admin ändert den eigenen Namen und die Rolle; der Hauptadmin (oder Schlüssel) auch die der anderen
+          const darf = (await schluesselOk(req)) || nutzer?.haupt || (nutzer?.admin && zielSub === nutzer.sub);
           if (!darf) return antwort(403, { ok: false, fehler: "Name und Rolle legt der Hauptadmin fest." }, cors);
           const z = await env.DB.prepare("SELECT sub FROM nutzer WHERE sub = ? AND admin = 1").bind(zielSub).first();
           if (!z) return antwort(404, { ok: false, fehler: "Admin nicht gefunden" }, cors);

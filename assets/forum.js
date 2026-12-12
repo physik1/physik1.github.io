@@ -101,7 +101,7 @@ function kopfzeile() {
       <button type="button" class="knopf primaer fo-freischalten-knopf">Jetzt freischalten</button></span>`;
   } else {
     box.innerHTML = (ich?.name ? `Du schreibst als <b>${wer(ich)}</b>. ` : ich?.admin ? "Noch kein Name hinterlegt. " : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
-      + (ich?.admin ? (ich.nameSetzbar ? '<button type="button" class="textknopf fo-adminname">Name und Rolle festlegen</button>' : '<span class="fo-ich-hinweis">Name und Rolle legt der Hauptadmin fest.</span>')
+      + (ich?.admin ? (ich.nameSetzbar ? `<button type="button" class="textknopf fo-adminname">${ich?.name ? "Name und Rolle ändern" : "Name und Rolle festlegen"}</button>` : "")
         : `<button type="button" class="textknopf fo-name-wahl">${ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`);
   }
 }
@@ -130,7 +130,7 @@ function namensformular() {
     try {
       if (ich?.admin) {
         await post("/admin/forumname", { name: form.name.value, rolle: form.rolle.value });
-        ich = { ...ich, name: form.name.value.replace(/\s+/g, " ").trim(), rolle: form.rolle.value.trim() || "Admin", nameSetzbar: !!ich.haupt }; kopfzeile(); route(); kontoName(ich.name);
+        ich = { ...ich, name: form.name.value.replace(/\s+/g, " ").trim(), rolle: form.rolle.value.trim() || "Admin", nameSetzbar: true }; kopfzeile(); route(); kontoName(ich.name);
         return;
       }
       const j = await post("/forum/ich", { name: form.name.value });

@@ -267,12 +267,11 @@ async function adminsLaden() {
   box.innerHTML = `<div class="vw-raster">
     ${karte("Konten mit Verwaltungsrechten", (admins.length ? `<ol class="vw-admliste">${admins.map((a) => `<li>
       <span class="va-name">${esc(a.notiz || "Ohne Bezeichnung")}${a.haupt ? ' <span class="vi-label vi-haupt">Hauptadmin</span>' : ""}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>Im Forum: ${a.name ? esc(a.name) : "noch kein Name"} <span class="fo-rolle">${esc(a.rolle || "Admin")}</span></small><small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
-      <span class="va-knoepfe"><button type="button" class="knopf leise va-umbenennen" data-sub="${esc(a.sub)}" data-notiz="${esc(a.notiz || "")}">Umbenennen</button>
-      ${schluessel ? `<button type="button" class="knopf leise va-forumname" data-sub="${esc(a.sub)}" data-name="${esc(a.name || "")}" data-rolle="${esc(a.rolle || "Admin")}">Name und Rolle</button>` : ""}
+      <span class="va-knoepfe"><button type="button" class="knopf leise va-bearbeiten" data-sub="${esc(a.sub)}" data-notiz="${esc(a.notiz || "")}" data-name="${esc(a.name || "")}" data-rolle="${esc(a.rolle || "Admin")}" data-forum="${a.ich || schluessel ? 1 : ""}">Bearbeiten</button>
       ${a.ich && !a.haupt && (admins.length > 1 || schluessel) ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Eigene Rechte abgeben</button>` : ""}
       ${!a.ich && !a.haupt && schluessel ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Rechte entziehen</button>` : ""}</span></li>`).join("")}</ol>`
       : '<p class="vw-leer">Noch kein Konto mit Verwaltungsrechten. Melde dich auf diesem Gerät mit Google an; weil der Verwaltungsschlüssel hier gespeichert ist, erhält dein Konto die Rechte automatisch.</p>')
-      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung; die Bezeichnung hilft, die Konten auseinanderzuhalten. Alle Admins können neue Admins einladen und die eigenen Rechte abgeben. Nur der Hauptadmin kann anderen die Rechte entziehen und Name und Rolle im Forum festlegen; ihm selbst lassen sich die Rechte nicht entziehen. Wer die Rechte abgibt, schreibt danach unter einem Zufallsnamen. Notfall: Auf der Verwaltungsseite mit dem gewünschten Konto einen Code anfordern und auf GitHub den Workflow «Notfallzugang» starten.</p>')}
+      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung; die Bezeichnung hilft, die Konten auseinanderzuhalten. Alle Admins können neue Admins einladen und die eigenen Rechte abgeben. Name und Rolle im Forum ändert jeder Admin selbst (hier oder direkt im Forum). Nur der Hauptadmin kann anderen die Rechte entziehen und ihre Angaben ändern; ihm selbst lassen sich die Rechte nicht entziehen. Wer die Rechte abgibt, schreibt danach unter einem Zufallsnamen. Notfall: Auf der Verwaltungsseite mit dem gewünschten Konto einen Code anfordern und auf GitHub den Workflow «Notfallzugang» starten.</p>')}
     ${karte("Neuen Admin einladen", `<form class="vw-einladen"><label class="rm-feld"><span>Bezeichnung (intern, z. B. Vorname)</span><input name="notiz" maxlength="60" required></label>
       <label class="rm-feld"><span>Name im Forum (mit Titel, z. B. Prof. Dr. Anna Muster)</span><input name="name" maxlength="48"></label>
       <label class="rm-feld"><span>Rolle im Forum (z. B. Dozentin, Assistenz, Admin)</span><input name="rolle" maxlength="30" value="Admin"></label>
@@ -298,27 +297,28 @@ async function adminsLaden() {
     if (r3 && !r3.ok) { const j = await r3.json().catch(() => ({})); alertText(j.fehler || "Nicht möglich."); }
     adminsLaden();
   }));
-  box.querySelectorAll(".va-forumname").forEach((b) => b.addEventListener("click", () => {
-    const name = b.closest("li").querySelector(".va-name");
-    name.innerHTML = `<form class="va-form va-form-forum"><input name="name" maxlength="48" placeholder="Name mit Titel" value="${esc(b.dataset.name)}"><input name="rolle" maxlength="30" placeholder="Rolle" value="${esc(b.dataset.rolle)}"><button class="knopf">Speichern</button></form>`;
-    name.querySelector("input").focus();
-    name.querySelector("form").addEventListener("submit", async (e) => {
+  // Ein Formular für alles: Bezeichnung, Name im Forum, Rolle (wie beim Einladen)
+  box.querySelectorAll(".va-bearbeiten").forEach((b) => b.addEventListener("click", () => {
+    const li = b.closest("li"), forum = !!b.dataset.forum;
+    li.innerHTML = `<form class="vw-einladen va-bearbeiten-form">
+      <label class="rm-feld"><span>Bezeichnung (intern, z. B. Vorname)</span><input name="notiz" maxlength="60" value="${esc(b.dataset.notiz)}"></label>
+      <label class="rm-feld"><span>Name im Forum (mit Titel, z. B. Prof. Dr. Anna Muster)</span><input name="name" maxlength="48" value="${esc(b.dataset.name)}"${forum ? "" : " disabled"}></label>
+      <label class="rm-feld"><span>Rolle im Forum (z. B. Dozentin, Assistenz, Admin)</span><input name="rolle" maxlength="30" value="${esc(b.dataset.rolle)}"${forum ? "" : " disabled"}></label>
+      ${forum ? "" : '<p class="vw-notiz">Name und Rolle ändert die Person selbst oder der Hauptadmin.</p>'}
+      <div class="rm-fuss"><button class="knopf primaer">Speichern</button><button type="button" class="knopf va-abbrechen">Abbrechen</button></div></form>`;
+    li.querySelector("input").focus();
+    li.querySelector(".va-abbrechen").addEventListener("click", () => adminsLaden());
+    li.querySelector("form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const el = e.target.elements;
-      const r4 = await api("/admin/forumname", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub, name: el.name.value.trim(), rolle: el.rolle.value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
-      const j = r4 ? await r4.json().catch(() => ({})) : {};
+      const el = e.target.elements, h = { "Content-Type": "text/plain" };
+      await api("/admin/notiz", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub, notiz: el.notiz.value.trim() }), headers: h }).catch(() => null);
+      let fehler = "";
+      if (forum && (el.name.value.trim() !== b.dataset.name || el.rolle.value.trim() !== b.dataset.rolle)) {
+        const r4 = await api("/admin/forumname", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub, name: el.name.value.trim(), rolle: el.rolle.value.trim() }), headers: h }).catch(() => null);
+        if (!r4?.ok) fehler = (r4 ? (await r4.json().catch(() => ({}))).fehler : "") || "Name und Rolle: nicht möglich.";
+      }
       await adminsLaden();
-      if (!r4?.ok) alertText(j.fehler || "Nicht möglich.");
-    });
-  }));
-  box.querySelectorAll(".va-umbenennen").forEach((b) => b.addEventListener("click", () => {
-    const li = b.closest("li"), name = li.querySelector(".va-name");
-    name.innerHTML = `<form class="va-form"><input maxlength="60" value="${esc(b.dataset.notiz)}"><button class="knopf">Speichern</button></form>`;
-    name.querySelector("input").focus();
-    name.querySelector("form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      await api("/admin/notiz", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub, notiz: e.target.querySelector("input").value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
-      adminsLaden();
+      if (fehler) alertText(fehler);
     });
   }));
 }
