@@ -82,12 +82,15 @@ async function liste() {
 
 function kopfzeile() {
   const box = wurzel.querySelector(".fo-ich");
+  box.classList.toggle("mit-karte", !!(konto() && ich && !ich.gesperrt && !ich.freigeschaltet));
   if (!konto()) {
     box.innerHTML = 'Lesen ist offen. Zum Schreiben <button type="button" class="textknopf fo-anmelden">anmelden</button>.';
   } else if (ich?.gesperrt) {
     box.textContent = "Dein Konto ist für das Forum gesperrt.";
   } else if (ich && !ich.freigeschaltet) {
-    box.innerHTML = 'Vor dem ersten Beitrag das Forum einmal <button type="button" class="textknopf fo-freischalten-knopf">freischalten</button>.';
+    box.innerHTML = `<span class="fo-frei-karte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 11l2.2 2.2 4.8-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="fo-frei-text"><b>Forum freischalten</b><span>Einmal die Regeln bestätigen und einen Benutzernamen wählen, dann kannst du Themen eröffnen und antworten.</span></span>
+      <button type="button" class="knopf primaer fo-freischalten-knopf">Jetzt freischalten</button></span>`;
   } else {
     box.innerHTML = (ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>. ` : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
       + `<button type="button" class="textknopf fo-name-wahl">${ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`;

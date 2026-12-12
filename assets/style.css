@@ -1887,3 +1887,10 @@ body:has(.fo) .rm-knopf { display: none; }
 .fo-dialog .fo-regeln p { font-size: 14px; color: var(--text-2); margin: 0 0 8px; }
 @media (max-width: 900px) { .fo-regeln-knopf { order: 3; margin-top: 4px; } }
 .fo-dialog .fo-regeln { border-top: 0 !important; padding-top: 0 !important; }
+.fo-ich.mit-karte { margin: 16px 0 22px; }
+.fo-frei-karte { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 16px; background: var(--akzent-hell); border: 1px solid var(--akzent-mittel, transparent); color: var(--text); }
+.fo-frei-karte > svg { width: 34px; height: 34px; flex: none; color: var(--akzent); }
+.fo-frei-text { display: grid; gap: 3px; flex: 1; font-size: 14px; color: var(--text-2); line-height: 1.45; }
+.fo-frei-text b { font-size: 16px; color: var(--text); font-weight: 650; }
+.fo-frei-karte .knopf { flex: none; }
+@media (max-width: 640px) { .fo-frei-karte { flex-wrap: wrap; align-items: flex-start; } .fo-frei-karte .knopf { width: 100%; } }

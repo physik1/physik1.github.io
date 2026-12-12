@@ -627,9 +627,9 @@ def forum() -> str:
 <div class="fo-leiste"><h2 class="fo-titel-kat">Alle Themen</h2>
 <form class="fo-suche" role="search"><input type="search" name="q" placeholder="Suchen" aria-label="Forum durchsuchen"></form></div>
 <p class="fo-beschreibung" hidden></p>
+<p class="fo-ich"></p>
 <ul class="fo-bereiche" hidden></ul>
 <div class="fo-sort" role="group" aria-label="Sortierung"><button type="button" data-sort="aktiv" class="aktiv">Aktiv</button><button type="button" data-sort="neu">Neu</button><button type="button" data-sort="top">Hilfreich</button><button type="button" data-sort="offen">Unbeantwortet</button></div>
-<p class="fo-ich"></p>
 <h3 class="fo-listentitel"></h3>
 <ul class="fo-liste"></ul>
 </div>
