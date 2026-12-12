@@ -615,6 +615,22 @@ def main() -> None:
     (WURZEL / "datenschutz.html").write_text(datenschutz(), encoding="utf-8")
     (WURZEL / "verwaltung.html").write_text(verwaltung(), encoding="utf-8")
     fragen_index()
+    versionieren()
+
+
+def versionieren() -> None:
+    """Hängt an eingebundene Assets ?v=<Inhaltshash>, damit Browser nach Änderungen die neue Fassung laden."""
+    import hashlib
+    h = lambda n: hashlib.sha1((WURZEL / "assets" / n).read_bytes()).hexdigest()[:8]
+    # verwaltung.js importiert konto.js: gleiche Version, sonst zwei Modul-Instanzen
+    vw = WURZEL / "assets" / "verwaltung.js"
+    vw.write_text(re.sub(r'from "\./konto\.js(\?v=\w+)?"', f'from "./konto.js?v={h("konto.js")}"', vw.read_text(encoding="utf-8")), encoding="utf-8")
+    namen = ["style.css", "main.js", "statistik.js", "konto.js", "verwaltung.js"]
+    for datei in WURZEL.glob("*.html"):
+        t = datei.read_text(encoding="utf-8")
+        for n in namen:
+            t = re.sub(rf'"assets/{re.escape(n)}(\?v=\w+)?"', f'"assets/{n}?v={h(n)}"', t)
+        datei.write_text(t, encoding="utf-8")
     print("Seiten erzeugt:", 2 + len(KAPITEL))
 
 
