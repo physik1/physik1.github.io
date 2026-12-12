@@ -624,8 +624,7 @@ def datenschutz() -> str:
 
 def forum() -> str:
     inhalt = """<div class="fo" id="forum">
-<header class="fo-kopf"><div><p class="kicker">Physik I</p><h1>Forum</h1>
-<p class="fo-lead">Fragen und Diskussionen zum Stoff und zur Vorlesung. Lesen kann jede und jeder, zum Schreiben braucht es eine Anmeldung. Geschrieben wird unter einem Benutzernamen, nie unter dem echten Namen.</p></div>
+<header class="fo-kopf"><div><p class="kicker">Physik I</p><h1>Forum</h1></div>
 <button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neues Thema</button></header>
 <div class="fo-raster">
 <aside class="fo-seite"><p class="fo-seitentitel">Bereiche</p><ul class="fo-kategorien"></ul>

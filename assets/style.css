@@ -1908,3 +1908,4 @@ body:has(.fo) .rm-knopf { display: none; }
 .fo-frei-karte .knopf { flex: none; }
 @media (max-width: 640px) { .fo-frei-karte { flex-wrap: wrap; align-items: flex-start; } .fo-frei-karte .knopf { width: 100%; } }
 .kapitelnav .nk-mathe .nr { visibility: hidden; }
+.fo-kopf h1 { margin-bottom: 0; }
