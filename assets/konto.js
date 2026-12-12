@@ -126,8 +126,10 @@ function anzeigen() {
   if (k) {
     box.innerHTML = `${hinweis}<p>Du bist angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
       ${verwaltung}
-      <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button>
-      <button type="button" class="knopf leise konto-loeschen">Konto und gespeicherten Fortschritt löschen</button></p>`;
+      <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button></p>
+      <details class="konto-einstellungen"><summary>Einstellungen</summary>
+      <p class="konto-klein">Löscht die anonyme Kennung und den beim Konto gespeicherten Fortschritt endgültig. Der Fortschritt in diesem Browser bleibt erhalten.</p>
+      <button type="button" class="knopf leise konto-loeschen">Konto löschen</button></details>`;
     box.querySelector(".konto-abmelden").addEventListener("click", abmelden);
     box.querySelector(".konto-loeschen").addEventListener("click", kontoLoeschen);
     return;

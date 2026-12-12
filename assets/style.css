@@ -1674,3 +1674,9 @@ body:has(.vw-seite) .rm-knopf { display: none; }
 }
 .vw-einladen input { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; margin-top: 6px; }
 .vw-einladen .rm-fuss { margin-top: 12px; }
+.konto-einstellungen { margin-top: 22px; border-top: 1px solid var(--linie); padding-top: 12px; }
+.konto-einstellungen > summary { cursor: pointer; font-size: 14px; color: var(--text-3); list-style: none; background: none; padding: 0; }
+.konto-einstellungen > summary::-webkit-details-marker { display: none; }
+.konto-einstellungen > summary::before { content: "›"; display: inline-block; margin-right: 6px; transition: transform .2s; }
+.konto-einstellungen[open] > summary::before { transform: rotate(90deg); }
+.konto-einstellungen .konto-loeschen { padding-left: 0; }
