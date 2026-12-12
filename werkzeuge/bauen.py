@@ -33,8 +33,13 @@ KAPITEL = [
 
 
 def kap_marke(nr) -> str:
-    """«Kapitel 3» für die Kapitel, «Mathematik» für den Werkzeugteil M."""
-    return f"Kapitel {nr}" if str(nr).isdigit() else "Mathematik"
+    """«Kapitel 3» für die Kapitel, «Ergänzung» für den Werkzeugteil M."""
+    return f"Kapitel {nr}" if str(nr).isdigit() else "Ergänzung"
+
+
+def nr_praefix(nr) -> str:
+    """Präfix für Abbildungs- und Aufgabennummern: «3.» in Kapiteln, leer im Werkzeugteil."""
+    return f"{nr}." if str(nr).isdigit() else ""
 
 EMBLEM = {"einfuehrung": "groessen", "kinematik": "wurf", "dynamik": "kanone", "erhaltungsgroessen": "kepler",
           "starre-koerper": "rad", "schwingungen": "schwingung", "thermodynamik": "kreisprozess", "mathematik": "taylor"}
@@ -46,7 +51,7 @@ H2 = re.compile(r'<h2 id="([^"]+)"><span class="nr">([^<]*)</span>(.*?)</h2>', r
 
 def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
     kap = "\n".join(
-        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name if str(nr).isdigit() else "Mathematische Werkzeuge"}</a>'
+        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr if str(nr).isdigit() else "∫"}</span>{name}</a>'
         for slug, nr, name, _ in KAPITEL
     )
     im_kapitel = any(slug == aktiv for slug, *_ in KAPITEL)
@@ -224,7 +229,7 @@ def kapitelseite(i: int) -> str:
     inhalt = re.sub(r'(<table class="tabelle".*?</table>)', r'<div class="tabrahmen">\1</div>', inhalt, flags=re.S)
     zaehler = iter(range(1, 1000))
     inhalt = re.sub(r'(<figure class="abb[^"]*"[^>]*>(?:(?!</figure>).)*?<figcaption>)(?:<b>Abbildung [\d.]+</b>\s*)?',
-                    lambda m: f'{m.group(1)}<b>Abbildung {nr}.{next(zaehler)}</b> ', inhalt, flags=re.S)
+                    lambda m: f'{m.group(1)}<b>Abbildung {nr_praefix(nr)}{next(zaehler)}</b> ', inhalt, flags=re.S)
     liste = '<ol class="kk-abschnitte">\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span class="t">{html.escape(t)}</span><span class="haken" aria-label="gelöst">✓</span></a></li>'
         for a, n, t in teile) + "\n</ol>"
@@ -237,12 +242,13 @@ def kapitelseite(i: int) -> str:
               '<div class="leiste-schleier" hidden></div>'
               '<nav class="seitenleiste" id="abschnitte" aria-label="Abschnitte"><button type="button" class="leiste-zu" aria-label="Inhalt schliessen"></button><div class="titel"><small>' + kap_marke(nr) + '</small>' + html.escape(name) + '</div>' + fbalken + '<ol>\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span>{html.escape(t)}</span><span class="haken">✓</span></a></li>'
-        for a, n, t in teile) + f'\n</ol><a class="leiste-formeln" href="formelsammlung.html?kapitel={nr}">Formelsammlung {kap_marke(nr)}</a></nav>')
+        for a, n, t in teile) + f'\n</ol><a class="leiste-formeln" href="formelsammlung.html?kapitel={nr}">Formelsammlung {kap_marke(nr) if str(nr).isdigit() else "Mathematik"}</a></nav>')
+    knr = f'<span class="knr">{nr}</span>' if str(nr).isdigit() else ""
     kopfband = (f'<header class="kapitelkopf">\n'
                 f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> {kap_marke(nr)}</p>\n'
-                f'<h1><span class="knr">{nr}</span>{name}</h1>\n'
+                f'<h1>{knr}{name}</h1>\n'
                 f'<p class="kk-lead">{lead}</p>\n'
-                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Mathematik", "den Werkzeugen")} ›</a></p>\n'
+                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Ergänzung", "den Werkzeugen")} ›</a></p>\n'
                 f'{fbalken}\n'
                 f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
                 f'</header>\n' + kernideen(nr))
@@ -372,7 +378,7 @@ def startseite() -> str:
             + '<main class="startseite">\n' + inhalt + "\n</main>\n" + FUSS)
 
 
-KAP_NAME = {str(nr): name for _, nr, name, _ in KAPITEL} | {"M": "Mathematik", "A": "Ausblick"}
+KAP_NAME = {str(nr): name for _, nr, name, _ in KAPITEL} | {"M": "Mathematische Werkzeuge", "A": "Ausblick"}
 
 
 FS_FELDER = [("bedeutung", "Bedeutung"), ("gilt", "Gültig"), ("einheit", "Einheiten"), ("grenz", "Grenzfälle"), ("folgt", "Zusammenhang")]

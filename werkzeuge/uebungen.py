@@ -81,7 +81,7 @@ def uebersetzen(text: str, kap: int) -> str:
             else:
                 zeilen.append(z)
         h = [f'<section class="uebung" id="ue-{kap}-{n}">',
-             f'<h3><span class="nr">Aufgabe {kap}.{n}</span>{titel.strip()}</h3>']
+             f'<h3><span class="nr">Aufgabe {f"{kap}." if str(kap).isdigit() else ""}{n}</span>{titel.strip()}</h3>']
         if ziel:
             h.append(f'<p class="ziel">{ziel}</p>')
         h.append(_absaetze(zeilen))

@@ -5,14 +5,14 @@
 <p>Jeder Abschnitt ist so aufgebaut, dass er auch einzeln gelesen werden kann. Wo ein Werkzeug in der Physik gebraucht wird, steht ein Verweis auf die entsprechende Stelle im Kurs. Die Reihenfolge folgt dem Bedarf: Vektoren, Ableitung und Integral braucht man ab dem ersten Kapitel, Vektoranalysis und Differentialgleichungen ab der Dynamik.</p>
 
 <!-- ================================================================ -->
-<h2 id="vektoren"><span class="nr">M.1</span>Vektoren</h2>
+<h2 id="vektoren"><span class="nr">1</span>Vektoren</h2>
 <figure class="abb rand" data-abb="kM/komponenten" data-verh="0.82"><figcaption>Ein Vektor im rechtshändigen kartesischen System. Er ist die Summe seiner Komponenten längs der drei Achsen, \(\vec a = a_x\hat x + a_y\hat y + a_z\hat z\). Der Betrag ist die Länge der Raumdiagonale des Quaders.</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Körper erfährt zwei Kräfte von je 10 N. Ist die resultierende Kraft 20 N, 0 N oder etwas dazwischen?</p></div>
 
 <p>Ort, Geschwindigkeit, Kraft und Drehimpuls haben eine Richtung. Eine Zahl allein beschreibt sie nicht, und die Antwort auf die Ausgangsfrage hängt vom Winkel zwischen den Kräften ab. Die Grundgesetze der Mechanik sind deshalb <strong>Vektorgleichungen</strong>. Ihre Aussage darf nicht davon abhängen, wie man das Koordinatensystem legt.</p>
 
-<h3><span class="nr">M.1.1</span>Komponenten und Betrag</h3>
+<h3><span class="nr">1.1</span>Komponenten und Betrag</h3>
 <p>In einem <strong>rechtshändigen</strong> kartesischen Koordinatensystem zeigen Daumen, Zeige- und Mittelfinger der rechten Hand in \(x\)-, \(y\)- und \(z\)-Richtung. Ein Vektor wird durch seine drei Komponenten angegeben:</p>
 <div class="kern"><span class="etikett">Vektor und Betrag</span>
 $$\vec a = \begin{pmatrix}a_x\\a_y\\a_z\end{pmatrix} = a_x\,\hat x + a_y\,\hat y + a_z\,\hat z,\qquad |\vec a| = a = \sqrt{a_x^2+a_y^2+a_z^2}.$$
@@ -24,7 +24,7 @@ $$\hat a = \frac{\vec a}{|\vec a|},\qquad \vec a = a\,\hat a .$$
 <p>Er trägt nur die Richtung. Diese Zerlegung in «Betrag mal Richtung» wird ständig gebraucht, etwa bei der Zentripetalbeschleunigung \(\vec a = -\omega^2 r\,\hat r\) oder beim Gravitationsgesetz.</p>
 <aside class="randnotiz"><span class="etikett">Schreibweisen</span><p>Spaltenvektoren schreibt man im Fliesstext oft als transponierte Zeile, \(\vec a = (5, 7, 3)^\top\). Für Einheitsvektoren sind \(\hat x\), \(\hat e_x\) und \(\vec e_x\) gleichwertig. Der Betrag wird als \(|\vec a|\) oder einfach \(a\) geschrieben.</p></aside>
 
-<h3><span class="nr">M.1.2</span>Addition und Vielfache</h3>
+<h3><span class="nr">1.2</span>Addition und Vielfache</h3>
 <figure class="abb rand" data-abb="kM/addition" data-verh="0.62"><figcaption>Links: Die Summe ist die Diagonale des Parallelogramms; beide Reihenfolgen führen zur selben Spitze. Rechts: Die Differenz \(\vec a-\vec b\) zeigt von der Spitze von \(\vec b\) zur Spitze von \(\vec a\).</figcaption></figure>
 <p>Vektoren werden komponentenweise addiert und mit einer Zahl \(k\) (einem <strong>Skalar</strong>) multipliziert:</p>
 $$\vec a\pm\vec b = \begin{pmatrix}a_x\pm b_x\\a_y\pm b_y\\a_z\pm b_z\end{pmatrix},\qquad k\,\vec a = \begin{pmatrix}k a_x\\k a_y\\k a_z\end{pmatrix},\qquad |k\,\vec a| = |k|\,|\vec a| .$$
@@ -35,7 +35,7 @@ $$\vec a\pm\vec b = \begin{pmatrix}a_x\pm b_x\\a_y\pm b_y\\a_z\pm b_z\end{pmatri
 <p>Sind \(\vec a = (2,1,-1)^\top\) und \(\vec b = (4,2,-2)^\top\) parallel? Die \(x\)-Komponenten legen \(k = 4/2 = 2\) fest. Dann muss jede Komponente passen: \(2\cdot1 = 2\), \(2\cdot(-1) = -2\). Also ist \(\vec b = 2\vec a\), und wegen \(k>0\) sind die Vektoren parallel.</p>
 </div>
 
-<h3><span class="nr">M.1.3</span>Skalarprodukt</h3>
+<h3><span class="nr">1.3</span>Skalarprodukt</h3>
 <figure class="abb rand" data-abb="kM/projektion" data-verh="0.66"><figcaption>Skalarprodukt als Projektion. \(\vec a\cdot\hat e = a\cos\theta\) ist die Länge des Schattens von \(\vec a\) auf die Richtung \(\hat e\). Bei der Arbeit \(W = \vec F\cdot\Delta\vec r\) zählt nur die Kraftkomponente längs des Wegs.</figcaption></figure>
 <p>Bei der Arbeit kommt es nur auf den Teil der Kraft an, der in Wegrichtung zeigt. Das Werkzeug, das diesen Anteil herausgreift, ist das Skalarprodukt.</p>
 <div class="kern"><span class="etikett">Skalarprodukt</span>
@@ -60,7 +60,7 @@ $$\vec a\cdot\vec b = a_xb_x + a_yb_y + a_zb_z .$$
 $$\cos\theta = \frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|} .$$
 <aside class="randnotiz"><span class="etikett">Warum das Skalarprodukt nicht von den Achsen abhängt</span><p>Die geometrische Form enthält nur zwei Längen und einen Winkel. Beides ändert sich nicht, wenn man das Koordinatensystem dreht. Die Komponenten \(a_i, b_i\) ändern sich dabei sehr wohl, die Summe \(\sum_i a_ib_i\) aber nicht. Darum sind Arbeit \(\vec F\cdot\Delta\vec r\) und kinetische Energie \(\frac12m\,\vec v\cdot\vec v\) unabhängig von der Wahl der Achsen.</p></aside>
 
-<h3><span class="nr">M.1.4</span>Kreuzprodukt</h3>
+<h3><span class="nr">1.4</span>Kreuzprodukt</h3>
 <figure class="abb rand" data-abb="kM/kreuz" data-verh="0.78"><figcaption>Das Kreuzprodukt steht senkrecht auf der von \(\vec a\) und \(\vec b\) aufgespannten Ebene. Sein Betrag ist der Flächeninhalt \(ab\sin\theta\) des Parallelogramms; die Richtung folgt aus der Rechte-Hand-Regel.</figcaption></figure>
 <p>Drehmoment und Drehimpuls brauchen eine zweite Art von Produkt. Ein Drehmoment entsteht nur durch den Teil der Kraft, der senkrecht zum Hebelarm steht, und es zeigt in Richtung der Drehachse, also senkrecht zu beiden.</p>
 <div class="kern"><span class="etikett">Kreuzprodukt</span>
@@ -86,7 +86,7 @@ $$\vec a\times\vec b = \begin{pmatrix}a_yb_z-a_zb_y\\a_zb_x-a_xb_z\\a_xb_y-a_yb_
 <p>In der Mechanik tritt das Kreuzprodukt beim Drehmoment \(\vec M = \vec r\times\vec F\), beim Drehimpuls \(\vec L = \vec r\times\vec p\) und bei der Bahngeschwindigkeit \(\vec v = \vec\omega\times\vec r\) auf (<a href="erhaltungsgroessen.html#drehimpuls">Drehimpuls</a>).</p>
 <aside class="randnotiz"><span class="etikett">Axiale Vektoren</span><p>Das Kreuzprodukt gibt es nur in drei Dimensionen, und sein Vorzeichen hängt von der Wahl eines Rechtssystems ab. Spiegelt man \(\vec a\) und \(\vec b\), so geht \(\vec a\times\vec b\) in das <em>Negative</em> seines Spiegelbilds über. Grössen wie \(\vec\omega\), \(\vec L\), \(\vec M\) heissen deshalb axiale Vektoren: Sie beschreiben einen Drehsinn.</p></aside>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.1</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 1</h4>
 <div class="mc" data-id="kM-1">
 <p class="f">Zwei Kräfte von je 10 N greifen unter einem Winkel von 120° an. Wie gross ist der Betrag der resultierenden Kraft?</p>
 <ul>
@@ -118,7 +118,7 @@ $$\vec a\times\vec b = \begin{pmatrix}a_yb_z-a_zb_y\\a_zb_x-a_xb_z\\a_xb_y-a_yb_
 </div>
 
 <!-- ================================================================ -->
-<h2 id="ableitung"><span class="nr">M.2</span>Ableitung</h2>
+<h2 id="ableitung"><span class="nr">2</span>Ableitung</h2>
 <figure class="abb rand" data-abb="kM/tangente" data-verh="0.78"><figcaption>Sekanten durch \((x_0, f(x_0))\) mit immer kleinerem \(\Delta x\). Ihre Steigungen \(\Delta y/\Delta x\) streben gegen die Steigung der Tangente, die Ableitung \(f'(x_0)\).</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Auto legt in 10 s genau 200 m zurück. Wie schnell war es nach 4 s? Aus diesen beiden Zahlen lässt es sich nicht sagen. Was braucht man zusätzlich?</p></div>
@@ -137,7 +137,7 @@ $$\frac{(x_0+\Delta x)^2-x_0^2}{\Delta x} = \frac{2x_0\,\Delta x+(\Delta x)^2}{\
 <p>Der Term \(\Delta x\) ist der Fehler der Sekante gegenüber der Tangente. Er verschwindet linear mit der Intervallbreite.</p>
 </div>
 
-<h3><span class="nr">M.2.1</span>Schreibweisen</h3>
+<h3><span class="nr">2.1</span>Schreibweisen</h3>
 <p>Die Ableitung der Ableitung ist die zweite Ableitung, \(f'' = (f')'\), allgemein \(f^{(n)} = (f^{(n-1)})'\). Drei Schreibweisen sind üblich:</p>
 <table class="tabelle">
 <thead><tr><th>Name</th><th>Schreibweise</th><th>Verwendung</th></tr></thead>
@@ -148,7 +148,7 @@ $$\frac{(x_0+\Delta x)^2-x_0^2}{\Delta x} = \frac{2x_0\,\Delta x+(\Delta x)^2}{\
 </tbody></table>
 <p>In der Physik ist die Leibniz-Schreibweise besonders nützlich. Sie zeigt, wonach abgeleitet wird, und die Differentiale \(dx\), \(dy\) dürfen in vielen Rechnungen wie Brüche behandelt werden: bei der Kettenregel, der Substitution und der Trennung der Variablen.</p>
 
-<h3><span class="nr">M.2.2</span>Ableitungsregeln</h3>
+<h3><span class="nr">2.2</span>Ableitungsregeln</h3>
 <table class="tabelle">
 <thead><tr><th>Regel</th><th>Funktion</th><th>Ableitung</th></tr></thead>
 <tbody>
@@ -171,15 +171,15 @@ x(t) &= A\cos(\omega t+\varphi_0) &\Rightarrow\quad \dot x(t) &= -A\omega\sin(\o
 </div>
 <aside class="randnotiz"><span class="etikett">Nur im Bogenmass</span><p>\(\frac{d}{dx}\sin x = \cos x\) gilt nur, wenn \(x\) im Bogenmass gemessen wird. In Grad käme ein Faktor \(\pi/180\) hinzu. Deshalb rechnet die Physik mit Winkeln immer im Bogenmass.</p></aside>
 
-<h3><span class="nr">M.2.3</span>Ableitung von Vektoren</h3>
+<h3><span class="nr">2.3</span>Ableitung von Vektoren</h3>
 <p>Ein zeitabhängiger Vektor wird komponentenweise abgeleitet, solange die Basisvektoren fest sind:</p>
 $$\dot{\vec r} = \frac{d}{dt}\begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix} = \begin{pmatrix}\dot x\\\dot y\\\dot z\end{pmatrix} .$$
 <p>So entstehen Geschwindigkeit und Beschleunigung. Produkt- und Kettenregel gelten auch für Vektoren, etwa</p>
 $$\frac{d}{dt}(f\,\vec a) = \dot f\,\vec a+f\,\dot{\vec a},\qquad \frac{d}{dt}(\vec a\cdot\vec b) = \dot{\vec a}\cdot\vec b+\vec a\cdot\dot{\vec b},\qquad \frac{d}{dt}(\vec a\times\vec b) = \dot{\vec a}\times\vec b+\vec a\times\dot{\vec b} .$$
 <p>Beim Kreuzprodukt muss die Reihenfolge erhalten bleiben. Eine wichtige Folge der mittleren Regel: Hat \(\vec a\) konstanten Betrag, so ist \(\frac{d}{dt}(\vec a\cdot\vec a) = 2\,\vec a\cdot\dot{\vec a} = 0\). Die Änderung eines Vektors fester Länge steht immer senkrecht auf ihm. Das ist der Kern der Kreisbewegung.</p>
-<p>Drehen sich die Basisvektoren mit, wie bei Polarkoordinaten, so müssen auch sie abgeleitet werden (<a href="#krummlinig">M.6</a>).</p>
+<p>Drehen sich die Basisvektoren mit, wie bei Polarkoordinaten, so müssen auch sie abgeleitet werden (<a href="#krummlinig">Abschnitt 6</a>).</p>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.2</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 2</h4>
 <div class="mc" data-id="kM-3">
 <p class="f">Wie lautet die Ableitung von \(f(t) = e^{-t/\tau}\)?</p>
 <ul>
@@ -205,14 +205,14 @@ $$\frac{d}{dt}(f\,\vec a) = \dot f\,\vec a+f\,\dot{\vec a},\qquad \frac{d}{dt}(\
 </div>
 
 <!-- ================================================================ -->
-<h2 id="integral"><span class="nr">M.3</span>Integral</h2>
+<h2 id="integral"><span class="nr">3</span>Integral</h2>
 <figure class="abb rand" data-abb="kM/riemann" data-verh="0.72"><figcaption>Das bestimmte Integral als Grenzwert von Rechtecksummen. Der \(k\)-te Streifen hat die Fläche \(f(x_k)\,\Delta x\). Für \(\Delta x\to0\) wird die Summe zum Integral, der Streifen zum Flächenelement \(dA = f(x)\,dx\).</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Der Tacho eines Autos wird jede Sekunde abgelesen. Wie berechnet man daraus den zurückgelegten Weg, und warum wird das Ergebnis genauer, wenn man öfter abliest?</p></div>
 
 <p>Das Integral ist die Umkehrung der Ableitung, und es ist eine Summe. Beide Sichtweisen werden gebraucht: Die erste zum Rechnen, die zweite zum Aufstellen von Integralen in der Physik.</p>
 
-<h3><span class="nr">M.3.1</span>Stammfunktion und bestimmtes Integral</h3>
+<h3><span class="nr">3.1</span>Stammfunktion und bestimmtes Integral</h3>
 <p>Eine Funktion \(F\) mit \(F' = f\) heisst <strong>Stammfunktion</strong> von \(f\). Mit \(F\) ist auch \(F+C\) eine Stammfunktion, denn Konstanten fallen beim Ableiten weg. Die Gesamtheit heisst <strong>unbestimmtes Integral</strong>, \(\int f\,dx = F(x)+C\).</p>
 <p>Das <strong>bestimmte Integral</strong> zerlegt das Intervall \([a,b]\) in schmale Streifen und summiert deren Flächen \(f(x_k)\,\Delta x\). Der Hauptsatz verbindet beide Begriffe:</p>
 <div class="kern"><span class="etikett">Hauptsatz der Differential- und Integralrechnung</span>
@@ -220,7 +220,7 @@ $$\int_a^b f(x)\,dx = \lim_{\Delta x\to0}\sum_k f(x_k)\,\Delta x = \Bigl[F(x)\Bi
 <p>Das Integral ist die vorzeichenbehaftete Fläche zwischen Graph und \(x\)-Achse.</p>
 </div>
 <p>Warum gilt der Hauptsatz? Die Fläche \(A(x)\) von \(a\) bis \(x\) wächst bei Verlängerung um \(dx\) um einen Streifen \(f(x)\,dx\). Also ist \(dA/dx = f\), und \(A\) ist eine Stammfunktion. Die Konstante folgt aus \(A(a) = 0\).</p>
-<div class="sim" data-sim="riemann" data-nr="M.1"></div>
+<div class="sim" data-sim="riemann" data-nr="1"></div>
 <p class="aufgabe"><strong>Ausprobieren.</strong> Erhöhe die Zahl der Streifen und beobachte den Fehler gegenüber dem exakten Integral. Mit Stützstelle links oder rechts nimmt er ungefähr wie \(1/n\) ab, mit der Mittelpunktregel wie \(1/n^2\). Die Mittelpunktregel ist bei gleichem Aufwand also viel genauer, weil sich ihre Fehler links und rechts der Stützstelle in erster Ordnung aufheben.</p>
 <div class="merke"><span class="etikett">Beispiel: Weg aus der Geschwindigkeit</span>
 <p>Mit \(v(t) = \dot x(t)\) ist die Ortsänderung zwischen \(t_0\) und \(t\)</p>
@@ -229,14 +229,14 @@ $$\int_{t_0}^{t}\dot x(\tilde t)\,d\tilde t = x(t)-x(t_0) .$$
 </div>
 <p>Das Integral <strong>summiert infinitesimale Beiträge</strong>. In der Physik baut man es immer gleich auf: Man fragt, was ein kleines Stück \(dx\), \(dt\) oder \(dV\) beiträgt, und summiert. So entstehen Arbeit \(\int\vec F\cdot d\vec r\), Masse \(\int\rho\,dV\) und Trägheitsmoment \(\int r_\perp^2\,dm\).</p>
 
-<h3><span class="nr">M.3.2</span>Grundintegrale und Rechenregeln</h3>
+<h3><span class="nr">3.2</span>Grundintegrale und Rechenregeln</h3>
 $$\int x^n\,dx = \frac{x^{n+1}}{n+1}+C\ (n\ne-1),\qquad \int\frac{dx}x = \ln|x|+C,\qquad \int e^{ax}\,dx = \frac1a\,e^{ax}+C,$$
 $$\int\cos(\omega x)\,dx = \frac1\omega\sin(\omega x)+C,\qquad \int\sin(\omega x)\,dx = -\frac1\omega\cos(\omega x)+C .$$
 <p>Das Integral ist linear, \(\int(c f+g)\,dx = c\int f\,dx+\int g\,dx\), und für Grenzen gilt</p>
 $$\int_a^b f\,dx = \int_a^c f\,dx+\int_c^b f\,dx,\qquad \int_a^b f\,dx = -\int_b^a f\,dx .$$
 <aside class="randnotiz"><span class="etikett">Kontrolle durch Ableiten</span><p>Jede Stammfunktion lässt sich durch Ableiten prüfen. Das dauert meist nur Sekunden und findet fast jeden Vorzeichen- oder Faktorfehler, etwa ein vergessenes \(1/a\) bei \(\int e^{ax}dx\).</p></aside>
 
-<h3><span class="nr">M.3.3</span>Partielle Integration</h3>
+<h3><span class="nr">3.3</span>Partielle Integration</h3>
 <p>Aus der Produktregel \((fg)' = f'g+fg'\) folgt durch Integrieren beider Seiten eine Regel für Produkte:</p>
 <div class="kern"><span class="etikett">Partielle Integration</span>
 $$\int f\,g'\,dx = f\,g-\int f'\,g\,dx$$
@@ -258,7 +258,7 @@ $$I = e^x\sin x-e^x\cos x-I\qquad\Longrightarrow\qquad I = \tfrac12\,e^x(\sin x-
 <p><span class="schritt">Kontrolle</span>Ableiten: \(\tfrac12e^x(\sin x-\cos x)+\tfrac12e^x(\cos x+\sin x) = e^x\sin x\).</p>
 </div></details>
 
-<h3><span class="nr">M.3.4</span>Substitution</h3>
+<h3><span class="nr">3.4</span>Substitution</h3>
 <p>Die Kettenregel liefert die zweite Integrationstechnik. Ist \(u = u(x)\) und damit \(du = u'(x)\,dx\), so gilt</p>
 <div class="kern"><span class="etikett">Substitutionsregel</span>
 $$\int f\bigl(u(x)\bigr)\,u'(x)\,dx = \int f(u)\,du,\qquad x = a\mapsto u(a),\quad x = b\mapsto u(b) .$$
@@ -276,7 +276,7 @@ $$\begin{aligned}
 \end{aligned}$$
 <p>Im letzten Beispiel wurde \(\sin^2 = 1-\cos^2\) verwendet. Aus \(du = -\sin\vartheta\,d\vartheta\) kommt ein Minuszeichen; es hebt sich gegen die Vertauschung der Grenzen \(1\to-1\) auf. Dieses Integral tritt bei Trägheitsmomenten in Kugelkoordinaten auf.</p>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.3</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 3</h4>
 <div class="zahl" data-id="kM-z4" data-wert="2" data-tol="0.01" data-einheit="">
 <p class="f">Berechne \(\displaystyle\int_0^\pi\sin x\,dx\).</p>
 <div class="erklaerung"><p>\(\bigl[-\cos x\bigr]_0^\pi = -\cos\pi+\cos0 = 1+1 = 2\). Über eine volle Periode \([0,2\pi]\) wäre das Integral null: Positive und negative Flächen heben sich auf.</p></div>
@@ -297,7 +297,7 @@ $$\begin{aligned}
 </div>
 
 <!-- ================================================================ -->
-<h2 id="taylor"><span class="nr">M.4</span>Taylorentwicklung</h2>
+<h2 id="taylor"><span class="nr">4</span>Taylorentwicklung</h2>
 <figure class="abb rand" data-abb="kM/taylor" data-verh="0.72"><figcaption>\(\sin x\) und seine Taylorpolynome um \(x_0 = 0\) vom Grad 1, 3 und 5. Je höher der Grad, desto grösser der Bereich, in dem das Polynom die Funktion wiedergibt. Nahe bei null genügt bereits die Gerade \(y = x\).</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Die Bewegungsgleichung des Fadenpendels, \(\ddot\varphi = -\frac gl\sin\varphi\), lässt sich nicht geschlossen lösen. Mit \(\sin\varphi\approx\varphi\) wird sie zum harmonischen Oszillator. Wie gut ist diese Näherung bei 10°, und woran erkennt man ihre Grenze?</p></div>
@@ -317,10 +317,10 @@ $$\frac{d^k}{dx^k}\,c_k(x-x_0)^k = c_k\cdot k\cdot(k-1)\cdots1 = k!\,c_k .$$
 $$c_k = \frac{f^{(k)}(x_0)}{k!} .$$
 <p><span class="schritt">Deutung</span>Das erste Glied gibt den Wert, das zweite die Tangente, das dritte die Schmiegparabel. Für kleine \(x-x_0\) tragen die höheren Potenzen immer weniger bei.</p>
 </div></details>
-<div class="sim" data-sim="taylor" data-nr="M.2"></div>
+<div class="sim" data-sim="taylor" data-nr="2"></div>
 <p class="aufgabe"><strong>Ausprobieren.</strong> Wähle \(\ln(1+x)\) und erhöhe den Grad. Rechts von \(x = 1\) wird das Polynom nicht besser, sondern schlechter: Die Reihe konvergiert nur für \(|x|<1\). Bei \(\sin x\) und \(e^x\) wächst der Bereich guter Übereinstimmung dagegen mit jedem Grad. Verschiebe den Entwicklungspunkt \(x_0\), um zu sehen, dass die Näherung immer nur lokal gilt.</p>
 
-<h3><span class="nr">M.4.1</span>Die wichtigsten Näherungen</h3>
+<h3><span class="nr">4.1</span>Die wichtigsten Näherungen</h3>
 <p>Für \(|\varepsilon|\ll1\) bricht man nach dem ersten nichtverschwindenden Term ab:</p>
 <div class="kern"><span class="etikett">Näherungen erster Ordnung</span>
 $$(1+\varepsilon)^n\approx1+n\varepsilon,\qquad e^\varepsilon\approx1+\varepsilon,\qquad \ln(1+\varepsilon)\approx\varepsilon,\qquad \sin\varepsilon\approx\varepsilon,\qquad \cos\varepsilon\approx1-\tfrac12\varepsilon^2 .$$
@@ -340,7 +340,7 @@ $$\sin x = x-\frac{x^3}{6}+\dots$$
 <figure class="abb" data-abb="kM/kleinwinkel" data-verh="0.42"><figcaption>Relativer Fehler der Kleinwinkelnäherung \(\sin x\approx x\) als Funktion des Winkels. Er wächst quadratisch, \(\approx x^2/6\), und erreicht bei 14° etwa 1 %.</figcaption></figure>
 <p>Weitere Anwendungen im Kurs: die harmonische Näherung eines Potentials um sein Minimum, \(U(x)\approx U(x_0)+\frac12U''(x_0)(x-x_0)^2\) (<a href="schwingungen.html#ho">Schwingungen</a>), und \(e^{-2\delta T}\approx1-2\delta T\) beim Energieverlust des schwach gedämpften Oszillators.</p>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.4</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 4</h4>
 <div class="mc" data-id="kM-6">
 <p class="f">Wie lautet die Näherung erster Ordnung von \(\dfrac{1}{\sqrt{1-v^2/c^2}}\) für \(v\ll c\)?</p>
 <ul>
@@ -366,13 +366,13 @@ $$\sin x = x-\frac{x^3}{6}+\dots$$
 </div>
 
 <!-- ================================================================ -->
-<h2 id="transformation"><span class="nr">M.5</span>Koordinatentransformationen und Matrizen</h2>
+<h2 id="transformation"><span class="nr">5</span>Koordinatentransformationen und Matrizen</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Vogel fliegt mit 8 m/s quer über eine Strasse, auf der ein Auto mit 15 m/s fährt. Wie schnell und in welche Richtung bewegt er sich, von der Fahrerin aus gesehen?</p></div>
 
 <p>Derselbe Vorgang wird von verschieden bewegten oder gedrehten Beobachtern mit verschiedenen Koordinaten beschrieben. Um Ergebnisse zwischen Bezugssystemen zu übertragen, etwa bei Scheinkräften oder im Schwerpunktsystem, braucht man Umrechnungsformeln. Verschiebungen sind Vektoraddition; Drehungen brauchen Matrizen.</p>
 
-<h3><span class="nr">M.5.1</span>Verschiebungen</h3>
+<h3><span class="nr">5.1</span>Verschiebungen</h3>
 <figure class="abb rand" data-abb="kM/verschiebung" data-verh="0.72"><figcaption>Derselbe Punkt \(P\), gesehen von zwei Systemen mit parallelen Achsen. Liegt der Ursprung von \(S'\) bei \(\vec R\), so ist \(\vec r' = \vec r-\vec R\).</figcaption></figure>
 <p>Liegt der Ursprung eines Systems \(S'\), von \(S\) aus gesehen, bei \(\vec R\) und sind die Achsen parallel, so hat ein Punkt in \(S'\) den Ortsvektor</p>
 <div class="kern"><span class="etikett">Verschobenes System</span>
@@ -394,7 +394,7 @@ $$x'(t) = x(t)-X(t) = x_0+\tfrac12a_0t^2,\qquad \ddot x' = -\ddot X = +a_0 .$$
 <p>Der Klotz rutscht beschleunigt nach vorn, ohne dass eine Kraft auf ihn wirkt. Im Lastwagen deutet man das als Trägheitskraft.</p>
 </div>
 
-<h3><span class="nr">M.5.2</span>Matrizen</h3>
+<h3><span class="nr">5.2</span>Matrizen</h3>
 <figure class="abb rand" data-abb="kM/matrix" data-verh="0.78"><figcaption>Eine symmetrische Matrix verformt das Einheitsquadrat (grau) zu einem Parallelogramm. Die beiden Eigenvektoren (rot) behalten ihre Richtung und werden nur um ihre Eigenwerte gestreckt; alle anderen Vektoren werden zusätzlich gedreht.</figcaption></figure>
 <p>Eine \((m\times n)\)-<strong>Matrix</strong> ist ein Zahlenschema mit \(m\) Zeilen und \(n\) Spalten und den Elementen \(a_{ij}\) (Zeile \(i\), Spalte \(j\)). Sie wirkt auf einen Vektor mit \(n\) Komponenten:</p>
 <div class="kern"><span class="etikett">Matrix mal Vektor</span>
@@ -411,7 +411,7 @@ $$A\,\vec e = \lambda\,\vec e$$
 <p>wird dagegen nur gestreckt. Er heisst Eigenvektor zum Eigenwert \(\lambda\). Für eine <strong>symmetrische</strong> reelle Matrix (\(a_{ij} = a_{ji}\)) gilt der Spektralsatz: Alle Eigenwerte sind reell, und es gibt eine Basis aus paarweise orthogonalen Eigenvektoren. In dieser Basis ist die Matrix diagonal.</p>
 <aside class="randnotiz"><span class="etikett">Anwendung: Trägheitstensor</span><p>Der Trägheitstensor eines starren Körpers ist symmetrisch. Seine Eigenvektoren sind die Hauptträgheitsachsen, seine Eigenwerte die Hauptträgheitsmomente. Nur bei Drehung um eine Hauptachse ist \(\vec L = \mathsf I\vec\omega\) parallel zu \(\vec\omega\) (<a href="starre-koerper.html">Starre Körper</a>).</p></aside>
 
-<h3><span class="nr">M.5.3</span>Drehungen</h3>
+<h3><span class="nr">5.3</span>Drehungen</h3>
 <figure class="abb rand" data-abb="kM/drehung" data-verh="0.82"><figcaption>Gegenüber \(S\) um \(\varphi\) gedrehtes System \(S'\) mit gemeinsamem Ursprung. Von \(S'\) aus erscheint der feste Ortsvektor von \(P\) um \(-\varphi\) gedreht.</figcaption></figure>
 <div class="kern"><span class="etikett">Drehmatrix um die \(z\)-Achse</span>
 $$D(\varphi) = \begin{pmatrix}\cos\varphi&-\sin\varphi&0\\\sin\varphi&\cos\varphi&0\\0&0&1\end{pmatrix},\qquad D(\varphi)\begin{pmatrix}x\\y\\z\end{pmatrix} = \begin{pmatrix}x\cos\varphi-y\sin\varphi\\x\sin\varphi+y\cos\varphi\\z\end{pmatrix} .$$
@@ -424,7 +424,7 @@ $$(D\vec a)\cdot(D\vec b) = \vec a\cdot\vec b,$$
 $$\vec r' = D(-\varphi)\,\bigl(\vec r-\vec R\bigr) .$$
 <p>Ist \(\dot\varphi = 0\) und \(\ddot{\vec R} = \vec 0\), so ist \(S'\) ein Inertialsystem. Dreht es sich (\(\dot\varphi\ne0\)), so treten beim Ableiten von \(D(-\varphi(t))\) zusätzliche Terme auf: die Zentrifugal- und die Corioliskraft (<a href="dynamik.html#rotierend">beschleunigte Bezugssysteme</a>).</p>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.5</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 5</h4>
 <div class="zahl" data-id="kM-z7" data-wert="-1" data-tol="0.01" data-einheit="">
 <p class="f">Der Vektor \((1,1,0)^\top\) wird mit \(D(90^\circ)\) um die \(z\)-Achse gedreht. Wie gross ist die \(x\)-Komponente des Ergebnisses?</p>
 <div class="erklaerung"><p>\(D(90^\circ)(x,y,z)^\top = (-y,\,x,\,z)^\top\), also \((-1,1,0)^\top\). Der Vektor hat seine Länge \(\sqrt2\) behalten und zeigt jetzt in den zweiten Quadranten.</p></div>
@@ -450,13 +450,13 @@ $$\vec r' = D(-\varphi)\,\bigl(\vec r-\vec R\bigr) .$$
 </div>
 
 <!-- ================================================================ -->
-<h2 id="krummlinig"><span class="nr">M.6</span>Krummlinige Koordinaten</h2>
+<h2 id="krummlinig"><span class="nr">6</span>Krummlinige Koordinaten</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Körper läuft auf einem Kreis um. In kartesischen Koordinaten ändern sich \(x\) und \(y\) ständig, obwohl sich an der Bewegung «nichts ändert». Welche Koordinaten machen das sichtbar?</p></div>
 
 <p>Kartesische Koordinaten passen zu Problemen mit ebenen Begrenzungen. Hat ein Problem eine Dreh-, Zylinder- oder Kugelsymmetrie, so hängen die Grössen nur von einer oder zwei krummlinigen Koordinaten ab. Gleichungen und Integrale vereinfachen sich entsprechend: Auf dem Kreis ist \(r\) konstant, und nur \(\varphi\) läuft.</p>
 
-<h3><span class="nr">M.6.1</span>Polarkoordinaten</h3>
+<h3><span class="nr">6.1</span>Polarkoordinaten</h3>
 <figure class="abb rand" data-abb="kM/polar" data-verh="0.82"><figcaption>Polarkoordinaten. Der Punkt hat den Abstand \(r\) vom Ursprung und den Winkel \(\varphi\) gegen die \(x\)-Achse. Die Basisvektoren \(\hat r\) und \(\hat\varphi\) hängen vom Ort ab: Sie drehen sich mit dem Punkt.</figcaption></figure>
 <p>In der Ebene beschreibt man einen Punkt durch seinen Abstand \(r\) vom Ursprung und den Winkel \(\varphi\) gegen die \(x\)-Achse:</p>
 <div class="kern"><span class="etikett">Polarkoordinaten</span>
@@ -470,7 +470,7 @@ $$\dot{\vec r} = \dot r\,\hat r+r\dot\varphi\,\hat\varphi,\qquad \ddot{\vec r} =
 </div>
 <p>Jeder Term hat eine Bedeutung. \(-r\dot\varphi^2\) ist die Zentripetalbeschleunigung, \(r\ddot\varphi\) die Bahnbeschleunigung bei Änderung der Winkelgeschwindigkeit, und \(2\dot r\dot\varphi\) tritt nur auf, wenn sich Abstand und Winkel gleichzeitig ändern. Die ausführliche Herleitung steht in der <a href="kinematik.html#polar">Kinematik</a>.</p>
 
-<h3><span class="nr">M.6.2</span>Zylinderkoordinaten</h3>
+<h3><span class="nr">6.2</span>Zylinderkoordinaten</h3>
 <figure class="abb rand" data-abb="kM/zylinder" data-verh="0.82"><figcaption>Das Volumenelement in Zylinderkoordinaten ist ein Klötzchen mit den Kanten \(dr\), \(r\,d\varphi\) und \(dz\). Die Kante in Umfangsrichtung wächst mit dem Abstand von der Achse.</figcaption></figure>
 <p>Für Körper mit einer Symmetrieachse (der \(z\)-Achse) nimmt man zu den Polarkoordinaten der \(xy\)-Ebene die Höhe \(z\) hinzu:</p>
 $$x = r\cos\varphi,\qquad y = r\sin\varphi,\qquad z = z .$$
@@ -480,7 +480,7 @@ $$dV = r\,dr\,d\varphi\,dz$$
 </div>
 <p>Der Faktor \(r\) ist der Grund, warum man nicht einfach \(dr\,d\varphi\,dz\) schreiben darf: Bei gleichem \(d\varphi\) ist ein Klötzchen aussen breiter als innen. Der Abstand von der \(z\)-Achse ist in diesen Koordinaten einfach \(r\); das macht sie für <a href="starre-koerper.html">Trägheitsmomente</a> bequem.</p>
 
-<h3><span class="nr">M.6.3</span>Kugelkoordinaten</h3>
+<h3><span class="nr">6.3</span>Kugelkoordinaten</h3>
 <figure class="abb rand" data-abb="kM/kugel" data-verh="0.9"><figcaption>Kugelkoordinaten: Abstand \(r\) vom Ursprung, Polarwinkel \(\vartheta\) gegen die \(z\)-Achse und Azimut \(\varphi\) der Projektion in die \(xy\)-Ebene. Der Abstand von der \(z\)-Achse ist \(r\sin\vartheta\).</figcaption></figure>
 <p>Kugelkoordinaten übertragen die Idee der Polarkoordinaten in den Raum. Ein Punkt wird beschrieben durch</p>
 <ul>
@@ -501,7 +501,7 @@ $$\vec r = r\begin{pmatrix}\sin\vartheta\cos\varphi\\\sin\vartheta\sin\varphi\\\
 $$V = \int_0^R r^2\,dr\int_0^\pi\sin\vartheta\,d\vartheta\int_0^{2\pi}d\varphi = \frac{R^3}3\cdot2\cdot2\pi = \frac43\pi R^3 .$$
 <aside class="randnotiz"><span class="etikett">Konventionen prüfen</span><p>Die Bezeichnungen sind nicht einheitlich. Manche Bücher vertauschen \(\vartheta\) und \(\varphi\), andere messen den zweiten Winkel wie die geographische Breite von der \(xy\)-Ebene aus. Vor dem Rechnen also immer die Definition nachsehen; sie entscheidet, ob \(\sin\vartheta\) oder \(\cos\vartheta\) im Volumenelement steht.</p></aside>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.6</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 6</h4>
 <div class="mc" data-id="kM-10">
 <p class="f">Ein Körper bewegt sich auf einer Spirale mit \(\dot r = \text{konst.}\) und \(\dot\varphi = \text{konst.}\) nach aussen. Welche Beschleunigungsterme sind von null verschieden?</p>
 <ul>
@@ -527,14 +527,14 @@ $$V = \int_0^R r^2\,dr\int_0^\pi\sin\vartheta\,d\vartheta\int_0^{2\pi}d\varphi =
 </div>
 
 <!-- ================================================================ -->
-<h2 id="mehrfachintegral"><span class="nr">M.7</span>Mehrdimensionale Integrale</h2>
+<h2 id="mehrfachintegral"><span class="nr">7</span>Mehrdimensionale Integrale</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Körper hat eine Dichte, die von Ort zu Ort verschieden ist. Wie berechnet man seine Masse, und welche Koordinaten wählt man, wenn er eine Kugel ist?</p></div>
 
 <p>Ein einfaches Integral summiert Streckenelemente \(dx\). Ebenso summiert man Flächenelemente \(dA = dx\,dy\) oder Volumenelemente \(dV = dx\,dy\,dz\), gewichtet mit einer Grösse wie der Dichte. Die Masse ist dann</p>
 $$m = \int_V\rho(\vec r)\,dV .$$
 
-<h3><span class="nr">M.7.1</span>Von innen nach aussen</h3>
+<h3><span class="nr">7.1</span>Von innen nach aussen</h3>
 <figure class="abb rand" data-abb="kM/fubini" data-verh="0.8"><figcaption>Integration über ein Rechteck: Das innere Integral summiert längs eines Streifens bei festem \(x\), das äussere summiert die Streifen. Bei einem Rechteck darf man die Reihenfolge vertauschen.</figcaption></figure>
 <p>Mehrfachintegrale rechnet man <strong>von innen nach aussen</strong>. Beim inneren Integral sind die Variablen der äusseren Integrale Konstanten.</p>
 <div class="merke"><span class="etikett">Beispiel: Masse bei veränderlicher Dichte</span>
@@ -549,7 +549,7 @@ m &= \int_0^{x_0}\!\!\int_0^{y_0}\!\!\int_0^{z_0}c\,xy\,dz\,dy\,dx = c\,z_0\int_
 $$\int_c^d\!\!\int_a^b f(x,y)\,dx\,dy = \int_a^b\!\!\int_c^d f(x,y)\,dy\,dx .$$
 <p>Hängen die Grenzen eines inneren Integrals von einer äusseren Variablen ab, ist das Gebiet kein Rechteck. Dann muss die Variable mit den festen Grenzen aussen stehen; beim Kegel etwa \(0\le r\le R(z)\) innen und \(z\) aussen.</p>
 
-<h3><span class="nr">M.7.2</span>Koordinaten nach der Symmetrie wählen</h3>
+<h3><span class="nr">7.2</span>Koordinaten nach der Symmetrie wählen</h3>
 <p>Schon die homogene Kugel ist kartesisch mühsam: Die Grenzen werden zu Wurzeln wie \(\pm\sqrt{R^2-y^2-z^2}\). Man wählt deshalb Koordinaten, in denen der Körper konstante Grenzen hat, und ersetzt das Volumenelement:</p>
 <table class="tabelle">
 <thead><tr><th>Symmetrie</th><th>Koordinaten</th><th>Element</th></tr></thead>
@@ -564,7 +564,7 @@ $$\int_c^d\!\!\int_a^b f(x,y)\,dx\,dy = \int_a^b\!\!\int_c^d f(x,y)\,dy\,dx .$$
 <div class="merke"><span class="etikett">Beispiel: homogene Vollkugel um eine Achse</span>
 <p>Mit \(r_\perp = r\sin\vartheta\) und konstanter Dichte \(\rho = M/(\frac43\pi R^3)\):</p>
 $$I_z = \rho\int_0^R\!\!\int_0^\pi\!\!\int_0^{2\pi}(r\sin\vartheta)^2\,r^2\sin\vartheta\,d\varphi\,d\vartheta\,dr = \rho\cdot2\pi\cdot\frac{R^5}5\cdot\int_0^\pi\sin^3\vartheta\,d\vartheta .$$
-<p>Das Winkelintegral ist \(\frac43\) (Substitution in <a href="#integral">M.3</a>). Damit</p>
+<p>Das Winkelintegral ist \(\frac43\) (Substitution in <a href="#integral">Abschnitt 3</a>). Damit</p>
 $$I_z = \rho\cdot2\pi\cdot\frac{R^5}5\cdot\frac43 = \frac{8\pi}{15}\,\rho R^5 = \frac25\,MR^2 .$$
 </div>
 <details class="herleitung"><summary>Beispiel<span class="zusatz">Torus: wenn die naheliegenden Grenzen falsch sind</span></summary><div class="inhalt">
@@ -581,7 +581,7 @@ $$I_z = M\Bigl(R^2+\tfrac34r^2\Bigr) .$$
 <p><span class="schritt">Kontrolle</span>Für \(r\to0\) bleibt \(MR^2\), das Trägheitsmoment eines dünnen Rings.</p>
 </div></details>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.7</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 7</h4>
 <div class="zahl" data-id="kM-z9" data-wert="3.437" data-tol="0.005" data-einheit="">
 <p class="f">Berechne \(\displaystyle\int_0^2\!\!\int_0^1\bigl(e^x y-y+3x^2\bigr)\,dx\,dy\), mit \(e = 2.71828\).</p>
 <div class="erklaerung"><p>Innen nach \(x\), mit \(y\) als Konstante: \(\bigl[e^xy-xy+x^3\bigr]_0^1 = (e-2)\,y+1\). Aussen: \(\int_0^2\bigl((e-2)y+1\bigr)dy = 2(e-2)+2 = 2(e-1) = 3.437\).</p></div>
@@ -598,19 +598,19 @@ $$I_z = M\Bigl(R^2+\tfrac34r^2\Bigr) .$$
 </div>
 
 <!-- ================================================================ -->
-<h2 id="vektoranalysis"><span class="nr">M.8</span>Vektoranalysis</h2>
+<h2 id="vektoranalysis"><span class="nr">8</span>Vektoranalysis</h2>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Eine Kraft hängt vom Ort ab. Woran erkennt man, ohne Wege auszuprobieren, ob ihre Arbeit nur von Anfangs- und Endpunkt abhängt, also ob es eine potentielle Energie gibt?</p></div>
 
 <p>Eine ortsabhängige Kraft ist ein Vektorfeld. Ob sie konservativ ist und welches Potential zu ihr gehört, sind Fragen über die räumlichen Ableitungen dieses Felds. Die Vektoranalysis stellt die nötigen Operationen bereit: Gradient, Divergenz, Rotation und das Wegintegral.</p>
 
-<h3><span class="nr">M.8.1</span>Felder und partielle Ableitungen</h3>
+<h3><span class="nr">8.1</span>Felder und partielle Ableitungen</h3>
 <p>Ein <strong>Skalarfeld</strong> ordnet jedem Punkt eine Zahl zu, etwa die Temperatur oder die potentielle Energie \(U(\vec r)\). Ein <strong>Vektorfeld</strong> ordnet jedem Punkt einen Vektor zu, etwa die Strömungsgeschwindigkeit oder das Gravitationsfeld.</p>
 <p>Die Steigung einer Funktion mehrerer Variablen hängt von der Richtung ab. Die Steigungen längs der Achsen heissen <strong>partielle Ableitungen</strong>. Man leitet nach einer Variablen ab und behandelt alle anderen wie Konstanten:</p>
 $$f(x,y) = x^2+3xy:\qquad \frac{\partial f}{\partial x} = 2x+3y,\qquad \frac{\partial f}{\partial y} = 3x .$$
 <p>Abgekürzt schreibt man \(\partial_x f\). Für die abzuleitende Variable gelten alle gewohnten Regeln.</p>
 
-<h3><span class="nr">M.8.2</span>Gradient und totales Differential</h3>
+<h3><span class="nr">8.2</span>Gradient und totales Differential</h3>
 <figure class="abb rand" data-abb="kM/gradient" data-verh="0.86"><figcaption>Höhenlinien eines Skalarfelds mit zwei Hügeln und der Gradient (Pfeile). Er steht senkrecht auf den Höhenlinien, zeigt bergauf und ist dort lang, wo die Linien dicht liegen. Die Kraft \(\vec F = -\nabla U\) zeigt bergab.</figcaption></figure>
 <p>Die partiellen Ableitungen fasst man mit dem <strong>Nabla-Operator</strong> \(\nabla = (\partial_x,\partial_y,\partial_z)^\top\) zu einem Vektor zusammen. Er ist ein Vektor aus Ableitungen, der erst auf ein Feld angewendet einen Wert ergibt.</p>
 <div class="kern"><span class="etikett">Gradient</span>
@@ -627,7 +627,7 @@ $$f = \tfrac12x^2z^2-3yz^2+xy\qquad\Longrightarrow\qquad \nabla f = \begin{pmatr
 </div>
 <p>In der Physik ist eine konservative Kraft der negative Gradient der potentiellen Energie, \(\vec F = -\nabla U\). Das Minuszeichen ist Konvention: Die Kraft zeigt bergab, und Gleichgewichtslagen sind Punkte mit \(\nabla U = \vec 0\).</p>
 
-<h3><span class="nr">M.8.3</span>Divergenz und Rotation</h3>
+<h3><span class="nr">8.3</span>Divergenz und Rotation</h3>
 <figure class="abb breit" data-abb="kM/divrot" data-verh="0.3"><figcaption>Links: Divergenz. Durch ein kleines Quadrat fliesst gleich viel hinein wie hinaus (\(\nabla\cdot\vec v = 0\)), mehr hinaus (Quelle) oder mehr hinein (Senke). Rechts: Rotation. Ein kleines Schaufelrad dreht sich im Gegenuhrzeigersinn, im Uhrzeigersinn oder gar nicht.</figcaption></figure>
 <p>Wendet man \(\nabla\) im Skalar- oder Kreuzprodukt auf ein Vektorfeld an, entstehen zwei weitere Grössen:</p>
 <div class="kern"><span class="etikett">Divergenz und Rotation</span>
@@ -643,7 +643,7 @@ $$\bigl[v_x(x+\Delta x)-v_x(x)\bigr]\,\Delta y\,\Delta z\approx\frac{\partial v_
 $$\nabla\times\vec v = \begin{pmatrix}\partial_y(2yz)-\partial_z(-2xz)\\\partial_z(x^2y)-\partial_x(2yz)\\\partial_x(-2xz)-\partial_y(x^2y)\end{pmatrix} = \begin{pmatrix}2z+2x\\0\\-2z-x^2\end{pmatrix} .$$
 </div>
 
-<h3><span class="nr">M.8.4</span>Wegintegral</h3>
+<h3><span class="nr">8.4</span>Wegintegral</h3>
 <figure class="abb rand" data-abb="kM/wegintegral" data-verh="0.72"><figcaption>Wegintegral in einem Vektorfeld. Längs des Wegs \(\vec\gamma(t)\) wird in jedem Punkt das Skalarprodukt des Felds mit dem Wegelement \(d\vec s = \dot{\vec\gamma}\,dt\) summiert. Nur die Feldkomponente längs des Wegs trägt bei.</figcaption></figure>
 <p>Bei konstanter Kraft und geradem Weg ist die Arbeit \(W = \vec F\cdot\vec s\). Ist der Weg gekrümmt und die Kraft ortsabhängig, zerlegt man den Weg in kleine Stücke \(d\vec s\) und summiert \(\vec F\cdot d\vec s\).</p>
 <div class="kern"><span class="etikett">Wegintegral</span>
@@ -661,7 +661,7 @@ $$\int_\gamma\vec v\cdot d\vec s = \int_a^b\vec v\bigl(\vec\gamma(t)\bigr)\cdot\
 $$\int_\gamma\vec v\cdot d\vec s = \int_0^1\bigl(4t^2-2t\bigr)\,dt = \tfrac43-1 = \tfrac13 .$$
 </div>
 
-<h3><span class="nr">M.8.5</span>Konservative Felder</h3>
+<h3><span class="nr">8.5</span>Konservative Felder</h3>
 <figure class="abb rand" data-abb="kM/konservativ" data-verh="0.66"><figcaption>Zwei Wege mit gleichem Anfangs- und Endpunkt. In einem konservativen Feld liefern beide dasselbe Wegintegral; der Weg hin über \(\gamma_1\) und zurück über \(\gamma_2\) ergibt null.</figcaption></figure>
 <p>Ein Vektorfeld heisst <strong>konservativ</strong>, wenn seine Wegintegrale nur von Anfangs- und Endpunkt abhängen.</p>
 <div class="kern"><span class="etikett">Vier gleichwertige Aussagen</span>
@@ -686,7 +686,7 @@ $$\Phi(x,y,z) = y\sin x+xy+z+C_0 .$$
 </div></details>
 <p>In der Physik schreibt man \(\vec F = -\nabla U\). Dann ist die Arbeit der Kraft gleich der Abnahme der potentiellen Energie, \(\int_1^2\vec F\cdot d\vec r = U_1-U_2\), und die Energieerhaltung folgt unmittelbar (<a href="erhaltungsgroessen.html#potential">potentielle Energie</a>).</p>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.8</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 8</h4>
 <div class="mc" data-id="kM-13">
 <p class="f">Ist das Feld \(\vec F = (-y,\,x,\,0)^\top\) konservativ?</p>
 <ul>
@@ -712,7 +712,7 @@ $$\Phi(x,y,z) = y\sin x+xy+z+C_0 .$$
 </div>
 
 <!-- ================================================================ -->
-<h2 id="kegelschnitte"><span class="nr">M.9</span>Kegelschnitte</h2>
+<h2 id="kegelschnitte"><span class="nr">9</span>Kegelschnitte</h2>
 <figure class="abb rand" data-abb="kM/kegelschnitte" data-verh="1"><figcaption>Kegelschnitte mit gemeinsamem Brennpunkt im Ursprung und gleichem Halbparameter \(p\): Kreis (\(\varepsilon = 0\)), Ellipse (\(0<\varepsilon<1\)), Parabel (\(\varepsilon = 1\)) und Hyperbel (\(\varepsilon>1\)). Bei \(\varphi = 90^\circ\) gehen alle durch denselben Punkt im Abstand \(p\).</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Ein Komet nähert sich der Sonne. Ob er wiederkehrt oder für immer verschwindet, entscheidet eine einzige Zahl. Welche?</p></div>
@@ -737,7 +737,7 @@ $$r = \frac{a^2-c^2}{a+c\cos\varphi} = \frac{(a^2-c^2)/a}{1+(c/a)\cos\varphi} = 
 <p><span class="schritt">Deutung</span>Mit \(a^2-c^2 = b^2\) ist \(p = b^2/a\). Bei \(\varphi = 90^\circ\) ist \(r = p\): Der Halbparameter ist die halbe Sehne senkrecht zur Hauptachse durch den Brennpunkt.</p>
 </div></details>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.9</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 9</h4>
 <div class="zahl" data-id="kM-z11" data-wert="1" data-tol="0.01" data-einheit="">
 <p class="f">Eine Ellipse hat die Halbachsen \(a = 5\) und \(b = 3\). Wie gross ist der kleinste Abstand \(r_\text{min}\) vom Brennpunkt?</p>
 <div class="erklaerung"><p>\(c = \sqrt{25-9} = 4\), \(\varepsilon = 0.8\), \(p = 9/5 = 1.8\). Also \(r_\text{min} = 1.8/1.8 = 1 = a-c\) und \(r_\text{max} = 1.8/0.2 = 9 = a+c\).</p></div>
@@ -754,7 +754,7 @@ $$r = \frac{a^2-c^2}{a+c\cos\varphi} = \frac{(a^2-c^2)/a}{1+(c/a)\cos\varphi} = 
 </div>
 
 <!-- ================================================================ -->
-<h2 id="komplex"><span class="nr">M.10</span>Komplexe Zahlen</h2>
+<h2 id="komplex"><span class="nr">10</span>Komplexe Zahlen</h2>
 <figure class="abb rand" data-abb="kM/komplex" data-verh="0.86"><figcaption>Die komplexe Ebene. Das Produkt \(zw\) hat den Betrag \(|z|\,|w|\) und den Winkel \(\varphi_z+\varphi_w\): Multiplizieren heisst strecken und drehen. Die Konjugation \(\bar z\) spiegelt an der reellen Achse.</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Beim Federpendel ist \(\ddot x = -\omega_0^2x\). Gesucht ist eine Funktion, die nach zweimaligem Ableiten bis auf den Faktor \(-\omega_0^2\) wieder sich selbst ergibt. \(e^{\lambda t}\) liefert \(\lambda^2 = -\omega_0^2\). Welches \(\lambda\) soll das sein?</p></div>
@@ -767,7 +767,7 @@ $$(1-i)(1+i) = 1+i-i-i^2 = 2 .$$
 $$|z| = \sqrt{\alpha^2+\beta^2} = \sqrt{z\,\bar z},\qquad z+\bar z = 2\operatorname{Re}z .$$
 <aside class="randnotiz"><span class="etikett">Nicht \(\sqrt{-1}\)</span><p>Die Schreibweise \(i = \sqrt{-1}\) führt in die Irre, weil die Rechenregel \(\sqrt{ab} = \sqrt a\sqrt b\) im Komplexen nicht gilt: Sonst wäre \(-1 = i\cdot i = \sqrt{-1}\sqrt{-1} = \sqrt{1} = 1\). Massgebend ist allein \(i^2 = -1\).</p></aside>
 
-<h3><span class="nr">M.10.1</span>Eulersche Formel und Polardarstellung</h3>
+<h3><span class="nr">10.1</span>Eulersche Formel und Polardarstellung</h3>
 <div class="kern"><span class="etikett">Eulersche Formel</span>
 $$e^{i\varphi} = \cos\varphi+i\sin\varphi,\qquad \cos\varphi = \frac{e^{i\varphi}+e^{-i\varphi}}2,\qquad \sin\varphi = \frac{e^{i\varphi}-e^{-i\varphi}}{2i}$$
 </div>
@@ -783,10 +783,10 @@ $$z = r\,e^{i\varphi} = r\,(\cos\varphi+i\sin\varphi),\qquad r = |z| .$$
 <p>Die Multiplikation wird so übersichtlich:</p>
 $$z\,w = r_zr_w\,e^{i(\varphi_z+\varphi_w)} .$$
 <p>Beträge werden multipliziert, Winkel addiert. Multiplizieren mit \(e^{i\alpha}\) ist eine reine Drehung um \(\alpha\), Multiplizieren mit \(i = e^{i\pi/2}\) eine Drehung um 90°.</p>
-<div class="sim" data-sim="komplex" data-nr="M.3"></div>
+<div class="sim" data-sim="komplex" data-nr="3"></div>
 <p class="aufgabe"><strong>Ausprobieren.</strong> Ziehe \(z\) und \(w\) in der Ebene. Das Produkt dreht sich um die Summe der Winkel und streckt sich um das Produkt der Beträge. Lege \(w\) auf den Einheitskreis: Dann dreht \(w\) die Zahl \(z\) nur. Lege \(w\) auf \(\bar z/|z|^2\): Das Produkt wird genau 1.</p>
 
-<h3><span class="nr">M.10.2</span>Zeiger und Schwingungen</h3>
+<h3><span class="nr">10.2</span>Zeiger und Schwingungen</h3>
 <figure class="abb rand" data-abb="kM/zeiger" data-verh="0.5"><figcaption>Ein Zeiger der Länge \(A\) läuft mit der Winkelgeschwindigkeit \(\omega\) in der komplexen Ebene um. Seine Projektion auf die reelle Achse ist die harmonische Schwingung \(A\cos(\omega t+\varphi_0)\).</figcaption></figure>
 <p>Die Funktion \(t\mapsto A\,e^{i(\omega t+\varphi_0)}\) ist ein Zeiger der Länge \(A\), der mit der Winkelgeschwindigkeit \(\omega\) umläuft. Sein Realteil ist eine harmonische Schwingung:</p>
 $$\operatorname{Re}\bigl(A\,e^{i(\omega t+\varphi_0)}\bigr) = A\cos(\omega t+\varphi_0) .$$
@@ -796,7 +796,7 @@ $$\frac{d}{dt}e^{\lambda t} = \lambda\,e^{\lambda t} .$$
 $$x(t) = x_0\cos(\omega t) = \frac{x_0}2\,e^{i\omega t}+\text{c.c.},$$
 <p>wobei «c.c.» für die konjugiert komplexe Zahl des vorangehenden Terms steht. Die Summe ist nach \(z+\bar z = 2\operatorname{Re}z\) reell.</p>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.10</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 10</h4>
 <div class="zahl" data-id="kM-z12" data-wert="6" data-tol="0.01" data-einheit="">
 <p class="f">\(z = 2\,e^{i\pi/3}\) und \(w = 3\,e^{i\pi/6}\). Wie gross ist der Imaginärteil von \(zw\)?</p>
 <div class="erklaerung"><p>\(zw = 6\,e^{i(\pi/3+\pi/6)} = 6\,e^{i\pi/2} = 6i\). Der Realteil ist null, der Imaginärteil 6. Kartesisch wäre die Rechnung deutlich länger.</p></div>
@@ -817,14 +817,14 @@ $$x(t) = x_0\cos(\omega t) = \frac{x_0}2\,e^{i\omega t}+\text{c.c.},$$
 </div>
 
 <!-- ================================================================ -->
-<h2 id="dgl"><span class="nr">M.11</span>Differentialgleichungen</h2>
+<h2 id="dgl"><span class="nr">11</span>Differentialgleichungen</h2>
 <figure class="abb rand" data-abb="kM/richtungsfeld" data-verh="0.72"><figcaption>Richtungsfeld der Gleichung \(\dot v = g-\frac bm v\) für den Fall mit Reibung. In jedem Punkt gibt die Gleichung die Steigung der Lösung vor. Alle Lösungskurven nähern sich der Grenzgeschwindigkeit \(mg/b\) (gestrichelt).</figcaption></figure>
 
 <div class="frage"><span class="etikett">Ausgangsfrage</span><p>Newtons Gesetz \(m\ddot{\vec r} = \vec F\) sagt nicht, wo ein Körper ist, sondern wie sich seine Geschwindigkeit ändert. Wie kommt man von dieser Aussage zur Bahn, und wie viele Angaben braucht man dafür zusätzlich?</p></div>
 
 <p>Eine <strong>Differentialgleichung</strong> (DGL) verknüpft eine gesuchte Funktion mit ihren Ableitungen. Sie beschreibt, wie sich eine Grösse in Abhängigkeit von einem Parameter ändert, meist der Zeit. Das Bewegungsgesetz ist eine DGL für die Bahn; typisch ist eine Kraft, die vom Ort oder von der Geschwindigkeit abhängt.</p>
 
-<h3><span class="nr">M.11.1</span>Begriffe</h3>
+<h3><span class="nr">11.1</span>Begriffe</h3>
 <ul>
 <li>Die <strong>Ordnung</strong> ist die höchste vorkommende Ableitung. In der Mechanik genügen DGL erster und zweiter Ordnung.</li>
 <li>Eine DGL ist <strong>linear</strong>, wenn die Funktion und ihre Ableitungen nur linear vorkommen: keine Produkte, Potenzen oder Funktionen wie \(\sin y\) davon.</li>
@@ -846,7 +846,7 @@ $$x(t) = x_0\cos(\omega t) = \frac{x_0}2\,e^{i\omega t}+\text{c.c.},$$
 <p>Die Newtonsche Mechanik ist damit deterministisch: Ort und Geschwindigkeit zu einem Zeitpunkt legen die ganze Bewegung fest. Für das Rechnen folgt daraus eine nützliche Regel: Hat man auf irgendeinem Weg, etwa durch einen geschickten Ansatz, eine Lösung gefunden, die die DGL und die Anfangsbedingungen erfüllt, so ist es <em>die</em> Lösung.</p>
 <aside class="randnotiz"><span class="etikett">Phasenraum</span><p>Jede DGL \(n\)-ter Ordnung lässt sich als System von \(n\) Gleichungen erster Ordnung schreiben, für die Bewegungsgleichung \(\dot x = v\), \(\dot v = F/m\). Der Zustand ist dann ein Punkt \((x,v)\) im Phasenraum, und die DGL gibt in jedem Punkt die Richtung an, in die er weiterläuft.</p></aside>
 
-<h3><span class="nr">M.11.2</span>Trennung der Variablen</h3>
+<h3><span class="nr">11.2</span>Trennung der Variablen</h3>
 <p>Hängt die rechte Seite nur vom Parameter ab, \(\dot u = a(t)\), genügt Integrieren: \(u(t) = u(t_0)+\int_{t_0}^ta(\tilde t)\,d\tilde t\). Ein Schritt allgemeiner sind Gleichungen, in denen sich die Abhängigkeiten als Produkt trennen lassen.</p>
 <div class="kern"><span class="etikett">Trennung der Variablen</span>
 $$\frac{du}{dt} = a(t)\,h(u)\qquad\Longrightarrow\qquad\int\frac{du}{h(u)} = \int a(t)\,dt$$
@@ -868,7 +868,7 @@ $$p(y) = p_0\Bigl(1-\frac{\Gamma y}{T_0}\Bigr)^{Mg/(R\Gamma)} .$$
 <p><span class="schritt">Kontrolle</span>Für \(\Gamma\to0\) folgt mit \(\ln(1-x)\approx-x\) wieder die isotherme Formel.</p>
 </div></details>
 
-<h3><span class="nr">M.11.3</span>Lineare Gleichungen: Struktur der Lösung</h3>
+<h3><span class="nr">11.3</span>Lineare Gleichungen: Struktur der Lösung</h3>
 <p>Für lineare Gleichungen gilt ein Satz, der alle weiteren Methoden trägt:</p>
 <div class="kern"><span class="etikett">Homogene plus partikuläre Lösung</span>
 $$y(t) = y_\text h(t)+y_\text p(t)$$
@@ -877,7 +877,7 @@ $$y(t) = y_\text h(t)+y_\text p(t)$$
 <p>Der Grund ist die Linearität. Setzt man die Differenz zweier Lösungen der inhomogenen Gleichung ein, hebt sich die Störfunktion heraus, und die Differenz löst die homogene Gleichung. Aus demselben Grund gilt für homogene Gleichungen das <strong>Superpositionsprinzip</strong>: Jede Linearkombination von Lösungen ist wieder eine Lösung.</p>
 <p>Physikalisch ist \(y_\text p\) die Antwort auf den äusseren Antrieb und \(y_\text h\) die freie Bewegung des Systems, die man hinzufügen muss, um die Anfangsbedingungen zu erfüllen. Beim getriebenen Oszillator sind das der stationäre Zustand und der Einschwingvorgang (<a href="schwingungen.html#erzwungen">erzwungene Schwingungen</a>).</p>
 
-<h3><span class="nr">M.11.4</span>Erste Ordnung: Variation der Konstanten</h3>
+<h3><span class="nr">11.4</span>Erste Ordnung: Variation der Konstanten</h3>
 <p>Für \(y' = f(x)\,y+h(x)\) ist \(y_\text h = C\,e^{\int f\,dx}\). Eine partikuläre Lösung findet man systematisch, indem man die Konstante durch eine Funktion ersetzt:</p>
 <div class="kern"><span class="etikett">Variation der Konstanten</span>
 $$y_\text p = C(x)\,e^{\int f\,dx}\qquad\text{mit}\qquad C'(x) = h(x)\,e^{-\int f\,dx}$$
@@ -899,7 +899,7 @@ $$y(x) = \tilde C\,e^{5x}-\frac{25x^2+10x+2}{125} .$$
 <p>Weil die Störfunktion ein Polynom ist, hätte auch der Ansatz \(y_\text p = ax^2+bx+c\) zum Ziel geführt: Koeffizientenvergleich ergibt \(a = -\frac15\), \(b = -\frac2{25}\), \(c = -\frac2{125}\).</p>
 </div>
 
-<h3><span class="nr">M.11.5</span>Zweite Ordnung mit konstanten Koeffizienten</h3>
+<h3><span class="nr">11.5</span>Zweite Ordnung mit konstanten Koeffizienten</h3>
 <figure class="abb rand" data-abb="kM/wurzeln" data-verh="0.9"><figcaption>Lage der Nullstellen \(\lambda_{1,2}\) des charakteristischen Polynoms in der komplexen Ebene und die zugehörige Lösung. Zwei reelle Nullstellen: Kriechen. Doppelte Nullstelle: Grenzfall. Komplexes Paar: gedämpfte Schwingung mit der Frequenz \(\operatorname{Im}\lambda\).</figcaption></figure>
 <p>Die meisten Bewegungsgleichungen des Kurses haben die Form</p>
 $$\ddot y+a_1\,\dot y+a_0\,y = f(t) .$$
@@ -952,14 +952,14 @@ $$a = \frac{(\omega_0^2-\Omega^2)\,\varepsilon}N,\qquad b = -\frac{2\delta\Omega
 <div class="merke"><span class="etikett">Vorgehen bei Bewegungsgleichungen</span>
 <ol>
 <li>Kräfte ansetzen und die Bewegungsgleichung aufstellen.</li>
-<li>Wenn nötig linearisieren (Taylorentwicklung, <a href="#taylor">M.4</a>).</li>
+<li>Wenn nötig linearisieren (Taylorentwicklung, <a href="#taylor">Abschnitt 4</a>).</li>
 <li>Homogene Lösung mit dem Exponentialansatz, partikuläre Lösung mit einem Ansatz vom Typ der rechten Seite.</li>
 <li>Konstanten aus den Anfangsbedingungen bestimmen.</li>
 <li>Kontrollieren: Einheiten, Grenzfälle, Verhalten für \(t\to\infty\).</li>
 </ol>
 </div>
 
-<h3><span class="nr">M.11.6</span>Fadenpendel und numerische Lösung</h3>
+<h3><span class="nr">11.6</span>Fadenpendel und numerische Lösung</h3>
 <p>Für ein Fadenpendel der Länge \(l\) liefert die Tangentialkomponente des Bewegungsgesetzes</p>
 $$\ddot\varphi+\frac gl\sin\varphi = 0 .$$
 <p>Diese Gleichung ist nicht linear. Für kleine Auslenkungen ist \(\sin\varphi\approx\varphi\), und mit \(\omega_0^2 = g/l\) entsteht der harmonische Oszillator \(\ddot\varphi+\omega_0^2\varphi = 0\). Der Exponentialansatz ergibt \(\lambda = \pm i\omega_0\), also</p>
@@ -973,7 +973,7 @@ $$\varphi(t) = \varphi_0\,e^{-\delta t}\Bigl(\cos\omega t+\frac\delta\omega\sin\
 $$\varphi_{k+1} = \varphi_k+\dot\varphi_k\,\Delta t,\qquad \dot\varphi_{k+1} = \dot\varphi_k+\ddot\varphi_k\,\Delta t .$$
 <p>Es erhält die Energie nicht: Die Amplitude wächst von Schritt zu Schritt. Verfahren wie Velocity-Verlet, das die Geschwindigkeit mit dem Mittel der alten und neuen Beschleunigung fortschreibt, sind bei gleicher Schrittweite viel genauer. Die Simulationen dieses Kurses verwenden solche Verfahren.</p>
 
-<h3><span class="nr">M.11.7</span>Gekoppelte Gleichungen: Normalkoordinaten</h3>
+<h3><span class="nr">11.7</span>Gekoppelte Gleichungen: Normalkoordinaten</h3>
 <p>Zwei gleiche Fadenpendel sind durch eine Feder verbunden, die bei \(\varphi_1 = \varphi_2\) entspannt ist. Für kleine Auslenkungen gilt mit \(\omega_0^2 = g/l\) und \(\kappa = k/m\)</p>
 $$\ddot\varphi_1 = -\omega_0^2\varphi_1-\kappa(\varphi_1-\varphi_2),\qquad \ddot\varphi_2 = -\omega_0^2\varphi_2+\kappa(\varphi_1-\varphi_2) .$$
 <p>Jede Gleichung enthält beide Unbekannten. Der Trick ist, Kombinationen zu suchen, die sich unabhängig bewegen. Bei der Summe heben sich die Kopplungsterme weg, bei der Differenz addieren sie sich:</p>
@@ -982,9 +982,9 @@ $$\alpha = \varphi_1+\varphi_2:\ \ \ddot\alpha = -\omega_0^2\,\alpha,\qquad \bet
 </div>
 <p>Das sind zwei entkoppelte harmonische Oszillatoren. In der Mode \(\alpha\) schwingen die Pendel gleichphasig, und die Feder bleibt entspannt. In der Mode \(\beta\) schwingen sie gegenphasig mit \(\omega' = \sqrt{\omega_0^2+2\kappa}\). Lenkt man nur das erste Pendel aus, entsteht eine Schwebung: Die Energie wandert zwischen den Pendeln hin und her.</p>
 <figure class="abb breit" data-abb="k6/schwebung" data-verh="0.3"><figcaption>Überlagerung der beiden Normalmoden mit nahe beieinanderliegenden Frequenzen. Die Summe schwingt mit der mittleren Frequenz, ihre Amplitude ändert sich langsam mit der halben Differenzfrequenz.</figcaption></figure>
-<p>Die Methode ist allgemein: Gekoppelte lineare Gleichungen schreibt man als Matrixgleichung \(\ddot{\vec\varphi} = -K\vec\varphi\). Die Normalkoordinaten sind die Komponenten längs der Eigenvektoren von \(K\), die Quadrate der Eigenfrequenzen dessen Eigenwerte (<a href="#transformation">M.5</a>, <a href="schwingungen.html#gekoppelt">gekoppelte Schwingungen</a>).</p>
+<p>Die Methode ist allgemein: Gekoppelte lineare Gleichungen schreibt man als Matrixgleichung \(\ddot{\vec\varphi} = -K\vec\varphi\). Die Normalkoordinaten sind die Komponenten längs der Eigenvektoren von \(K\), die Quadrate der Eigenfrequenzen dessen Eigenwerte (<a href="#transformation">Abschnitt 5</a>, <a href="schwingungen.html#gekoppelt">gekoppelte Schwingungen</a>).</p>
 
-<div class="kontrolle"><h4>Kontrollfragen zu M.11</h4>
+<div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 11</h4>
 <div class="mc" data-id="kM-17">
 <p class="f">Welchen Typ hat \(\ddot x+3x^2 = 0\)?</p>
 <ul>
@@ -1018,11 +1018,11 @@ $$\alpha = \varphi_1+\varphi_2:\ \ \ddot\alpha = -\omega_0^2\,\alpha,\qquad \bet
 </div>
 
 <!-- ================================================================ -->
-<h2 id="uebungen"><span class="nr">M.12</span>Übungsaufgaben</h2>
+<h2 id="uebungen"><span class="nr">12</span>Übungsaufgaben</h2>
 <p>Die Aufgaben verbinden die Werkzeuge mit physikalischen Fragen. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen.</p>
 <!--UEBUNGEN-->
 
-<h2 id="zusammenfassung"><span class="nr">M.13</span>Zusammenfassung</h2>
+<h2 id="zusammenfassung"><span class="nr">13</span>Zusammenfassung</h2>
 <table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
 <tbody>
