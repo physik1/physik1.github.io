@@ -164,7 +164,7 @@ function schreibform(art) {
   return `<form class="fo-form" novalidate>${art === "antwort" ? '<h3 class="fo-formtitel">Antworten</h3>' : ""}${kat}
     <label class="fo-feld"><span>${art === "thema" ? "Frage oder Beitrag" : "Deine Antwort"}</span><textarea name="text" rows="${art === "thema" ? 8 : 5}" maxlength="8000" required placeholder="Formeln mit $…$ oder $$…$$, zum Beispiel $F = ma$."></textarea></label>
     <div class="fo-vorschau" hidden></div>
-    <p class="fo-regeln-kurz">Sachlich und respektvoll, keine persönlichen Daten. <a href="#regeln">Regeln</a></p>
+    <p class="fo-regeln-kurz">Sachlich und respektvoll, keine persönlichen Daten. <button type="button" class="textknopf fo-regeln-zeigen">Regeln</button></p>
     <div class="fo-formfuss"><button type="submit" class="knopf primaer">${art === "thema" ? "Veröffentlichen" : "Antwort senden"}</button><button type="button" class="knopf fo-vorschau-knopf">Vorschau</button><p class="fo-status" role="status" aria-live="polite"></p></div></form>`;
 }
 // Einmalige Freischaltung: Regeln bestätigen, Namen wählen
@@ -187,7 +187,12 @@ function freischaltform() {
     <div class="fo-formfuss"><button type="submit" class="knopf primaer">Bestätigen und freischalten</button><p class="fo-status" role="status" aria-live="polite"></p></div>
   </form>`;
 }
+function regelnZeigen() {
+  const d = document.getElementById("fo-regeln");
+  if (d && !d.open) { d.showModal(); document.documentElement.classList.add("overlay-offen"); }
+}
 document.addEventListener("click", (e) => {
+  if (e.target.closest(".fo-regeln-zeigen")) regelnZeigen();
   if (e.target.closest(".fo-rm-web")) document.querySelector(".fuss-rm, .rm-knopf")?.click();
   if (e.target.closest(".fo-freischalten-knopf")) {
     const dlg = document.getElementById("fo-neu");
@@ -282,7 +287,7 @@ const aktuellesThema = () => +(location.hash.match(/b=(\d+)/) || [])[1];
 function route() {
   const id = aktuellesThema();
   const k = (location.hash.match(/kategorie=([a-z0-9-]+)/) || [])[1];
-  if (location.hash === "#regeln") { wurzel.querySelector("#regeln")?.scrollIntoView(); return; }
+  if (location.hash === "#regeln") { regelnZeigen(); return; }
   wurzel.classList.toggle("zeigt-thema", !!id);
   if (id) { thema(id); scrollTo({ top: 0 }); return; }
   if (k !== undefined || !location.hash) zustand.kategorie = k || "";

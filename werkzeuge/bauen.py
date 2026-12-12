@@ -45,10 +45,18 @@ H2 = re.compile(r'<h2 id="([^"]+)"><span class="nr">([^<]*)</span>(.*?)</h2>', r
 
 
 def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
-    nav = "\n".join(
-        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name if str(nr).isdigit() else "Mathematik"}</a>'
+    kap = "\n".join(
+        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name if str(nr).isdigit() else "Mathematische Werkzeuge"}</a>'
         for slug, nr, name, _ in KAPITEL
-    ) + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>' + f'\n<a class="nav-forum" href="forum.html"{" aria-current=\"page\"" if aktiv == "forum" else ""}>Forum</a>' + '\n<a class="nav-skript" href="index.html#skript-titel">Skript</a>'
+    )
+    im_kapitel = any(slug == aktiv for slug, *_ in KAPITEL)
+    nav = ('<div class="nav-kap"><button type="button" class="nav-kap-knopf" aria-expanded="false" aria-controls="nav-kap-liste"'
+           + (' data-aktiv' if im_kapitel else '') + '>Kapitel<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+           + f'<div class="nav-kap-liste" id="nav-kap-liste">\n{kap}\n</div></div>'
+           + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>'
+           + '\n<a class="nav-skript" href="index.html#skript-titel">Skript</a>')
+    forum_knopf = (f'<a class="kopf-forum" href="forum.html"{" aria-current=\"page\"" if aktiv == "forum" else ""}>'
+                   '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5h13v8.5H9l-3.5 3v-3h-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8.2h6M7 10.6h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Forum</span></a>')
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -70,9 +78,10 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <body>
 <header class="kopf"><div class="kopf-innen">
 <a class="marke" href="index.html" aria-label="Physik I, Startseite"><svg class="signet" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" transform="rotate(-25 16 16)" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="25.93" cy="11.37" r="2.6" fill="currentColor"/><path d="M9.19 11.92 L15.25 7.50" stroke="var(--akzent,#1a66d9)" stroke-width="1.9" stroke-linecap="round"/><path d="M18.08 5.44 L15.31 10.30 L12.60 6.58 Z" fill="var(--akzent,#1a66d9)"/><circle cx="9.19" cy="11.92" r="3.1" fill="var(--akzent,#1a66d9)" stroke="#fff" stroke-width="1.4"/></svg><span class="marke-wort">Physik I</span></a>
+{forum_knopf}
 <button class="einst-knopf einst-oeffnen" type="button" data-dialog="einstellungen" aria-haspopup="dialog" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <button class="konto-knopf konto-oeffnen" type="button" data-dialog="konto" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 16.5c.9-3 3.4-4.6 6.2-4.6s5.3 1.6 6.2 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Anmelden</span></button>
-<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Menü</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
 {nav}
 </nav>
@@ -606,12 +615,7 @@ def forum() -> str:
 <button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neues Thema</button></header>
 <div class="fo-raster">
 <aside class="fo-seite"><p class="fo-seitentitel">Bereiche</p><ul class="fo-kategorien"></ul>
-<div class="fo-regeln" id="regeln"><p class="fo-seitentitel">Regeln</p><ol>
-<li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung.</li>
-<li>Sachlich und respektvoll. Beleidigungen, Mobbing und Diskriminierung werden gelöscht und führen zur Sperre.</li>
-<li>Keine persönlichen Daten, weder eigene noch fremde.</li>
-<li>Bei Übungsaufgaben Lösungswege diskutieren, nicht nur Ergebnisse abschreiben.</li>
-</ol><p>Regelverstösse lassen sich mit «Melden» anzeigen. Nach mehreren Meldungen wird ein Beitrag bis zur Prüfung ausgeblendet.</p></div></aside>
+<button type="button" class="fo-regeln-knopf" data-dialog="fo-regeln" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.5M10 6.4v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Forenregeln</button></aside>
 <section class="fo-haupt">
 <div class="fo-listenansicht">
 <div class="fo-leiste"><h2 class="fo-titel-kat">Alle Themen</h2>
@@ -629,6 +633,14 @@ def forum() -> str:
 <dialog class="ki-dialog fo-dialog" id="fo-neu" aria-label="Neues Thema"><div class="ki-dinnen">
 <button type="button" class="ki-zu" aria-label="Schliessen"></button>
 <p class="ki-kat">Forum</p><h3 class="ki-dtitel">Neues Thema</h3><div class="fo-neu-inhalt"></div></div></dialog>
+<dialog class="ki-dialog fo-dialog" id="fo-regeln" aria-label="Forenregeln"><div class="ki-dinnen">
+<button type="button" class="ki-zu" aria-label="Schliessen"></button>
+<p class="ki-kat">Forum</p><h3 class="ki-dtitel">Forenregeln</h3><div class="fo-regeln"><ol>
+<li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung.</li>
+<li>Sachlich und respektvoll. Beleidigungen, Mobbing und Diskriminierung werden gelöscht und führen zur Sperre.</li>
+<li>Keine persönlichen Daten, weder eigene noch fremde.</li>
+<li>Bei Übungsaufgaben Lösungswege diskutieren, nicht nur Ergebnisse abschreiben.</li>
+</ol><p>Regelverstösse lassen sich mit «Melden» anzeigen. Nach mehreren Meldungen wird ein Beitrag bis zur Prüfung ausgeblendet.</p><p>Fehler und Vorschläge zu Website oder Skript bitte über die Rückmelde-Knöpfe senden, damit sie direkt bei der Überarbeitung landen.</p></div></div></dialog>
 <script type="module" src="assets/forum.js"></script>"""
     return (kopf("Forum · Physik I", "Fragen und Diskussionen zu Mechanik, Thermodynamik und zur Vorlesung.", "forum")
             + '<main class="fo-seite-haupt">\n' + inhalt + "\n</main>\n" + FUSS)

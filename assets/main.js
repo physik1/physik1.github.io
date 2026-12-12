@@ -72,6 +72,14 @@ async function abbLaden(fig) {
 const knopf = document.querySelector(".menue-knopf");
 const nav = document.querySelector(".kapitelnav");
 if (knopf && nav) knopf.addEventListener("click", () => knopf.setAttribute("aria-expanded", nav.classList.toggle("offen")));
+// Kapitel-Menü im Kopf (Desktop): Klick öffnet, Klick daneben oder Esc schliesst
+{
+  const kk = document.querySelector(".nav-kap-knopf"), kap = kk?.parentElement;
+  const zu = () => { kap?.classList.remove("offen"); kk?.setAttribute("aria-expanded", "false"); };
+  kk?.addEventListener("click", (e) => { e.stopPropagation(); kk.setAttribute("aria-expanded", kap.classList.toggle("offen")); });
+  document.addEventListener("click", (e) => { if (kap && !kap.contains(e.target)) zu(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && kap?.classList.contains("offen")) { zu(); kk.focus(); } });
+}
 
 // ---------- Auswahlfragen ----------
 // Markup: <div class="mc [vorhersage]" data-id="..."><p class="f">…</p>
@@ -361,7 +369,7 @@ document.querySelectorAll(".inhalt.karten, .ki-liste, .gk-liste, .kf-liste").for
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen, .konto-oeffnen, .einst-oeffnen, .fo-neu-knopf").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen, .konto-oeffnen, .einst-oeffnen, .fo-neu-knopf, .fo-regeln-knopf").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {
