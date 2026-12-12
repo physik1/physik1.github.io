@@ -13,7 +13,11 @@ try {
 const schlange = [];
 const kurz = (t, n = 120) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 function melden(typ, ziel = "", wert = "") { schlange.push([typ, kurz(ziel), kurz(wert, 60)]); if (schlange.length >= 25) senden(); }
+// Geräte der Betreiber (Verwaltungsschlüssel gespeichert) zählen nicht mit
+let betreiber = false;
+try { betreiber = !!localStorage.getItem("p1-verwaltung"); } catch {}
 function senden(ende = false) {
+  if (betreiber) { schlange.length = 0; return; }
   if (!schlange.length) return;
   let k = 0; try { k = localStorage.getItem("p1-konto") ? 1 : 0; } catch {}
   const daten = JSON.stringify({ s: sitzung, p: seite, k, e: schlange.splice(0, 40) });
@@ -49,7 +53,7 @@ document.addEventListener("click", (e) => {
     const d = document.getElementById(dlg.dataset.dialog);
     const titel = d?.querySelector(".ki-dtitel, h3, h2")?.textContent || dlg.textContent;
     const art = dlg.classList.contains("gz-knopf") ? "genauer" : dlg.classList.contains("ki-karte") ? "kernidee"
-      : dlg.classList.contains("fs-herl") ? "formel-herleitung" : /rueckmeldung/.test(dlg.dataset.dialog) ? "rueckmeldung-geoeffnet" : "overlay";
+      : dlg.classList.contains("fs-herl") ? "formel-herleitung" : /rueckmeldung/.test(dlg.dataset.dialog) ? "rueckmeldung-geoeffnet" : dlg.dataset.dialog === "konto" ? "konto-geoeffnet" : "overlay";
     melden(art, titel);
     return;
   }

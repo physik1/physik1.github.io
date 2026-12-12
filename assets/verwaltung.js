@@ -8,7 +8,7 @@ const KAP = {
 };
 const ART = {
   genauer: "Genauer erklärt", kernidee: "Kernidee", "formel-herleitung": "Herleitung (Formelsammlung)", overlay: "Overlay",
-  hinweis: "Tipp", loesungsweg: "Lösungsweg", aufgeklappt: "Aufgeklappt", "rueckmeldung-geoeffnet": "Rückmeldeformular",
+  hinweis: "Tipp", loesungsweg: "Lösungsweg", aufgeklappt: "Aufgeklappt", "rueckmeldung-geoeffnet": "Rückmeldeformular", "konto-geoeffnet": "Konto-Dialog",
   aufruf: "Seitenaufruf", frage: "Frage", aufgabe: "Aufgabe", vorhersage: "Vorhersage", "sim-bedient": "Simulation bedient",
   "sim-gesehen": "Simulation gesehen", pdf: "Skript-PDF", "link-extern": "Externer Link", suche: "Suche", rechner: "Rechner",
   "rueckmeldung-gesendet": "Rückmeldung gesendet",
@@ -155,7 +155,7 @@ function statistikZeigen() {
   (d.abschnitte || []).forEach((a) => { (abschnitte[a.seite] ??= []).push(a); });
 
   $(".vw-statistik").innerHTML = `
-    <p class="vw-stand">Zeitraum: ${tage === 1 ? "letzte 24 Stunden" : `letzte ${tage} Tage`} · Stand ${zeit(d.stand)}</p>
+    <p class="vw-stand">Zeitraum: ${tage === 1 ? "letzte 24 Stunden" : `letzte ${tage} Tage`} · Stand ${zeit(d.stand)} · Geräte mit gespeichertem Verwaltungsschlüssel werden nicht mitgezählt.</p>
     <ul class="vw-kacheln">${kacheln.map(([t, w, s]) => `<li><span class="vk-t">${t}</span><span class="vk-w">${w}</span><span class="vk-s">${s}</span></li>`).join("")}</ul>
     <div class="vw-raster">
     ${karte("Verlauf", saeulen(verlauf, { x: "tag", y: metrik, xLabel: (r) => r.tag.slice(8) + "." + r.tag.slice(5, 7) + ".",
