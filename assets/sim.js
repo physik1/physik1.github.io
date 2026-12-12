@@ -12,7 +12,7 @@ function farbenLesen() {
 }
 farbenLesen();
 const farbBeobachter = new Set();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+addEventListener("p1-design", () => {
   farbenLesen();
   farbBeobachter.forEach((f) => f());
 });
@@ -512,7 +512,8 @@ export function rk4(f, t, y, h) {
 // tempo: Wiedergabefaktor (Standard ruhige Zeitlupe). Die Simulation rechnet
 // in Simulationszeit, gemessene Zeiten (z. B. Perioden) bleiben physikalisch.
 export class Schleife {
-  static STANDARD = 0.5;
+  // Standard aus den Einstellungen der Website (0.25, 0.5 oder 1), sonst ruhige Zeitlupe
+  static STANDARD = (() => { try { const t = +JSON.parse(localStorage.getItem("p1-einstellungen"))?.tempo; return [0.25, 0.5, 1].includes(t) ? t : 0.5; } catch { return 0.5; } })();
   constructor(root, schritt, zeichnen, { tempo = Schleife.STANDARD, eigenesTempo = false } = {}) {
     this.schritt = schritt; this.zeichnen = zeichnen;
     this.tempo = tempo; this.eigenesTempo = eigenesTempo;

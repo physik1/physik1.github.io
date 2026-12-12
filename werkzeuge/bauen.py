@@ -51,6 +51,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <title>{html.escape(titel)}</title>
 <meta name="description" content="{html.escape(beschreibung)}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){{var d=document.documentElement,e={{}},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{{}}}}catch(x){{}}function an(){{d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}}window.p1Einst=function(n){{if(n)e=n;an()}};an();m.addEventListener("change",function(){{an();dispatchEvent(new Event("p1-design"))}});if(e.statistik!="aus"){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}}');document.head.appendChild(b)}}}})();</script>
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script defer src="{KATEX}/katex.min.js"></script>
@@ -58,11 +59,12 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <script type="module" src="assets/main.js"></script>
 <script type="module" src="assets/statistik.js"></script>
 <script type="module" src="assets/konto.js"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}}'></script>
+<script type="module" src="assets/einstellungen.js"></script>
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
 <a class="marke" href="index.html" aria-label="Physik I, Startseite"><svg class="signet" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" transform="rotate(-25 16 16)" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="25.93" cy="11.37" r="2.6" fill="currentColor"/><path d="M9.19 11.92 L15.25 7.50" stroke="var(--akzent,#1a66d9)" stroke-width="1.9" stroke-linecap="round"/><path d="M18.08 5.44 L15.31 10.30 L12.60 6.58 Z" fill="var(--akzent,#1a66d9)"/><circle cx="9.19" cy="11.92" r="3.1" fill="var(--akzent,#1a66d9)" stroke="#fff" stroke-width="1.4"/></svg><span class="marke-wort">Physik I</span></a>
+<button class="einst-knopf einst-oeffnen" type="button" data-dialog="einstellungen" aria-haspopup="dialog" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <button class="konto-knopf konto-oeffnen" type="button" data-dialog="konto" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 16.5c.9-3 3.4-4.6 6.2-4.6s5.3 1.6 6.2 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Anmelden</span></button>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
@@ -82,6 +84,7 @@ def _fuss() -> str:
             '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Grundgleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li>'
             '<li class="konto-nur" hidden><button type="button" class="konto-oeffnen fuss-rm" data-dialog="konto" aria-haspopup="dialog">Anmelden und Fortschritt synchronisieren</button></li>'
+            '<li><button type="button" class="einst-oeffnen fuss-rm" data-dialog="einstellungen" aria-haspopup="dialog">Einstellungen</button></li>'
             '<li class="verwaltung-nur" hidden><a href="verwaltung.html">Verwaltung</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
             'Der Lernfortschritt wird in diesem Browser gespeichert, mit freiwilliger Anmeldung auch geräteübergreifend. Die Nutzung wird anonym und ohne Cookies ausgewertet (<a href="datenschutz.html">Datenschutz</a>).</p>'
@@ -114,7 +117,26 @@ KONTO = (
     '<p class="ki-kat">Konto</p><h3 class="ki-dtitel">Fortschritt auf allen Geräten</h3>'
     '<div class="konto-inhalt"></div></div></dialog>'
 )
-FUSS = _fuss() + RUECKMELDUNG + KONTO
+EINSTELLUNGEN = (
+    '<dialog class="ki-dialog es-dialog" id="einstellungen" aria-label="Einstellungen"><div class="ki-dinnen">'
+    '<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
+    '<p class="ki-kat">Einstellungen</p><h3 class="ki-dtitel">Darstellung und Daten</h3>'
+    '<div class="es-gruppe"><h4>Darstellung</h4>'
+    '<fieldset class="es-wahl"><legend>Design</legend><div class="es-seg"><label><input type="radio" name="design" value="auto"><span>Automatisch</span></label><label><input type="radio" name="design" value="hell"><span>Hell</span></label><label><input type="radio" name="design" value="dunkel"><span>Dunkel</span></label></div><p class="es-erkl">«Automatisch» folgt der Einstellung des Geräts.</p></fieldset>'
+    '<fieldset class="es-wahl"><legend>Schriftgrösse im Text</legend><div class="es-seg"><label><input type="radio" name="schrift" value="normal"><span>Normal</span></label><label><input type="radio" name="schrift" value="gross"><span>Gross</span></label><label><input type="radio" name="schrift" value="sehr-gross"><span>Sehr gross</span></label></div></fieldset>'
+    '<fieldset class="es-wahl"><legend>Bewegung</legend><div class="es-seg"><label><input type="radio" name="bewegung" value="auto"><span>Automatisch</span></label><label><input type="radio" name="bewegung" value="reduziert"><span>Reduziert</span></label></div><p class="es-erkl">«Reduziert» schaltet Einblendungen und laufende Animationen der Startseite ab.</p></fieldset>'
+    '</div><div class="es-gruppe"><h4>Simulationen</h4>'
+    '<fieldset class="es-wahl"><legend>Standard-Wiedergabe</legend><div class="es-seg"><label><input type="radio" name="tempo" value="0.25"><span>0.25×</span></label><label><input type="radio" name="tempo" value="0.5"><span>0.5×</span></label><label><input type="radio" name="tempo" value="1"><span>1× Echtzeit</span></label></div><p class="es-erkl">Gemessene Zeiten bleiben physikalisch korrekt; nur die Darstellung läuft langsamer.</p></fieldset>'
+    '</div><div class="es-gruppe"><h4>Daten</h4>'
+    '<fieldset class="es-wahl"><legend>Anonyme Nutzungsstatistik</legend><div class="es-seg"><label><input type="radio" name="statistik" value="an"><span>Ein</span></label><label><input type="radio" name="statistik" value="aus"><span>Aus</span></label></div><p class="es-erkl">Hilft zu erkennen, welche Teile genutzt werden. Keine Cookies, keine persönlichen Daten. <a href="datenschutz.html#ds-statistik">Details</a></p></fieldset>'
+    '<div class="es-zeile"><div><p class="es-titel">Lernfortschritt</p><p class="es-erkl">Setzt alle beantworteten Fragen und Aufgaben zurück, mit Anmeldung auch beim Konto.</p></div>'
+    '<button type="button" class="knopf leise es-zuruecksetzen">Zurücksetzen</button></div>'
+    '</div><div class="es-gruppe es-konto" hidden><h4>Konto</h4>'
+    '<div class="es-zeile"><p class="es-erkl es-konto-text"></p><button type="button" class="knopf es-anmelden">Anmelden</button></div>'
+    '<div class="es-zeile"><p class="es-erkl">Löscht die anonyme Kennung samt gespeichertem Fortschritt und Einstellungen endgültig.</p><button type="button" class="knopf leise es-loeschen" hidden>Konto löschen</button></div>'
+    '</div><p class="es-status" role="status" aria-live="polite"></p></div></dialog>'
+)
+FUSS = _fuss() + RUECKMELDUNG + KONTO + EINSTELLUNGEN
 
 # Rückmeldung zum Skript-PDF (Startseite, Bereich «Das Skript»), landet als Issue im Skript-Repo
 SKRIPT_RUECKMELDUNG = (
@@ -558,8 +580,10 @@ def datenschutz() -> str:
 </ul>
 <p>Zusätzlich zählt Cloudflare Web Analytics Seitenaufrufe ohne Cookies und ohne Fingerprinting.</p>
 <h2 id="ds-konto">Freiwillige Anmeldung</h2>
-<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest. Gespeichert werden nur die anonyme Kennung, die Google für diese Website ausgibt, die Liste der gelösten Fragen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert.</p>
-<p>Im Konto-Dialog lässt sich das Konto samt gespeichertem Fortschritt jederzeit vollständig löschen.</p>
+<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest. Gespeichert werden nur die anonyme Kennung, die Google für diese Website ausgibt, die Liste der gelösten Fragen, die Einstellungen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert.</p>
+<p>In den Einstellungen lässt sich das Konto samt gespeichertem Fortschritt und Einstellungen jederzeit vollständig löschen.</p>
+<h2 id="ds-einstellungen">Einstellungen</h2>
+<p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>
 <h2 id="ds-rueckmeldung">Rückmeldungen</h2>
 <p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Bitte keine persönlichen Angaben in den Text schreiben.</p>
 </article>"""
@@ -624,9 +648,10 @@ def versionieren() -> None:
     import hashlib
     h = lambda n: hashlib.sha1((WURZEL / "assets" / n).read_bytes()).hexdigest()[:8]
     # verwaltung.js importiert konto.js: gleiche Version, sonst zwei Modul-Instanzen
-    vw = WURZEL / "assets" / "verwaltung.js"
-    vw.write_text(re.sub(r'from "\./konto\.js(\?v=\w+)?"', f'from "./konto.js?v={h("konto.js")}"', vw.read_text(encoding="utf-8")), encoding="utf-8")
-    namen = ["style.css", "main.js", "statistik.js", "konto.js", "verwaltung.js"]
+    for imp in ("verwaltung.js", "einstellungen.js"):
+        vw = WURZEL / "assets" / imp
+        vw.write_text(re.sub(r'from "\./konto\.js(\?v=\w+)?"', f'from "./konto.js?v={h("konto.js")}"', vw.read_text(encoding="utf-8")), encoding="utf-8")
+    namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js"]
     for datei in WURZEL.glob("*.html"):
         t = datei.read_text(encoding="utf-8")
         for n in namen:

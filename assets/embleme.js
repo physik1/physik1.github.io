@@ -215,7 +215,7 @@ function hochz(e) { const z = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³",
 
 // ---------------------------------------------------------------- Laufzeit
 export function emblemeStarten() {
-  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ruhig = document.documentElement.hasAttribute("data-ruhig");
   document.querySelectorAll(".emblem[data-emblem]").forEach((box) => {
     const zeichne = BILDER[box.dataset.emblem]; if (!zeichne) return;
     const cv = document.createElement("canvas"); box.append(cv);

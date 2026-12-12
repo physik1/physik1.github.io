@@ -361,14 +361,14 @@ document.querySelectorAll(".inhalt.karten, .ki-liste, .gk-liste, .kf-liste").for
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen, .konto-oeffnen").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen, .konto-oeffnen, .einst-oeffnen").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {
     if (!dlg.open || dlg.classList.contains("schliesst")) return;
     dlg.classList.add("schliesst");
     const fertig = () => { dlg.classList.remove("schliesst"); dlg.close(); };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) fertig();
+    if (document.documentElement.hasAttribute("data-ruhig")) fertig();
     else dlg.addEventListener("animationend", fertig, { once: true });
   };
   karte.addEventListener("click", () => { dlg.showModal(); document.documentElement.classList.add("overlay-offen"); });
@@ -379,7 +379,7 @@ document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-o
 });
 
 // ---------- Einblenden beim Scrollen ----------
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+if (!document.documentElement.hasAttribute("data-ruhig") && "IntersectionObserver" in window) {
   document.documentElement.classList.add("anim");
   const ziele = document.querySelectorAll([
     ".lesen > h2", ".lesen > h3", ".lesen > p", ".lesen > ul", ".lesen > ol", ".lesen > .formel", ".lesen > .kern",
@@ -403,7 +403,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 
 
 // ---------- Startseite: Bewegung ----------
-const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ruhig = document.documentElement.hasAttribute("data-ruhig");
 const farbe = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 function leinwand(cv) {
@@ -715,7 +715,7 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
       if (!z || !z.classList.contains("fs-z")) return;
       if (z.hidden) { kap = ""; feld.value = ""; nurKern?.setAttribute("aria-pressed", "false"); anwenden(); }
       if (z.classList.contains("hat-mehr")) umschalten(z, true);
-      z.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      z.scrollIntoView({ block: "center", behavior: document.documentElement.hasAttribute("data-ruhig") ? "auto" : "smooth" });
     };
     addEventListener("hashchange", zeigen);
     if (location.hash) setTimeout(zeigen, 300);

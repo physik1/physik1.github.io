@@ -16,8 +16,10 @@ function melden(typ, ziel = "", wert = "") { schlange.push([typ, kurz(ziel), kur
 // Geräte der Betreiber (Verwaltungsschlüssel gespeichert) zählen nicht mit
 let betreiber = false;
 try { betreiber = !!localStorage.getItem("p1-verwaltung"); } catch {}
+// Wer in den Einstellungen die Statistik abschaltet, sendet nichts (wirkt sofort)
+const abgeschaltet = () => { try { return JSON.parse(localStorage.getItem("p1-einstellungen"))?.statistik === "aus"; } catch { return false; } };
 function senden(ende = false) {
-  if (betreiber) { schlange.length = 0; return; }
+  if (betreiber || abgeschaltet()) { schlange.length = 0; return; }
   if (!schlange.length) return;
   let k = 0; try { k = localStorage.getItem("p1-konto") ? 1 : 0; } catch {}
   const daten = JSON.stringify({ s: sitzung, p: seite, k, e: schlange.splice(0, 40) });

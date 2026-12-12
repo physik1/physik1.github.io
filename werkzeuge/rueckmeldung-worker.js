@@ -5,6 +5,8 @@
 //   POST /anmelden         Google-ID-Token prüfen → Sitzungsschlüssel (freiwilliges Konto)
 //   POST /abmelden         Sitzung beenden
 //   GET|PUT /fortschritt   Lernfortschritt des Kontos lesen/zusammenführen
+//   DELETE /fortschritt    beim Konto gespeicherten Fortschritt zurücksetzen
+//   GET|PUT /einstellungen Darstellungs-Einstellungen des Kontos (neuere gewinnt)
 //   DELETE /konto          Konto samt Fortschritt löschen
 //   GET /ich               Anmeldestatus (admin ja/nein)
 //   POST /admin/beanspruchen  angemeldetes Konto mit Verwaltungsschlüssel zum Admin machen
@@ -50,6 +52,7 @@ async function schema(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS nutzer (sub TEXT PRIMARY KEY, erstellt INTEGER, admin INTEGER DEFAULT 0, zuletzt INTEGER)"),
     db.prepare("CREATE TABLE IF NOT EXISTS sitzungen (hash TEXT PRIMARY KEY, sub TEXT, ablauf INTEGER)"),
     db.prepare("CREATE TABLE IF NOT EXISTS fortschritt (sub TEXT PRIMARY KEY, daten TEXT, aktualisiert INTEGER)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS einstellungen (sub TEXT PRIMARY KEY, daten TEXT, zeit INTEGER)"),
     db.prepare("CREATE TABLE IF NOT EXISTS einladungen (hash TEXT PRIMARY KEY, notiz TEXT, ablauf INTEGER, erstellt INTEGER)"),
   ]);
   try { await db.prepare("ALTER TABLE nutzer ADD COLUMN notiz TEXT").run(); } catch { /* Spalte existiert schon */ }
@@ -312,11 +315,33 @@ export default {
         if (m) await env.DB.prepare("DELETE FROM sitzungen WHERE hash = ?").bind(await sha256(m[1])).run();
         return antwort(200, { ok: true }, cors);
       }
+      if (pfad === "/einstellungen") {
+        if (!nutzer) return antwort(401, { ok: false }, cors);
+        if (req.method === "PUT") {
+          const neu = await req.json().catch(() => ({}));
+          const sauber = {};
+          for (const [k, v] of Object.entries(neu || {}).slice(0, 30)) {
+            const key = kurz(k, 30); if (!key) continue;
+            sauber[key] = typeof v === "number" ? v : kurz(String(v), 40);
+          }
+          const zeit = Number(sauber.zeit) || Date.now();
+          await env.DB.prepare("INSERT INTO einstellungen (sub, daten, zeit) VALUES (?1, ?2, ?3) ON CONFLICT(sub) DO UPDATE SET daten = ?2, zeit = ?3 WHERE excluded.zeit >= einstellungen.zeit")
+            .bind(nutzer.sub, JSON.stringify(sauber), zeit).run();
+        }
+        const z = await env.DB.prepare("SELECT daten FROM einstellungen WHERE sub = ?").bind(nutzer.sub).first();
+        let daten = null; try { daten = z ? JSON.parse(z.daten) : null; } catch {}
+        return antwort(200, { ok: true, daten }, cors);
+      }
       if (pfad === "/fortschritt" || pfad === "/konto") {
         if (!nutzer) return antwort(401, { ok: false }, cors);
+        if (req.method === "DELETE" && pfad === "/fortschritt") {
+          await env.DB.prepare("DELETE FROM fortschritt WHERE sub = ?").bind(nutzer.sub).run();
+          return antwort(200, { ok: true, daten: {}, admin: !!nutzer.admin }, cors);
+        }
         if (req.method === "DELETE" && pfad === "/konto") {
           await env.DB.batch([
             env.DB.prepare("DELETE FROM fortschritt WHERE sub = ?").bind(nutzer.sub),
+            env.DB.prepare("DELETE FROM einstellungen WHERE sub = ?").bind(nutzer.sub),
             env.DB.prepare("DELETE FROM sitzungen WHERE sub = ?").bind(nutzer.sub),
             env.DB.prepare("DELETE FROM nutzer WHERE sub = ?").bind(nutzer.sub),
           ]);

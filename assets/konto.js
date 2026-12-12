@@ -98,12 +98,11 @@ async function abmelden() {
   anzeigen();
   dispatchEvent(new Event("p1-konto-geaendert"));
 }
-async function kontoLoeschen() {
-  const knopf = document.querySelector("#konto .konto-loeschen");
-  if (knopf && knopf.dataset.sicher !== "1") { knopf.dataset.sicher = "1"; knopf.textContent = "Wirklich löschen? Nochmals klicken"; return; }
+export async function kontoEntfernen() {
   try { await api("/konto", { method: "DELETE" }); } catch {}
   schreibenJSON(KONTO, null);
   anzeigen();
+  dispatchEvent(new Event("p1-konto-geaendert"));
 }
 
 // ---------- Oberfläche ----------
@@ -127,11 +126,12 @@ function anzeigen() {
     box.innerHTML = `${hinweis}<p>Du bist angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
       ${verwaltung}
       <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button></p>
-      <details class="konto-einstellungen"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Einstellungen</summary>
-      <p class="konto-klein">Löscht die anonyme Kennung und den beim Konto gespeicherten Fortschritt endgültig. Der Fortschritt in diesem Browser bleibt erhalten.</p>
-      <button type="button" class="knopf leise konto-loeschen">Konto löschen</button></details>`;
+      <p class="konto-klein">Fortschritt zurücksetzen und Konto löschen: <button type="button" class="textknopf konto-einst">Einstellungen</button></p>`;
     box.querySelector(".konto-abmelden").addEventListener("click", abmelden);
-    box.querySelector(".konto-loeschen").addEventListener("click", kontoLoeschen);
+    box.querySelector(".konto-einst").addEventListener("click", () => {
+      document.getElementById("konto")?.close();
+      dispatchEvent(new Event("p1-einstellungen-oeffnen"));
+    });
     return;
   }
   box.innerHTML = `${hinweis}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
