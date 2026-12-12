@@ -1,0 +1,24 @@
+=== hell | Vektoren | Zwei Produkte, zwei Fragen. | kM/projektion 0.62
+<p>Das Skalarprodukt fragt, wie viel von einem Vektor in Richtung des anderen zeigt. Das Ergebnis ist eine Zahl, und sie hängt nicht von der Wahl der Achsen ab. Deshalb sind Arbeit und kinetische Energie Skalarprodukte.</p>
+$$\vec a\cdot\vec b = ab\cos\theta,\qquad |\vec a\times\vec b| = ab\sin\theta .$$
+<p>Das Kreuzprodukt fragt nach dem senkrechten Anteil und liefert einen Vektor senkrecht zu beiden, mit dem Betrag der Parallelogrammfläche. Drehmoment und Drehimpuls sind Kreuzprodukte.</p>
+=== dunkel | Taylorentwicklung | Jede glatte Funktion ist lokal ein Polynom. | f(x)\approx f(x_0)+f'(x_0)\,(x-x_0)
+<p>In der Umgebung eines Punkts genügen wenige Glieder. Das erste gibt den Wert, das zweite die Tangente, das dritte die Krümmung.</p>
+$$(1+\varepsilon)^n\approx1+n\varepsilon,\qquad\sin\varepsilon\approx\varepsilon,\qquad\cos\varepsilon\approx1-\tfrac12\varepsilon^2 .$$
+<p>Der vernachlässigte Rest ist eine höhere Potenz des kleinen Parameters. Daraus folgt der Gültigkeitsbereich: \(\sin x\approx x\) hat bei 10° einen Fehler von 0.5 %.</p>
+=== hell | Koordinaten | Die Symmetrie wählt die Koordinaten. | kM/kugel 0.62
+<p>Kreisbahnen, Zylinder und Kugeln haben in kartesischen Koordinaten komplizierte Grenzen. In angepassten Koordinaten sind sie konstant.</p>
+$$dA = r\,dr\,d\varphi,\qquad dV = r\,dr\,d\varphi\,dz,\qquad dV = r^2\sin\vartheta\,dr\,d\vartheta\,d\varphi .$$
+<p>Der Preis ist der Faktor vor den Differentialen. Er folgt aus den Kanten des Volumenelements: Bögen sind Radius mal Winkel.</p>
+=== hell | Vektoranalysis | Konservativ heisst wirbelfrei. | kM/gradient 0.62
+<p>Eine Kraft hat genau dann eine potentielle Energie, wenn ihre Rotation verschwindet. Dann ist sie der negative Gradient dieser Energie, und jedes Wegintegral ist die Differenz der Endwerte.</p>
+$$\nabla\times\vec F = \vec 0\quad\Longleftrightarrow\quad\vec F = -\nabla U\quad\Longleftrightarrow\quad\oint\vec F\cdot d\vec s = 0 .$$
+<p>Der Test braucht nur partielle Ableitungen und keinen einzigen Weg.</p>
+=== dunkel | Komplexe Zahlen | Ableiten wird zu Multiplizieren. | e^{i\varphi} = \cos\varphi+i\sin\varphi
+<p>Mit der Eulerschen Formel wird jede Schwingung zum Realteil eines umlaufenden Zeigers, \(A\cos(\omega t+\varphi_0) = \operatorname{Re}\,Ae^{i(\omega t+\varphi_0)}\).</p>
+$$\frac{d}{dt}e^{\lambda t} = \lambda\,e^{\lambda t} .$$
+<p>Eine lineare Differentialgleichung mit konstanten Koeffizienten wird damit zur quadratischen Gleichung für \(\lambda\). Komplexe Lösungen bedeuten Schwingungen.</p>
+=== dunkel | Differentialgleichungen | Homogen plus partikulär. | y = y_\text h+y_\text p
+<p>Bei linearen Gleichungen ist jede Lösung die Summe aus der allgemeinen Lösung der homogenen Gleichung und einer einzigen Lösung der vollen Gleichung.</p>
+<p>Physikalisch: \(y_\text p\) ist die Antwort auf den Antrieb, \(y_\text h\) die freie Bewegung, die die Anfangsbedingungen erfüllt. Bei Dämpfung klingt \(y_\text h\) ab, und nur der stationäre Zustand bleibt.</p>
+$$\ddot y+a_1\dot y+a_0y = f(t),\qquad\lambda^2+a_1\lambda+a_0 = 0 .$$

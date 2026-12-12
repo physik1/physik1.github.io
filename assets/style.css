@@ -1713,3 +1713,5 @@ body:has(.vw-seite) .rm-knopf { display: none; }
 :root[data-schrift="sehr-gross"] .lesen p, :root[data-schrift="sehr-gross"] .lesen li { font-size: 20px; }
 :root[data-schrift="sehr-gross"] .lesen .randnotiz p, :root[data-schrift="sehr-gross"] .lesen .randnotiz li, :root[data-schrift="sehr-gross"] .lesen .merke p, :root[data-schrift="sehr-gross"] .lesen .merke li, :root[data-schrift="sehr-gross"] .lesen .gueltig p, :root[data-schrift="sehr-gross"] .lesen .gueltig li { font-size: 18px; }
 :root[data-schrift="sehr-gross"] figcaption { font-size: 16px; }
+/* Teil M: Mathematische Werkzeuge */
+.farbe-M { --k1: #e3eef0; --k2: #bcd9de; }

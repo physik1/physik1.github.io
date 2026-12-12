@@ -28,10 +28,16 @@ KAPITEL = [
     ("starre-koerper", 5, "Starre Körper", "Schwerpunkt, Gleichgewicht, Trägheitsmoment, Drehimpuls, Kreisel und rollende Körper."),
     ("schwingungen", 6, "Schwingungen", "Harmonischer Oszillator, Dämpfung, erzwungene Schwingungen, Resonanz, Überlagerung und gekoppelte Schwingungen."),
     ("thermodynamik", 7, "Thermodynamik", "Temperatur und Wärme, ideales Gas, kinetische Gastheorie, erster Hauptsatz und Kreisprozesse."),
+    ("mathematik", "M", "Mathematische Werkzeuge", "Vektoren, Ableitung und Integral, Taylorentwicklung, Koordinaten, Vektoranalysis, komplexe Zahlen und Differentialgleichungen."),
 ]
 
+
+def kap_marke(nr) -> str:
+    """«Kapitel 3» für die Kapitel, «Mathematik» für den Werkzeugteil M."""
+    return f"Kapitel {nr}" if str(nr).isdigit() else "Mathematik"
+
 EMBLEM = {"einfuehrung": "groessen", "kinematik": "wurf", "dynamik": "kanone", "erhaltungsgroessen": "kepler",
-          "starre-koerper": "rad", "schwingungen": "schwingung", "thermodynamik": "kreisprozess"}
+          "starre-koerper": "rad", "schwingungen": "schwingung", "thermodynamik": "kreisprozess", "mathematik": "taylor"}
 
 KATEX = "assets/katex"  # KaTeX 0.16.11, lokal (MIT-Lizenz)
 
@@ -40,7 +46,7 @@ H2 = re.compile(r'<h2 id="([^"]+)"><span class="nr">([^<]*)</span>(.*?)</h2>', r
 
 def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
     nav = "\n".join(
-        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name}</a>'
+        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name if str(nr).isdigit() else "Mathematik"}</a>'
         for slug, nr, name, _ in KAPITEL
     ) + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>' + '\n<a class="nav-skript" href="index.html#skript-titel">Skript</a>'
     return f"""<!DOCTYPE html>
@@ -168,7 +174,7 @@ def abschnitte(inhalt: str):
 
 def genauer(inhalt: str, nr: str) -> str:
     """Fügt «Genauer erklärt»-Overlays aus seiten/genauer/kN.txt am Ende des genannten Abschnitts ein."""
-    quelle = SEITEN / "genauer" / f"k{int(nr)}.txt"
+    quelle = SEITEN / "genauer" / f"k{nr}.txt"
     if not quelle.exists():
         return inhalt
     bloecke = re.split(r"^=== ", quelle.read_text(encoding="utf-8"), flags=re.M)[1:]
@@ -182,7 +188,7 @@ def genauer(inhalt: str, nr: str) -> str:
             raise SystemExit(f"genauer k{nr}: Abschnitt «{anker}» nicht gefunden")
         n = re.search(r"<h[23](?![^>]*ki-dtitel)[\s>]|<!--UEBUNGEN-->", inhalt[m.end():])
         pos = m.end() + n.start() if n else len(inhalt)
-        did = f"gz-{int(nr)}-{j}"
+        did = f"gz-{nr}-{j}"
         stueck = (f'<div class="gz"><button type="button" class="gz-knopf" data-dialog="{did}" aria-haspopup="dialog">'
                   f'<span class="gz-art">{html.escape(art)}</span><span class="gz-titel">{html.escape(titel)}</span>'
                   f'<span class="gz-plus" aria-hidden="true"></span></button></div>\n'
@@ -199,7 +205,7 @@ def kapitelseite(i: int) -> str:
     inhalt = (SEITEN / f"{slug}.html").read_text(encoding="utf-8")
     inhalt = genauer(inhalt, nr)
     inhalt = re.sub(r'<div class="sim" data-sim="([^"]+)" data-nr="([^"]+)"', r'<div class="sim" id="sim-\2" data-sim="\1" data-nr="\2"', inhalt)
-    inhalt = uebungen.einsetzen(inhalt, int(nr), SEITEN / "uebungen")
+    inhalt = uebungen.einsetzen(inhalt, nr, SEITEN / "uebungen")
     teile = abschnitte(inhalt)
     m = re.search(r'<p class="lead">(.*?)</p>\s*', inhalt, re.S)
     lead = m.group(1) if m else html.escape(beschreibung)
@@ -218,26 +224,26 @@ def kapitelseite(i: int) -> str:
     sims = len(re.findall(r'class="sim"', inhalt))
     leiste = ('<button type="button" class="leiste-knopf" aria-controls="abschnitte" aria-expanded="false">'
               '<span class="lk-symbol" aria-hidden="true"><i></i><i></i><i></i></span>'
-              '<span class="lk-text"><small>Kapitel ' + str(nr) + '</small><span class="lk-ab">Inhalt</span></span></button>'
+              '<span class="lk-text"><small>' + kap_marke(nr) + '</small><span class="lk-ab">Inhalt</span></span></button>'
               '<div class="leiste-schleier" hidden></div>'
-              '<nav class="seitenleiste" id="abschnitte" aria-label="Abschnitte"><button type="button" class="leiste-zu" aria-label="Inhalt schliessen"></button><div class="titel"><small>Kapitel ' + str(nr) + '</small>' + html.escape(name) + '</div>' + fbalken + '<ol>\n' + "\n".join(
+              '<nav class="seitenleiste" id="abschnitte" aria-label="Abschnitte"><button type="button" class="leiste-zu" aria-label="Inhalt schliessen"></button><div class="titel"><small>' + kap_marke(nr) + '</small>' + html.escape(name) + '</div>' + fbalken + '<ol>\n' + "\n".join(
         f'<li data-ziel="{a}"><a href="#{a}"><span class="nr">{n}</span><span>{html.escape(t)}</span><span class="haken">✓</span></a></li>'
-        for a, n, t in teile) + f'\n</ol><a class="leiste-formeln" href="formelsammlung.html?kapitel={nr}">Formelsammlung Kapitel {nr}</a></nav>')
+        for a, n, t in teile) + f'\n</ol><a class="leiste-formeln" href="formelsammlung.html?kapitel={nr}">Formelsammlung {kap_marke(nr)}</a></nav>')
     kopfband = (f'<header class="kapitelkopf">\n'
-                f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> Kapitel {nr}</p>\n'
+                f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> {kap_marke(nr)}</p>\n'
                 f'<h1><span class="knr">{nr}</span>{name}</h1>\n'
                 f'<p class="kk-lead">{lead}</p>\n'
-                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu Kapitel {nr} ›</a></p>\n'
+                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Mathematik", "den Werkzeugen")} ›</a></p>\n'
                 f'{fbalken}\n'
                 f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
                 f'</header>\n' + kernideen(nr))
     wechsel = ['<nav class="kapitelwechsel" aria-label="Kapitelwechsel">']
     if i > 0:
         s_, n, t, _ = KAPITEL[i - 1]
-        wechsel.append(f'<a href="{s_}.html"><small>Zurück zu Kapitel {n}</small>{t}</a>')
+        wechsel.append(f'<a href="{s_}.html"><small>Zurück zu {kap_marke(n)}</small>{t}</a>')
     if i < len(KAPITEL) - 1:
         s_, n, t, _ = KAPITEL[i + 1]
-        wechsel.append(f'<a class="weiter" href="{s_}.html"><small>Weiter mit Kapitel {n}</small>{t}</a>')
+        wechsel.append(f'<a class="weiter" href="{s_}.html"><small>Weiter mit {kap_marke(n)}</small>{t}</a>')
     wechsel.append("</nav>")
     return (kopf(f"{nr} {name} · Physik I", beschreibung, slug)
             + '<div class="seite">\n' + leiste
@@ -248,14 +254,14 @@ def kapitelseite(i: int) -> str:
 
 def kernideen(nr: str) -> str:
     """Reihe «Das Wichtigste» aus seiten/kernideen/k<nr>.txt: Karten mit Vertiefung im Overlay."""
-    datei = SEITEN / "kernideen" / f"k{int(nr)}.txt"
+    datei = SEITEN / "kernideen" / f"k{nr}.txt"
     if not datei.exists():
         return ""
     karten, dialoge = [], []
     for i, block in enumerate(b for b in datei.read_text(encoding="utf-8").split("=== ") if b.strip()):
         kopf_, _, koerper = block.partition("\n")
         art, kat, aussage, bild = [t.strip() for t in kopf_.split("|", 3)]
-        did = f"ki-{int(nr)}-{i + 1}"
+        did = f"ki-{nr}-{i + 1}"
         if art == "hell":
             name, verh = (bild.split() + ["0.62"])[:2]
             visual = f'<span class="ki-bild"><figure class="abb" data-abb="{name}" data-verh="{verh}"></figure></span>'
@@ -281,7 +287,7 @@ def kernideen(nr: str) -> str:
 
 LEITBILD = {"einfuehrung": "k1/pendelwurzel", "kinematik": "k2/weitsprung", "dynamik": "k3/konisch",
             "erhaltungsgroessen": "k4/swingby", "starre-koerper": "k5/praezession", "schwingungen": "k6/schwebung",
-            "thermodynamik": "k7/isothermen"}
+            "thermodynamik": "k7/isothermen", "mathematik": "kM/taylor"}
 
 
 GALERIE = [  # (Simulation, Abbildung als Vorschau)
@@ -302,7 +308,7 @@ def startseite() -> str:
     for slug, nr, name, beschreibung in KAPITEL:
         datei = SEITEN / f"{slug}.html"
         inhalt = datei.read_text(encoding="utf-8") if datei.exists() else ""
-        inhalt = uebungen.einsetzen(inhalt, int(nr), SEITEN / "uebungen")
+        inhalt = uebungen.einsetzen(inhalt, nr, SEITEN / "uebungen")
         teile = abschnitte(inhalt)
         fragen = re.findall(r'<div class="(?:mc(?![^"]*vorhersage)[^"]*|zahl)" data-id="([^"]+)"', inhalt)
         sims = len(re.findall(r'class="sim"', inhalt))
@@ -319,7 +325,7 @@ def startseite() -> str:
             sim_ort[sname] = (slug, snr, name)
         liste = "".join(f"<li>{html.escape(t)}</li>" for _, n, t in teile if t not in ("Übungsaufgaben", "Zusammenfassung"))
         eintraege.append(
-            f'<li class="kkarte farbe-{nr}"><a href="{slug}.html"><span class="kz">Kapitel {nr}</span>'
+            f'<li class="kkarte farbe-{nr}"><a href="{slug}.html"><span class="kz">{kap_marke(nr)}</span>'
             f'<span class="kname">{name}</span>'
             f'<span class="kbeschr">{html.escape(beschreibung)}</span>'
             f'<span class="kbild"><figure class="abb" data-abb="{LEITBILD[slug]}" data-verh="0.62"></figure></span>'
@@ -422,7 +428,7 @@ def formelsammlung() -> str:
         for a, n, t in abschnitte((SEITEN / f"{slug}.html").read_text(encoding="utf-8")):
             nummer[f"{slug}#{a}"] = (n, t)
     filter_ = "".join(f'<button type="button" class="fs-chip" data-kap="{k}">{html.escape(("Kapitel " + k + " · ") if k.isdigit() else "")}{html.escape(KAP_NAME[k])}</button>'
-                      for k in [str(n) for _, n, _, _ in KAPITEL] + ["M", "A"])
+                      for k in [str(n) for _, n, _, _ in KAPITEL if str(n).isdigit()] + ["M", "A"])
     teile, anzahl, kerne, dialoge, n_rechner = [], 0, [], [], 0
     for i, g in enumerate(gruppen):
         kap = g["kap"]

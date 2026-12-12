@@ -1,0 +1,65 @@
+=== Kreuzprodukt | Das Kreuzprodukt ohne Auswendiglernen | Schritt für Schritt
+<p>Die Komponentenform folgt aus zwei Regeln: Das Produkt ist distributiv, und für die Basisvektoren gilt \(\hat x\times\hat y = \hat z\), \(\hat y\times\hat z = \hat x\), \(\hat z\times\hat x = \hat y\), umgekehrt mit Minus, gleiche ergeben null.</p>
+<ol>
+<li>Ausmultiplizieren: \(\vec a\times\vec b = \sum_{i,j}a_ib_j\,(\hat e_i\times\hat e_j)\). Von neun Termen fallen die drei mit \(i = j\) weg.</li>
+<li>Die Terme mit Ergebnis \(\hat z\): \(a_xb_y\,(\hat x\times\hat y) = a_xb_y\,\hat z\) und \(a_yb_x\,(\hat y\times\hat x) = -a_yb_x\,\hat z\).</li>
+<li>Zusammen: \(z\)-Komponente \(a_xb_y-a_yb_x\). Die anderen folgen durch zyklisches Weiterschalten \(x\to y\to z\to x\).</li>
+</ol>
+$$\vec a\times\vec b = \begin{pmatrix}a_yb_z-a_zb_y\\a_zb_x-a_xb_z\\a_xb_y-a_yb_x\end{pmatrix}$$
+<p>Kontrolle nach jeder Rechnung: Das Ergebnis muss auf beiden Faktoren senkrecht stehen, also müssen beide Skalarprodukte null sein.</p>
+=== Substitution | Substitution mit Grenzen, Schritt für Schritt | Schritt für Schritt
+<p>Beispiel: \(\displaystyle\int_0^1\frac{x}{1+x^2}\,dx\).</p>
+<ol>
+<li>Innere Funktion wählen, deren Ableitung als Faktor dasteht: \(u = 1+x^2\), denn \(du/dx = 2x\) und \(x\) steht im Zähler.</li>
+<li>Differential umformen: \(du = 2x\,dx\), also \(x\,dx = \tfrac12du\).</li>
+<li>Grenzen umrechnen: \(x = 0\mapsto u = 1\), \(x = 1\mapsto u = 2\).</li>
+<li>Einsetzen; es darf kein \(x\) übrig bleiben:</li>
+</ol>
+$$\int_0^1\frac{x\,dx}{1+x^2} = \frac12\int_1^2\frac{du}u = \frac12\ln2\approx0.347 .$$
+<p>Wer die Grenzen mitnimmt, muss am Ende nicht zurück substituieren.</p>
+=== Taylorentwicklung | Taylorpolynom von \(\sqrt{1+\varepsilon}\) | Schritt für Schritt
+<p>Gesucht ist die Näherung zweiter Ordnung um \(\varepsilon = 0\).</p>
+<ol>
+<li>Ableitungen bilden: \(f = (1+\varepsilon)^{1/2}\), \(f' = \tfrac12(1+\varepsilon)^{-1/2}\), \(f'' = -\tfrac14(1+\varepsilon)^{-3/2}\).</li>
+<li>Bei \(\varepsilon = 0\) auswerten: \(f(0) = 1\), \(f'(0) = \tfrac12\), \(f''(0) = -\tfrac14\).</li>
+<li>Durch \(k!\) teilen und mit \(\varepsilon^k\) multiplizieren:</li>
+</ol>
+$$\sqrt{1+\varepsilon}\approx1+\frac12\varepsilon-\frac18\varepsilon^2 .$$
+<p>Probe mit \(\varepsilon = 0.21\): \(1+0.105-0.0055 = 1.0995\), exakt ist \(\sqrt{1.21} = 1.1\). Der Fehler \(5\cdot10^{-4}\) ist von der Grössenordnung des nächsten Terms \(\varepsilon^3/16\approx6\cdot10^{-4}\).</p>
+=== Kugelkoordinaten | Woher \(r^2\sin\vartheta\) kommt | Genauer betrachtet
+<p>Man ändert jede Koordinate einzeln ein wenig und fragt, wie weit sich der Punkt bewegt.</p>
+<ul>
+<li>\(r\to r+dr\): Der Punkt läuft radial um \(dr\).</li>
+<li>\(\vartheta\to\vartheta+d\vartheta\): Der Punkt läuft auf einem Längenkreis vom Radius \(r\), Bogenlänge \(r\,d\vartheta\).</li>
+<li>\(\varphi\to\varphi+d\varphi\): Der Punkt läuft auf einem Breitenkreis. Dessen Radius ist der Abstand zur \(z\)-Achse, \(r\sin\vartheta\). Bogenlänge \(r\sin\vartheta\,d\varphi\).</li>
+</ul>
+<p>Die drei Richtungen stehen aufeinander senkrecht. Das Volumen des Klötzchens ist das Produkt der drei Kanten:</p>
+$$dV = dr\cdot r\,d\vartheta\cdot r\sin\vartheta\,d\varphi = r^2\sin\vartheta\,dr\,d\vartheta\,d\varphi .$$
+<p>Probe: Die Kugeloberfläche ist \(\int r^2\sin\vartheta\,d\vartheta\,d\varphi = r^2\cdot2\cdot2\pi = 4\pi r^2\).</p>
+=== Konservative Felder | Warum Rotation null Wegunabhängigkeit bedeutet | Genauer betrachtet
+<p>Zwei Wege \(\gamma_1\), \(\gamma_2\) mit gleichen Endpunkten bilden zusammen eine geschlossene Kurve: hin über \(\gamma_1\), zurück über \(\gamma_2\) rückwärts.</p>
+$$\int_{\gamma_1}\vec v\cdot d\vec s-\int_{\gamma_2}\vec v\cdot d\vec s = \oint\vec v\cdot d\vec s .$$
+<p>Wegunabhängigkeit ist also dasselbe wie verschwindende Umlaufintegrale.</p>
+<p>Ein Umlaufintegral über eine grosse Fläche lässt sich in viele kleine Rechtecke zerlegen. Die inneren Kanten werden je zweimal in entgegengesetzter Richtung durchlaufen und heben sich auf; es bleibt der Rand. Jedes kleine Rechteck trägt \((\nabla\times\vec v)\cdot\hat n\,\Delta A\) bei. Ist die Rotation überall null, ist es auch das Umlaufintegral.</p>
+<p>Die Voraussetzung «einfach zusammenhängend» sorgt dafür, dass jede geschlossene Kurve eine Fläche im Gebiet berandet.</p>
+=== Eulersche Formel | Rechnen in der komplexen Ebene | Schritt für Schritt
+<p>Beispiel: \(z = 1+i\sqrt3\) in Polardarstellung, dann \(z^3\).</p>
+<ol>
+<li>Betrag: \(|z| = \sqrt{1+3} = 2\).</li>
+<li>Winkel: \(\tan\varphi = \sqrt3/1\), und \(z\) liegt im ersten Quadranten, also \(\varphi = \pi/3\).</li>
+<li>Polarform: \(z = 2\,e^{i\pi/3}\).</li>
+<li>Potenz: Beträge multiplizieren, Winkel addieren:</li>
+</ol>
+$$z^3 = 2^3\,e^{i\pi} = 8\cdot(-1) = -8 .$$
+<p>Kartesisch hätte man \((1+i\sqrt3)^3\) ausmultiplizieren müssen. Beim Winkel immer den Quadranten prüfen: \(\arctan\) allein unterscheidet \(z\) nicht von \(-z\).</p>
+=== Zweite Ordnung mit konstanten Koeffizienten | Ein Anfangswertproblem vollständig lösen | Schritt für Schritt
+<p>Gesucht: \(\ddot x+2\dot x+2x = 2\) mit \(x(0) = 0\), \(\dot x(0) = 0\).</p>
+<ol>
+<li>Charakteristisch: \(\lambda^2+2\lambda+2 = 0\), \(\lambda = -1\pm i\). Homogen: \(x_\text h = e^{-t}(C_1\cos t+C_2\sin t)\).</li>
+<li>Partikulär: Störfunktion konstant, Ansatz \(x_\text p = c\). Einsetzen: \(2c = 2\), \(c = 1\).</li>
+<li>Allgemein: \(x = 1+e^{-t}(C_1\cos t+C_2\sin t)\).</li>
+<li>\(x(0) = 1+C_1 = 0\Rightarrow C_1 = -1\).</li>
+<li>\(\dot x = e^{-t}\bigl[(C_2-C_1)\cos t-(C_1+C_2)\sin t\bigr]\), also \(\dot x(0) = C_2-C_1 = 0\Rightarrow C_2 = -1\).</li>
+</ol>
+$$x(t) = 1-e^{-t}(\cos t+\sin t) .$$
+<p>Kontrolle: \(x(0) = 0\), und für \(t\to\infty\) strebt \(x\) gegen die neue Ruhelage 1. Die Anfangsbedingungen erst am Ende einsetzen, nie in \(x_\text h\) allein.</p>

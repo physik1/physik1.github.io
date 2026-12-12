@@ -1,0 +1,146 @@
+=== Arbeit und Drehmoment einer konstanten Kraft
+ziel: Skalar- und Kreuzprodukt in einer physikalischen Rechnung einsetzen.
+Auf einen Körper wirkt die konstante Kraft \(\vec F = (3,\,-2,\,1)^\top\,\mathrm N\). Er wird geradlinig vom Punkt \((1,0,2)\,\mathrm m\) zum Punkt \((4,2,-1)\,\mathrm m\) verschoben.
+--- Welche Arbeit verrichtet die Kraft?
+tipp: Bilde zuerst den Verschiebungsvektor als Differenz von End- und Anfangspunkt.
+tipp: Bei konstanter Kraft und geradem Weg ist \(W = \vec F\cdot\Delta\vec r\).
+zahl: 2 | J | 0.01
+loesung:
+Verschiebung | \(\Delta\vec r = (4-1,\;2-0,\;-1-2)^\top\,\mathrm m = (3,\,2,\,-3)^\top\,\mathrm m\).
+Arbeit | \(W = 3\cdot3+(-2)\cdot2+1\cdot(-3) = 9-4-3 = 2\,\mathrm J\).
+Deutung | Die Arbeit ist klein, obwohl Kraft und Weg je etwa 4 Einheiten lang sind: Sie stehen fast senkrecht aufeinander.
+--- Welchen Winkel schliessen Kraft und Verschiebung ein? Antwort in Grad.
+tipp: \(\cos\theta = \vec F\cdot\Delta\vec r/(|\vec F|\,|\Delta\vec r|)\).
+zahl: 83.5 | ° | 0.01
+loesung:
+Beträge | \(|\vec F| = \sqrt{9+4+1} = \sqrt{14}\,\mathrm N\), \(|\Delta\vec r| = \sqrt{9+4+9} = \sqrt{22}\,\mathrm m\).
+Winkel | \(\cos\theta = 2/\sqrt{308} = 0.114\), also \(\theta = 83.5^\circ\).
+--- Dieselbe Kraft greift am Punkt \(\vec r = (0.2,\,0,\,0)^\top\,\mathrm m\) an. Wie gross ist der Betrag des Drehmoments bezüglich des Ursprungs?
+tipp: \(\vec M = \vec r\times\vec F\). Weil \(\vec r\) nur eine \(x\)-Komponente hat, verschwinden viele Terme.
+zahl: 0.447 | N m | 0.01
+loesung:
+Kreuzprodukt | \(\vec r\times\vec F = (0\cdot1-0\cdot(-2),\;0\cdot3-0.2\cdot1,\;0.2\cdot(-2)-0\cdot3)^\top = (0,\,-0.2,\,-0.4)^\top\,\mathrm{N\,m}\).
+Betrag | \(|\vec M| = \sqrt{0.04+0.16}\,\mathrm{N\,m} = 0.447\,\mathrm{N\,m}\).
+Kontrolle | Die \(x\)-Komponente der Kraft liegt parallel zum Hebelarm und trägt nicht bei. Das Drehmoment steht senkrecht auf \(\vec r\).
+
+=== Schwerebeschleunigung in der Höhe
+ziel: Eine Taylor-Näherung aufstellen und ihren Fehler abschätzen.
+Die Schwerebeschleunigung in der Höhe \(h\) über der Erdoberfläche ist \(g(h) = g_0\,R^2/(R+h)^2\) mit dem Erdradius \(R = 6371\,\mathrm{km}\). Eine Raumstation fliegt in \(h = 400\,\mathrm{km}\).
+--- Schreibe \(g(h)/g_0 = (1+\varepsilon)^{-2}\) mit \(\varepsilon = h/R\) und berechne die Näherung erster Ordnung für die Raumstation.
+tipp: \((1+\varepsilon)^n\approx1+n\varepsilon\) mit \(n = -2\).
+zahl: 0.874 | | 0.005
+loesung:
+Parameter | \(\varepsilon = 400/6371 = 0.0628\).
+Näherung | \(g/g_0\approx1-2\varepsilon = 1-0.1256 = 0.874\).
+--- Um wie viel Prozent weicht die Näherung vom exakten Wert ab?
+tipp: Berechne den exakten Wert \(1/(1+\varepsilon)^2\) und vergleiche.
+zahl: 1.23 | % | 0.05
+loesung:
+Exakt | \(1/1.0628^2 = 0.8853\).
+Abweichung | \((0.8853-0.8744)/0.8853 = 1.2\,\%\).
+Abschätzung | Der vernachlässigte Term zweiter Ordnung ist \(3\varepsilon^2 = 0.0118\); er erklärt fast die ganze Differenz.
+--- Welcher Term käme in der Entwicklung als nächster hinzu?
+wahl: \(-3\varepsilon^2\) || Prüfe das Vorzeichen: \(f''(0)/2 = (-2)(-3)/2\).
+wahl: *\(+3\varepsilon^2\)
+wahl: \(+\varepsilon^2\) || Der Koeffizient ist \(n(n-1)/2\) mit \(n = -2\).
+loesung:
+Rechnung | \(f = (1+\varepsilon)^{-2}\), \(f'' = 6\,(1+\varepsilon)^{-4}\), also \(f''(0)/2! = 3\). Die Reihe lautet \(1-2\varepsilon+3\varepsilon^2-\dots\)
+
+=== Stab mit veränderlicher Dichte
+ziel: Masse, Schwerpunkt und Trägheitsmoment als Integrale aufstellen.
+Ein dünner Stab der Länge \(L = 2.0\,\mathrm m\) liegt auf der \(x\)-Achse von \(x = 0\) bis \(x = L\). Seine Längendichte nimmt linear zu, \(\lambda(x) = \lambda_0\,(1+x/L)\) mit \(\lambda_0 = 1.0\,\mathrm{kg/m}\).
+--- Wie gross ist die Masse des Stabs?
+tipp: Ein Stück der Länge \(dx\) hat die Masse \(dm = \lambda(x)\,dx\).
+zahl: 3 | kg | 0.01
+loesung:
+Ansatz | \(M = \int_0^L\lambda_0(1+x/L)\,dx = \lambda_0\bigl[x+x^2/(2L)\bigr]_0^L = \tfrac32\lambda_0L\).
+Zahlen | \(M = 1.5\cdot1.0\cdot2.0\,\mathrm{kg} = 3.0\,\mathrm{kg}\).
+--- Wo liegt der Schwerpunkt?
+tipp: \(x_S = \frac1M\int x\,dm\).
+zahl: 1.111 | m | 0.01
+loesung:
+Integral | \(\int_0^L x\,\lambda_0(1+x/L)\,dx = \lambda_0\bigl(\tfrac{L^2}2+\tfrac{L^2}3\bigr) = \tfrac56\lambda_0L^2\).
+Schwerpunkt | \(x_S = \frac{5\lambda_0L^2/6}{3\lambda_0L/2} = \tfrac59L = 1.11\,\mathrm m\).
+Kontrolle | Bei konstanter Dichte läge er bei \(L/2 = 1\,\mathrm m\). Die schwerere rechte Hälfte zieht ihn nach rechts.
+--- Wie gross ist das Trägheitsmoment um eine Achse senkrecht zum Stab durch \(x = 0\)?
+tipp: \(I = \int x^2\,dm\).
+zahl: 4.667 | kg m² | 0.01
+loesung:
+Integral | \(I = \lambda_0\int_0^L\bigl(x^2+x^3/L\bigr)\,dx = \lambda_0\bigl(\tfrac{L^3}3+\tfrac{L^3}4\bigr) = \tfrac7{12}\lambda_0L^3\).
+Zahlen | \(I = \tfrac7{12}\cdot8\,\mathrm{kg\,m^2} = 4.67\,\mathrm{kg\,m^2}\).
+
+=== Kugel mit nach aussen abnehmender Dichte
+ziel: Ein Volumenintegral in Kugelkoordinaten berechnen.
+Ein kugelförmiger Körper vom Radius \(R = 10\,\mathrm{cm}\) hat die Dichte \(\rho(r) = \rho_0\,(1-r/R)\) mit \(\rho_0 = 3000\,\mathrm{kg/m^3}\). Im Zentrum ist er am dichtesten, am Rand ist die Dichte null.
+abb: kM/kugel 0.62 | Kugelkoordinaten. Hängt die Dichte nur vom Abstand \(r\) ab, liefern die beiden Winkelintegrale zusammen den Faktor \(4\pi\).
+--- Wie gross ist die Masse?
+tipp: Die Dichte hängt nur von \(r\) ab. Die Winkelintegrale liefern zusammen \(4\pi\).
+tipp: Es bleibt \(M = 4\pi\rho_0\int_0^R(r^2-r^3/R)\,dr\).
+zahl: 3.14 | kg | 0.01
+loesung:
+Winkel | \(\int_0^\pi\sin\vartheta\,d\vartheta\int_0^{2\pi}d\varphi = 4\pi\).
+Radial | \(\int_0^R\bigl(r^2-r^3/R\bigr)\,dr = \tfrac{R^3}3-\tfrac{R^3}4 = \tfrac{R^3}{12}\).
+Masse | \(M = 4\pi\rho_0R^3/12 = \tfrac\pi3\rho_0R^3 = \tfrac\pi3\cdot3000\cdot10^{-3}\,\mathrm{kg} = 3.14\,\mathrm{kg}\).
+--- Wie gross ist die mittlere Dichte?
+tipp: Masse durch Volumen \(\tfrac43\pi R^3\).
+zahl: 750 | kg/m³ | 0.01
+loesung:
+Rechnung | \(\bar\rho = \frac{\pi\rho_0R^3/3}{4\pi R^3/3} = \frac{\rho_0}4 = 750\,\mathrm{kg/m^3}\).
+Deutung | Obwohl \(\rho\) im Mittel über den Radius \(\rho_0/2\) ist, liegt das meiste Volumen aussen, wo die Dichte klein ist.
+
+=== Ein Kraftfeld prüfen
+ziel: Mit der Rotation entscheiden, ob ein Potential existiert, und die Arbeit ohne Wegintegral berechnen.
+Gegeben ist das Kraftfeld \(\vec F(x,y,z) = (2xy+z,\;x^2,\;x)^\top\) in Newton, Längen in Metern.
+--- Ist das Feld konservativ?
+tipp: Berechne die drei Komponenten von \(\nabla\times\vec F\).
+wahl: *ja, \(\nabla\times\vec F = \vec 0\)
+wahl: nein, die \(z\)-Komponente der Rotation ist \(2x\) || \(\partial_xF_y = 2x\) und \(\partial_yF_x = 2x\) heben sich auf.
+wahl: nein, weil \(\vec F\) von \(z\) abhängt || Abhängigkeit von einer Koordinate sagt nichts über Wirbel aus.
+loesung:
+Rotation | \(\bigl(\partial_yF_z-\partial_zF_y,\;\partial_zF_x-\partial_xF_z,\;\partial_xF_y-\partial_yF_x\bigr) = (0-0,\;1-1,\;2x-2x) = \vec 0\).
+--- Welche Arbeit verrichtet das Feld auf einem beliebigen Weg vom Ursprung zum Punkt \((1,2,3)\)?
+tipp: Suche \(\Phi\) mit \(\vec F = \nabla\Phi\), beginnend mit \(\partial_x\Phi = 2xy+z\).
+zahl: 5 | J | 0.01
+loesung:
+Potential | Aus \(\partial_x\Phi = 2xy+z\): \(\Phi = x^2y+xz+C(y,z)\). \(\partial_y\Phi = x^2\) verlangt \(\partial_yC = 0\), \(\partial_z\Phi = x\) verlangt \(\partial_zC = 0\). Also \(\Phi = x^2y+xz\).
+Arbeit | \(W = \Phi(1,2,3)-\Phi(0,0,0) = 2+3 = 5\,\mathrm J\).
+Deutung | Die potentielle Energie ist \(U = -\Phi\); sie nimmt um 5 J ab.
+
+=== Abkühlen einer Tasse
+ziel: Eine lineare DGL erster Ordnung durch Trennung der Variablen lösen.
+Ein Getränk kühlt nach dem Gesetz \(\dot T = -k\,(T-T_u)\) ab, mit der Raumtemperatur \(T_u = 20\,{}^\circ\mathrm C\). Zu Beginn hat es \(90\,{}^\circ\mathrm C\), nach 10 min noch \(60\,{}^\circ\mathrm C\).
+--- Bestimme die Konstante \(k\) in 1/min.
+tipp: Mit \(u = T-T_u\) wird die Gleichung zu \(\dot u = -k\,u\), Lösung \(u = u_0e^{-kt}\).
+zahl: 0.0560 | 1/min | 0.01
+loesung:
+Lösung | \(T(t) = T_u+(T_0-T_u)\,e^{-kt}\).
+Bedingung | \(40 = 70\,e^{-10k}\Rightarrow k = \tfrac1{10}\ln\tfrac{70}{40} = 0.0560\,\mathrm{min^{-1}}\).
+--- Nach welcher Zeit hat das Getränk \(40\,{}^\circ\mathrm C\)?
+tipp: Löse \(20 = 70\,e^{-kt}\) nach \(t\) auf.
+zahl: 22.4 | min | 0.01
+loesung:
+Rechnung | \(t = \frac1k\ln\frac{70}{20} = \frac{1.253}{0.0560}\,\mathrm{min} = 22.4\,\mathrm{min}\).
+Kontrolle | Die Temperaturdifferenz zur Umgebung halbiert sich alle \(\ln2/k = 12.4\) min: von 70 K über 35 K auf 20 K braucht etwas weniger als zwei Halbwertszeiten.
+
+=== Gedämpfte Feder
+ziel: Charakteristische Gleichung aufstellen und deuten.
+Ein Körper (\(m = 0.50\,\mathrm{kg}\)) hängt an einer Feder (\(D = 50\,\mathrm{N/m}\)) und wird mit \(F = -b\dot x\), \(b = 2.0\,\mathrm{kg/s}\), gedämpft: \(m\ddot x+b\dot x+Dx = 0\).
+--- Welcher Fall liegt vor?
+tipp: Bringe die Gleichung auf die Form \(\ddot x+2\delta\dot x+\omega_0^2x = 0\) und vergleiche \(\delta\) mit \(\omega_0\).
+wahl: Kriechfall || Dafür müsste \(\delta>\omega_0\) sein.
+wahl: aperiodischer Grenzfall || Dafür müsste \(\delta = \omega_0\) sein.
+wahl: *Schwingfall
+loesung:
+Koeffizienten | \(2\delta = b/m = 4\,\mathrm{s^{-1}}\Rightarrow\delta = 2\,\mathrm{s^{-1}}\); \(\omega_0^2 = D/m = 100\,\mathrm{s^{-2}}\Rightarrow\omega_0 = 10\,\mathrm{s^{-1}}\).
+Fall | \(\delta<\omega_0\): komplexe Nullstellen \(\lambda = -\delta\pm i\omega\), gedämpfte Schwingung.
+--- Mit welcher Kreisfrequenz schwingt der Körper?
+tipp: \(\omega = \sqrt{\omega_0^2-\delta^2}\).
+zahl: 9.80 | 1/s | 0.01
+loesung:
+Rechnung | \(\omega = \sqrt{100-4}\,\mathrm{s^{-1}} = 9.80\,\mathrm{s^{-1}}\), kaum weniger als \(\omega_0\).
+--- Nach welcher Zeit ist die Amplitude auf die Hälfte gesunken?
+tipp: Die Einhüllende ist \(e^{-\delta t}\).
+zahl: 0.347 | s | 0.01
+loesung:
+Rechnung | \(e^{-\delta t} = \tfrac12\Rightarrow t = \ln2/\delta = 0.347\,\mathrm s\).
+Deutung | In dieser Zeit schwingt der Körper \(0.347\cdot9.80/(2\pi)\approx0.54\)-mal: Die Dämpfung ist deutlich.

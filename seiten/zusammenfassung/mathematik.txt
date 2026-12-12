@@ -1,0 +1,26 @@
+=== Vektoren
+$ \vec a\cdot\vec b = ab\cos\theta = \textstyle\sum_i a_ib_i ;; Skalarprodukt: Projektion, null bei senkrechten Vektoren. Unabhängig von der Wahl der Achsen.
+$ |\vec a\times\vec b| = ab\sin\theta ;; Kreuzprodukt: senkrecht auf beiden, Betrag gleich der Parallelogrammfläche, Richtung nach der Rechte-Hand-Regel. Antikommutativ.
+=== Ableitung und Integral
+$ f'(x) = \lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x} ;; Tangentensteigung. Produkt-, Quotienten- und Kettenregel; Vektoren komponentenweise.
+$ \int_a^b f\,dx = F(b)-F(a) ;; Summe infinitesimaler Beiträge. Partielle Integration aus der Produktregel, Substitution aus der Kettenregel.
+=== Taylorentwicklung
+$ f(x)\approx f(x_0)+f'(x_0)(x-x_0)+\tfrac12f''(x_0)(x-x_0)^2 ;; Lokale Näherung durch ein Polynom; der Rest ist von höherer Ordnung im kleinen dimensionslosen Parameter.
+$ (1+\varepsilon)^n\approx1+n\varepsilon ;; Die wichtigste Näherung, für beliebige reelle n. Dazu \(\sin\varepsilon\approx\varepsilon\), \(\cos\varepsilon\approx1-\varepsilon^2/2\), \(e^\varepsilon\approx1+\varepsilon\).
+=== Transformationen
+$ \vec r^{\,\prime} = D(-\varphi)\,(\vec r-\vec R) ;; Verschobenes und gedrehtes System. Drehmatrizen sind orthogonal und erhalten Längen und Winkel.
+$ A\vec e = \lambda\vec e ;; Eigenvektor. Symmetrische Matrizen haben reelle Eigenwerte und orthogonale Eigenvektoren (Hauptachsen).
+=== Krummlinige Koordinaten
+$ \dot{\vec r} = \dot r\,\hat r+r\dot\varphi\,\hat\varphi ;; Polarkoordinaten mit mitgedrehter Basis, \(\dot{\hat r} = \dot\varphi\,\hat\varphi\), \(\dot{\hat\varphi} = -\dot\varphi\,\hat r\).
+$ dV = r\,dr\,d\varphi\,dz,\quad dV = r^2\sin\vartheta\,dr\,d\vartheta\,d\varphi ;; Volumenelemente in Zylinder- und Kugelkoordinaten, aus den Kanten des Klötzchens.
+=== Vektoranalysis
+$ df = \nabla f\cdot d\vec r ;; Gradient: Richtung des stärksten Anstiegs, senkrecht auf den Höhenlinien. Konservative Kraft \(\vec F = -\nabla U\).
+$ \nabla\cdot\vec v,\quad\nabla\times\vec v ;; Divergenz: Nettoausfluss pro Volumen. Rotation: Zirkulation pro Fläche. \(\nabla\times\vec F = \vec 0\) heisst konservativ.
+$ \int_\gamma\vec v\cdot d\vec s = \int_a^b\vec v(\vec\gamma)\cdot\dot{\vec\gamma}\,dt ;; Wegintegral über eine Parametrisierung; in konservativen Feldern wegunabhängig.
+=== Kegelschnitte und komplexe Zahlen
+$ r = \frac{p}{1+\varepsilon\cos\varphi} ;; Bahnen im Gravitationsfeld; \(\varepsilon<1\) geschlossen. Ellipse: \(p = b^2/a\), \(\varepsilon = c/a\).
+$ e^{i\varphi} = \cos\varphi+i\sin\varphi ;; Multiplikation streckt und dreht. Zeiger \(Ae^{i\omega t}\), Realteil ist die Schwingung; Ableiten wird zu Multiplizieren.
+=== Differentialgleichungen
+$ y = y_\text h+y_\text p ;; Lineare Gleichungen: allgemeine homogene Lösung plus eine partikuläre. n-te Ordnung, n Anfangsbedingungen, Lösung eindeutig.
+$ \lambda^2+a_1\lambda+a_0 = 0 ;; Exponentialansatz: zwei reelle Nullstellen, doppelte Nullstelle oder komplexes Paar. Partikulär: Ansatz vom Typ der rechten Seite.
+- Trennung der Variablen für \(\dot u = a(t)\,h(u)\); Variation der Konstanten für lineare Gleichungen erster Ordnung; Normalkoordinaten entkoppeln gekoppelte Oszillatoren.

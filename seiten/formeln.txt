@@ -307,7 +307,7 @@ Schwebung ;; x = 2A_0\cos\Bigl(\frac{\omega_1-\omega_2}{2}t\Bigr)\cos\Bigl(\frac
   rechner: T_S | s | 2*PI/abs(w1-w2) | w1:\omega_1:1/s:10, w2:\omega_2:1/s:9.5
 Gekoppelte Pendel ;; \omega_1 = \omega_0,\qquad \omega_2 = \sqrt{\omega_0^2 + 2D/m} ;; gleichläufige und gegenläufige Mode.
 
-## Lineare Differentialgleichungen 2. Ordnung | M | 
+## Lineare Differentialgleichungen 2. Ordnung | M | mathematik#dgl | kM/wurzeln 0.9
 > Der Exponentialansatz führt jede lineare Gleichung mit konstanten Koeffizienten auf eine quadratische Gleichung zurück.
 Homogene Gleichung ;; \ddot u + a_1\dot u + a_0u = 0 ;;
 Exponentialansatz ;; u = e^{\lambda t}\ \Rightarrow\ \lambda^2 + a_1\lambda + a_0 = 0 ;;
@@ -383,7 +383,7 @@ Van-der-Waals-Gas ;; \Bigl(p + \frac{a\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT ;; ;
 Latente Wärme ;; Q = m\,L ;; bei konstanter Temperatur.
 Clausius-Clapeyron ;; \frac{dp}{dT} = \frac{L}{T\,(v_d - v_{fl})} ;; \(v\): spezifische Volumina.
 
-## Geometrie und Koordinaten | M | 
+## Geometrie und Koordinaten | M | mathematik#krummlinig | kM/kugel 0.8
 > Flächen, Volumina und Koordinatensysteme, die in Herleitungen immer wieder vorkommen.
 Kreis ;; U = 2\pi r,\qquad A = \pi r^2 ;;
 Kugel ;; A = 4\pi r^2,\qquad V = \tfrac43\pi r^3 ;;
@@ -392,7 +392,7 @@ Polarkoordinaten ;; x = r\cos\varphi,\quad y = r\sin\varphi,\qquad dA = r\,dr\,d
 Zylinderkoordinaten ;; (\rho\cos\varphi,\ \rho\sin\varphi,\ z),\qquad dV = \rho\,d\rho\,d\varphi\,dz ;;
 Kugelkoordinaten ;; (r\sin\vartheta\cos\varphi,\ r\sin\vartheta\sin\varphi,\ r\cos\vartheta),\qquad dV = r^2\sin\vartheta\,dr\,d\vartheta\,d\varphi ;;
 
-## Trigonometrie und Rechenregeln | M | 
+## Trigonometrie und Rechenregeln | M | mathematik#taylor
 > Additionstheoreme und Näherungen, die bei Schwingungen und Überlagerungen gebraucht werden.
 Grundbeziehungen ;; \sin^2\alpha + \cos^2\alpha = 1,\qquad \tan\alpha = \frac{\sin\alpha}{\cos\alpha} ;;
 Bogenmass ;; \alpha_\mathrm{rad} = \frac{2\pi}{360^\circ}\,\alpha_\mathrm{deg} ;;
@@ -407,7 +407,7 @@ Quadratische Gleichung ;; ax^2 + bx + c = 0\ \Rightarrow\ x_{1,2} = \frac{-b\pm\
 Binomischer Lehrsatz ;; (x+y)^n = \sum_{k=0}^n\binom nk x^{n-k}y^k ;;
 Kleine Winkel ;; \sin\varphi\approx\varphi,\quad \cos\varphi\approx1-\tfrac{\varphi^2}{2},\quad (1+x)^n\approx1+nx ;; für \(|\varphi|, |x|\ll1\).
 
-## Ableitungen und Integrale | M | 
+## Ableitungen und Integrale | M | mathematik#integral | kM/riemann 0.72
 > Standardableitungen und -integrale, mit denen die Bewegungsgleichungen gelöst werden.
 Produktregel ;; (uv)' = u'v + uv' ;;
 Quotientenregel ;; \Bigl(\frac uv\Bigr)' = \frac{u'v - uv'}{v^2} ;;
@@ -423,7 +423,7 @@ Wurzelintegrale ;; \int\frac{dx}{\sqrt{x^2\pm a^2}} = \ln\bigl(x + \sqrt{x^2\pm 
 Partialbruch ;; \int\frac{dx}{x^2-a^2} = \frac{1}{2a}\ln\Bigl|\frac{x-a}{x+a}\Bigr| ;;
 Gebrochen linear ;; \int\frac{ax+b}{cx+d}\,dx = \frac{a}{c}x + \frac{bc-ad}{c^2}\ln|cx+d| ;;
 
-## Vektorrechnung | M | 
+## Vektorrechnung | M | mathematik#vektoren | kM/kreuz 0.78
 > Skalar- und Kreuzprodukt beschreiben Arbeit, Leistung, Drehmoment und Drehimpuls.
 Betrag und Einheitsvektor ;; |\vec v| = \sqrt{v_x^2+v_y^2+v_z^2},\qquad \hat e_v = \frac{\vec v}{|\vec v|} ;;
 Skalarprodukt ;; \vec a\cdot\vec b = a_xb_x + a_yb_y + a_zb_z = |\vec a||\vec b|\cos\varphi ;;
@@ -433,7 +433,7 @@ Entwicklungssatz ;; \vec a\times(\vec b\times\vec c) = \vec b\,(\vec a\cdot\vec 
 Lagrange-Identität ;; (\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec b\cdot\vec c)(\vec a\cdot\vec d) ;;
 Ableitung von Produkten ;; \frac{d}{dt}(\vec a\cdot\vec b) = \dot{\vec a}\cdot\vec b + \vec a\cdot\dot{\vec b},\qquad \frac{d}{dt}(\vec a\times\vec b) = \dot{\vec a}\times\vec b + \vec a\times\dot{\vec b} ;;
 
-## Vektoranalysis | M | 
+## Vektoranalysis | M | mathematik#vektoranalysis | kM/gradient 0.86
 > Gradient, Divergenz und Rotation verbinden Kräfte mit Potentialen.
 Gradient ;; \nabla\psi = \Bigl(\frac{\partial\psi}{\partial x},\frac{\partial\psi}{\partial y},\frac{\partial\psi}{\partial z}\Bigr) ;;
 Divergenz ;; \nabla\cdot\vec A = \frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z} ;;
