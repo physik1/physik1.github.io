@@ -1531,7 +1531,7 @@ html:not(.skrm-an) .skrm-nur { display: none !important; }
 .konto-knopf:hover { color: var(--text); border-color: var(--text-3); }
 .konto-knopf.an { color: var(--akzent); border-color: var(--akzent-mittel); background: var(--akzent-hell); }
 @media (max-width: 1199px) { .einst-knopf { margin-left: auto; } .konto-knopf { margin-left: 6px; } .menue-knopf { margin-left: 8px; } }
-@media (max-width: 1499px) { .konto-knopf span { display: none; } .konto-knopf { padding: 6px; } }
+@media (max-width: 1199px) { .konto-knopf span { display: none; } .konto-knopf { padding: 6px; } }
 @media (min-width: 1200px) { .kopf-innen { max-width: 1480px !important; } .konto-knopf { margin-left: 6px; } }
 .konto-dialog .ki-dinnen { max-width: 520px; }
 .konto-inhalt p { color: var(--text-2); }
@@ -1959,3 +1959,15 @@ body:has(.fo) .rm-knopf { display: none; }
 .vw-notfall summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text-2); }
 .vw-notfall ol { padding-left: 20px; font-size: 14px; line-height: 1.55; }
 .vw-code { font: 700 18px/1 var(--mono, ui-monospace, monospace); letter-spacing: .08em; user-select: all; }
+.konto-knopf .konto-haken { width: 15px; height: 15px; color: var(--akzent); margin-left: -2px; }
+.konto-knopf span { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-dunkel] .konto-haken path + path { stroke: #0b0b0d; }
+/* Forum: Admin-Werkzeuge direkt im Forum */
+.fo-admin-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 14px; padding: 10px 12px; border-radius: 14px; background: var(--akzent-hell); border: 1px solid var(--akzent-mittel); }
+.fo-admin-leiste[hidden] { display: none; }
+.fo-admin-marke { display: inline-flex; align-items: center; gap: 4px; font: 650 13px var(--sans); color: var(--akzent); margin-right: 6px; }
+.fo-admin-marke .fo-verifiziert { margin: 0; }
+.fo-admin-leiste .knopf { font-size: 13px; padding: 6px 12px; }
+.fo-freigeben { color: var(--richtig) !important; }
+.fo-ich b:has(.fo-rolle) { display: inline-flex; align-items: center; white-space: nowrap; }
+.fo-ich b .fo-rolle { margin-left: 5px; }

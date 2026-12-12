@@ -46,10 +46,10 @@ async function abgleichen() {
     return;
   }
   if (!r.ok) return;
-  const { daten = {}, admin, ablauf } = await r.json();
+  const { daten = {}, admin, ablauf, name = null, haupt = false } = await r.json();
   // Sitzung gleitend verlängert: neues Ablaufdatum übernehmen, damit man angemeldet bleibt
   const k = konto();
-  if (k && (k.admin !== admin || (ablauf && ablauf > k.ablauf))) { k.admin = admin; if (ablauf > k.ablauf) k.ablauf = ablauf; schreibenJSON(KONTO, k); }
+  if (k && (k.admin !== admin || k.name !== name || k.haupt !== haupt || (ablauf && ablauf > k.ablauf))) { k.admin = admin; k.name = name; k.haupt = haupt; if (ablauf > k.ablauf) k.ablauf = ablauf; schreibenJSON(KONTO, k); anzeigen(); }
   const lokal = lesenJSON(SPEICHER, {});
   let neuLokal = false, neuServer = false;
   for (const [id, v] of Object.entries(daten)) {
@@ -117,6 +117,8 @@ async function abmelden() {
   anzeigen();
   dispatchEvent(new Event("p1-konto-geaendert"));
 }
+// Forum-Name im Konto-Knopf sofort nachführen (nach Namenswechsel)
+export function kontoName(name) { const k = konto(); if (!k) return; k.name = name; schreibenJSON(KONTO, k); anzeigen(); }
 export async function kontoEntfernen() {
   const r = await api("/konto", { method: "DELETE" }).catch(() => null);
   if (r && r.status === 409) { const j = await r.json().catch(() => ({})); throw new Error(j.fehler || "Admins müssen zuerst ihre Rechte abgeben."); }
@@ -132,7 +134,12 @@ function anzeigen() {
   if (knopf) {
     knopf.hidden = !CLIENT_ID && !verwaltungsSchluessel();
     knopf.classList.toggle("an", !!k);
-    knopf.querySelector("span").textContent = k ? "Konto" : "Anmelden";
+    knopf.querySelector("span").textContent = k ? (k.name || "Konto") : "Anmelden";
+    // Admins: Verifiziert-Häkchen neben dem Namen
+    let haken = knopf.querySelector(".konto-haken");
+    if (k?.admin && !haken) {
+      knopf.insertAdjacentHTML("beforeend", '<svg class="konto-haken" viewBox="0 0 20 20" role="img" aria-label="Verifiziert: Admin"><title>Verifiziert: Admin</title><path d="M10 1.6l2.1 1.5 2.6-.1.8 2.5 2.1 1.5-.8 2.5.8 2.5-2.1 1.5-.8 2.5-2.6-.1L10 18.4l-2.1-1.5-2.6.1-.8-2.5-2.1-1.5.8-2.5-.8-2.5 2.1-1.5.8-2.5 2.6.1z" fill="currentColor"/><path d="M6.6 10.2l2.3 2.3 4.6-4.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    } else if (!k?.admin && haken) haken.remove();
   }
   document.querySelectorAll(".konto-nur").forEach((el) => { el.hidden = !CLIENT_ID; });
   document.querySelectorAll(".verwaltung-nur").forEach((el) => { el.hidden = !(k?.admin || verwaltungsSchluessel()); });

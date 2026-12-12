@@ -1,6 +1,6 @@
 // Forum: Fragen und Diskussionen zum Stoff. Lesen öffentlich, Schreiben mit Anmeldung.
 // Ansicht über den Hash: #kategorie=…  bzw.  #b=ID (ein Thema mit Antworten).
-import { api, konto } from "./konto.js?v=8f14b554";
+import { api, konto, kontoName } from "./konto.js?v=0de42c9a";
 
 // Bereiche kommen vom Server (Admins legen sie in der Verwaltung an)
 let BEREICHE = [];
@@ -64,6 +64,11 @@ async function liste() {
   wurzel.querySelector(".fo-titel-kat").textContent = zustand.kategorie ? KAT[zustand.kategorie] : "Alle Themen";
   const besch = wurzel.querySelector(".fo-beschreibung");
   besch.textContent = bereich(zustand.kategorie)?.beschreibung || ""; besch.hidden = !besch.textContent;
+  let leiste = wurzel.querySelector(".fo-admin-leiste");
+  if (!leiste) { leiste = document.createElement("div"); leiste.className = "fo-admin-leiste"; besch.after(leiste); }
+  leiste.hidden = !admin;
+  leiste.innerHTML = admin ? `<span class="fo-admin-marke">${HAKEN}Admin</span><button type="button" class="knopf leise fo-thema-neu">Neues Thema anlegen</button>`
+    + (zustand.kategorie ? `<button type="button" class="knopf leise fo-thema-bearbeiten">Thema bearbeiten</button>${zustand.kategorie !== "allgemein" ? '<button type="button" class="knopf leise fo-thema-loeschen">Thema löschen</button>' : ""}` : "") : "";
   wurzel.querySelector(".fo-listentitel").textContent = zustand.kategorie || zustand.q ? "" : "Neueste Diskussionen";
   const ul = wurzel.querySelector(".fo-liste");
   if (!j.beitraege.length) {
@@ -96,7 +101,7 @@ function kopfzeile() {
       <button type="button" class="knopf primaer fo-freischalten-knopf">Jetzt freischalten</button></span>`;
   } else {
     box.innerHTML = (ich?.name ? `Du schreibst als <b>${wer(ich)}</b>. ` : ich?.admin ? "Noch kein Name hinterlegt. " : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
-      + (ich?.admin ? '<span class="fo-ich-hinweis">Name und Rolle werden in der <a href="verwaltung.html#admins">Verwaltung</a> unter «Admins» festgelegt.</span>'
+      + (ich?.admin ? (ich.nameSetzbar ? '<button type="button" class="textknopf fo-adminname">Name und Rolle festlegen</button>' : '<span class="fo-ich-hinweis">Name und Rolle legt der Hauptadmin fest.</span>')
         : `<button type="button" class="textknopf fo-name-wahl">${ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`);
   }
 }
@@ -106,7 +111,7 @@ function namensformular() {
   box.innerHTML = `<form class="fo-namenform">
     <label for="fo-name-eingabe">${ich?.admin ? "Name und Rolle im Forum" : "Benutzername im Forum"}</label>
     <div class="fo-namenzeile">
-      <input id="fo-name-eingabe" name="name" maxlength="24" minlength="3" autocomplete="off" spellcheck="false" value="${esc(ich?.name || "")}" required>
+      <input id="fo-name-eingabe" name="name" maxlength="${ich?.admin ? 48 : 24}" minlength="3"${ich?.admin ? ' placeholder="z. B. Prof. Dr. Anna Muster"' : ""} autocomplete="off" spellcheck="false" value="${esc(ich?.name || "")}" required>
       ${ich?.admin ? `<input name="rolle" maxlength="24" autocomplete="off" value="${esc(ich.rolle || "Admin")}" aria-label="Rolle" title="Rolle, erscheint als Abzeichen neben dem Namen" class="fo-rolle-eingabe">` : ""}
       <button type="submit" class="knopf primaer">Speichern</button>
       ${ich?.admin ? "" : '<button type="button" class="knopf leise fo-name">Zufälligen Namen erzeugen</button>'}
@@ -123,8 +128,13 @@ function namensformular() {
     const fehler = form.querySelector(".fo-namenfehler");
     fehler.textContent = "";
     try {
-      const j = await post("/forum/ich", form.rolle ? { name: form.name.value, rolle: form.rolle.value } : { name: form.name.value });
-      ich = { ...(ich || {}), name: j.name, rolle: j.rolle ?? ich?.rolle }; kopfzeile(); route();
+      if (ich?.admin) {
+        await post("/admin/forumname", { name: form.name.value, rolle: form.rolle.value });
+        ich = { ...ich, name: form.name.value.replace(/\s+/g, " ").trim(), rolle: form.rolle.value.trim() || "Admin", nameSetzbar: !!ich.haupt }; kopfzeile(); route(); kontoName(ich.name);
+        return;
+      }
+      const j = await post("/forum/ich", { name: form.name.value });
+      ich = { ...(ich || {}), name: j.name, rolle: j.rolle ?? ich?.rolle }; kopfzeile(); route(); kontoName(j.name);
     } catch (err) { fehler.textContent = err.message; }
   });
 }
@@ -147,7 +157,9 @@ async function thema(id) {
     ${art === "a" ? `<button type="button" class="fo-antworten-knopf" data-id="${x.id}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5L3.5 9.5 8 14M4 9.5h7.5a5 5 0 0 1 5 5v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Antworten</button>` : ""}
     ${!x.eigen ? `<button type="button" class="fo-melden" data-art="${art}" data-id="${x.id}">Melden</button>` : ""}
     ${x.eigen || admin ? `<button type="button" class="fo-loeschen" data-art="${art}" data-id="${x.id}">Löschen</button>` : ""}
-    ${admin && !x.eigen ? `<button type="button" class="fo-sperren" data-art="${art}" data-id="${x.id}">Autor sperren</button>` : ""}
+    ${admin && x.versteckt ? `<button type="button" class="fo-freigeben" data-art="${art}" data-id="${x.id}">Freigeben</button>` : ""}
+    ${admin && !x.eigen && !x.rolle ? `<button type="button" class="fo-name-reset" data-art="${art}" data-id="${x.id}">Namen zurücksetzen</button>` : ""}
+    ${admin && !x.eigen && !x.rolle ? `<button type="button" class="fo-sperren" data-art="${art}" data-id="${x.id}">Autor sperren</button>` : ""}
   </div>`;
   // Antworten als Baum: jede Antwort kann selbst beantwortet werden (Verlauf wie in Reddit)
   const kinder = new Map();
@@ -287,6 +299,35 @@ function formularVerdrahten(form, senden) {
     try { await senden(d); } catch (err) { status.textContent = err.message; knopf.disabled = false; }
   });
 }
+// Themen direkt im Forum anlegen und bearbeiten (nur Admins)
+function themaDialog(b = null) {
+  let dlg = document.getElementById("fo-thema-dlg");
+  if (!dlg) {
+    dlg = document.createElement("dialog"); dlg.className = "ki-dialog fo-dialog"; dlg.id = "fo-thema-dlg";
+    document.body.append(dlg);
+    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".ki-zu, .fo-abbrechen")) dlg.close(); });
+  }
+  dlg.innerHTML = `<div class="ki-dinnen"><button type="button" class="ki-zu" aria-label="Schliessen"></button>
+    <p class="ki-kat">Forum</p><h3 class="ki-dtitel">${b ? "Thema bearbeiten" : "Neues Thema"}</h3>
+    <form class="fo-form" novalidate>
+      <label class="fo-feld"><span>Titel</span><input name="titel" maxlength="60" required value="${esc(b?.titel || "")}" placeholder="z. B. Fragen zur Prüfung"></label>
+      <label class="fo-feld"><span>Beschreibung</span><textarea name="beschreibung" maxlength="400" rows="3">${esc(b?.beschreibung || "")}</textarea></label>
+      <label class="fo-feld"><span>Bezeichnung der Zustimmung (leer = «Hilfreich»)</span><input name="stimme" maxlength="40" value="${esc(b?.stimme || "")}" placeholder="z. B. Betrifft mich auch"></label>
+      <label class="fo-check"><input type="checkbox" name="nur_admin"${b?.nur_admin ? " checked" : ""}> Nur Admins dürfen hier Diskussionen eröffnen</label>
+      <div class="fo-formfuss"><button type="submit" class="knopf primaer">${b ? "Speichern" : "Thema anlegen"}</button><button type="button" class="textknopf fo-abbrechen">Abbrechen</button><p class="fo-status" role="status"></p></div>
+    </form></div>`;
+  const form = dlg.querySelector("form");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = form.querySelector(".fo-status");
+    if (form.titel.value.trim().length < 2) { st.textContent = "Bitte einen Titel angeben."; return; }
+    try {
+      const j = await post("/admin/forum-bereich", { aktion: "speichern", slug: b?.slug || "", titel: form.titel.value, beschreibung: form.beschreibung.value, stimme: form.stimme.value, nur_admin: form.nur_admin.checked });
+      dlg.close(); location.hash = "kategorie=" + j.slug; zustand.kategorie = j.slug; liste();
+    } catch (err) { st.textContent = err.message; }
+  });
+  dlg.showModal(); form.titel.focus();
+}
 function neuesThema() {
   const dlg = document.getElementById("fo-neu");
   dlg.querySelector(".fo-neu-inhalt").innerHTML = schreibform("thema");
@@ -306,7 +347,14 @@ wurzel.addEventListener("click", async (e) => {
   if (t.matches("[data-seite]")) { zustand.seite = Math.max(0, zustand.seite + +t.dataset.seite); liste(); scrollTo({ top: 0 }); return; }
   if (t.matches(".fo-anmelden")) { anmelden(); return; }
   if (t.matches(".fo-neu-knopf")) { neuesThema(); return; }
-  if (t.matches(".fo-name-wahl")) { namensformular(); return; }
+  if (t.matches(".fo-name-wahl, .fo-adminname")) { namensformular(); return; }
+  if (t.matches(".fo-thema-neu")) { themaDialog(); return; }
+  if (t.matches(".fo-thema-bearbeiten")) { themaDialog(bereich(zustand.kategorie)); return; }
+  if (t.matches(".fo-thema-loeschen")) {
+    if (t.dataset.sicher !== "1") { t.dataset.sicher = "1"; t.textContent = "Wirklich löschen? Diskussionen wandern nach «Allgemein»"; return; }
+    try { await post("/admin/forum-bereich", { aktion: "loeschen", slug: zustand.kategorie }); location.hash = ""; route(); } catch (err) { alert(err.message); }
+    return;
+  }
   if (t.matches(".fo-name-abbruch")) { kopfzeile(); return; }
   if (t.matches(".fo-name")) {
     try { const j = await post("/forum/ich", { neu: true }); ich = { ...(ich || {}), name: j.name }; kopfzeile(); } catch (err) { alert(err.message); }
@@ -327,6 +375,11 @@ wurzel.addEventListener("click", async (e) => {
       if (grund === null) return;
       await post("/forum/melden", { art, id, grund });
       t.textContent = "Gemeldet"; t.disabled = true;
+    } else if (t.matches(".fo-freigeben")) {
+      await post("/admin/forum", { aktion: "verwerfen", art, id }); thema(aktuellesThema());
+    } else if (t.matches(".fo-name-reset")) {
+      if (t.dataset.sicher !== "1") { t.dataset.sicher = "1"; t.textContent = "Wirklich zurücksetzen?"; return; }
+      await post("/admin/forum", { aktion: "name", art, id }); thema(aktuellesThema());
     } else if (t.matches(".fo-loeschen, .fo-sperren")) {
       if (t.dataset.sicher !== "1") { t.dataset.sicher = "1"; t.textContent = t.matches(".fo-loeschen") ? "Wirklich löschen?" : "Wirklich sperren?"; return; }
       if (t.matches(".fo-loeschen")) {
