@@ -1,5 +1,5 @@
 // Verwaltung: Nutzungsstatistik und Rückmeldungen (nur mit Verwaltungsschlüssel oder Admin-Konto).
-import { api, konto, verwaltungsSchluessel } from "./konto.js?v=951aca9d";
+import { api, konto, verwaltungsSchluessel } from "./konto.js?v=166b5e24";
 
 const KAP = {
   index: "Startseite", einfuehrung: "1 Einführung", kinematik: "2 Kinematik", dynamik: "3 Dynamik",
@@ -247,15 +247,17 @@ async function adminsLaden() {
   const box = $(".vw-admins");
   const r = await api("/admin/admins").catch(() => null);
   if (!r || !r.ok) { box.innerHTML = '<p class="vw-leer">Admins konnten nicht geladen werden.</p>'; return; }
-  const { admins = [], einladungen = [] } = await r.json();
+  const { admins = [], einladungen = [], schluessel = false } = await r.json();
   const tag = (ts) => (ts ? new Date(ts).toLocaleDateString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", year: "numeric" }) : "–");
   box.innerHTML = `<div class="vw-raster">
     ${karte("Konten mit Verwaltungsrechten", (admins.length ? `<ol class="vw-admliste">${admins.map((a) => `<li>
       <span class="va-name">${esc(a.notiz || "Ohne Bezeichnung")}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
       <span class="va-knoepfe"><button type="button" class="knopf leise va-umbenennen" data-sub="${esc(a.sub)}" data-notiz="${esc(a.notiz || "")}">Umbenennen</button>
-      ${admins.length > 1 ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">${a.ich ? "Eigene Rechte abgeben" : "Rechte entziehen"}</button>` : ""}</span></li>`).join("")}</ol>`
+      ${a.ich && (admins.length > 1 || schluessel) ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Eigene Rechte abgeben</button>` : ""}
+      ${!a.ich && schluessel ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Rechte entziehen</button>` : ""}</span></li>`).join("")}</ol>`
       : '<p class="vw-leer">Noch kein Konto mit Verwaltungsrechten. Melde dich auf diesem Gerät mit Google an; weil der Verwaltungsschlüssel hier gespeichert ist, erhält dein Konto die Rechte automatisch.</p>')
-      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Google-Kennung. Die Bezeichnung dient dazu, die Konten auseinanderzuhalten.</p>')}
+      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung. Die Bezeichnung dient dazu, die Konten auseinanderzuhalten. Jeder Admin kann nur die eigenen Rechte abgeben.'
+      + (schluessel ? ' Auf diesem Gerät ist der Verwaltungsschlüssel gespeichert (Notfallzugang): damit lassen sich auch anderen Konten die Rechte entziehen, und wer sich hier anmeldet, wird automatisch Admin.</p>' : ' Anderen Konten die Rechte entziehen geht nur mit dem Verwaltungsschlüssel.</p>'))}
     ${karte("Neuen Admin einladen", `<form class="vw-einladen"><label class="rm-feld"><span>Bezeichnung (z. B. Vorname)</span><input name="notiz" maxlength="60" required></label>
       <div class="rm-fuss"><button class="knopf primaer">Einladungslink erstellen</button></div></form>
       ${neuerLink ? `<div class="vw-link"><p>Diesen Link an die Person schicken. Er gilt 7 Tage und nur einmal; beim Öffnen meldet sie sich mit Google an und erhält die Rechte.</p>
@@ -291,6 +293,68 @@ async function adminsLaden() {
 }
 function alertText(t) { const p = document.createElement("p"); p.className = "vw-warn"; p.textContent = t; $(".vw-admins").prepend(p); }
 
+// ---------- Forum-Moderation ----------
+async function forumLaden() {
+  const box = $(".vw-forum");
+  const r = await api("/admin/forum").catch(() => null);
+  if (!r || !r.ok) { box.innerHTML = '<p class="vw-leer">Forum konnte nicht geladen werden.</p>'; return; }
+  const { meldungen = [], gesperrt = [], zahlen = {}, bereiche = [] } = await r.json();
+  const zeitpunkt = (ts) => new Date(ts).toLocaleString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  box.innerHTML = `<ul class="vw-kacheln"><li><span class="vk-w">${zahlen.beitraege || 0}</span><span class="vk-n">Themen</span></li><li><span class="vk-w">${zahlen.antworten || 0}</span><span class="vk-n">Antworten</span></li><li><span class="vk-w">${zahlen.schreibende || 0}</span><span class="vk-n">Schreibende</span></li><li><span class="vk-w">${meldungen.length}</span><span class="vk-n">Offene Meldungen</span></li></ul>
+  <div class="vw-raster">
+  ${karte("Gemeldete Beiträge", meldungen.length ? `<ol class="vw-issues">${meldungen.map((m) => `<li class="vw-issue">
+    <p class="vi-kopf"><a href="forum.html#b=${m.beitrag}" target="_blank" rel="noopener">${esc(m.titel || "Beitrag")}</a> <span class="vi-label">${m.art === "a" ? "Antwort" : "Thema"}</span>${m.versteckt ? ' <span class="vi-label">ausgeblendet</span>' : ""}${m.gesperrt ? ' <span class="vi-label">Autor gesperrt</span>' : ""}</p>
+    <p class="vi-meta">${esc(m.name || "")} · ${m.n} ${m.n === 1 ? "Meldung" : "Meldungen"} · zuletzt ${zeitpunkt(m.zuletzt)}</p>
+    <blockquote class="vi-text">${esc((m.text || "(bereits gelöscht)").slice(0, 600))}</blockquote>
+    ${m.gruende ? `<p class="vi-meta">Gründe: ${esc(m.gruende.slice(0, 400))}</p>` : ""}
+    <p class="vi-aktionen"><button type="button" class="knopf fa-akt" data-aktion="loeschen" data-art="${m.art}" data-id="${m.ziel}">Beitrag löschen</button>
+    ${m.gesperrt ? "" : `<button type="button" class="knopf fa-akt" data-aktion="sperren" data-art="${m.art}" data-id="${m.ziel}">Autor sperren</button>`}
+    <button type="button" class="knopf leise fa-akt" data-aktion="verwerfen" data-art="${m.art}" data-id="${m.ziel}">Meldung verwerfen</button></p></li>`).join("")}</ol>`
+    : '<p class="vw-leer">Keine offenen Meldungen.</p>')}
+  ${karte("Bereiche", `<ol class="vw-bereiche">${bereiche.map((b, i) => `<li><span class="va-name">${esc(b.titel)}${b.nur_admin ? ' <span class="vi-label">nur Admins eröffnen</span>' : ""}<small>${esc(b.beschreibung || "")}</small></span>
+      <span class="va-knoepfe"><button type="button" class="knopf leise fb-akt" data-aktion="hoch" data-slug="${esc(b.slug)}"${i ? "" : " disabled"} aria-label="Nach oben">↑</button><button type="button" class="knopf leise fb-akt" data-aktion="runter" data-slug="${esc(b.slug)}"${i < bereiche.length - 1 ? "" : " disabled"} aria-label="Nach unten">↓</button>
+      <button type="button" class="knopf leise fb-bearbeiten" data-slug="${esc(b.slug)}">Bearbeiten</button><button type="button" class="knopf leise fb-akt" data-aktion="loeschen" data-slug="${esc(b.slug)}">Löschen</button></span></li>`).join("")}</ol>
+    <form class="vw-bereichform"><input type="hidden" name="slug"><p class="vw-notiz fb-modus">Neuen Bereich anlegen</p>
+      <label class="rm-feld"><span>Titel</span><input name="titel" maxlength="60" required placeholder="z. B. Fragen zur Prüfung"></label>
+      <label class="rm-feld"><span>Beschreibung</span><input name="beschreibung" maxlength="400"></label>
+      <label class="rm-feld"><span>Bezeichnung der Zustimmung (leer = «Hilfreich»)</span><input name="stimme" maxlength="40" placeholder="z. B. Betrifft mich auch"></label>
+      <label class="zeile"><input type="checkbox" name="nur_admin"> Nur Admins dürfen hier Themen eröffnen (Antworten bleiben offen)</label>
+      <div class="rm-fuss"><button class="knopf primaer">Speichern</button></div></form>
+    <p class="vw-notiz">Beim Löschen werden die Themen nach «Allgemein» verschoben.</p>`)}
+  ${karte("Gesperrte Namen", gesperrt.length ? `<ul class="vw-admliste">${gesperrt.map((g) => `<li><span class="va-name">${esc(g.name || "ohne Namen")}</span><span class="va-knoepfe"><button type="button" class="knopf leise fa-akt" data-aktion="entsperren" data-name="${esc(g.name || "")}">Entsperren</button></span></li>`).join("")}</ul>`
+    : '<p class="vw-leer">Niemand gesperrt.</p>') + '<p class="vw-notiz">Im Forum selbst können Admins jeden Beitrag löschen und Autoren sperren. Beiträge mit drei Meldungen werden automatisch ausgeblendet, bis sie hier geprüft sind.</p>')}
+  </div>`;
+  forumBereiche = bereiche; bereichFormular();
+}
+let forumBereiche = [];
+async function bereichAktion(b) {
+  if (b.dataset.aktion === "loeschen" && b.dataset.sicher !== "1") { b.dataset.sicher = "1"; b.textContent = "Wirklich?"; return; }
+  await api("/admin/forum-bereich", { method: "POST", body: JSON.stringify({ aktion: b.dataset.aktion, slug: b.dataset.slug }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+  forumLaden();
+}
+function bereichFormular() {
+  const f = $(".vw-bereichform"); if (!f) return;
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = { aktion: "speichern", slug: f.slug.value, titel: f.titel.value.trim(), beschreibung: f.beschreibung.value.trim(), stimme: f.stimme.value.trim(), nur_admin: f.nur_admin.checked };
+    await api("/admin/forum-bereich", { method: "POST", body: JSON.stringify(d), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+    forumLaden();
+  });
+  $(".vw-forum").querySelectorAll(".fb-bearbeiten").forEach((b) => b.addEventListener("click", () => {
+    const x = forumBereiche.find((y) => y.slug === b.dataset.slug); if (!x) return;
+    f.slug.value = x.slug; f.titel.value = x.titel; f.beschreibung.value = x.beschreibung || ""; f.stimme.value = x.stimme || ""; f.nur_admin.checked = !!x.nur_admin;
+    f.querySelector(".fb-modus").textContent = `«${x.titel}» bearbeiten`; f.titel.focus();
+  }));
+}
+async function forumAktion(b) {
+  if (["loeschen", "sperren"].includes(b.dataset.aktion) && b.dataset.sicher !== "1") { b.dataset.sicher = "1"; b.textContent = "Wirklich? Nochmals klicken"; return; }
+  b.disabled = true;
+  const pfad = b.dataset.aktion === "loeschen" ? "/forum/loeschen" : "/admin/forum";
+  const daten = { aktion: b.dataset.aktion, art: b.dataset.art, id: b.dataset.id, name: b.dataset.name };
+  await api(pfad, { method: "POST", body: JSON.stringify(daten), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+  forumLaden();
+}
+
 // ---------- Steuerung ----------
 wurzel.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -302,7 +366,10 @@ wurzel.addEventListener("click", (e) => {
     wurzel.querySelectorAll("[data-teil]").forEach((t) => { t.hidden = t.dataset.teil !== b.dataset.reiter; });
     if (b.dataset.reiter === "meldungen") meldungenLaden();
     if (b.dataset.reiter === "admins") adminsLaden();
+    if (b.dataset.reiter === "forum") forumLaden();
   }
+  else if (b.classList.contains("fa-akt")) forumAktion(b);
+  else if (b.classList.contains("fb-akt")) bereichAktion(b);
   else if (b.classList.contains("vi-akt")) issueAktion(b);
   else if (b.dataset.quelle != null) { filterQuelle = b.dataset.quelle; meldungenLaden(); }
   else if (b.dataset.zustand) { filterZustand = b.dataset.zustand; meldungenLaden(); }

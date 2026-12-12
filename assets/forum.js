@@ -1,0 +1,220 @@
+// Forum: Fragen und Diskussionen zum Stoff. Lesen öffentlich, Schreiben mit Anmeldung.
+// Ansicht über den Hash: #kategorie=…  bzw.  #b=ID (ein Thema mit Antworten).
+import { api, konto } from "./konto.js?v=166b5e24";
+
+// Bereiche kommen vom Server (Admins legen sie in der Verwaltung an)
+let BEREICHE = [];
+let KAT = {};
+const bereich = (slug) => BEREICHE.find((b) => b.slug === slug);
+const stimmeText = (kat) => bereich(kat)?.stimme || "Hilfreich";
+function bereicheSetzen(liste) { if (liste) { BEREICHE = liste; KAT = Object.fromEntries(liste.map((b) => [b.slug, b.titel])); } }
+const SORT = [["aktiv", "Aktiv"], ["neu", "Neu"], ["top", "Hilfreich"], ["offen", "Unbeantwortet"]];
+const wurzel = document.getElementById("forum");
+const zustand = { kategorie: "", sort: "aktiv", q: "", seite: 0 };
+let ich = null, admin = false;
+
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function zeit(ms) {
+  const s = (Date.now() - ms) / 1000;
+  if (s < 60) return "gerade eben";
+  if (s < 3600) return `vor ${Math.floor(s / 60)} min`;
+  if (s < 86400) return `vor ${Math.floor(s / 3600)} h`;
+  if (s < 7 * 86400) { const d = Math.floor(s / 86400); return d === 1 ? "gestern" : `vor ${d} Tagen`; }
+  return new Date(ms).toLocaleDateString("de-CH", { day: "numeric", month: "short", year: "numeric" });
+}
+// Text sicher setzen: Absätze, Zeilenumbrüche, Links; Formeln mit $…$ oder $$…$$ setzt KaTeX
+function textHtml(t) {
+  return esc(t).split(/\n{2,}/).map((abs) => "<p>" + abs
+    .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" rel="nofollow noopener ugc" target="_blank">$1</a>')
+    .replace(/\n/g, "<br>") + "</p>").join("");
+}
+function formeln(el) {
+  const los = () => window.renderMathInElement?.(el, {
+    delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
+    throwOnError: false,
+  });
+  if (window.renderMathInElement) los(); else addEventListener("load", los, { once: true });
+}
+async function holen(pfad, opt) {
+  const r = await api(pfad, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.fehler || "Der Server ist gerade nicht erreichbar.");
+  return j;
+}
+const post = (pfad, daten) => holen(pfad, { method: "POST", body: JSON.stringify(daten), headers: { "Content-Type": "text/plain" } });
+const anmelden = () => document.querySelector(".konto-knopf")?.click();
+
+// ---------- Liste ----------
+async function liste() {
+  const p = new URLSearchParams({ sort: zustand.sort, seite: zustand.seite });
+  if (zustand.kategorie) p.set("kategorie", zustand.kategorie);
+  if (zustand.q) p.set("q", zustand.q);
+  wurzel.querySelector(".fo-liste").innerHTML = '<p class="fo-leer">Wird geladen …</p>';
+  let j;
+  try { j = await holen("/forum?" + p); } catch (e) { wurzel.querySelector(".fo-liste").innerHTML = `<p class="fo-leer">Das Forum ist im Moment nicht erreichbar. Bitte später nochmals versuchen.</p>`; return; }
+  ich = j.ich; admin = j.admin; bereicheSetzen(j.bereiche);
+  const zahl = Object.fromEntries(j.zahlen.map((z) => [z.kategorie, z.n]));
+  // Übersicht der Bereiche über der Liste (nur in «Alle Themen», erste Seite, ohne Suche)
+  const ueb = wurzel.querySelector(".fo-bereiche");
+  ueb.hidden = !!(zustand.kategorie || zustand.q || zustand.seite);
+  ueb.innerHTML = BEREICHE.map((b) => `<li><button type="button" data-kat="${esc(b.slug)}"><span class="fb-t">${esc(b.titel)}</span>${b.beschreibung ? `<span class="fb-b">${esc(b.beschreibung)}</span>` : ""}<span class="fb-n">${zahl[b.slug] || 0} ${zahl[b.slug] === 1 ? "Thema" : "Themen"}</span></button></li>`).join("");
+  const gesamt = j.zahlen.reduce((s, z) => s + z.n, 0);
+  wurzel.querySelector(".fo-kategorien").innerHTML = [["", "Alle Themen", gesamt], ...Object.entries(KAT).map(([k, n]) => [k, n, zahl[k] || 0])]
+    .map(([k, n, z]) => `<li><button type="button" data-kat="${k}"${k === zustand.kategorie ? ' aria-current="true"' : ""}><span>${esc(n)}</span><span class="fo-z">${z}</span></button></li>`).join("");
+  wurzel.querySelector(".fo-titel-kat").textContent = zustand.kategorie ? KAT[zustand.kategorie] : "Alle Themen";
+  const besch = wurzel.querySelector(".fo-beschreibung");
+  besch.textContent = bereich(zustand.kategorie)?.beschreibung || ""; besch.hidden = !besch.textContent;
+  wurzel.querySelector(".fo-listentitel").textContent = zustand.kategorie || zustand.q ? "" : "Neueste Diskussionen";
+  const ul = wurzel.querySelector(".fo-liste");
+  if (!j.beitraege.length) {
+    ul.innerHTML = `<p class="fo-leer">${zustand.q ? "Keine Treffer." : "Noch keine Beiträge in dieser Kategorie. Stell die erste Frage."}</p>`;
+  } else {
+    ul.innerHTML = j.beitraege.map((b) => `<li class="fo-eintrag${b.versteckt ? " fo-versteckt" : ""}"><a href="#b=${b.id}">
+      <span class="fo-zahlen"><span class="fo-antw${b.geloest ? " geloest" : ""}" title="${b.geloest ? "Gelöst" : "Antworten"}"><b>${b.antworten}</b>${b.geloest ? "gelöst" : b.antworten === 1 ? "Antwort" : "Antworten"}</span></span>
+      <span class="fo-inhalt"><span class="fo-et">${esc(b.titel)}</span>
+      <span class="fo-auszug">${esc(b.auszug.replace(/\s+/g, " "))}</span>
+      <span class="fo-meta"><span class="fo-kat">${esc(KAT[b.kategorie] || "")}</span><span>${esc(b.name)}</span><span>${zeit(b.letzte)}</span>${b.punkte ? `<span>${b.punkte} × ${esc(stimmeText(b.kategorie))}</span>` : ""}${b.versteckt ? "<span>ausgeblendet</span>" : ""}</span></span>
+    </a></li>`).join("") + (j.weiter || zustand.seite ? `<li class="fo-seiten">${zustand.seite ? '<button type="button" class="knopf" data-seite="-1">Neuere</button>' : ""}${j.weiter ? '<button type="button" class="knopf" data-seite="1">Ältere</button>' : ""}</li>` : "");
+    formeln(ul);
+  }
+  kopfzeile();
+}
+
+function kopfzeile() {
+  const box = wurzel.querySelector(".fo-ich");
+  if (!konto()) {
+    box.innerHTML = 'Lesen ist offen. Zum Schreiben <button type="button" class="textknopf fo-anmelden">anmelden</button>.';
+  } else if (ich?.gesperrt) {
+    box.textContent = "Dein Konto ist für das Forum gesperrt.";
+  } else {
+    box.innerHTML = ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>. <button type="button" class="textknopf fo-name">Anderen Namen erzeugen</button>`
+      : "Beim ersten Beitrag erhältst du automatisch einen Namen.";
+  }
+}
+
+// ---------- Thema ----------
+async function thema(id) {
+  const ansicht = wurzel.querySelector(".fo-thema");
+  ansicht.innerHTML = '<p class="fo-leer">Wird geladen …</p>';
+  let j;
+  try { j = await holen("/forum/b/" + id); } catch (e) { ansicht.innerHTML = `<p><a href="#" class="fo-zurueck">‹ Alle Themen</a></p><p class="fo-leer">${esc(e.message)}</p>`; return; }
+  ich = j.ich; admin = j.admin; bereicheSetzen(j.bereiche);
+  const b = j.beitrag, gestimmt = new Set(j.gestimmt);
+  const aktionen = (art, x) => `<div class="fo-aktionen">
+    <button type="button" class="fo-hilfreich${gestimmt.has(art + x.id) ? " an" : ""}" data-art="${art}" data-id="${x.id}"${x.eigen ? " disabled" : ""} aria-pressed="${gestimmt.has(art + x.id)}">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4l5 6h-3.2v6H8.2v-6H5z" fill="currentColor"/></svg>${art === "b" ? stimmeText(b.kategorie) : "Hilfreich"} <span>${x.punkte}</span></button>
+    ${art === "a" && b.eigen ? `<button type="button" class="fo-loesung" data-id="${x.id}">${b.loesung === x.id ? "Lösung aufheben" : "Als Lösung markieren"}</button>` : ""}
+    ${!x.eigen ? `<button type="button" class="fo-melden" data-art="${art}" data-id="${x.id}">Melden</button>` : ""}
+    ${x.eigen || admin ? `<button type="button" class="fo-loeschen" data-art="${art}" data-id="${x.id}">Löschen</button>` : ""}
+    ${admin && !x.eigen ? `<button type="button" class="fo-sperren" data-art="${art}" data-id="${x.id}">Autor sperren</button>` : ""}
+  </div>`;
+  const loesungZuerst = [...j.antworten].sort((x, y) => (y.id === b.loesung) - (x.id === b.loesung));
+  ansicht.innerHTML = `<p><a href="#${zustand.kategorie ? "kategorie=" + zustand.kategorie : ""}" class="fo-zurueck">‹ ${esc(zustand.kategorie ? KAT[zustand.kategorie] : "Alle Themen")}</a></p>
+    <article class="fo-beitrag${b.versteckt ? " fo-versteckt" : ""}">
+      <p class="fo-meta"><a class="fo-kat" href="#kategorie=${b.kategorie}">${esc(KAT[b.kategorie] || "")}</a><span>${esc(b.name)}</span><span>${zeit(b.erstellt)}</span>${b.versteckt ? "<span>wegen Meldungen ausgeblendet</span>" : ""}</p>
+      <h2>${esc(b.titel)}</h2>
+      <div class="fo-text">${textHtml(b.text)}</div>
+      ${aktionen("b", b)}
+    </article>
+    <h3 class="fo-antwortzahl">${j.antworten.length} ${j.antworten.length === 1 ? "Antwort" : "Antworten"}</h3>
+    <ol class="fo-antworten">${loesungZuerst.map((a) => `<li class="fo-antwort${a.id === b.loesung ? " ist-loesung" : ""}${a.versteckt ? " fo-versteckt" : ""}" id="a${a.id}">
+      ${a.id === b.loesung ? '<p class="fo-loesung-marke">Lösung</p>' : ""}
+      <p class="fo-meta"><span>${esc(a.name)}</span><span>${zeit(a.erstellt)}</span>${a.versteckt ? "<span>ausgeblendet</span>" : ""}</p>
+      <div class="fo-text">${textHtml(a.text)}</div>${aktionen("a", a)}</li>`).join("")}</ol>
+    <div class="fo-antworten-form">${schreibform("antwort")}</div>`;
+  formeln(ansicht);
+  formularVerdrahten(ansicht.querySelector(".fo-form"), async (d) => { await post(`/forum/b/${b.id}/antwort`, d); thema(b.id); });
+}
+
+// ---------- Schreiben ----------
+function schreibform(art) {
+  if (!konto()) return `<div class="fo-hinweis"><p>${art === "antwort" ? "Zum Antworten" : "Zum Schreiben"} bitte anmelden. Dein Name im Forum wird automatisch erzeugt; dein echter Name erscheint nie.</p><button type="button" class="knopf primaer fo-anmelden">Anmelden</button></div>`;
+  if (ich?.gesperrt) return '<div class="fo-hinweis"><p>Dein Konto ist für das Forum gesperrt.</p></div>';
+  const kat = art === "thema" ? `<label class="fo-feld"><span>Bereich</span><select name="kategorie">${BEREICHE.filter((b) => !b.nur_admin || admin).map((b) => `<option value="${esc(b.slug)}"${b.slug === (zustand.kategorie || "allgemein") ? " selected" : ""}>${esc(b.titel)}</option>`).join("")}</select></label>
+    <label class="fo-feld"><span>Titel</span><input name="titel" maxlength="140" required placeholder="Worum geht es? Möglichst konkret."></label>` : "";
+  return `<form class="fo-form" novalidate>${art === "antwort" ? '<h3 class="fo-formtitel">Antworten</h3>' : ""}${kat}
+    <label class="fo-feld"><span>${art === "thema" ? "Frage oder Beitrag" : "Deine Antwort"}</span><textarea name="text" rows="${art === "thema" ? 8 : 5}" maxlength="8000" required placeholder="Formeln mit $…$ oder $$…$$, zum Beispiel $F = ma$."></textarea></label>
+    <div class="fo-vorschau" hidden></div>
+    <p class="fo-regeln-kurz">Sachlich und respektvoll, keine persönlichen Daten. <a href="#regeln">Regeln</a></p>
+    <div class="fo-formfuss"><button type="submit" class="knopf primaer">${art === "thema" ? "Veröffentlichen" : "Antwort senden"}</button><button type="button" class="knopf fo-vorschau-knopf">Vorschau</button><p class="fo-status" role="status" aria-live="polite"></p></div></form>`;
+}
+function formularVerdrahten(form, senden) {
+  if (!form) return;
+  const status = form.querySelector(".fo-status"), vorschau = form.querySelector(".fo-vorschau");
+  form.querySelector(".fo-vorschau-knopf").addEventListener("click", () => {
+    vorschau.hidden = !vorschau.hidden;
+    if (!vorschau.hidden) { vorschau.innerHTML = textHtml(form.text.value) || "<p>Noch kein Text.</p>"; formeln(vorschau); }
+  });
+  form.text.addEventListener("input", () => { if (!vorschau.hidden) { vorschau.innerHTML = textHtml(form.text.value); formeln(vorschau); } });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if ((d.titel !== undefined && d.titel.trim().length < 5) || d.text.trim().length < (d.titel !== undefined ? 10 : 2)) { status.textContent = "Bitte Titel und Text ausfüllen."; return; }
+    const knopf = form.querySelector("[type=submit]"); knopf.disabled = true; status.textContent = "Wird gesendet …";
+    try { await senden(d); } catch (err) { status.textContent = err.message; knopf.disabled = false; }
+  });
+}
+function neuesThema() {
+  const dlg = document.getElementById("fo-neu");
+  dlg.querySelector(".fo-neu-inhalt").innerHTML = schreibform("thema");
+  formularVerdrahten(dlg.querySelector(".fo-form"), async (d) => {
+    const j = await post("/forum/b", d);
+    dlg.close(); location.hash = "b=" + j.id;
+  });
+  dlg.querySelector(".fo-anmelden")?.addEventListener("click", () => { dlg.close(); anmelden(); });
+}
+
+// ---------- Ereignisse ----------
+wurzel.addEventListener("click", async (e) => {
+  const t = e.target.closest("button, a");
+  if (!t) return;
+  if (t.matches("[data-kat]")) { zustand.kategorie = t.dataset.kat; zustand.seite = 0; location.hash = t.dataset.kat ? "kategorie=" + t.dataset.kat : ""; if (!t.dataset.kat) route(); return; }
+  if (t.matches("[data-sort]")) { zustand.sort = t.dataset.sort; zustand.seite = 0; wurzel.querySelectorAll("[data-sort]").forEach((x) => x.classList.toggle("aktiv", x === t)); liste(); return; }
+  if (t.matches("[data-seite]")) { zustand.seite = Math.max(0, zustand.seite + +t.dataset.seite); liste(); scrollTo({ top: 0 }); return; }
+  if (t.matches(".fo-anmelden")) { anmelden(); return; }
+  if (t.matches(".fo-neu-knopf")) { neuesThema(); return; }
+  if (t.matches(".fo-name")) {
+    try { const j = await post("/forum/ich", { neu: true }); ich = { ...(ich || {}), name: j.name }; kopfzeile(); } catch (err) { alert(err.message); }
+    return;
+  }
+  const id = t.dataset.id, art = t.dataset.art;
+  try {
+    if (t.matches(".fo-hilfreich")) {
+      if (!konto()) return anmelden();
+      const j = await post("/forum/hilfreich", { art, id });
+      const n = t.querySelector("span"); n.textContent = +n.textContent + (j.an ? 1 : -1);
+      t.classList.toggle("an", j.an); t.setAttribute("aria-pressed", j.an);
+    } else if (t.matches(".fo-loesung")) {
+      await post("/forum/loesung", { id }); thema(aktuellesThema());
+    } else if (t.matches(".fo-melden")) {
+      if (!konto()) return anmelden();
+      const grund = prompt("Was verstösst gegen die Regeln? (kurz)");
+      if (grund === null) return;
+      await post("/forum/melden", { art, id, grund });
+      t.textContent = "Gemeldet"; t.disabled = true;
+    } else if (t.matches(".fo-loeschen, .fo-sperren")) {
+      if (t.dataset.sicher !== "1") { t.dataset.sicher = "1"; t.textContent = t.matches(".fo-loeschen") ? "Wirklich löschen?" : "Wirklich sperren?"; return; }
+      if (t.matches(".fo-loeschen")) {
+        await post("/forum/loeschen", { art, id });
+        if (art === "b") location.hash = zustand.kategorie ? "kategorie=" + zustand.kategorie : ""; else thema(aktuellesThema());
+      } else { await post("/admin/forum", { aktion: "sperren", art, id }); t.textContent = "Gesperrt"; t.disabled = true; }
+    }
+  } catch (err) { alert(err.message); }
+});
+wurzel.querySelector(".fo-suche")?.addEventListener("submit", (e) => {
+  e.preventDefault(); zustand.q = e.target.q.value.trim(); zustand.seite = 0; liste();
+});
+
+const aktuellesThema = () => +(location.hash.match(/b=(\d+)/) || [])[1];
+function route() {
+  const id = aktuellesThema();
+  const k = (location.hash.match(/kategorie=([a-z0-9-]+)/) || [])[1];
+  if (location.hash === "#regeln") { wurzel.querySelector("#regeln")?.scrollIntoView(); return; }
+  wurzel.classList.toggle("zeigt-thema", !!id);
+  if (id) { thema(id); scrollTo({ top: 0 }); return; }
+  if (k !== undefined || !location.hash) zustand.kategorie = k || "";
+  liste();
+}
+addEventListener("hashchange", route);
+addEventListener("p1-konto-geaendert", route);
+route();

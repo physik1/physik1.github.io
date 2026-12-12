@@ -361,7 +361,7 @@ document.querySelectorAll(".inhalt.karten, .ki-liste, .gk-liste, .kf-liste").for
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen, .konto-oeffnen, .einst-oeffnen").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen, .konto-oeffnen, .einst-oeffnen, .fo-neu-knopf").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {
