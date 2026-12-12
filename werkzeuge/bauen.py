@@ -103,7 +103,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 
 
 def _fuss() -> str:
-    kap = "".join(f'<li><a href="{sl}.html">{n}&#8194;{html.escape(t)}</a></li>' for sl, n, t, _ in KAPITEL)
+    kap = "".join(f'<li><a href="{sl}.html">{f"{n}&#8194;" if str(n).isdigit() else ""}{html.escape(t)}</a></li>' for sl, n, t, _ in KAPITEL)
     return ('<footer class="fuss"><div class="innen">'
             '<div class="fuss-marke"><p class="fm-titel">Physik I</p><p>Klassische Mechanik und Thermodynamik mit Herleitungen, '
             'Simulationen und Kontrollfragen.</p></div>'
