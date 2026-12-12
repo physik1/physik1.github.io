@@ -30,8 +30,10 @@ async function abgleichen() {
   try { r = await api("/fortschritt"); } catch { return; }
   if (r.status === 401) { schreibenJSON(KONTO, null); anzeigen(); return; }
   if (!r.ok) return;
-  const { daten = {}, admin } = await r.json();
-  const k = konto(); if (k && k.admin !== admin) { k.admin = admin; schreibenJSON(KONTO, k); }
+  const { daten = {}, admin, ablauf } = await r.json();
+  // Sitzung gleitend verlängert: neues Ablaufdatum übernehmen, damit man angemeldet bleibt
+  const k = konto();
+  if (k && (k.admin !== admin || (ablauf && ablauf > k.ablauf))) { k.admin = admin; if (ablauf > k.ablauf) k.ablauf = ablauf; schreibenJSON(KONTO, k); }
   const lokal = lesenJSON(SPEICHER, {});
   let neuLokal = false, neuServer = false;
   for (const [id, v] of Object.entries(daten)) {

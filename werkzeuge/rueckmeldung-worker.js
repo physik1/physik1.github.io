@@ -27,7 +27,7 @@ const SKRIPT_LABEL = { Fehler: "fehler", Vorschlag: "vorschlag", Unklar: "questi
 const ARTEN = ["Fehler", "Unklar", "Vorschlag", "Lob"];
 // SHA-256 des Verwaltungsschlüssels (der Schlüssel selbst steht nirgends im Code)
 const ADMIN_HASH = "4cd89c5685b94ebdbbd2e6b09ee47eebcb5717123574d98748ee4618eaacd382";
-const SITZUNG_TAGE = 180;
+const SITZUNG_TAGE = 365; // gleitend: jede Nutzung verlängert die Sitzung wieder auf ein Jahr
 
 const entschaerfen = (t) => String(t || "").replace(/\r/g, "").replace(/@/g, "@​").trim();
 const kurz = (t, n) => String(t ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
@@ -90,7 +90,7 @@ async function googlePruefen(token, clientId) {
 async function nutzerVon(req, env) {
   const m = (req.headers.get("Authorization") || "").match(/^Bearer ([0-9a-f]{64})$/);
   if (!m) return null;
-  const s = await env.DB.prepare("SELECT s.sub, n.admin FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
+  const s = await env.DB.prepare("SELECT s.sub, s.hash, s.ablauf, n.admin FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
     .bind(await sha256(m[1]), Date.now()).first();
   return s || null;
 }
@@ -347,6 +347,12 @@ export default {
           ]);
           return antwort(200, { ok: true }, cors);
         }
+        // Angemeldet bleiben: bei jeder Nutzung (höchstens einmal pro Tag) die Sitzung verlängern
+        let ablauf = nutzer.ablauf;
+        if (ablauf - Date.now() < (SITZUNG_TAGE - 1) * 864e5) {
+          ablauf = Date.now() + SITZUNG_TAGE * 864e5;
+          await env.DB.prepare("UPDATE sitzungen SET ablauf = ? WHERE hash = ?").bind(ablauf, nutzer.hash).run();
+        }
         const alt = await env.DB.prepare("SELECT daten FROM fortschritt WHERE sub = ?").bind(nutzer.sub).first();
         let daten = {}; try { daten = JSON.parse(alt?.daten || "{}"); } catch {}
         if (req.method === "PUT") {
@@ -362,7 +368,7 @@ export default {
             env.DB.prepare("UPDATE nutzer SET zuletzt = ? WHERE sub = ?").bind(Date.now(), nutzer.sub),
           ]);
         }
-        return antwort(200, { ok: true, daten, admin: !!nutzer.admin }, cors);
+        return antwort(200, { ok: true, daten, admin: !!nutzer.admin, ablauf }, cors);
       }
       if (pfad === "/admin/beanspruchen" && req.method === "POST") {
         const key = req.headers.get("X-Verwaltung") || "";

@@ -2,7 +2,7 @@
 // Gespeichert im Browser (p1-einstellungen); mit Anmeldung zusätzlich beim Konto, damit sie auf
 // allen Geräten gleich sind (die neuere Fassung gewinnt). Angewendet werden sie schon im <head>
 // durch ein kleines Skript (window.p1Einst), damit beim Laden nichts aufblitzt.
-import { api, konto, kontoEntfernen } from "./konto.js?v=be055459";
+import { api, konto, kontoEntfernen } from "./konto.js?v=951aca9d";
 
 const SPEICHER = "p1-einstellungen", FORTSCHRITT = "physik1-fortschritt-v1";
 const STANDARD = { design: "auto", schrift: "normal", bewegung: "auto", tempo: 0.5, statistik: "an" };

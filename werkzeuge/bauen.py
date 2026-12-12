@@ -580,7 +580,7 @@ def datenschutz() -> str:
 </ul>
 <p>Zusätzlich zählt Cloudflare Web Analytics Seitenaufrufe ohne Cookies und ohne Fingerprinting.</p>
 <h2 id="ds-konto">Freiwillige Anmeldung</h2>
-<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest. Gespeichert werden nur die anonyme Kennung, die Google für diese Website ausgibt, die Liste der gelösten Fragen, die Einstellungen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert.</p>
+<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest. Gespeichert werden nur die anonyme Kennung, die Google für diese Website ausgibt, die Liste der gelösten Fragen, die Einstellungen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert. Die Anmeldung bleibt in diesem Browser bestehen, bis du dich abmeldest oder die Website ein Jahr lang nicht nutzt.</p>
 <p>In den Einstellungen lässt sich das Konto samt gespeichertem Fortschritt und Einstellungen jederzeit vollständig löschen.</p>
 <h2 id="ds-einstellungen">Einstellungen</h2>
 <p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>
