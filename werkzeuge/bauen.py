@@ -56,11 +56,14 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/auto-render.min.js"></script>
 <script type="module" src="assets/main.js"></script>
+<script type="module" src="assets/statistik.js"></script>
+<script type="module" src="assets/konto.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}}'></script>
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
 <a class="marke" href="index.html" aria-label="Physik I, Startseite"><svg class="signet" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" transform="rotate(-25 16 16)" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="25.93" cy="11.37" r="2.6" fill="currentColor"/><path d="M9.19 11.92 L15.25 7.50" stroke="var(--akzent,#1a66d9)" stroke-width="1.9" stroke-linecap="round"/><path d="M18.08 5.44 L15.31 10.30 L12.60 6.58 Z" fill="var(--akzent,#1a66d9)"/><circle cx="9.19" cy="11.92" r="3.1" fill="var(--akzent,#1a66d9)" stroke="#fff" stroke-width="1.4"/></svg><span class="marke-wort">Physik I</span></a>
+<button class="konto-knopf konto-oeffnen" type="button" data-dialog="konto" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 16.5c.9-3 3.4-4.6 6.2-4.6s5.3 1.6 6.2 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Anmelden</span></button>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Kapitel</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
 {nav}
@@ -77,9 +80,11 @@ def _fuss() -> str:
             f'<div><p class="fuss-kopf">Kapitel</p><ul>{kap}</ul></div>'
             '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">Aufbau eines Abschnitts</a></li>'
             '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Grundgleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
-            '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div>'
+            '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li>'
+            '<li class="konto-nur" hidden><button type="button" class="konto-oeffnen fuss-rm" data-dialog="konto" aria-haspopup="dialog">Anmelden und Fortschritt synchronisieren</button></li>'
+            '<li class="verwaltung-nur" hidden><a href="verwaltung.html">Verwaltung</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
-            'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert. Seitenaufrufe werden anonym und ohne Cookies gezählt.</p>'
+            'Der Lernfortschritt wird in diesem Browser gespeichert, mit freiwilliger Anmeldung auch geräteübergreifend. Die Nutzung wird anonym und ohne Cookies ausgewertet (<a href="datenschutz.html">Datenschutz</a>).</p>'
             '</div></footer>')
 
 
@@ -103,7 +108,13 @@ RUECKMELDUNG = (
     '<div class="rm-fuss"><button type="submit" class="knopf primaer">Senden</button><p class="rm-status" role="status" aria-live="polite"></p></div>'
     '</form></div></dialog>'
 )
-FUSS = _fuss() + RUECKMELDUNG
+KONTO = (
+    '<dialog class="ki-dialog konto-dialog" id="konto" aria-label="Konto"><div class="ki-dinnen">'
+    '<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
+    '<p class="ki-kat">Konto</p><h3 class="ki-dtitel">Fortschritt auf allen Geräten</h3>'
+    '<div class="konto-inhalt"></div></div></dialog>'
+)
+FUSS = _fuss() + RUECKMELDUNG + KONTO
 
 # Rückmeldung zum Skript-PDF (Startseite, Bereich «Das Skript»), landet als Issue im Skript-Repo
 SKRIPT_RUECKMELDUNG = (
@@ -532,11 +543,78 @@ def nachbearbeiten(html_: str, slug: str | None = None) -> str:
     return _zeilenabstand(_zusammenfassung(html_, slug))
 
 
+def datenschutz() -> str:
+    inhalt = """<article class="lesen schmal-seite">
+<p class="kicker">Physik I</p><h1>Datenschutz</h1>
+<p>Diese Website ist ein inoffizielles Lernangebot von Studierenden. Sie verwendet keine Cookies, keine Werbung und keine Tracker von Drittanbietern. Die Website selbst liegt bei GitHub Pages; die Auswertung und die freiwilligen Konten laufen über Cloudflare, die Daten liegen in einer Datenbank in der EU.</p>
+<h2 id="ds-lokal">Lernfortschritt im Browser</h2>
+<p>Beantwortete Fragen und gelöste Aufgaben werden im lokalen Speicher des Browsers abgelegt. Diese Daten verlassen das Gerät nur, wenn du dich anmeldest. Sie lassen sich über die Browsereinstellungen («Websitedaten löschen») entfernen.</p>
+<h2 id="ds-statistik">Anonyme Nutzungsstatistik</h2>
+<p>Um die Inhalte zu verbessern, wird ausgewertet, welche Teile der Website genutzt werden: aufgerufene Seiten, gelesene Abschnitte, bediente Simulationen, beantwortete Fragen (richtig oder falsch), geöffnete Erklärungen, Suchbegriffe der Formelsammlung, Aufrufe des Skripts sowie Verweildauer und Scrolltiefe.</p>
+<ul>
+<li>Gespeichert werden dazu eine zufällige Kennung, die nur für den aktuellen Browser-Tab gilt, das Land (aus der Verbindung abgeleitet), die Geräteklasse (Handy, Tablet, Computer) und die Browserfamilie.</li>
+<li>Nicht gespeichert werden IP-Adressen, Namen, E-Mail-Adressen oder Kennungen, die über einen Besuch hinaus bestehen.</li>
+<li>Die Rohdaten werden nach 400 Tagen gelöscht. Einsicht haben nur die Betreiber der Website.</li>
+</ul>
+<p>Zusätzlich zählt Cloudflare Web Analytics Seitenaufrufe ohne Cookies und ohne Fingerprinting.</p>
+<h2 id="ds-konto">Freiwillige Anmeldung</h2>
+<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest. Gespeichert werden nur die anonyme Kennung, die Google für diese Website ausgibt, die Liste der gelösten Fragen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert.</p>
+<p>Im Konto-Dialog lässt sich das Konto samt gespeichertem Fortschritt jederzeit vollständig löschen.</p>
+<h2 id="ds-rueckmeldung">Rückmeldungen</h2>
+<p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Bitte keine persönlichen Angaben in den Text schreiben.</p>
+</article>"""
+    return (kopf("Datenschutz · Physik I", "Welche Daten die Website Physik I speichert und wofür.", None)
+            + '<main class="startseite textseite">\n' + inhalt + "\n</main>\n" + FUSS)
+
+
+def verwaltung() -> str:
+    inhalt = """<div class="vw" id="vw">
+<header class="vw-kopf"><div><p class="kicker">Physik I</p><h1>Verwaltung</h1></div>
+<div class="vw-steuer" hidden><div class="vw-seg" role="group" aria-label="Zeitraum">
+<button type="button" data-tage="1">24 h</button><button type="button" data-tage="7">7 Tage</button><button type="button" data-tage="30" class="aktiv">30 Tage</button><button type="button" data-tage="90">90 Tage</button><button type="button" data-tage="365">1 Jahr</button></div>
+<button type="button" class="knopf vw-neu">Aktualisieren</button></div></header>
+<nav class="vw-reiter" hidden><button type="button" class="aktiv" data-reiter="statistik">Statistik</button><button type="button" data-reiter="meldungen">Rückmeldungen und Issues</button></nav>
+<div class="vw-zugang" hidden></div>
+<div class="vw-statistik" data-teil="statistik"></div>
+<div class="vw-meldungen" data-teil="meldungen" hidden></div>
+</div>
+<script type="module" src="assets/verwaltung.js"></script>"""
+    k = kopf("Verwaltung · Physik I", "Verwaltung", None).replace('<meta name="description"', '<meta name="robots" content="noindex, nofollow">\n<meta name="description"', 1)
+    return k + '<main class="vw-seite">\n' + inhalt + "\n</main>\n" + FUSS
+
+
+def fragen_index() -> None:
+    """assets/fragen.json: Kennung → [Seite, Abschnitt, Kurztext] für die Verwaltung."""
+    import json
+    aus = {}
+    weg = lambda t: re.sub(r" ([.,;:?!])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))).strip()
+    for slug, *_r in KAPITEL:
+        s = (WURZEL / f"{slug}.html").read_text(encoding="utf-8")
+        for m in re.finditer(r'<div class="(mc[^"]*|zahl)" data-id="([^"]+)"([^>]*)>', s):
+            vor = s[:m.start()]
+            h2 = re.findall(r'<h2 id="[^"]*"[^>]*>(.*?)</h2>', vor, re.S)
+            abschnitt = weg(h2[-1]) if h2 else ""
+            if m.group(1).startswith("mc"):
+                f = re.search(r'<p class="f">(.*?)</p>', s[m.end():m.end() + 3000], re.S)
+                text = weg(f.group(1)) if f else ""
+            else:
+                ue = vor.rfind('class="uebung')
+                t = re.search(r'<h3[^>]*>(.*?)</h3>', s[ue:m.start()], re.S) if ue > 0 and m.group(2).startswith("ue") else None
+                titel = re.search(r'data-titel="([^"]*)"', m.group(3))
+                f = re.search(r'<p class="f">(.*?)</p>', s[m.end():m.end() + 2000], re.S)
+                text = " · ".join(x for x in [weg(t.group(1)) if t else "", titel.group(1) if titel else "", "" if t else (weg(f.group(1)) if f else "")] if x)
+            aus[m.group(2)] = [slug, abschnitt, text[:160]]
+    (WURZEL / "assets" / "fragen.json").write_text(json.dumps(aus, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main() -> None:
     (WURZEL / "index.html").write_text(nachbearbeiten(startseite()), encoding="utf-8")
     for i, (slug, *_r) in enumerate(KAPITEL):
         (WURZEL / f"{slug}.html").write_text(nachbearbeiten(kapitelseite(i), slug), encoding="utf-8")
     (WURZEL / "formelsammlung.html").write_text(nachbearbeiten(formelsammlung()), encoding="utf-8")
+    (WURZEL / "datenschutz.html").write_text(datenschutz(), encoding="utf-8")
+    (WURZEL / "verwaltung.html").write_text(verwaltung(), encoding="utf-8")
+    fragen_index()
     print("Seiten erzeugt:", 2 + len(KAPITEL))
 
 

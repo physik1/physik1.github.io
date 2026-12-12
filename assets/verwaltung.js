@@ -1,0 +1,240 @@
+// Verwaltung: Nutzungsstatistik und Rückmeldungen (nur mit Verwaltungsschlüssel oder Admin-Konto).
+import { api, konto, verwaltungsSchluessel } from "./konto.js";
+
+const KAP = {
+  index: "Startseite", einfuehrung: "1 Einführung", kinematik: "2 Kinematik", dynamik: "3 Dynamik",
+  erhaltungsgroessen: "4 Erhaltungsgrössen", "starre-koerper": "5 Starre Körper", schwingungen: "6 Schwingungen",
+  thermodynamik: "7 Thermodynamik", formelsammlung: "Formelsammlung", datenschutz: "Datenschutz", verwaltung: "Verwaltung",
+};
+const ART = {
+  genauer: "Genauer erklärt", kernidee: "Kernidee", "formel-herleitung": "Herleitung (Formelsammlung)", overlay: "Overlay",
+  hinweis: "Tipp", loesungsweg: "Lösungsweg", aufgeklappt: "Aufgeklappt", "rueckmeldung-geoeffnet": "Rückmeldeformular",
+  aufruf: "Seitenaufruf", frage: "Frage", aufgabe: "Aufgabe", vorhersage: "Vorhersage", "sim-bedient": "Simulation bedient",
+  "sim-gesehen": "Simulation gesehen", pdf: "Skript-PDF", "link-extern": "Externer Link", suche: "Suche", rechner: "Rechner",
+  "rueckmeldung-gesendet": "Rückmeldung gesendet",
+};
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const zahl = (n) => (+n || 0).toLocaleString("de-CH");
+const prozent = (a, b) => (b ? Math.round((100 * a) / b) + " %" : "–");
+const seiteName = (s) => KAP[s] || s || "–";
+function dauer(s) {
+  s = Math.round(+s || 0);
+  if (s < 60) return s + " s";
+  if (s < 3600) return Math.floor(s / 60) + " min " + (s % 60 ? (s % 60) + " s" : "");
+  return (s / 3600).toFixed(1) + " h";
+}
+const zeit = (ts) => new Date(ts).toLocaleString("de-CH", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const datum = (iso) => new Date(iso).toLocaleDateString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", year: "numeric" });
+
+let tage = 30, fragenText = {}, daten = null, meldungen = null;
+const wurzel = $("#vw");
+
+// ---------- Tooltip ----------
+const tip = document.createElement("div");
+tip.className = "vw-tip"; tip.hidden = true; document.body.append(tip);
+wurzel.addEventListener("pointerover", (e) => {
+  const z = e.target.closest("[data-tip]"); if (!z) return;
+  tip.innerHTML = z.dataset.tip; tip.hidden = false;
+});
+wurzel.addEventListener("pointermove", (e) => {
+  if (tip.hidden) return;
+  const b = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(innerWidth - b - 8, Math.max(8, e.clientX - b / 2)) + "px";
+  tip.style.top = (e.clientY - h - 14 < 8 ? e.clientY + 18 : e.clientY - h - 14) + "px";
+});
+wurzel.addEventListener("pointerout", (e) => { if (e.target.closest("[data-tip]") && !e.relatedTarget?.closest?.("[data-tip]")) tip.hidden = true; });
+
+// ---------- Bausteine ----------
+function karte(titel, inhalt, extra = "", breit = false) {
+  return `<section class="vw-karte${breit ? " breit" : ""}"><header><h2>${titel}</h2>${extra}</header>${inhalt}</section>`;
+}
+function liste(zeilen, { max, wert = (z) => z.n, label = (z) => esc(z.ziel || "–"), sub = () => "", tipp, leer = "Noch keine Daten." } = {}) {
+  if (!zeilen.length) return `<p class="vw-leer">${leer}</p>`;
+  const m = max ?? Math.max(1, ...zeilen.map(wert));
+  return `<ol class="vw-balken">${zeilen.map((z) => {
+    const w = wert(z);
+    return `<li data-tip="${esc(tipp ? tipp(z) : `${label(z)}: <b>${zahl(w)}</b>`)}"><span class="vb-label">${label(z)}${sub(z) ? `<small>${sub(z)}</small>` : ""}</span>
+      <span class="vb-spur"><i style="width:${((100 * w) / m).toFixed(1)}%"></i></span><span class="vb-wert">${zahl(w)}</span></li>`;
+  }).join("")}</ol>`;
+}
+function saeulen(reihe, { x, y, xLabel = (r) => r[x], tipp, hoehe = 180, alle = false }) {
+  if (!reihe.length) return '<p class="vw-leer">Noch keine Daten.</p>';
+  const max = Math.max(1, ...reihe.map((r) => +r[y] || 0));
+  const schritt = Math.pow(10, Math.floor(Math.log10(max)));
+  const oben = Math.ceil(max / schritt) * schritt;
+  const linien = [0, 0.5, 1].map((f) => f * oben);
+  const n = reihe.length, jede = alle ? 1 : Math.ceil(n / 8);
+  return `<div class="vw-saeulen" style="--h:${hoehe}px"><div class="vs-achse">${linien.slice().reverse().map((l) => `<span>${zahl(Math.round(l))}</span>`).join("")}</div>
+    <div class="vs-flaeche">${linien.map((l) => `<i class="vs-linie" style="bottom:${(100 * l) / oben}%"></i>`).join("")}
+    <div class="vs-reihe">${reihe.map((r, i) => `<div class="vs-spalte" data-tip="${esc(tipp(r))}"><b style="height:${(100 * (+r[y] || 0)) / oben}%"></b>
+      <span class="vs-x">${i % jede === 0 ? esc(xLabel(r)) : ""}</span></div>`).join("")}</div></div></div>`;
+}
+function stapel(richtig, falsch) {
+  const n = richtig + falsch || 1;
+  return `<span class="vw-stapel" data-tip="${esc(`Richtig: <b>${zahl(richtig)}</b> · Falsch: <b>${zahl(falsch)}</b>`)}"><i class="r" style="width:${(100 * richtig) / n}%"></i><i class="f" style="width:${(100 * falsch) / n}%"></i></span>`;
+}
+
+// ---------- Zugang ----------
+function zugangZeigen(meldung = "") {
+  $(".vw-steuer").hidden = $(".vw-reiter").hidden = true;
+  $(".vw-statistik").innerHTML = ""; $(".vw-meldungen").hidden = true;
+  const z = $(".vw-zugang"); z.hidden = false;
+  z.innerHTML = `<div class="vw-karte vw-schmal"><h2>Zugang</h2>
+    <p>Diese Seite ist nur für die Betreiber. Den Verwaltungsschlüssel einmal eingeben; er bleibt in diesem Browser gespeichert. Alternativ mit einem Konto anmelden, das Verwaltungsrechte hat.</p>
+    <form class="vw-schluessel"><label class="rm-feld"><span>Verwaltungsschlüssel</span><input type="password" autocomplete="current-password" required></label>
+    <div class="rm-fuss"><button class="knopf primaer">Öffnen</button><button type="button" class="knopf konto-oeffnen-vw">Mit Konto anmelden</button></div>
+    <p class="rm-status" role="status">${esc(meldung)}</p></form></div>`;
+  z.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    try { localStorage.setItem("p1-verwaltung", z.querySelector("input").value.trim()); } catch {}
+    laden();
+  });
+  z.querySelector(".konto-oeffnen-vw").addEventListener("click", () => document.querySelector(".konto-knopf")?.click());
+}
+
+// ---------- Laden ----------
+async function laden() {
+  if (!verwaltungsSchluessel() && !konto()?.admin) return zugangZeigen();
+  $(".vw-statistik").innerHTML = '<p class="vw-leer">Lade Statistik …</p>';
+  let r;
+  try { r = await api(`/admin/statistik?tage=${tage}`); } catch { return zugangZeigen("Der Server ist nicht erreichbar."); }
+  if (r.status === 403) { try { localStorage.removeItem("p1-verwaltung"); } catch {} return zugangZeigen(verwaltungsSchluessel() ? "Schlüssel ungültig." : ""); }
+  if (!r.ok) return zugangZeigen("Fehler beim Laden (" + r.status + ").");
+  daten = await r.json();
+  $(".vw-zugang").hidden = true; $(".vw-steuer").hidden = $(".vw-reiter").hidden = false;
+  if (!Object.keys(fragenText).length) fragenText = await fetch("assets/fragen.json").then((x) => x.json()).catch(() => ({}));
+  statistikZeigen();
+}
+
+function statistikZeigen() {
+  const d = daten, k = d.kennzahlen || {};
+  const besuche = +k.besuche || 0;
+  const tiefe = Object.fromEntries((d.tiefe || []).map((t) => [t.seite, t.tiefe]));
+  const kacheln = [
+    ["Besuche", zahl(besuche), `${zahl(k.besuche_konto)} mit Konto`],
+    ["Seitenaufrufe", zahl(k.aufrufe), besuche ? (k.aufrufe / besuche).toFixed(1) + " pro Besuch" : ""],
+    ["Aktive Zeit", dauer(k.sekunden), besuche ? "Ø " + dauer(k.sekunden / besuche) + " pro Besuch" : ""],
+    ["Antworten", zahl(k.antworten), prozent(k.richtig, k.antworten) + " richtig"],
+    ["Simulationen bedient", zahl(k.sims_bedient), zahl(k.sims_gesehen) + " angesehen"],
+    ["Vertiefungen geöffnet", zahl(k.overlays), "Genauer erklärt, Kernideen, Herleitungen"],
+    ["Skript-PDF", zahl(k.pdf), "Öffnen und Herunterladen"],
+    ["Konten", zahl(d.konten?.n), `${zahl(d.konten?.aktiv)} im Zeitraum aktiv`],
+  ];
+  // Fragen nach Kapitel und schwierigste Fragen
+  const proKap = {};
+  const fragen = (d.fragen || []).filter((f) => f.typ !== "vorhersage").map((f) => {
+    const info = fragenText[f.ziel];
+    const seite = info?.[0] || f.seite;
+    proKap[seite] ??= { r: 0, f: 0, g: 0 };
+    proKap[seite].r += f.richtig; proKap[seite].f += f.falsch; proKap[seite].g += f.gezeigt;
+    return { ...f, seite, abschnitt: info?.[1] || "", text: info?.[2] || f.ziel };
+  });
+  const schwer = fragen.filter((f) => f.richtig + f.falsch >= 3)
+    .sort((a, b) => b.falsch / (b.richtig + b.falsch) - a.falsch / (a.richtig + a.falsch) || b.falsch - a.falsch).slice(0, 12);
+  const vorhersagen = (d.fragen || []).filter((f) => f.typ === "vorhersage");
+  const metrik = $(".vs-wahl.aktiv")?.dataset.y || "besuche";
+  const metrikName = { besuche: "Besuche", aufrufe: "Seitenaufrufe", antworten: "Antworten", sims: "Simulationen bedient" };
+  // Lücken im Verlauf mit null auffüllen
+  const verlauf = [];
+  if (d.verlauf?.length) {
+    const map = Object.fromEntries(d.verlauf.map((v) => [v.tag, v]));
+    const start = new Date(Date.now() - (tage - 1) * 864e5);
+    for (let i = 0; i < Math.max(tage, 1); i++) {
+      const t = new Date(start.getTime() + i * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Zurich" });
+      verlauf.push(map[t] || { tag: t, besuche: 0, aufrufe: 0, antworten: 0, sims: 0 });
+    }
+  }
+  const stunden = Array.from({ length: 24 }, (_, h) => ({ h, n: (d.stunden || []).find((x) => x.h === h)?.n || 0 }));
+  const wochentage = [1, 2, 3, 4, 5, 6, 0].map((w) => ({ w, n: (d.wochentage || []).find((x) => x.w === w)?.n || 0 }));
+  const overlays = (d.overlays || []).filter((o) => ["genauer", "kernidee", "formel-herleitung", "overlay"].includes(o.typ));
+  const hilfen = (d.overlays || []).filter((o) => ["hinweis", "loesungsweg", "aufgeklappt"].includes(o.typ));
+  const abschnitte = {};
+  (d.abschnitte || []).forEach((a) => { (abschnitte[a.seite] ??= []).push(a); });
+
+  $(".vw-statistik").innerHTML = `
+    <p class="vw-stand">Zeitraum: ${tage === 1 ? "letzte 24 Stunden" : `letzte ${tage} Tage`} · Stand ${zeit(d.stand)}</p>
+    <ul class="vw-kacheln">${kacheln.map(([t, w, s]) => `<li><span class="vk-t">${t}</span><span class="vk-w">${w}</span><span class="vk-s">${s}</span></li>`).join("")}</ul>
+    <div class="vw-raster">
+    ${karte("Verlauf", saeulen(verlauf, { x: "tag", y: metrik, xLabel: (r) => r.tag.slice(8) + "." + r.tag.slice(5, 7) + ".",
+        tipp: (r) => `${datum(r.tag)}<br>${metrikName[metrik]}: <b>${zahl(r[metrik])}</b>` }),
+      `<div class="vw-seg klein">${Object.entries(metrikName).map(([y, n]) => `<button type="button" class="vs-wahl${y === metrik ? " aktiv" : ""}" data-y="${y}">${n}</button>`).join("")}</div>`, true)}
+    ${karte("Seiten", `<div class="vw-tabelle"><table><thead><tr><th>Seite</th><th>Aufrufe</th><th>Besuche</th><th>Aktive Zeit</th><th>Ø pro Besuch</th><th>Ø Scrolltiefe</th></tr></thead><tbody>
+      ${(d.seiten || []).filter((s) => s.aufrufe || s.sekunden).map((s) => `<tr><td>${esc(seiteName(s.seite))}</td><td>${zahl(s.aufrufe)}</td><td>${zahl(s.besuche)}</td><td>${dauer(s.sekunden)}</td>
+        <td>${s.besuche ? dauer(s.sekunden / s.besuche) : "–"}</td><td><span class="vw-mini"><i style="width:${Math.round(tiefe[s.seite] || 0)}%"></i></span>${tiefe[s.seite] != null ? Math.round(tiefe[s.seite]) + " %" : "–"}</td></tr>`).join("") || '<tr><td colspan="6" class="vw-leer">Noch keine Daten.</td></tr>'}
+      </tbody></table></div>`, "", true)}
+    ${karte("Kontrollfragen und Aufgaben nach Kapitel", Object.keys(proKap).length ? `<ol class="vw-balken vw-stapelliste">${Object.entries(proKap).sort((a, b) => (KAP[a[0]] || a[0]).localeCompare(KAP[b[0]] || b[0], "de")).map(([s, p]) =>
+        `<li><span class="vb-label">${esc(seiteName(s))}<small>${zahl(p.r + p.f)} Antworten · ${prozent(p.r, p.r + p.f)} richtig${p.g ? ` · ${zahl(p.g)}× Lösung gezeigt` : ""}</small></span>${stapel(p.r, p.f)}</li>`).join("")}</ol>
+        <p class="vw-legende"><span><i class="r"></i>richtig</span><span><i class="f"></i>falsch</span></p>` : '<p class="vw-leer">Noch keine Antworten.</p>')}
+    ${karte("Schwierigste Fragen", schwer.length ? `<ol class="vw-fragen">${schwer.map((f) => `<li><span class="vf-q">${esc(f.text)}<small>${esc(seiteName(f.seite))}${f.abschnitt ? " · " + esc(f.abschnitt) : ""} · ${esc(f.ziel)}</small></span>
+        <span class="vf-w">${prozent(f.falsch, f.richtig + f.falsch)} falsch<small>${zahl(f.richtig + f.falsch)} Antworten</small></span></li>`).join("")}</ol>` : '<p class="vw-leer">Erst ab drei Antworten pro Frage.</p>')}
+    ${karte("Simulationen", liste(d.sims || [], { wert: (z) => z.bedient, label: (z) => esc(z.ziel), sub: (z) => `${zahl(z.gesehen)}× angesehen · ${esc(seiteName(z.seite))}`,
+        tipp: (z) => `${esc(z.ziel)}<br>Bedient: <b>${zahl(z.bedient)}</b> · Angesehen: <b>${zahl(z.gesehen)}</b>` }) + '<p class="vw-notiz">Balken: Besuche, in denen die Simulation bedient wurde. Angesehen: mindestens 3 s zur Hälfte sichtbar.</p>')}
+    ${karte("Geöffnete Vertiefungen", liste(overlays.slice(0, 25), { label: (z) => esc(z.ziel), sub: (z) => ART[z.typ] || z.typ }))}
+    ${karte("Tipps und Lösungswege", liste(hilfen.slice(0, 25), { label: (z) => esc(z.ziel), sub: (z) => ART[z.typ] || z.typ }))}
+    ${karte("Vorhersagefragen", vorhersagen.length ? `<ol class="vw-balken vw-stapelliste">${vorhersagen.map((f) => `<li><span class="vb-label">${esc(fragenText[f.ziel]?.[2] || f.ziel)}<small>${zahl(f.richtig + f.falsch)} Antworten</small></span>${stapel(f.richtig, f.falsch)}</li>`).join("")}</ol>` : '<p class="vw-leer">Noch keine Daten.</p>')}
+    ${karte("Tageszeit", saeulen(stunden, { x: "h", y: "n", xLabel: (r) => (r.h % 3 === 0 ? r.h + "h" : ""), alle: true, hoehe: 140, tipp: (r) => `${r.h}–${r.h + 1} Uhr: <b>${zahl(r.n)}</b> Seitenaufrufe` }))}
+    ${karte("Wochentag", saeulen(wochentage, { x: "w", y: "n", xLabel: (r) => WT[r.w], alle: true, hoehe: 140, tipp: (r) => `${WT[r.w]}: <b>${zahl(r.n)}</b> Seitenaufrufe` }))}
+    ${karte("Herkunft", liste(d.herkunft || [], { label: (z) => esc(z.ziel === "direkt" ? "Direkt oder Lesezeichen" : z.ziel) }))}
+    ${karte("Geräte", liste(d.geraete || []))}
+    ${karte("Browser", liste(d.browser || []))}
+    ${karte("Länder", liste(d.laender || [], { label: (z) => esc(z.ziel ? (new Intl.DisplayNames(["de-CH"], { type: "region" }).of(z.ziel) || z.ziel) : "unbekannt") }))}
+    ${karte("Suchbegriffe in der Formelsammlung", liste(d.suche || []))}
+    ${karte("Skript, Links und Rechner", liste(d.sonstiges || [], { label: (z) => esc(ART[z.typ] || z.typ), sub: (z) => esc([z.ziel, z.wert].filter(Boolean).join(" · ")) }))}
+    ${karte("Gelesene Abschnitte", Object.keys(abschnitte).length ? Object.entries(abschnitte).map(([s, l]) =>
+        `<details class="vw-auf"><summary>${esc(seiteName(s))}<span>${l.length} Abschnitte</span></summary>${liste(l, { label: (z) => esc(z.ziel) })}</details>`).join("") + '<p class="vw-notiz">Besuche, in denen die Überschrift des Abschnitts ins Bild gescrollt wurde.</p>' : '<p class="vw-leer">Noch keine Daten.</p>', "", true)}
+    ${karte("Letzte Ereignisse", `<div class="vw-tabelle"><table><thead><tr><th>Zeit</th><th>Seite</th><th>Ereignis</th><th>Detail</th><th>Gerät</th></tr></thead><tbody>
+      ${(d.zuletzt || []).map((e) => `<tr><td>${zeit(e.ts)}</td><td>${esc(seiteName(e.seite))}</td><td>${esc(ART[e.typ] || e.typ)}</td><td>${esc(fragenText[e.ziel]?.[2]?.slice(0, 70) || e.ziel)}${e.wert ? ` <span class="vw-wert">${esc(e.wert)}</span>` : ""}</td><td>${esc(e.geraet)} · ${esc(e.land)}</td></tr>`).join("") || '<tr><td colspan="5" class="vw-leer">Noch keine Daten.</td></tr>'}
+      </tbody></table></div>`, "", true)}
+    </div>`;  formeln($(".vw-statistik"));
+}
+function formeln(el) {
+  const go = () => window.renderMathInElement?.(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
+  window.renderMathInElement ? go() : addEventListener("load", go, { once: true });
+}
+
+// ---------- Rückmeldungen und Issues ----------
+let filterQuelle = "", filterZustand = "open";
+async function meldungenLaden(neu = false) {
+  const box = $(".vw-meldungen");
+  if (!meldungen || neu) {
+    box.innerHTML = '<p class="vw-leer">Lade Rückmeldungen …</p>';
+    const r = await api("/admin/issues").catch(() => null);
+    if (!r || !r.ok) { box.innerHTML = '<p class="vw-leer">Rückmeldungen konnten nicht geladen werden.</p>'; return; }
+    meldungen = (await r.json()).issues || [];
+  }
+  const gef = meldungen.filter((m) => !m.fehler && (!filterQuelle || m.quelle === filterQuelle) && (filterZustand === "all" || m.zustand === filterZustand));
+  const zaehl = (q, z) => meldungen.filter((m) => !m.fehler && (!q || m.quelle === q) && (z === "all" || m.zustand === z)).length;
+  const text = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_(.+?)_/g, "<i>$1</i>")
+    .split("\n").map((z) => (z.startsWith("&gt; ") ? `<q>${z.slice(5)}</q>` : z === "---" ? "" : z)).filter((z, i, a) => z || a[i - 1]).join("<br>");
+  box.innerHTML = `<div class="vw-filter"><div class="vw-seg klein">${[["", "Alle"], ["Website", "Website"], ["Skript", "Skript"]].map(([q, n]) =>
+      `<button type="button" data-quelle="${q}" class="${q === filterQuelle ? "aktiv" : ""}">${n} <span>${zaehl(q, filterZustand)}</span></button>`).join("")}</div>
+    <div class="vw-seg klein">${[["open", "Offen"], ["closed", "Erledigt"], ["all", "Alle"]].map(([z, n]) =>
+      `<button type="button" data-zustand="${z}" class="${z === filterZustand ? "aktiv" : ""}">${n}</button>`).join("")}</div>
+    ${meldungen.filter((m) => m.fehler).map((m) => `<span class="vw-warn">${esc(m.quelle)}: GitHub-Fehler ${m.fehler}</span>`).join("")}</div>
+    ${gef.length ? `<ol class="vw-issues">${gef.map((m) => `<li class="${m.zustand}"><header><span class="vi-quelle">${esc(m.quelle)}</span><span class="vi-nr">#${m.nr}</span>
+      ${m.labels.map((l) => `<span class="vi-label">${esc(l)}</span>`).join("")}<span class="vi-zeit">${datum(m.erstellt)}${m.kommentare ? ` · ${m.kommentare} Kommentar${m.kommentare > 1 ? "e" : ""}` : ""}</span></header>
+      <h3>${esc(m.titel)}</h3><div class="vi-text">${text(m.text)}</div>
+      <a class="vi-link" href="${esc(m.url)}" target="_blank" rel="noopener">Auf GitHub öffnen und bearbeiten ›</a></li>`).join("")}</ol>` : '<p class="vw-leer">Keine Einträge.</p>'}`;
+}
+
+// ---------- Steuerung ----------
+wurzel.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tage) { tage = +b.dataset.tage; wurzel.querySelectorAll("[data-tage]").forEach((x) => x.classList.toggle("aktiv", x === b)); laden(); }
+  else if (b.classList.contains("vw-neu")) { laden(); if (meldungen) meldungenLaden(true); }
+  else if (b.classList.contains("vs-wahl")) { wurzel.querySelectorAll(".vs-wahl").forEach((x) => x.classList.toggle("aktiv", x === b)); statistikZeigen(); }
+  else if (b.dataset.reiter) {
+    wurzel.querySelectorAll("[data-reiter]").forEach((x) => x.classList.toggle("aktiv", x === b));
+    wurzel.querySelectorAll("[data-teil]").forEach((t) => { t.hidden = t.dataset.teil !== b.dataset.reiter; });
+    if (b.dataset.reiter === "meldungen") meldungenLaden();
+  }
+  else if (b.dataset.quelle != null) { filterQuelle = b.dataset.quelle; meldungenLaden(); }
+  else if (b.dataset.zustand) { filterZustand = b.dataset.zustand; meldungenLaden(); }
+});
+addEventListener("storage", (e) => { if (e.key === "p1-konto" || e.key === "p1-verwaltung") laden(); });
+// Nach einer Anmeldung im Konto-Dialog neu laden
+document.getElementById("konto")?.addEventListener("close", () => setTimeout(laden, 300));
+laden();

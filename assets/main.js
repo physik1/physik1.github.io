@@ -10,6 +10,7 @@ function fortschrittLesen() {
 }
 function fortschrittSchreiben(f) {
   try { localStorage.setItem(SPEICHER, JSON.stringify(f)); } catch { /* privat: ignorieren */ }
+  dispatchEvent(new Event("p1-fortschritt-geaendert")); // konto.js gleicht mit dem Konto ab
 }
 
 // ---------- Simulationen ----------
@@ -240,6 +241,7 @@ function fortschrittAnzeigen() {
   });
 }
 fortschrittAnzeigen();
+addEventListener("p1-fortschritt-geladen", fortschrittAnzeigen);
 
 // ---------- Aktiver Abschnitt in der Seitenleiste ----------
 const leiste = document.querySelectorAll(".seitenleiste a");
@@ -359,7 +361,7 @@ document.querySelectorAll(".inhalt.karten, .ki-liste, .gk-liste, .kf-liste").for
 });
 
 // ---------- Vertiefungen im Overlay ----------
-document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen").forEach((karte) => {
+document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-oeffnen, .konto-oeffnen").forEach((karte) => {
   const dlg = document.getElementById(karte.dataset.dialog);
   if (!dlg || !dlg.showModal) return;
   const schliessen = () => {

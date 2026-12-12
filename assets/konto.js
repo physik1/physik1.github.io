@@ -1,0 +1,148 @@
+// Freiwilliges Konto: Anmeldung mit Google, damit der Lernfortschritt auf allen Geräten
+// gleich ist. Gespeichert wird beim Worker nur die anonyme Google-Kennung und die Liste der
+// gelösten Fragen, keine E-Mail-Adresse und kein Name. Ohne Anmeldung bleibt alles lokal.
+export const API = "https://rueckmeldung.physik1.workers.dev";
+// Öffentliche OAuth-Client-ID (Google Cloud, Webanwendung). Leer = Anmeldung ausgeblendet.
+const CLIENT_ID = "";
+const SPEICHER = "physik1-fortschritt-v1", KONTO = "p1-konto", VERWALTUNG = "p1-verwaltung";
+
+const lesenJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const schreibenJSON = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+export const konto = () => { const k = lesenJSON(KONTO, null); return k && k.token && k.ablauf > Date.now() ? k : null; };
+export const verwaltungsSchluessel = () => { try { return localStorage.getItem(VERWALTUNG) || ""; } catch { return ""; } };
+
+export async function api(pfad, opt = {}) {
+  const k = konto(), h = { ...(opt.headers || {}) };
+  if (k) h.Authorization = "Bearer " + k.token;
+  const v = verwaltungsSchluessel(); if (v && pfad.startsWith("/admin")) h["X-Verwaltung"] = v;
+  return fetch(API + pfad, { ...opt, headers: h });
+}
+
+// ---------- Fortschritt abgleichen ----------
+let hochladenTimer, unterdrueckt = false;
+async function hochladen(daten, ende = false) {
+  if (!konto()) return;
+  try { await api("/fortschritt", { method: "PUT", body: JSON.stringify(daten), keepalive: ende, headers: { "Content-Type": "text/plain" } }); } catch {}
+}
+async function abgleichen() {
+  if (!konto()) return;
+  let r;
+  try { r = await api("/fortschritt"); } catch { return; }
+  if (r.status === 401) { schreibenJSON(KONTO, null); anzeigen(); return; }
+  if (!r.ok) return;
+  const { daten = {}, admin } = await r.json();
+  const k = konto(); if (k && k.admin !== admin) { k.admin = admin; schreibenJSON(KONTO, k); }
+  const lokal = lesenJSON(SPEICHER, {});
+  let neuLokal = false, neuServer = false;
+  for (const [id, v] of Object.entries(daten)) {
+    if (v === true && lokal[id] !== true) { lokal[id] = true; neuLokal = true; }
+    else if (!(id in lokal)) { lokal[id] = v; neuLokal = true; }
+  }
+  for (const [id, v] of Object.entries(lokal)) if (!(id in daten) || (v === true && daten[id] !== true)) neuServer = true;
+  if (neuLokal) {
+    unterdrueckt = true; schreibenJSON(SPEICHER, lokal); unterdrueckt = false;
+    dispatchEvent(new Event("p1-fortschritt-geladen"));
+  }
+  if (neuServer) await hochladen(lokal);
+  await verwaltungBeanspruchen();
+  anzeigen();
+}
+addEventListener("p1-fortschritt-geaendert", () => {
+  if (unterdrueckt || !konto()) return;
+  clearTimeout(hochladenTimer);
+  hochladenTimer = setTimeout(() => hochladen(lesenJSON(SPEICHER, {})), 1500);
+});
+addEventListener("pagehide", () => { if (hochladenTimer && konto()) { clearTimeout(hochladenTimer); hochladen(lesenJSON(SPEICHER, {}), true); } });
+
+// Wer den Verwaltungsschlüssel auf diesem Gerät hat und angemeldet ist, wird Admin des Kontos
+async function verwaltungBeanspruchen() {
+  const k = konto();
+  if (!k || k.admin || !verwaltungsSchluessel()) return;
+  try {
+    const r = await api("/admin/beanspruchen", { method: "POST" });
+    if (r.ok) { k.admin = true; schreibenJSON(KONTO, k); }
+  } catch {}
+}
+
+// ---------- Google-Anmeldung ----------
+let gisLaden;
+function gis() {
+  gisLaden ??= new Promise((ok, nein) => {
+    const s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    s.onload = ok; s.onerror = nein;
+    document.head.append(s);
+  });
+  return gisLaden;
+}
+async function angemeldet(antwort) {
+  const status = document.querySelector("#konto .konto-status");
+  if (status) status.textContent = "Anmeldung wird geprüft …";
+  try {
+    const r = await fetch(API + "/anmelden", { method: "POST", body: JSON.stringify({ credential: antwort.credential }), headers: { "Content-Type": "text/plain" } });
+    const j = await r.json();
+    if (!r.ok || !j.token) throw new Error(j.fehler || "Anmeldung fehlgeschlagen");
+    schreibenJSON(KONTO, { token: j.token, ablauf: j.ablauf, admin: !!j.admin });
+    await abgleichen();
+  } catch (e) {
+    if (status) status.textContent = "Die Anmeldung hat nicht geklappt. Bitte später nochmals versuchen.";
+  }
+  anzeigen();
+}
+async function abmelden() {
+  try { await api("/abmelden", { method: "POST" }); } catch {}
+  schreibenJSON(KONTO, null);
+  try { window.google?.accounts.id.disableAutoSelect(); } catch {}
+  anzeigen();
+}
+async function kontoLoeschen() {
+  const knopf = document.querySelector("#konto .konto-loeschen");
+  if (knopf && knopf.dataset.sicher !== "1") { knopf.dataset.sicher = "1"; knopf.textContent = "Wirklich löschen? Nochmals klicken"; return; }
+  try { await api("/konto", { method: "DELETE" }); } catch {}
+  schreibenJSON(KONTO, null);
+  anzeigen();
+}
+
+// ---------- Oberfläche ----------
+function anzeigen() {
+  const k = konto();
+  const knopf = document.querySelector(".konto-knopf");
+  if (knopf) {
+    knopf.hidden = !CLIENT_ID && !verwaltungsSchluessel();
+    knopf.classList.toggle("an", !!k);
+    knopf.querySelector("span").textContent = k ? "Konto" : "Anmelden";
+  }
+  document.querySelectorAll(".konto-nur").forEach((el) => { el.hidden = !CLIENT_ID; });
+  document.querySelectorAll(".verwaltung-nur").forEach((el) => { el.hidden = !(k?.admin || verwaltungsSchluessel()); });
+  const box = document.querySelector("#konto .konto-inhalt");
+  // Inhalt nur bei offenem Dialog aufbauen: Googles Skript lädt erst, wenn jemand die Anmeldung öffnet
+  if (!box || !document.getElementById("konto")?.open) return;
+  const verwaltung = k?.admin || verwaltungsSchluessel()
+    ? '<p class="konto-verwaltung"><a class="knopf" href="verwaltung.html">Verwaltung: Statistik und Rückmeldungen</a></p>' : "";
+  if (k) {
+    box.innerHTML = `<p>Du bist angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
+      ${verwaltung}
+      <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button>
+      <button type="button" class="knopf leise konto-loeschen">Konto und gespeicherten Fortschritt löschen</button></p>`;
+    box.querySelector(".konto-abmelden").addEventListener("click", abmelden);
+    box.querySelector(".konto-loeschen").addEventListener("click", kontoLoeschen);
+    return;
+  }
+  box.innerHTML = `<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
+    <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Google-Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
+    <div class="konto-google"></div><p class="konto-status" role="status"></p>${verwaltung}`;
+  if (!CLIENT_ID) { box.querySelector(".konto-status").textContent = "Die Anmeldung ist noch nicht eingerichtet."; return; }
+  gis().then(() => {
+    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: angemeldet, ux_mode: "popup", auto_select: false, itp_support: true });
+    google.accounts.id.renderButton(box.querySelector(".konto-google"), { theme: "outline", size: "large", text: "signin_with", shape: "pill", locale: "de-CH", width: 280 });
+  }).catch(() => { box.querySelector(".konto-status").textContent = "Der Anmeldedienst von Google ist nicht erreichbar."; });
+}
+
+// Verwaltungsschlüssel aus dem Link übernehmen (#verwaltung=…) und aus der Adresse entfernen
+{
+  const m = location.hash.match(/verwaltung=([A-Za-z0-9]{16,64})/);
+  if (m) { try { localStorage.setItem(VERWALTUNG, m[1]); } catch {} history.replaceState(null, "", location.pathname + location.search); }
+}
+document.querySelectorAll(".konto-oeffnen").forEach((b) => b.addEventListener("click", () => setTimeout(anzeigen, 0)));
+anzeigen();
+abgleichen();
