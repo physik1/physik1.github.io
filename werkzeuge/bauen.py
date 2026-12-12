@@ -42,7 +42,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
     nav = "\n".join(
         f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr}</span>{name}</a>'
         for slug, nr, name, _ in KAPITEL
-    ) + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>' + '\n<a class="nav-skript" href="index.html#skript-titel">Skript</a>'
+    ) + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>' + f'\n<a class="nav-forum" href="forum.html"{" aria-current=\"page\"" if aktiv == "forum" else ""}>Forum</a>' + '\n<a class="nav-skript" href="index.html#skript-titel">Skript</a>'
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -81,7 +81,7 @@ def _fuss() -> str:
             'Simulationen und Kontrollfragen.</p></div>'
             f'<div><p class="fuss-kopf">Kapitel</p><ul>{kap}</ul></div>'
             '<div><p class="fuss-kopf">Kurs</p><ul><li><a href="index.html#lernweg-titel">Aufbau eines Abschnitts</a></li>'
-            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Grundgleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
+            '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Grundgleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="forum.html">Forum</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li>'
             '<li class="konto-nur" hidden><button type="button" class="konto-oeffnen fuss-rm" data-dialog="konto" aria-haspopup="dialog">Anmelden und Fortschritt synchronisieren</button></li>'
             '<li><button type="button" class="einst-oeffnen fuss-rm" data-dialog="einstellungen" aria-haspopup="dialog">Einstellungen</button></li>'
@@ -584,11 +584,48 @@ def datenschutz() -> str:
 <p>In den Einstellungen lässt sich das Konto samt gespeichertem Fortschritt und Einstellungen jederzeit vollständig löschen.</p>
 <h2 id="ds-einstellungen">Einstellungen</h2>
 <p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>
+<h2 id="ds-forum">Forum</h2>
+<p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42», den du jederzeit neu erzeugen kannst. Gespeichert werden Text, Zeitpunkt, Kategorie und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
 <h2 id="ds-rueckmeldung">Rückmeldungen</h2>
 <p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Bitte keine persönlichen Angaben in den Text schreiben.</p>
 </article>"""
     return (kopf("Datenschutz · Physik I", "Welche Daten die Website Physik I speichert und wofür.", None)
             + '<main class="startseite textseite">\n' + inhalt + "\n</main>\n" + FUSS)
+
+
+def forum() -> str:
+    inhalt = """<div class="fo" id="forum">
+<header class="fo-kopf"><div><p class="kicker">Physik I</p><h1>Forum</h1>
+<p class="fo-lead">Fragen und Diskussionen zum Stoff und zur Vorlesung. Lesen kann jede und jeder, zum Schreiben braucht es eine Anmeldung. Namen werden automatisch vergeben.</p></div>
+<button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neues Thema</button></header>
+<div class="fo-raster">
+<aside class="fo-seite"><p class="fo-seitentitel">Bereiche</p><ul class="fo-kategorien"></ul>
+<div class="fo-regeln" id="regeln"><p class="fo-seitentitel">Regeln</p><ol>
+<li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung.</li>
+<li>Sachlich und respektvoll. Beleidigungen, Mobbing und Diskriminierung werden gelöscht und führen zur Sperre.</li>
+<li>Keine persönlichen Daten, weder eigene noch fremde.</li>
+<li>Bei Übungsaufgaben Lösungswege diskutieren, nicht nur Ergebnisse abschreiben.</li>
+</ol><p>Regelverstösse lassen sich mit «Melden» anzeigen. Nach mehreren Meldungen wird ein Beitrag bis zur Prüfung ausgeblendet.</p></div></aside>
+<section class="fo-haupt">
+<div class="fo-listenansicht">
+<div class="fo-leiste"><h2 class="fo-titel-kat">Alle Themen</h2>
+<form class="fo-suche" role="search"><input type="search" name="q" placeholder="Suchen" aria-label="Forum durchsuchen"></form></div>
+<p class="fo-beschreibung" hidden></p>
+<ul class="fo-bereiche" hidden></ul>
+<div class="fo-sort" role="group" aria-label="Sortierung"><button type="button" data-sort="aktiv" class="aktiv">Aktiv</button><button type="button" data-sort="neu">Neu</button><button type="button" data-sort="top">Hilfreich</button><button type="button" data-sort="offen">Unbeantwortet</button></div>
+<p class="fo-ich"></p>
+<h3 class="fo-listentitel"></h3>
+<ul class="fo-liste"></ul>
+</div>
+<div class="fo-thema"></div>
+</section></div>
+</div>
+<dialog class="ki-dialog fo-dialog" id="fo-neu" aria-label="Neues Thema"><div class="ki-dinnen">
+<button type="button" class="ki-zu" aria-label="Schliessen"></button>
+<p class="ki-kat">Forum</p><h3 class="ki-dtitel">Neues Thema</h3><div class="fo-neu-inhalt"></div></div></dialog>
+<script type="module" src="assets/forum.js"></script>"""
+    return (kopf("Forum · Physik I", "Fragen und Diskussionen zu Mechanik, Thermodynamik und zur Vorlesung.", "forum")
+            + '<main class="fo-seite-haupt">\n' + inhalt + "\n</main>\n" + FUSS)
 
 
 def verwaltung() -> str:
@@ -597,10 +634,11 @@ def verwaltung() -> str:
 <div class="vw-steuer" hidden><div class="vw-seg" role="group" aria-label="Zeitraum">
 <button type="button" data-tage="1">24 h</button><button type="button" data-tage="7">7 Tage</button><button type="button" data-tage="30" class="aktiv">30 Tage</button><button type="button" data-tage="90">90 Tage</button><button type="button" data-tage="365">1 Jahr</button></div>
 <button type="button" class="knopf vw-neu">Aktualisieren</button></div></header>
-<nav class="vw-reiter" hidden><button type="button" class="aktiv" data-reiter="statistik">Statistik</button><button type="button" data-reiter="meldungen">Rückmeldungen und Issues</button><button type="button" data-reiter="admins">Admins</button></nav>
+<nav class="vw-reiter" hidden><button type="button" class="aktiv" data-reiter="statistik">Statistik</button><button type="button" data-reiter="meldungen">Rückmeldungen und Issues</button><button type="button" data-reiter="forum">Forum</button><button type="button" data-reiter="admins">Admins</button></nav>
 <div class="vw-zugang" hidden></div>
 <div class="vw-statistik" data-teil="statistik"></div>
 <div class="vw-meldungen" data-teil="meldungen" hidden></div>
+<div class="vw-forum" data-teil="forum" hidden></div>
 <div class="vw-admins" data-teil="admins" hidden></div>
 </div>
 <script type="module" src="assets/verwaltung.js"></script>"""
@@ -639,6 +677,7 @@ def main() -> None:
     (WURZEL / "formelsammlung.html").write_text(nachbearbeiten(formelsammlung()), encoding="utf-8")
     (WURZEL / "datenschutz.html").write_text(datenschutz(), encoding="utf-8")
     (WURZEL / "verwaltung.html").write_text(verwaltung(), encoding="utf-8")
+    (WURZEL / "forum.html").write_text(forum(), encoding="utf-8")
     fragen_index()
     versionieren()
 
@@ -648,10 +687,10 @@ def versionieren() -> None:
     import hashlib
     h = lambda n: hashlib.sha1((WURZEL / "assets" / n).read_bytes()).hexdigest()[:8]
     # verwaltung.js importiert konto.js: gleiche Version, sonst zwei Modul-Instanzen
-    for imp in ("verwaltung.js", "einstellungen.js"):
+    for imp in ("verwaltung.js", "einstellungen.js", "forum.js"):
         vw = WURZEL / "assets" / imp
         vw.write_text(re.sub(r'from "\./konto\.js(\?v=\w+)?"', f'from "./konto.js?v={h("konto.js")}"', vw.read_text(encoding="utf-8")), encoding="utf-8")
-    namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js"]
+    namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js", "forum.js"]
     for datei in WURZEL.glob("*.html"):
         t = datei.read_text(encoding="utf-8")
         for n in namen:

@@ -8,7 +8,7 @@ const SPEICHER = "physik1-fortschritt-v1", KONTO = "p1-konto", VERWALTUNG = "p1-
 
 const lesenJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const schreibenJSON = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-export const konto = () => { const k = lesenJSON(KONTO, null); return k && k.token && k.ablauf > Date.now() ? k : null; };
+export const konto = () => { const k = lesenJSON(KONTO, null); return k && k.token && (!k.ablauf || k.ablauf > Date.now()) ? k : null; };
 export const verwaltungsSchluessel = () => { try { return localStorage.getItem(VERWALTUNG) || ""; } catch { return ""; } };
 
 export async function api(pfad, opt = {}) {
@@ -16,6 +16,14 @@ export async function api(pfad, opt = {}) {
   if (k) h.Authorization = "Bearer " + k.token;
   const v = verwaltungsSchluessel(); if (v && pfad.startsWith("/admin")) h["X-Verwaltung"] = v;
   return fetch(API + pfad, { ...opt, headers: h });
+}
+
+// Grund und Zeitpunkt einer Abmeldung festhalten (Fehlersuche, im Konto-Dialog sichtbar)
+function abgemeldet(grund) {
+  schreibenJSON(KONTO, null);
+  schreibenJSON("p1-konto-ende", { zeit: Date.now(), grund });
+  anzeigen();
+  dispatchEvent(new Event("p1-konto-geaendert"));
 }
 
 // ---------- Fortschritt abgleichen ----------
@@ -28,7 +36,15 @@ async function abgleichen() {
   if (!konto()) return;
   let r;
   try { r = await api("/fortschritt"); } catch { return; }
-  if (r.status === 401) { schreibenJSON(KONTO, null); anzeigen(); return; }
+  if (r.status === 401) {
+    // Erst nach einer zweiten Prüfung abmelden: ein einzelner Fehler darf die Anmeldung nicht kosten
+    await new Promise((ok) => setTimeout(ok, 1500));
+    let nochmals = null;
+    try { nochmals = await (await api("/ich")).json(); } catch { return; }
+    if (nochmals && nochmals.ok) return abgleichen();
+    abgemeldet("Die Sitzung war beim Server nicht mehr gültig.");
+    return;
+  }
   if (!r.ok) return;
   const { daten = {}, admin, ablauf } = await r.json();
   // Sitzung gleitend verlängert: neues Ablaufdatum übernehmen, damit man angemeldet bleibt
@@ -95,6 +111,7 @@ async function angemeldet(antwort) {
 }
 async function abmelden() {
   try { await api("/abmelden", { method: "POST" }); } catch {}
+  schreibenJSON("p1-konto-ende", { zeit: Date.now(), grund: "Über «Abmelden»." });
   schreibenJSON(KONTO, null);
   try { window.google?.accounts.id.disableAutoSelect(); } catch {}
   anzeigen();
@@ -136,7 +153,10 @@ function anzeigen() {
     });
     return;
   }
-  box.innerHTML = `${hinweis}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
+  const ende = lesenJSON("p1-konto-ende", null);
+  const endeText = ende && Date.now() - ende.zeit < 30 * 864e5
+    ? `<p class="konto-klein">Zuletzt abgemeldet am ${new Date(ende.zeit).toLocaleString("de-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. ${ende.grund || ""}</p>` : "";
+  box.innerHTML = `${hinweis}${endeText}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
     <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Google-Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
     <div class="konto-google"></div><p class="konto-status" role="status"></p>${verwaltung}`;
   if (!CLIENT_ID) { box.querySelector(".konto-status").textContent = "Die Anmeldung ist noch nicht eingerichtet."; return; }
