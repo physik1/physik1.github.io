@@ -110,7 +110,7 @@ function namensformular() {
       <button type="button" class="textknopf fo-name-abbruch">Abbrechen</button>
     </div>
     ${ich?.admin ? '<p class="fo-namenregeln">Als Admin schreibst du unter deinem eigenen Namen; die Rolle (z. B. Admin, Dozentin, Assistenz) erscheint als Abzeichen neben jedem deiner Beiträge.</p>' : ""}
-    <p class="fo-namenregeln"${ich?.admin ? " hidden" : ""}>3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen und keine Rollen wie Admin, Dozent oder offiziell. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
+    <p class="fo-namenregeln"${ich?.admin ? " hidden" : ""}>3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen. Keine Rollen wie Admin, Dozent oder offiziell vortäuschen: echte Rollen erscheinen als Abzeichen. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
     <p class="fo-namenfehler" role="alert"></p>
   </form>`;
   const form = box.querySelector("form");
@@ -189,16 +189,13 @@ function freischaltform() {
     <h3 class="fo-formtitel">Forum freischalten</h3>
     <p>Vor dem ersten Beitrag einmal bestätigen. Danach schreibst du direkt.</p>
     <ol class="fo-freiregeln">
-      <li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung.</li>
-      <li>Sachlich und respektvoll. Beleidigungen, Mobbing und Diskriminierung werden gelöscht und führen zur Sperre.</li>
-      <li>Keine persönlichen Daten, weder eigene noch fremde.</li>
-      <li>Bei Übungsaufgaben Lösungswege diskutieren, nicht nur Ergebnisse.</li>
+      <li>Respektvoll bleiben: keine Beleidigungen, kein Mobbing, keine Diskriminierung.</li><li>Keine persönlichen Daten, weder eigene noch fremde.</li><li>Keine falschen Rollen: sich nicht als Admin, Dozent, Assistenz oder offizielle Stelle ausgeben.</li><li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung. Keine Werbung, kein Spam.</li>
     </ol>
     <p class="fo-freitrenn">Fehler und Vorschläge zur Website gehören in <button type="button" class="textknopf fo-rm-web" aria-haspopup="dialog">Rückmeldung geben</button>, solche zum Skript in <a href="index.html?rm=skript#skript-titel">Rückmeldung zum Skript</a>. So landen sie direkt bei der Überarbeitung. Ins Forum nur, wenn eine Diskussion nötig ist.</p>
-    <label class="fo-check"><input type="checkbox" name="regeln" required> Ich habe die Regeln gelesen und halte mich daran.</label>
+    <label class="fo-check"><input type="checkbox" name="regeln" required> Ich akzeptiere die Regeln und weiss, dass Verstösse zur Löschung von Beiträgen und zur Sperre meines Kontos führen können.</label>
     <label class="fo-check"><input type="checkbox" name="rueckmeldung" required> Rückmeldungen zu Website und Skript gebe ich über die Rückmelde-Knöpfe.</label>
     <label class="fo-feld"><span>Benutzername</span><span class="fo-namenzeile"><input name="name" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(ich?.name || "")}" placeholder="Wird erzeugt …"><button type="button" class="knopf leise fo-vorschlag-neu">Anderer Vorschlag</button></span></label>
-    <p class="fo-namenregeln">Zufällig erzeugter Vorschlag; du kannst ihn übernehmen oder ändern, auch später noch. 3 bis 24 Zeichen, nicht der echte Name, keine Rollen wie Admin oder Dozent.</p>
+    <p class="fo-namenregeln">Zufällig erzeugter Vorschlag; du kannst ihn übernehmen oder ändern, auch später noch. 3 bis 24 Zeichen, nicht der echte Name. Rollen wie Admin oder Dozent sind den echten Rolleninhabern vorbehalten und erscheinen bei ihnen als Abzeichen.</p>
     <div class="fo-formfuss"><button type="submit" class="knopf primaer">Bestätigen und freischalten</button><p class="fo-status" role="status" aria-live="polite"></p></div>
   </form>`;
 }

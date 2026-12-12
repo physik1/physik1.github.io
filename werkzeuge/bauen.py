@@ -649,11 +649,11 @@ def forum() -> str:
 <dialog class="ki-dialog fo-dialog" id="fo-regeln" aria-label="Forenregeln"><div class="ki-dinnen">
 <button type="button" class="ki-zu" aria-label="Schliessen"></button>
 <p class="ki-kat">Forum</p><h3 class="ki-dtitel">Forenregeln</h3><div class="fo-regeln"><ol>
-<li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung.</li>
-<li>Sachlich und respektvoll. Beleidigungen, Mobbing und Diskriminierung werden gelöscht und führen zur Sperre.</li>
+<li>Respektvoll bleiben: keine Beleidigungen, kein Mobbing, keine Diskriminierung.</li>
 <li>Keine persönlichen Daten, weder eigene noch fremde.</li>
-<li>Bei Übungsaufgaben Lösungswege diskutieren, nicht nur Ergebnisse abschreiben.</li>
-</ol><p>Regelverstösse lassen sich mit «Melden» anzeigen. Nach mehreren Meldungen wird ein Beitrag bis zur Prüfung ausgeblendet.</p><p>Fehler und Vorschläge zu Website oder Skript bitte über die Rückmelde-Knöpfe senden, damit sie direkt bei der Überarbeitung landen.</p></div></div></dialog>
+<li>Keine falschen Rollen: sich nicht als Admin, Dozent, Assistenz oder offizielle Stelle ausgeben.</li>
+<li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung. Keine Werbung, kein Spam.</li>
+</ol><p>Verstösse führen zur Löschung von Beiträgen und können eine Sperre des Kontos nach sich ziehen. Regelverstösse lassen sich mit «Melden» anzeigen; nach mehreren Meldungen wird ein Beitrag bis zur Prüfung ausgeblendet.</p><p>Fehler und Vorschläge zu Website oder Skript bitte über die Rückmelde-Knöpfe senden, damit sie direkt bei der Überarbeitung landen.</p></div></div></dialog>
 <script type="module" src="assets/forum.js"></script>"""
     return (kopf("Forum · Physik I", "Fragen und Diskussionen zu Mechanik, Thermodynamik und zur Vorlesung.", "forum")
             + '<main class="fo-seite-haupt">\n' + inhalt + "\n</main>\n" + FUSS)
