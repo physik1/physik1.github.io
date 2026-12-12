@@ -1916,3 +1916,4 @@ body:has(.fo) .rm-knopf { display: none; }
 :root[data-dunkel] .fo-rolle { color: #0b0b0d; }
 .fo-namenzeile .fo-rolle-eingabe { width: 150px; }
 .es-dialog .es-loeschen:disabled { opacity: .4; cursor: not-allowed; }
+.fo-freiregeln b, .fo-regeln b { color: var(--text); font-weight: 650; }

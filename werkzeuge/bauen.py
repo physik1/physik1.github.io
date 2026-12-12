@@ -649,10 +649,13 @@ def forum() -> str:
 <dialog class="ki-dialog fo-dialog" id="fo-regeln" aria-label="Forenregeln"><div class="ki-dinnen">
 <button type="button" class="ki-zu" aria-label="Schliessen"></button>
 <p class="ki-kat">Forum</p><h3 class="ki-dtitel">Forenregeln</h3><div class="fo-regeln"><ol>
-<li>Respektvoll bleiben: keine Beleidigungen, kein Mobbing, keine Diskriminierung.</li>
-<li>Keine persönlichen Daten, weder eigene noch fremde.</li>
-<li>Keine falschen Rollen: sich nicht als Admin, Dozent, Assistenz oder offizielle Stelle ausgeben.</li>
-<li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung. Keine Werbung, kein Spam.</li>
+<li><b>Respekt.</b> Sachlich und respektvoll bleiben, auch bei Meinungsverschiedenheiten. Keine Beleidigungen, Drohungen, Belästigung oder Mobbing. Keine Diskriminierung wegen Herkunft, Geschlecht, Religion, Behinderung, sexueller Orientierung oder anderer Merkmale.</li>
+<li><b>Privatsphäre.</b> Keine persönlichen Daten, weder eigene noch fremde: keine echten Namen, Adressen, Telefonnummern, Matrikelnummern, Fotos oder Profile in sozialen Netzwerken. Keine Beiträge über erkennbare Personen, die diese blossstellen.</li>
+<li><b>Ehrliche Identität.</b> Keine falschen Rollen oder Titel. Niemand gibt sich als Admin, Dozentin oder Dozent, Assistenz, Hochschule oder als eine andere Person aus. Echte Rollen erscheinen als Abzeichen neben dem Namen.</li>
+<li><b>Redlichkeit.</b> Keine Hilfe bei Unredlichkeit: Aufgaben laufender Prüfungen oder benoteter Abgaben werden weder geteilt noch gelöst.</li>
+<li><b>Recht und Urheberrecht.</b> Nichts Rechtswidriges. Keine geschützten Unterlagen wie Bücher, Folien oder fremde Lösungen ohne Erlaubnis hochladen oder verlinken.</li>
+<li><b>Thema.</b> Beim Thema bleiben: Physik, der Stoff dieser Website, die Vorlesung und das Studium. Keine Werbung, kein Spam und keine anstössigen, gewaltverherrlichenden oder pornografischen Inhalte.</li>
+<li><b>Moderation.</b> Admins können Beiträge löschen, Namen zurücksetzen und Konten sperren. Fragen zu solchen Entscheiden bitte über «Rückmeldung geben», nicht im Forum.</li>
 </ol><p>Verstösse führen zur Löschung von Beiträgen und können eine Sperre des Kontos nach sich ziehen. Regelverstösse lassen sich mit «Melden» anzeigen; nach mehreren Meldungen wird ein Beitrag bis zur Prüfung ausgeblendet.</p><p>Fehler und Vorschläge zu Website oder Skript bitte über die Rückmelde-Knöpfe senden, damit sie direkt bei der Überarbeitung landen.</p></div></div></dialog>
 <script type="module" src="assets/forum.js"></script>"""
     return (kopf("Forum · Physik I", "Fragen und Diskussionen zu Mechanik, Thermodynamik und zur Vorlesung.", "forum")

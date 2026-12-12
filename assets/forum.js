@@ -189,7 +189,13 @@ function freischaltform() {
     <h3 class="fo-formtitel">Forum freischalten</h3>
     <p>Vor dem ersten Beitrag einmal bestätigen. Danach schreibst du direkt.</p>
     <ol class="fo-freiregeln">
-      <li>Respektvoll bleiben: keine Beleidigungen, kein Mobbing, keine Diskriminierung.</li><li>Keine persönlichen Daten, weder eigene noch fremde.</li><li>Keine falschen Rollen: sich nicht als Admin, Dozent, Assistenz oder offizielle Stelle ausgeben.</li><li>Beim Thema bleiben: Physik, der Stoff dieser Website und die Vorlesung. Keine Werbung, kein Spam.</li>
+<li><b>Respekt.</b> Sachlich und respektvoll bleiben, auch bei Meinungsverschiedenheiten. Keine Beleidigungen, Drohungen, Belästigung oder Mobbing. Keine Diskriminierung wegen Herkunft, Geschlecht, Religion, Behinderung, sexueller Orientierung oder anderer Merkmale.</li>
+<li><b>Privatsphäre.</b> Keine persönlichen Daten, weder eigene noch fremde: keine echten Namen, Adressen, Telefonnummern, Matrikelnummern, Fotos oder Profile in sozialen Netzwerken. Keine Beiträge über erkennbare Personen, die diese blossstellen.</li>
+<li><b>Ehrliche Identität.</b> Keine falschen Rollen oder Titel. Niemand gibt sich als Admin, Dozentin oder Dozent, Assistenz, Hochschule oder als eine andere Person aus. Echte Rollen erscheinen als Abzeichen neben dem Namen.</li>
+<li><b>Redlichkeit.</b> Keine Hilfe bei Unredlichkeit: Aufgaben laufender Prüfungen oder benoteter Abgaben werden weder geteilt noch gelöst.</li>
+<li><b>Recht und Urheberrecht.</b> Nichts Rechtswidriges. Keine geschützten Unterlagen wie Bücher, Folien oder fremde Lösungen ohne Erlaubnis hochladen oder verlinken.</li>
+<li><b>Thema.</b> Beim Thema bleiben: Physik, der Stoff dieser Website, die Vorlesung und das Studium. Keine Werbung, kein Spam und keine anstössigen, gewaltverherrlichenden oder pornografischen Inhalte.</li>
+<li><b>Moderation.</b> Admins können Beiträge löschen, Namen zurücksetzen und Konten sperren. Fragen zu solchen Entscheiden bitte über «Rückmeldung geben», nicht im Forum.</li>
     </ol>
     <p class="fo-freitrenn">Fehler und Vorschläge zur Website gehören in <button type="button" class="textknopf fo-rm-web" aria-haspopup="dialog">Rückmeldung geben</button>, solche zum Skript in <a href="index.html?rm=skript#skript-titel">Rückmeldung zum Skript</a>. So landen sie direkt bei der Überarbeitung. Ins Forum nur, wenn eine Diskussion nötig ist.</p>
     <label class="fo-check"><input type="checkbox" name="regeln" required> Ich akzeptiere die Regeln und weiss, dass Verstösse zur Löschung von Beiträgen und zur Sperre meines Kontos führen können.</label>
