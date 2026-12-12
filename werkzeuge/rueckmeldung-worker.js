@@ -71,8 +71,11 @@ async function schema(db) {
   const nb = await db.prepare("SELECT COUNT(*) AS n FROM forum_bereiche").first();
   if (!nb?.n) await db.batch(BEREICHE_START.map(([slug, titel, beschreibung, stimme], i) =>
     db.prepare("INSERT OR IGNORE INTO forum_bereiche (slug, titel, beschreibung, reihenfolge, stimme) VALUES (?, ?, ?, ?, ?)").bind(slug, titel, beschreibung, i * 10, stimme || null)));
-  for (const spalte of ["notiz TEXT", "pseudonym TEXT", "gesperrt INTEGER DEFAULT 0", "name_zeit INTEGER DEFAULT 0", "name_eigen INTEGER DEFAULT 0", "forum_ok INTEGER DEFAULT 0"]) {
+  for (const spalte of ["notiz TEXT", "pseudonym TEXT", "gesperrt INTEGER DEFAULT 0", "name_zeit INTEGER DEFAULT 0", "name_eigen INTEGER DEFAULT 0", "forum_ok INTEGER DEFAULT 0", "rolle TEXT"]) {
     try { await db.prepare("ALTER TABLE nutzer ADD COLUMN " + spalte).run(); } catch { /* Spalte existiert schon */ }
+  }
+  for (const t of ["forum_beitraege", "forum_antworten"]) {
+    try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN rolle TEXT`).run(); } catch { /* Spalte existiert schon */ }
   }
   schemaBereit = true;
 }
@@ -108,7 +111,7 @@ async function googlePruefen(token, clientId) {
 async function nutzerVon(req, env) {
   const m = (req.headers.get("Authorization") || "").match(/^Bearer ([0-9a-f]{64})$/);
   if (!m) return null;
-  const s = await env.DB.prepare("SELECT s.sub, s.hash, s.ablauf, n.admin, n.pseudonym, n.gesperrt, n.forum_ok FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
+  const s = await env.DB.prepare("SELECT s.sub, s.hash, s.ablauf, n.admin, n.pseudonym, n.gesperrt, n.forum_ok, n.rolle FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
     .bind(await sha256(m[1]), Date.now()).first();
   return s || null;
 }
@@ -283,7 +286,7 @@ async function pseudonym(env, nutzer, neu = false) {
 const NAME_TAGE = 7;
 const NAME_RESERVIERT = ["admin", "moderat", "verwaltung", "physiki", "physik1", "offiziell", "official", "dozent", "dozier", "professor", "assistent", "tutor", "support", "system", "team", "anonym", "geloescht", "gelöscht", "eth"];
 const NAME_SCHIMPF = ["hurensohn", "missgeburt", "spast", "schwuchtel", "kanake", "nigg", "neger", "untermensch", "fotze", "wichser", "arschloch", "bastard", "idiot", "behindert", "retard", "faggot", "cunt", "nazi", "hitler", "fick", "fuck", "porn", "sex", "penis", "vagina", "schlampe", "hure", "nutte", "kys", "suizid", "kanacke", "zigeuner", "shit", "scheiss", "bitch", "pussy", "nsdap", "kkk", "1488"];
-function nameRegelwidrig(roh) {
+function nameRegelwidrig(roh, admin = false) {
   const p = String(roh || "").replace(/\s+/g, " ").trim();
   if (p.length < 3 || p.length > 24) return ["", "Der Name muss 3 bis 24 Zeichen lang sein."];
   if (!/^[A-Za-zÄÖÜäöüÀ-ÿ][A-Za-zÄÖÜäöüÀ-ÿ0-9 ._-]*$/.test(p)) return ["", "Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich; am Anfang ein Buchstabe."];
@@ -292,7 +295,7 @@ function nameRegelwidrig(roh) {
   const flach = p.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/[ ._-]/g, "");
   if (NAME_SCHIMPF.some((w) => flach.includes(w)) || VERBOTEN.test(p)) return ["", "Dieser Name verstösst gegen die Forenregeln."];
   const woerter = p.toLowerCase().split(/[ ._-]/);
-  if (NAME_RESERVIERT.some((w) => w.length <= 4 ? woerter.includes(w) : flach.includes(w))) return ["", "Der Name darf keine Rolle oder Zugehörigkeit vortäuschen (z. B. Admin, Dozent, offiziell)."];
+  if (!admin && NAME_RESERVIERT.some((w) => w.length <= 4 ? woerter.includes(w) : flach.includes(w))) return ["", "Der Name darf keine Rolle oder Zugehörigkeit vortäuschen (z. B. Admin, Dozent, offiziell)."];
   return [p, ""];
 }
 // Grobe Vorprüfung: Beleidigungen, Hetze, Aufforderungen zur Selbstverletzung
@@ -315,7 +318,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
   const schreiber = () => {
     if (!nutzer) return antwort(401, { ok: false, fehler: "Zum Schreiben bitte anmelden." }, cors);
     if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
-    if (!nutzer.forum_ok) return antwort(403, { ok: false, fehler: "Bitte zuerst die Forenregeln bestätigen.", freischalten: true }, cors);
+    if (!nutzer.forum_ok && !nutzer.admin) return antwort(403, { ok: false, fehler: "Bitte zuerst die Forenregeln bestätigen.", freischalten: true }, cors);
     return null;
   };
   if (pfad === "/forum" && req.method === "GET") {
@@ -326,22 +329,22 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     const w = [`${sichtbar}`], p = [], liste = await bereiche(env);
     if (liste.some((b) => b.slug === kat)) { w.push("kategorie = ?"); p.push(kat); }
     if (such) { w.push("(titel LIKE ? OR text LIKE ?)"); p.push(`%${such}%`, `%${such}%`); }
-    const r = await env.DB.prepare(`SELECT id, kategorie, titel, substr(text, 1, 260) AS auszug, name, erstellt, letzte, antworten, punkte, loesung > 0 AS geloest, versteckt FROM forum_beitraege WHERE ${w.join(" AND ")} ORDER BY ${ord} LIMIT 31 OFFSET ?`)
+    const r = await env.DB.prepare(`SELECT id, kategorie, titel, substr(text, 1, 260) AS auszug, name, rolle, erstellt, letzte, antworten, punkte, loesung > 0 AS geloest, versteckt FROM forum_beitraege WHERE ${w.join(" AND ")} ORDER BY ${ord} LIMIT 31 OFFSET ?`)
       .bind(...p, seite * 30).all();
     const zahlen = await env.DB.prepare(`SELECT kategorie, COUNT(*) AS n FROM forum_beitraege WHERE ${sichtbar} GROUP BY kategorie`).all();
     return antwort(200, { ok: true, beitraege: r.results.slice(0, 30), weiter: r.results.length > 30, zahlen: zahlen.results, bereiche: liste,
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!nutzer.forum_ok } : null, admin }, cors);
+      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null, admin }, cors);
   }
   let m = pfad.match(/^\/forum\/b\/(\d+)$/);
   if (m && req.method === "GET") {
-    const b = await env.DB.prepare(`SELECT id, kategorie, titel, text, name, erstellt, antworten, punkte, loesung, versteckt, autor FROM forum_beitraege WHERE id = ? AND ${sichtbar}`).bind(+m[1]).first();
+    const b = await env.DB.prepare(`SELECT id, kategorie, titel, text, name, rolle, erstellt, antworten, punkte, loesung, versteckt, autor FROM forum_beitraege WHERE id = ? AND ${sichtbar}`).bind(+m[1]).first();
     if (!b) return antwort(404, { ok: false, fehler: "Beitrag nicht gefunden" }, cors);
-    const a = await env.DB.prepare(`SELECT id, text, name, erstellt, punkte, versteckt, autor FROM forum_antworten WHERE beitrag = ? AND ${sichtbar} ORDER BY erstellt`).bind(b.id).all();
+    const a = await env.DB.prepare(`SELECT id, text, name, rolle, erstellt, punkte, versteckt, autor FROM forum_antworten WHERE beitrag = ? AND ${sichtbar} ORDER BY erstellt`).bind(b.id).all();
     let gestimmt = [];
     if (nutzer) gestimmt = (await env.DB.prepare("SELECT art || ziel AS k FROM forum_stimmen WHERE sub = ? AND ((art = 'b' AND ziel = ?) OR (art = 'a' AND ziel IN (SELECT id FROM forum_antworten WHERE beitrag = ?)))").bind(nutzer.sub, b.id, b.id).all()).results.map((x) => x.k);
     const ohne = (x) => { const { autor, ...rest } = x; return { ...rest, eigen: !!nutzer && autor === nutzer.sub }; };
     return antwort(200, { ok: true, beitrag: ohne(b), antworten: a.results.map(ohne), gestimmt, admin, bereiche: await bereiche(env),
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!nutzer.forum_ok } : null }, cors);
+      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null }, cors);
   }
   if (pfad === "/forum/freischalten" && req.method === "POST") {
     if (!nutzer) return antwort(401, { ok: false, fehler: "Zum Schreiben bitte anmelden." }, cors);
@@ -363,16 +366,27 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (!nutzer) return antwort(401, { ok: false }, cors);
     if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
     const d = await req.json().catch(() => ({}));
+    if (nutzer.admin && d.rolle !== undefined) {
+      const rolle = kurz(d.rolle, 24) || "Admin";
+      if (NAME_SCHIMPF.some((w) => rolle.toLowerCase().includes(w))) return antwort(422, { ok: false, fehler: "Diese Rolle ist nicht zulässig." }, cors);
+      await env.DB.batch([
+        env.DB.prepare("UPDATE nutzer SET rolle = ? WHERE sub = ?").bind(rolle, nutzer.sub),
+        env.DB.prepare("UPDATE forum_beitraege SET rolle = ? WHERE autor = ?").bind(rolle, nutzer.sub),
+        env.DB.prepare("UPDATE forum_antworten SET rolle = ? WHERE autor = ?").bind(rolle, nutzer.sub),
+      ]);
+      nutzer.rolle = rolle;
+      if (d.name === undefined) return antwort(200, { ok: true, name: nutzer.pseudonym, rolle }, cors);
+    }
     if (d.name !== undefined) {
-      const [p, fehler] = nameRegelwidrig(d.name);
+      const [p, fehler] = nameRegelwidrig(d.name, !!nutzer.admin);
       if (fehler) return antwort(422, { ok: false, fehler }, cors);
       if (p === nutzer.pseudonym) return antwort(200, { ok: true, name: p }, cors);
       const z = await env.DB.prepare("SELECT name_zeit FROM nutzer WHERE sub = ?").bind(nutzer.sub).first();
       const bis = (z?.name_zeit || 0) + NAME_TAGE * 864e5;
-      if (bis > Date.now() && !admin) return antwort(429, { ok: false, fehler: "Den Namen kannst du nur einmal pro Woche ändern, wieder ab " + new Date(bis).toLocaleDateString("de-CH") + "." }, cors);
+      if (bis > Date.now() && !nutzer.admin) return antwort(429, { ok: false, fehler: "Den Namen kannst du nur einmal pro Woche ändern, wieder ab " + new Date(bis).toLocaleDateString("de-CH") + "." }, cors);
       if (!(await nameFrei(env, p, nutzer.sub))) return antwort(409, { ok: false, fehler: "Dieser Name ist schon vergeben." }, cors);
       await nameSetzen(env, nutzer.sub, p, true);
-      return antwort(200, { ok: true, name: p }, cors);
+      return antwort(200, { ok: true, name: p, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null }, cors);
     }
     const name = await pseudonym(env, nutzer, !!d.neu);
     return antwort(200, { ok: true, name }, cors);
@@ -389,8 +403,8 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     const p = pruefen(titel + "\n" + text) || await bremse(env, nutzer.sub);
     if (p) return antwort(422, { ok: false, fehler: p }, cors);
     const name = await pseudonym(env, nutzer);
-    const r = await env.DB.prepare("INSERT INTO forum_beitraege (kategorie, titel, text, autor, name, erstellt, letzte) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .bind(kat, titel, text, nutzer.sub, name, jetzt, jetzt).run();
+    const r = await env.DB.prepare("INSERT INTO forum_beitraege (kategorie, titel, text, autor, name, rolle, erstellt, letzte) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(kat, titel, text, nutzer.sub, name, nutzer.admin ? (nutzer.rolle || "Admin") : null, jetzt, jetzt).run();
     return antwort(200, { ok: true, id: r.meta.last_row_id }, cors);
   }
   m = pfad.match(/^\/forum\/b\/(\d+)\/antwort$/);
@@ -405,7 +419,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (p) return antwort(422, { ok: false, fehler: p }, cors);
     const name = await pseudonym(env, nutzer);
     await env.DB.batch([
-      env.DB.prepare("INSERT INTO forum_antworten (beitrag, text, autor, name, erstellt) VALUES (?, ?, ?, ?, ?)").bind(b.id, text, nutzer.sub, name, jetzt),
+      env.DB.prepare("INSERT INTO forum_antworten (beitrag, text, autor, name, rolle, erstellt) VALUES (?, ?, ?, ?, ?, ?)").bind(b.id, text, nutzer.sub, name, nutzer.admin ? (nutzer.rolle || "Admin") : null, jetzt),
       env.DB.prepare("UPDATE forum_beitraege SET antworten = antworten + 1, letzte = ? WHERE id = ?").bind(jetzt, b.id),
     ]);
     return antwort(200, { ok: true }, cors);
@@ -761,7 +775,11 @@ export default {
           if (ziel !== nutzer?.sub && !schluessel) return antwort(403, { ok: false, fehler: "Anderen Admins lassen sich die Rechte nur mit dem Verwaltungsschlüssel entziehen." }, cors);
           const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE admin = 1").first();
           if ((n?.n || 0) <= 1 && !schluessel) return antwort(409, { ok: false, fehler: "Mindestens ein Admin muss bleiben" }, cors);
-          await env.DB.prepare("UPDATE nutzer SET admin = 0 WHERE sub = ?").bind(ziel).run();
+          await env.DB.batch([
+      env.DB.prepare("UPDATE nutzer SET admin = 0 WHERE sub = ?").bind(ziel),
+      env.DB.prepare("UPDATE forum_beitraege SET rolle = NULL WHERE autor = ?").bind(ziel),
+      env.DB.prepare("UPDATE forum_antworten SET rolle = NULL WHERE autor = ?").bind(ziel),
+    ]);
           return antwort(200, { ok: true }, cors);
         }
         if (pfad === "/admin/notiz" && req.method === "POST") {

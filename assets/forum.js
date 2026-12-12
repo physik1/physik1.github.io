@@ -73,13 +73,14 @@ async function liste() {
       <span class="fo-zahlen"><span class="fo-antw${b.geloest ? " geloest" : ""}" title="${b.geloest ? "Gelöst" : "Antworten"}"><b>${b.antworten}</b>${b.geloest ? "gelöst" : b.antworten === 1 ? "Antwort" : "Antworten"}</span></span>
       <span class="fo-inhalt"><span class="fo-et">${esc(b.titel)}</span>
       <span class="fo-auszug">${esc(b.auszug.replace(/\s+/g, " "))}</span>
-      <span class="fo-meta"><span class="fo-kat">${esc(KAT[b.kategorie] || "")}</span><span>${esc(b.name)}</span><span>${zeit(b.letzte)}</span>${b.punkte ? `<span>${b.punkte} × ${esc(stimmeText(b.kategorie))}</span>` : ""}${b.versteckt ? "<span>ausgeblendet</span>" : ""}</span></span>
+      <span class="fo-meta"><span class="fo-kat">${esc(KAT[b.kategorie] || "")}</span><span>${wer(b)}</span><span>${zeit(b.letzte)}</span>${b.punkte ? `<span>${b.punkte} × ${esc(stimmeText(b.kategorie))}</span>` : ""}${b.versteckt ? "<span>ausgeblendet</span>" : ""}</span></span>
     </a></li>`).join("") + (j.weiter || zustand.seite ? `<li class="fo-seiten">${zustand.seite ? '<button type="button" class="knopf" data-seite="-1">Neuere</button>' : ""}${j.weiter ? '<button type="button" class="knopf" data-seite="1">Ältere</button>' : ""}</li>` : "");
     formeln(ul);
   }
   kopfzeile();
 }
 
+const wer = (x) => esc(x.name || "") + (x.rolle ? ` <span class="fo-rolle">${esc(x.rolle)}</span>` : "");
 function kopfzeile() {
   const box = wurzel.querySelector(".fo-ich");
   box.classList.toggle("mit-karte", !!(konto() && ich && !ich.gesperrt && !ich.freigeschaltet));
@@ -92,22 +93,24 @@ function kopfzeile() {
       <span class="fo-frei-text"><b>Forum freischalten</b><span>Einmal die Regeln bestätigen und einen Benutzernamen wählen, dann kannst du Themen eröffnen und antworten.</span></span>
       <button type="button" class="knopf primaer fo-freischalten-knopf">Jetzt freischalten</button></span>`;
   } else {
-    box.innerHTML = (ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>. ` : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
-      + `<button type="button" class="textknopf fo-name-wahl">${ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`;
+    box.innerHTML = (ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>${ich.rolle ? ` <span class="fo-rolle">${esc(ich.rolle)}</span>` : ""}. ` : ich?.admin ? "Lege fest, unter welchem Namen und mit welcher Rolle du schreibst. " : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
+      + `<button type="button" class="textknopf fo-name-wahl">${ich?.admin ? "Name und Rolle ändern" : ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`;
   }
 }
 
 function namensformular() {
   const box = wurzel.querySelector(".fo-ich");
   box.innerHTML = `<form class="fo-namenform">
-    <label for="fo-name-eingabe">Benutzername im Forum</label>
+    <label for="fo-name-eingabe">${ich?.admin ? "Name und Rolle im Forum" : "Benutzername im Forum"}</label>
     <div class="fo-namenzeile">
       <input id="fo-name-eingabe" name="name" maxlength="24" minlength="3" autocomplete="off" spellcheck="false" value="${esc(ich?.name || "")}" required>
+      ${ich?.admin ? `<input name="rolle" maxlength="24" autocomplete="off" value="${esc(ich.rolle || "Admin")}" aria-label="Rolle" title="Rolle, erscheint als Abzeichen neben dem Namen" class="fo-rolle-eingabe">` : ""}
       <button type="submit" class="knopf primaer">Speichern</button>
-      <button type="button" class="knopf leise fo-name">Zufälligen Namen erzeugen</button>
+      ${ich?.admin ? "" : '<button type="button" class="knopf leise fo-name">Zufälligen Namen erzeugen</button>'}
       <button type="button" class="textknopf fo-name-abbruch">Abbrechen</button>
     </div>
-    <p class="fo-namenregeln">3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen und keine Rollen wie Admin, Dozent oder offiziell. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
+    ${ich?.admin ? '<p class="fo-namenregeln">Als Admin schreibst du unter deinem eigenen Namen; die Rolle (z. B. Admin, Dozentin, Assistenz) erscheint als Abzeichen neben jedem deiner Beiträge.</p>' : ""}
+    <p class="fo-namenregeln"${ich?.admin ? " hidden" : ""}>3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen und keine Rollen wie Admin, Dozent oder offiziell. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
     <p class="fo-namenfehler" role="alert"></p>
   </form>`;
   const form = box.querySelector("form");
@@ -117,8 +120,8 @@ function namensformular() {
     const fehler = form.querySelector(".fo-namenfehler");
     fehler.textContent = "";
     try {
-      const j = await post("/forum/ich", { name: form.name.value });
-      ich = { ...(ich || {}), name: j.name }; kopfzeile(); route();
+      const j = await post("/forum/ich", form.rolle ? { name: form.name.value, rolle: form.rolle.value } : { name: form.name.value });
+      ich = { ...(ich || {}), name: j.name, rolle: j.rolle ?? ich?.rolle }; kopfzeile(); route();
     } catch (err) { fehler.textContent = err.message; }
   });
 }
@@ -142,7 +145,7 @@ async function thema(id) {
   const loesungZuerst = [...j.antworten].sort((x, y) => (y.id === b.loesung) - (x.id === b.loesung));
   ansicht.innerHTML = `<p><a href="#${zustand.kategorie ? "kategorie=" + zustand.kategorie : ""}" class="fo-zurueck">‹ ${esc(zustand.kategorie ? KAT[zustand.kategorie] : "Alle Themen")}</a></p>
     <article class="fo-beitrag${b.versteckt ? " fo-versteckt" : ""}">
-      <p class="fo-meta"><a class="fo-kat" href="#kategorie=${b.kategorie}">${esc(KAT[b.kategorie] || "")}</a><span>${esc(b.name)}</span><span>${zeit(b.erstellt)}</span>${b.versteckt ? "<span>wegen Meldungen ausgeblendet</span>" : ""}</p>
+      <p class="fo-meta"><a class="fo-kat" href="#kategorie=${b.kategorie}">${esc(KAT[b.kategorie] || "")}</a><span>${wer(b)}</span><span>${zeit(b.erstellt)}</span>${b.versteckt ? "<span>wegen Meldungen ausgeblendet</span>" : ""}</p>
       <h2>${esc(b.titel)}</h2>
       <div class="fo-text">${textHtml(b.text)}</div>
       ${aktionen("b", b)}
@@ -150,7 +153,7 @@ async function thema(id) {
     <h3 class="fo-antwortzahl">${j.antworten.length} ${j.antworten.length === 1 ? "Antwort" : "Antworten"}</h3>
     <ol class="fo-antworten">${loesungZuerst.map((a) => `<li class="fo-antwort${a.id === b.loesung ? " ist-loesung" : ""}${a.versteckt ? " fo-versteckt" : ""}" id="a${a.id}">
       ${a.id === b.loesung ? '<p class="fo-loesung-marke">Lösung</p>' : ""}
-      <p class="fo-meta"><span>${esc(a.name)}</span><span>${zeit(a.erstellt)}</span>${a.versteckt ? "<span>ausgeblendet</span>" : ""}</p>
+      <p class="fo-meta"><span>${wer(a)}</span><span>${zeit(a.erstellt)}</span>${a.versteckt ? "<span>ausgeblendet</span>" : ""}</p>
       <div class="fo-text">${textHtml(a.text)}</div>${aktionen("a", a)}</li>`).join("")}</ol>
     <div class="fo-antworten-form">${schreibform("antwort")}</div>`;
   formeln(ansicht);

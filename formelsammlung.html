@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){var d=document.documentElement,e={},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{}}catch(x){}function an(){d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}window.p1Einst=function(n){if(n)e=n;an()};an();m.addEventListener("change",function(){an();dispatchEvent(new Event("p1-design"))});if(e.statistik!="aus"){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}');document.head.appendChild(b)}})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=4dd5f7a5">
+<link rel="stylesheet" href="assets/style.css?v=dbf63630">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 <script type="module" src="assets/main.js?v=b44b4a71"></script>
