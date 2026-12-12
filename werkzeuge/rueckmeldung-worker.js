@@ -74,6 +74,9 @@ async function schema(db) {
   for (const spalte of ["notiz TEXT", "pseudonym TEXT", "gesperrt INTEGER DEFAULT 0", "name_zeit INTEGER DEFAULT 0", "name_eigen INTEGER DEFAULT 0", "forum_ok INTEGER DEFAULT 0", "rolle TEXT"]) {
     try { await db.prepare("ALTER TABLE nutzer ADD COLUMN " + spalte).run(); } catch { /* Spalte existiert schon */ }
   }
+  for (const spalte of ["name TEXT", "rolle TEXT"]) {
+    try { await db.prepare("ALTER TABLE einladungen ADD COLUMN " + spalte).run(); } catch { /* Spalte existiert schon */ }
+  }
   for (const t of ["forum_beitraege", "forum_antworten"]) {
     try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN rolle TEXT`).run(); } catch { /* Spalte existiert schon */ }
   }
@@ -282,15 +285,35 @@ async function pseudonym(env, nutzer, neu = false) {
   }
   throw new Error("Kein freier Name");
 }
+// Name und Rolle eines Admins: fest, nur über die Verwaltung (Einladung oder Verwaltungsschlüssel)
+async function adminNameSetzen(env, sub, name, rolle) {
+  const r = kurz(rolle, 30) || "Admin";
+  if (NAME_SCHIMPF.some((w) => r.toLowerCase().includes(w))) return "Diese Rolle ist nicht zulässig.";
+  const st = [
+    env.DB.prepare("UPDATE nutzer SET rolle = ? WHERE sub = ?").bind(r, sub),
+    env.DB.prepare("UPDATE forum_beitraege SET rolle = ? WHERE autor = ?").bind(r, sub),
+    env.DB.prepare("UPDATE forum_antworten SET rolle = ? WHERE autor = ?").bind(r, sub),
+  ];
+  if (name && String(name).trim()) {
+    const [p, fehler] = nameRegelwidrig(name, true);
+    if (fehler) return fehler;
+    if (!(await nameFrei(env, p, sub))) return "Dieser Name ist schon vergeben.";
+    st.push(env.DB.prepare("UPDATE nutzer SET pseudonym = ?, name_eigen = 1 WHERE sub = ?").bind(p, sub),
+      env.DB.prepare("UPDATE forum_beitraege SET name = ? WHERE autor = ?").bind(p, sub),
+      env.DB.prepare("UPDATE forum_antworten SET name = ? WHERE autor = ?").bind(p, sub));
+  }
+  await env.DB.batch(st);
+  return "";
+}
 // Selbst gewählte Namen: Richtlinien
 const NAME_TAGE = 7;
 const NAME_RESERVIERT = ["admin", "moderat", "verwaltung", "physiki", "physik1", "offiziell", "official", "dozent", "dozier", "professor", "assistent", "tutor", "support", "system", "team", "anonym", "geloescht", "gelöscht", "eth"];
 const NAME_SCHIMPF = ["hurensohn", "missgeburt", "spast", "schwuchtel", "kanake", "nigg", "neger", "untermensch", "fotze", "wichser", "arschloch", "bastard", "idiot", "behindert", "retard", "faggot", "cunt", "nazi", "hitler", "fick", "fuck", "porn", "sex", "penis", "vagina", "schlampe", "hure", "nutte", "kys", "suizid", "kanacke", "zigeuner", "shit", "scheiss", "bitch", "pussy", "nsdap", "kkk", "1488"];
 function nameRegelwidrig(roh, admin = false) {
   const p = String(roh || "").replace(/\s+/g, " ").trim();
-  if (p.length < 3 || p.length > 24) return ["", "Der Name muss 3 bis 24 Zeichen lang sein."];
+  if (p.length < 3 || p.length > (admin ? 48 : 24)) return ["", `Der Name muss 3 bis ${admin ? 48 : 24} Zeichen lang sein.`];
   if (!/^[A-Za-zÄÖÜäöüÀ-ÿ][A-Za-zÄÖÜäöüÀ-ÿ0-9 ._-]*$/.test(p)) return ["", "Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich; am Anfang ein Buchstabe."];
-  if (/[ ._-]{2}/.test(p) || /[ ._-]$/.test(p)) return ["", "Keine doppelten oder abschliessenden Satzzeichen."];
+  if (!admin && (/[ ._-]{2}/.test(p) || /[ ._-]$/.test(p))) return ["", "Keine doppelten oder abschliessenden Satzzeichen."];
   if (/\d{5}/.test(p)) return ["", "Keine langen Zahlenfolgen (z. B. Telefon- oder Matrikelnummern)."];
   const flach = p.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/[ ._-]/g, "");
   if (NAME_SCHIMPF.some((w) => flach.includes(w)) || VERBOTEN.test(p)) return ["", "Dieser Name verstösst gegen die Forenregeln."];
@@ -366,17 +389,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (!nutzer) return antwort(401, { ok: false }, cors);
     if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
     const d = await req.json().catch(() => ({}));
-    if (nutzer.admin && d.rolle !== undefined) {
-      const rolle = kurz(d.rolle, 24) || "Admin";
-      if (NAME_SCHIMPF.some((w) => rolle.toLowerCase().includes(w))) return antwort(422, { ok: false, fehler: "Diese Rolle ist nicht zulässig." }, cors);
-      await env.DB.batch([
-        env.DB.prepare("UPDATE nutzer SET rolle = ? WHERE sub = ?").bind(rolle, nutzer.sub),
-        env.DB.prepare("UPDATE forum_beitraege SET rolle = ? WHERE autor = ?").bind(rolle, nutzer.sub),
-        env.DB.prepare("UPDATE forum_antworten SET rolle = ? WHERE autor = ?").bind(rolle, nutzer.sub),
-      ]);
-      nutzer.rolle = rolle;
-      if (d.name === undefined) return antwort(200, { ok: true, name: nutzer.pseudonym, rolle }, cors);
-    }
+    if (nutzer.admin && (d.name !== undefined || d.rolle !== undefined || d.neu)) return antwort(403, { ok: false, fehler: "Name und Rolle von Admins werden in der Verwaltung festgelegt." }, cors);
     if (d.name !== undefined) {
       const [p, fehler] = nameRegelwidrig(d.name, !!nutzer.admin);
       if (fehler) return antwort(422, { ok: false, fehler }, cors);
@@ -721,12 +734,13 @@ export default {
         if (!nutzer) return antwort(401, { ok: false }, cors);
         const d = await req.json().catch(() => ({}));
         const h = await sha256(String(d.code || ""));
-        const e = await env.DB.prepare("SELECT notiz FROM einladungen WHERE hash = ? AND ablauf > ?").bind(h, Date.now()).first();
+        const e = await env.DB.prepare("SELECT notiz, name, rolle FROM einladungen WHERE hash = ? AND ablauf > ?").bind(h, Date.now()).first();
         if (!e) return antwort(404, { ok: false, fehler: "Einladung ungültig oder abgelaufen" }, cors);
         await env.DB.batch([
           env.DB.prepare("UPDATE nutzer SET admin = 1, notiz = COALESCE(notiz, ?) WHERE sub = ?").bind(e.notiz, nutzer.sub),
           env.DB.prepare("DELETE FROM einladungen WHERE hash = ?").bind(h),
         ]);
+        await adminNameSetzen(env, nutzer.sub, e.name, e.rolle);
         return antwort(200, { ok: true, admin: true }, cors);
       }
       if (pfad.startsWith("/admin/")) {
@@ -757,15 +771,15 @@ export default {
           return antwort(200, { ok: true }, cors);
         }
         if (pfad === "/admin/admins" && req.method === "GET") {
-          const r = await env.DB.prepare("SELECT sub, notiz, erstellt, zuletzt FROM nutzer WHERE admin = 1 ORDER BY erstellt").all();
-          const offen = await env.DB.prepare("SELECT notiz, ablauf, erstellt FROM einladungen WHERE ablauf > ? ORDER BY erstellt DESC").bind(Date.now()).all();
+          const r = await env.DB.prepare("SELECT sub, notiz, erstellt, zuletzt, pseudonym AS name, rolle FROM nutzer WHERE admin = 1 ORDER BY erstellt").all();
+          const offen = await env.DB.prepare("SELECT notiz, name, rolle, ablauf, erstellt FROM einladungen WHERE ablauf > ? ORDER BY erstellt DESC").bind(Date.now()).all();
           return antwort(200, { admins: r.results.map((a) => ({ ...a, ich: a.sub === nutzer?.sub })), einladungen: offen.results, schluessel: await schluesselOk(req) }, cors);
         }
         if (pfad === "/admin/einladung" && req.method === "POST") {
           const d = await req.json().catch(() => ({}));
           const code = zufall(12), jetzt = Date.now();
-          await env.DB.prepare("INSERT INTO einladungen (hash, notiz, ablauf, erstellt) VALUES (?, ?, ?, ?)")
-            .bind(await sha256(code), kurz(d.notiz, 60) || null, jetzt + 7 * 864e5, jetzt).run();
+          if (d.name) { const [, fehler] = nameRegelwidrig(d.name, true); if (fehler) return antwort(422, { ok: false, fehler }, cors); }
+          await env.DB.prepare("INSERT INTO einladungen (hash, notiz, ablauf, erstellt, name, rolle) VALUES (?, ?, ?, ?, ?, ?)").bind(await sha256(code), kurz(d.notiz, 60) || null, jetzt + 7 * 864e5, jetzt, kurz(d.name, 48) || null, kurz(d.rolle, 30) || null).run();
           return antwort(200, { ok: true, code, ablauf: jetzt + 7 * 864e5 }, cors);
         }
         // Admins können nur die eigenen Rechte abgeben. Andere entfernen geht nur mit dem
@@ -781,6 +795,16 @@ export default {
       env.DB.prepare("UPDATE forum_beitraege SET rolle = NULL WHERE autor = ?").bind(ziel),
       env.DB.prepare("UPDATE forum_antworten SET rolle = NULL WHERE autor = ?").bind(ziel),
     ]);
+          await pseudonym(env, { sub: ziel }, true);
+          return antwort(200, { ok: true }, cors);
+        }
+        if (pfad === "/admin/forumname" && req.method === "POST") {
+          if (!(await schluesselOk(req))) return antwort(403, { ok: false, fehler: "Name und Rolle lassen sich nur mit dem Verwaltungsschlüssel ändern." }, cors);
+          const d = await req.json().catch(() => ({}));
+          const z = await env.DB.prepare("SELECT sub FROM nutzer WHERE sub = ? AND admin = 1").bind(kurz(d.sub, 64)).first();
+          if (!z) return antwort(404, { ok: false, fehler: "Admin nicht gefunden" }, cors);
+          const fehler = await adminNameSetzen(env, z.sub, d.name, d.rolle);
+          if (fehler) return antwort(422, { ok: false, fehler }, cors);
           return antwort(200, { ok: true }, cors);
         }
         if (pfad === "/admin/notiz" && req.method === "POST") {

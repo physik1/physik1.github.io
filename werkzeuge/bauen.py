@@ -625,10 +625,10 @@ def datenschutz() -> str:
 def forum() -> str:
     inhalt = """<div class="fo" id="forum">
 <header class="fo-kopf"><div><p class="kicker">Physik I</p><h1>Forum</h1></div>
-<button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neues Thema</button></header>
+<div class="fo-kopf-knoepfe"><button type="button" class="knopf leise fo-regeln-knopf" data-dialog="fo-regeln" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.5M10 6.4v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Forenregeln</button><button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neues Thema</button></div></header>
 <div class="fo-raster">
 <aside class="fo-seite"><p class="fo-seitentitel">Bereiche</p><ul class="fo-kategorien"></ul>
-<button type="button" class="fo-regeln-knopf" data-dialog="fo-regeln" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.5M10 6.4v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Forenregeln</button></aside>
+</aside>
 <section class="fo-haupt">
 <div class="fo-listenansicht">
 <div class="fo-leiste"><h2 class="fo-titel-kat">Alle Themen</h2>
@@ -656,7 +656,7 @@ def forum() -> str:
 <li><b>Recht und Urheberrecht.</b> Nichts Rechtswidriges. Keine geschützten Unterlagen wie Bücher, Folien oder fremde Lösungen ohne Erlaubnis hochladen oder verlinken.</li>
 <li><b>Thema.</b> Beim Thema bleiben: Physik, der Stoff dieser Website, die Vorlesung und das Studium. Keine Werbung, kein Spam und keine anstössigen, gewaltverherrlichenden oder pornografischen Inhalte.</li>
 <li><b>Moderation.</b> Admins können Beiträge löschen, Namen zurücksetzen und Konten sperren. Fragen zu solchen Entscheiden bitte über «Rückmeldung geben», nicht im Forum.</li>
-</ol><p>Verstösse führen zur Löschung von Beiträgen und können eine Sperre des Kontos nach sich ziehen. Regelverstösse lassen sich mit «Melden» anzeigen; nach mehreren Meldungen wird ein Beitrag bis zur Prüfung ausgeblendet.</p><p>Fehler und Vorschläge zu Website oder Skript bitte über die Rückmelde-Knöpfe senden, damit sie direkt bei der Überarbeitung landen.</p></div></div></dialog>
+</ol><p>Verstösse führen zur Löschung von Beiträgen und können eine Sperre des Kontos nach sich ziehen. Regelverstösse lassen sich mit «Melden» anzeigen; nach mehreren Meldungen wird ein Beitrag bis zur Überprüfung durch die Admins ausgeblendet.</p><p>Fehler und Vorschläge zu Website oder Skript bitte über die Rückmelde-Knöpfe senden, damit sie direkt bei der Überarbeitung landen.</p></div></div></dialog>
 <script type="module" src="assets/forum.js"></script>"""
     return (kopf("Forum · Physik I", "Fragen und Diskussionen zu Mechanik, Thermodynamik und zur Vorlesung.", "forum")
             + '<main class="fo-seite-haupt">\n' + inhalt + "\n</main>\n" + FUSS)

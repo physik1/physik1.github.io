@@ -1917,3 +1917,7 @@ body:has(.fo) .rm-knopf { display: none; }
 .fo-namenzeile .fo-rolle-eingabe { width: 150px; }
 .es-dialog .es-loeschen:disabled { opacity: .4; cursor: not-allowed; }
 .fo-freiregeln b, .fo-regeln b { color: var(--text); font-weight: 650; }
+.va-name small + small { margin-top: 1px; } .va-form-forum input[name=rolle] { max-width: 130px; }
+.fo-kopf-knoepfe { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fo-kopf .fo-regeln-knopf { margin: 0 !important; padding: 9px 16px; font: 550 14.5px var(--sans); color: var(--text); border-radius: 980px; background: var(--flaeche); order: 0; }
+.fo-kopf .fo-regeln-knopf:hover { color: var(--akzent); }

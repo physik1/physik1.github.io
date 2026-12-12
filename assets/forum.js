@@ -93,8 +93,9 @@ function kopfzeile() {
       <span class="fo-frei-text"><b>Forum freischalten</b><span>Einmal die Regeln bestätigen und einen Benutzernamen wählen, dann kannst du Themen eröffnen und antworten.</span></span>
       <button type="button" class="knopf primaer fo-freischalten-knopf">Jetzt freischalten</button></span>`;
   } else {
-    box.innerHTML = (ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>${ich.rolle ? ` <span class="fo-rolle">${esc(ich.rolle)}</span>` : ""}. ` : ich?.admin ? "Lege fest, unter welchem Namen und mit welcher Rolle du schreibst. " : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
-      + `<button type="button" class="textknopf fo-name-wahl">${ich?.admin ? "Name und Rolle ändern" : ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`;
+    box.innerHTML = (ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>${ich.rolle ? ` <span class="fo-rolle">${esc(ich.rolle)}</span>` : ""}. ` : ich?.admin ? "Noch kein Name hinterlegt. " : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
+      + (ich?.admin ? '<span class="fo-ich-hinweis">Name und Rolle werden in der Verwaltung festgelegt.</span>'
+        : `<button type="button" class="textknopf fo-name-wahl">${ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`);
   }
 }
 
@@ -145,7 +146,7 @@ async function thema(id) {
   const loesungZuerst = [...j.antworten].sort((x, y) => (y.id === b.loesung) - (x.id === b.loesung));
   ansicht.innerHTML = `<p><a href="#${zustand.kategorie ? "kategorie=" + zustand.kategorie : ""}" class="fo-zurueck">‹ ${esc(zustand.kategorie ? KAT[zustand.kategorie] : "Alle Themen")}</a></p>
     <article class="fo-beitrag${b.versteckt ? " fo-versteckt" : ""}">
-      <p class="fo-meta"><a class="fo-kat" href="#kategorie=${b.kategorie}">${esc(KAT[b.kategorie] || "")}</a><span>${wer(b)}</span><span>${zeit(b.erstellt)}</span>${b.versteckt ? "<span>wegen Meldungen ausgeblendet</span>" : ""}</p>
+      <p class="fo-meta"><a class="fo-kat" href="#kategorie=${b.kategorie}">${esc(KAT[b.kategorie] || "")}</a><span>${wer(b)}</span><span>${zeit(b.erstellt)}</span>${b.versteckt ? "<span>wegen Meldungen bis zur Überprüfung ausgeblendet</span>" : ""}</p>
       <h2>${esc(b.titel)}</h2>
       <div class="fo-text">${textHtml(b.text)}</div>
       ${aktionen("b", b)}

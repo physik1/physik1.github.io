@@ -251,24 +251,28 @@ async function adminsLaden() {
   const tag = (ts) => (ts ? new Date(ts).toLocaleDateString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", year: "numeric" }) : "–");
   box.innerHTML = `<div class="vw-raster">
     ${karte("Konten mit Verwaltungsrechten", (admins.length ? `<ol class="vw-admliste">${admins.map((a) => `<li>
-      <span class="va-name">${esc(a.notiz || "Ohne Bezeichnung")}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
+      <span class="va-name">${esc(a.notiz || "Ohne Bezeichnung")}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>Im Forum: ${a.name ? esc(a.name) : "noch kein Name"} <span class="fo-rolle">${esc(a.rolle || "Admin")}</span></small><small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
       <span class="va-knoepfe"><button type="button" class="knopf leise va-umbenennen" data-sub="${esc(a.sub)}" data-notiz="${esc(a.notiz || "")}">Umbenennen</button>
+      ${schluessel ? `<button type="button" class="knopf leise va-forumname" data-sub="${esc(a.sub)}" data-name="${esc(a.name || "")}" data-rolle="${esc(a.rolle || "Admin")}">Name und Rolle</button>` : ""}
       ${a.ich && (admins.length > 1 || schluessel) ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Eigene Rechte abgeben</button>` : ""}
       ${!a.ich && schluessel ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Rechte entziehen</button>` : ""}</span></li>`).join("")}</ol>`
       : '<p class="vw-leer">Noch kein Konto mit Verwaltungsrechten. Melde dich auf diesem Gerät mit Google an; weil der Verwaltungsschlüssel hier gespeichert ist, erhält dein Konto die Rechte automatisch.</p>')
-      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung. Die Bezeichnung dient dazu, die Konten auseinanderzuhalten. Jeder Admin kann nur die eigenen Rechte abgeben.'
+      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung. Die Bezeichnung dient dazu, die Konten auseinanderzuhalten. Name und Rolle im Forum werden beim Einladen festgelegt und lassen sich danach nur mit dem Verwaltungsschlüssel ändern; wer die Rechte abgibt, schreibt danach wieder unter einem Zufallsnamen. Jeder Admin kann nur die eigenen Rechte abgeben.'
       + (schluessel ? ' Auf diesem Gerät ist der Verwaltungsschlüssel gespeichert (Notfallzugang): damit lassen sich auch anderen Konten die Rechte entziehen, und wer sich hier anmeldet, wird automatisch Admin.</p>' : ' Anderen Konten die Rechte entziehen geht nur mit dem Verwaltungsschlüssel.</p>'))}
-    ${karte("Neuen Admin einladen", `<form class="vw-einladen"><label class="rm-feld"><span>Bezeichnung (z. B. Vorname)</span><input name="notiz" maxlength="60" required></label>
+    ${karte("Neuen Admin einladen", `<form class="vw-einladen"><label class="rm-feld"><span>Bezeichnung (intern, z. B. Vorname)</span><input name="notiz" maxlength="60" required></label>
+      <label class="rm-feld"><span>Name im Forum (mit Titel, z. B. Prof. Dr. Anna Muster)</span><input name="name" maxlength="48"></label>
+      <label class="rm-feld"><span>Rolle im Forum (z. B. Dozentin, Assistenz, Admin)</span><input name="rolle" maxlength="30" value="Admin"></label>
       <div class="rm-fuss"><button class="knopf primaer">Einladungslink erstellen</button></div></form>
       ${neuerLink ? `<div class="vw-link"><p>Diesen Link an die Person schicken. Er gilt 7 Tage und nur einmal; beim Öffnen meldet sie sich mit Google an und erhält die Rechte.</p>
         <div class="vw-kopie"><input readonly value="${esc(neuerLink)}"><button type="button" class="knopf va-kopieren">Kopieren</button></div></div>` : ""}
-      ${einladungen.length ? `<p class="vw-notiz">Offene Einladungen: ${einladungen.map((e) => `${esc(e.notiz || "ohne Bezeichnung")} (bis ${tag(e.ablauf)})`).join(", ")}</p>` : ""}`)}
+      ${einladungen.length ? `<p class="vw-notiz">Offene Einladungen: ${einladungen.map((e) => `${esc(e.notiz || "ohne Bezeichnung")}${e.name ? ` als ${esc(e.name)}` : ""}${e.rolle ? ` (${esc(e.rolle)})` : ""}, bis ${tag(e.ablauf)}`).join(", ")}</p>` : ""}`)}
   </div>`;
   box.querySelector(".vw-einladen").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const notiz = e.target.elements.notiz.value.trim();
-    const r2 = await api("/admin/einladung", { method: "POST", body: JSON.stringify({ notiz }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+    const el = e.target.elements;
+    const r2 = await api("/admin/einladung", { method: "POST", body: JSON.stringify({ notiz: el.notiz.value.trim(), name: el.name.value.trim(), rolle: el.rolle.value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
     if (r2?.ok) { const j = await r2.json(); neuerLink = `${location.origin}/verwaltung.html#einladung=${j.code}`; }
+    else if (r2) { const j = await r2.json().catch(() => ({})); neuerLink = ""; adminsLaden().then(() => alertText(j.fehler || "Nicht möglich.")); return; }
     adminsLaden();
   });
   box.querySelector(".va-kopieren")?.addEventListener("click", (e) => {
@@ -279,6 +283,19 @@ async function adminsLaden() {
     const r3 = await api("/admin/entziehen", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
     if (r3 && !r3.ok) { const j = await r3.json().catch(() => ({})); alertText(j.fehler || "Nicht möglich."); }
     adminsLaden();
+  }));
+  box.querySelectorAll(".va-forumname").forEach((b) => b.addEventListener("click", () => {
+    const name = b.closest("li").querySelector(".va-name");
+    name.innerHTML = `<form class="va-form va-form-forum"><input name="name" maxlength="48" placeholder="Name mit Titel" value="${esc(b.dataset.name)}"><input name="rolle" maxlength="30" placeholder="Rolle" value="${esc(b.dataset.rolle)}"><button class="knopf">Speichern</button></form>`;
+    name.querySelector("input").focus();
+    name.querySelector("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const el = e.target.elements;
+      const r4 = await api("/admin/forumname", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub, name: el.name.value.trim(), rolle: el.rolle.value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+      const j = r4 ? await r4.json().catch(() => ({})) : {};
+      await adminsLaden();
+      if (!r4?.ok) alertText(j.fehler || "Nicht möglich.");
+    });
   }));
   box.querySelectorAll(".va-umbenennen").forEach((b) => b.addEventListener("click", () => {
     const li = b.closest("li"), name = li.querySelector(".va-name");
@@ -323,7 +340,7 @@ async function forumLaden() {
       <div class="rm-fuss"><button class="knopf primaer">Speichern</button></div></form>
     <p class="vw-notiz">Beim Löschen werden die Themen nach «Allgemein» verschoben.</p>`)}
   ${karte("Gesperrte Namen", gesperrt.length ? `<ul class="vw-admliste">${gesperrt.map((g) => `<li><span class="va-name">${esc(g.name || "ohne Namen")}</span><span class="va-knoepfe"><button type="button" class="knopf leise fa-akt" data-aktion="entsperren" data-name="${esc(g.name || "")}">Entsperren</button></span></li>`).join("")}</ul>`
-    : '<p class="vw-leer">Niemand gesperrt.</p>') + '<p class="vw-notiz">Im Forum selbst können Admins jeden Beitrag löschen und Autoren sperren. Beiträge mit drei Meldungen werden automatisch ausgeblendet, bis sie hier geprüft sind. «Namen zurücksetzen» ersetzt einen unpassenden selbst gewählten Namen durch einen zufälligen; die Person kann danach eine Woche lang keinen eigenen Namen wählen.</p>')}
+    : '<p class="vw-leer">Niemand gesperrt.</p>') + '<p class="vw-notiz">Im Forum selbst können Admins jeden Beitrag löschen und Autoren sperren. Beiträge mit drei Meldungen werden automatisch ausgeblendet, bis sie hier überprüft sind. «Namen zurücksetzen» ersetzt einen unpassenden selbst gewählten Namen durch einen zufälligen; die Person kann danach eine Woche lang keinen eigenen Namen wählen.</p>')}
   </div>`;
   forumBereiche = bereiche; bereichFormular();
 }
