@@ -1921,3 +1921,35 @@ body:has(.fo) .rm-knopf { display: none; }
 .fo-kopf-knoepfe { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .fo-kopf .fo-regeln-knopf { margin: 0 !important; padding: 9px 16px; font: 550 14.5px var(--sans); color: var(--text); border-radius: 980px; background: var(--flaeche); order: 0; }
 .fo-kopf .fo-regeln-knopf:hover { color: var(--akzent); }
+
+/* Verifiziert-Häkchen für Admins im Forum */
+.fo-verifiziert { width: 1.05em; height: 1.05em; margin-left: 3px; vertical-align: -0.16em; color: var(--akzent); flex: none; }
+:root[data-dunkel] .fo-verifiziert path + path { stroke: #0b0b0d; }
+
+/* Verschachtelte Antworten (Verlauf) */
+.fo-kinder { list-style: none; margin: 10px 0 0 7px; padding: 0 0 0 18px; border-left: 2px solid var(--linie); }
+.fo-kinder:hover { border-left-color: var(--linie-2); }
+.fo-kinder .fo-antwort { padding: 12px 0 4px; border-bottom: 0; }
+.fo-kinder .fo-antwort.ist-loesung { padding: 12px 14px; }
+.fo-antwort[data-tiefe="8"] .fo-kinder { margin-left: 0; padding-left: 0; border-left: 0; }
+.fo-zuklappen { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; cursor: pointer; }
+.fo-zu-zeichen { position: relative; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; }
+.fo-zu-zeichen::before, .fo-zu-zeichen::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; border-radius: 1px; }
+.fo-zu-zeichen::after { transform: rotate(90deg); opacity: 0; transition: opacity .15s; }
+.fo-zu-text { display: none; }
+.fo-antwort.zu > .fo-meta .fo-zu-zeichen::after { opacity: 1; }
+.fo-antwort.zu > .fo-meta .fo-zu-text { display: inline; font-size: 13px; }
+.fo-antwort.zu > .fo-zweig { display: none; }
+.fo-zuklappen:hover { color: var(--akzent); }
+.fo-antworten-knopf svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
+.fo-leertext { color: var(--text-3, var(--text-2)); font-style: italic; margin: 0 0 4px; }
+.fo-geloescht > .fo-meta span { color: var(--text-2); }
+.fo-inline:not(:empty) { margin: 12px 0 6px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--akzent) 4%, var(--papier)); border: 1px solid var(--linie); }
+.fo-form-inline .fo-feld textarea { min-height: 90px; }
+@media (max-width: 640px) {
+  .fo-kinder { margin-left: 3px; padding-left: 11px; }
+  .fo-antwort[data-tiefe="5"] .fo-kinder { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+.fo-meta > span:has(.fo-rolle) { display: inline-flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
+.fo-meta .fo-verifiziert { margin: 0 0 0 3px; }
+.fo-meta .fo-rolle { margin-left: 5px; vertical-align: 0; }

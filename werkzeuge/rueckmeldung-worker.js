@@ -80,6 +80,7 @@ async function schema(db) {
   for (const t of ["forum_beitraege", "forum_antworten"]) {
     try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN rolle TEXT`).run(); } catch { /* Spalte existiert schon */ }
   }
+  try { await db.prepare("ALTER TABLE forum_antworten ADD COLUMN eltern INTEGER").run(); } catch { /* Spalte existiert schon */ }
   schemaBereit = true;
 }
 
@@ -361,8 +362,10 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
   let m = pfad.match(/^\/forum\/b\/(\d+)$/);
   if (m && req.method === "GET") {
     const b = await env.DB.prepare(`SELECT id, kategorie, titel, text, name, rolle, erstellt, antworten, punkte, loesung, versteckt, autor FROM forum_beitraege WHERE id = ? AND ${sichtbar}`).bind(+m[1]).first();
-    if (!b) return antwort(404, { ok: false, fehler: "Beitrag nicht gefunden" }, cors);
-    const a = await env.DB.prepare(`SELECT id, text, name, rolle, erstellt, punkte, versteckt, autor FROM forum_antworten WHERE beitrag = ? AND ${sichtbar} ORDER BY erstellt`).bind(b.id).all();
+    if (!b) return antwort(404, { ok: false, fehler: "Diskussion nicht gefunden" }, cors);
+    // Gelöschte Antworten bleiben als Platzhalter stehen, wenn darunter noch Antworten hängen (Verlauf bleibt lesbar)
+    const a = await env.DB.prepare(`SELECT id, eltern, text, name, rolle, erstellt, punkte, versteckt, geloescht, autor FROM forum_antworten WHERE beitrag = ?1 AND ((${sichtbar}) OR (geloescht = 1 AND id IN (SELECT eltern FROM forum_antworten WHERE beitrag = ?1 AND eltern IS NOT NULL))) ORDER BY erstellt`).bind(b.id).all();
+    for (const x of a.results) if (x.geloescht) { x.text = ""; x.name = null; x.rolle = null; x.autor = null; }
     let gestimmt = [];
     if (nutzer) gestimmt = (await env.DB.prepare("SELECT art || ziel AS k FROM forum_stimmen WHERE sub = ? AND ((art = 'b' AND ziel = ?) OR (art = 'a' AND ziel IN (SELECT id FROM forum_antworten WHERE beitrag = ?)))").bind(nutzer.sub, b.id, b.id).all()).results.map((x) => x.k);
     const ohne = (x) => { const { autor, ...rest } = x; return { ...rest, eigen: !!nutzer && autor === nutzer.sub }; };
@@ -409,8 +412,8 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     const d = await req.json().catch(() => ({}));
     const titel = kurz(d.titel, 140), text = String(d.text || "").replace(/\r/g, "").trim().slice(0, 8000);
     const bereich = (await bereiche(env)).find((b) => b.slug === d.kategorie);
-    if (!bereich) return antwort(400, { ok: false, fehler: "Bitte einen Bereich wählen." }, cors);
-    if (bereich.nur_admin && !admin) return antwort(403, { ok: false, fehler: "In diesem Bereich können nur Admins Themen eröffnen." }, cors);
+    if (!bereich) return antwort(400, { ok: false, fehler: "Bitte ein Thema wählen." }, cors);
+    if (bereich.nur_admin && !admin) return antwort(403, { ok: false, fehler: "In diesem Thema können nur Admins Diskussionen eröffnen." }, cors);
     const kat = bereich.slug;
     if (titel.length < 5 || text.length < 10) return antwort(400, { ok: false, fehler: "Titel und Text sind zu kurz." }, cors);
     const p = pruefen(titel + "\n" + text) || await bremse(env, nutzer.sub);
@@ -424,18 +427,24 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
   if (m && req.method === "POST") {
     const f = schreiber(); if (f) return f;
     const b = await env.DB.prepare("SELECT id FROM forum_beitraege WHERE id = ? AND geloescht = 0 AND versteckt = 0").bind(+m[1]).first();
-    if (!b) return antwort(404, { ok: false, fehler: "Beitrag nicht gefunden" }, cors);
+    if (!b) return antwort(404, { ok: false, fehler: "Diskussion nicht gefunden" }, cors);
     const d = await req.json().catch(() => ({}));
     const text = String(d.text || "").replace(/\r/g, "").trim().slice(0, 8000);
     if (text.length < 2) return antwort(400, { ok: false, fehler: "Die Antwort ist leer." }, cors);
     const p = pruefen(text) || await bremse(env, nutzer.sub);
     if (p) return antwort(422, { ok: false, fehler: p }, cors);
+    let eltern = null;
+    if (d.eltern != null && d.eltern !== "") {
+      const e = await env.DB.prepare("SELECT id FROM forum_antworten WHERE id = ? AND beitrag = ? AND geloescht = 0").bind(parseInt(d.eltern, 10), b.id).first();
+      if (!e) return antwort(404, { ok: false, fehler: "Die Antwort, auf die du antwortest, gibt es nicht mehr." }, cors);
+      eltern = e.id;
+    }
     const name = await pseudonym(env, nutzer);
-    await env.DB.batch([
-      env.DB.prepare("INSERT INTO forum_antworten (beitrag, text, autor, name, rolle, erstellt) VALUES (?, ?, ?, ?, ?, ?)").bind(b.id, text, nutzer.sub, name, nutzer.admin ? (nutzer.rolle || "Admin") : null, jetzt),
+    const erg = await env.DB.batch([
+      env.DB.prepare("INSERT INTO forum_antworten (beitrag, eltern, text, autor, name, rolle, erstellt) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(b.id, eltern, text, nutzer.sub, name, nutzer.admin ? (nutzer.rolle || "Admin") : null, jetzt),
       env.DB.prepare("UPDATE forum_beitraege SET antworten = antworten + 1, letzte = ? WHERE id = ?").bind(jetzt, b.id),
     ]);
-    return antwort(200, { ok: true }, cors);
+    return antwort(200, { ok: true, id: erg[0].meta.last_row_id }, cors);
   }
   if (pfad === "/forum/hilfreich" && req.method === "POST") {
     const f = schreiber(); if (f) return f;
@@ -514,7 +523,7 @@ async function forumAdmin(req, env, pfad, cors) {
       return antwort(200, { ok: true }, cors);
     }
     if (d.aktion === "loeschen") {
-      if (liste.length <= 1) return antwort(409, { ok: false, fehler: "Mindestens ein Bereich muss bleiben." }, cors);
+      if (liste.length <= 1) return antwort(409, { ok: false, fehler: "Mindestens ein Thema muss bleiben." }, cors);
       const ziel = liste.find((b) => b.slug !== d.slug && b.slug === "allgemein") || liste.find((b) => b.slug !== d.slug);
       await env.DB.batch([
         env.DB.prepare("UPDATE forum_beitraege SET kategorie = ? WHERE kategorie = ?").bind(ziel.slug, d.slug),

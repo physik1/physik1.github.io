@@ -614,7 +614,7 @@ def datenschutz() -> str:
 <h2 id="ds-einstellungen">Einstellungen</h2>
 <p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>
 <h2 id="ds-forum">Forum</h2>
-<p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42» oder ein selbst gewählter Benutzername. Verwende dafür nicht deinen echten Namen. Einen eigenen Namen kannst du einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen. Unpassende Namen können Admins durch einen zufälligen ersetzen. Vor dem ersten Beitrag bestätigst du einmal die Forenregeln; gespeichert wird der Zeitpunkt. Gespeichert werden ausserdem Text, Zeitpunkt, Kategorie und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
+<p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42» oder ein selbst gewählter Benutzername. Verwende dafür nicht deinen echten Namen. Einen eigenen Namen kannst du einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen. Unpassende Namen können Admins durch einen zufälligen ersetzen. Vor dem ersten Beitrag bestätigst du einmal die Forenregeln; gespeichert wird der Zeitpunkt. Gespeichert werden ausserdem Text, Zeitpunkt, Thema und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
 <h2 id="ds-rueckmeldung">Rückmeldungen</h2>
 <p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Bitte keine persönlichen Angaben in den Text schreiben.</p>
 </article>"""
@@ -625,9 +625,9 @@ def datenschutz() -> str:
 def forum() -> str:
     inhalt = """<div class="fo" id="forum">
 <header class="fo-kopf"><div><p class="kicker">Physik I</p><h1>Forum</h1></div>
-<div class="fo-kopf-knoepfe"><button type="button" class="knopf leise fo-regeln-knopf" data-dialog="fo-regeln" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.5M10 6.4v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Forenregeln</button><button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neues Thema</button></div></header>
+<div class="fo-kopf-knoepfe"><button type="button" class="knopf leise fo-regeln-knopf" data-dialog="fo-regeln" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.5M10 6.4v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Forenregeln</button><button type="button" class="knopf primaer fo-neu-knopf" data-dialog="fo-neu" aria-haspopup="dialog">Neue Diskussion</button></div></header>
 <div class="fo-raster">
-<aside class="fo-seite"><p class="fo-seitentitel">Bereiche</p><ul class="fo-kategorien"></ul>
+<aside class="fo-seite"><p class="fo-seitentitel">Themen</p><ul class="fo-kategorien"></ul>
 </aside>
 <section class="fo-haupt">
 <div class="fo-listenansicht">
@@ -643,9 +643,9 @@ def forum() -> str:
 <div class="fo-thema"></div>
 </section></div>
 </div>
-<dialog class="ki-dialog fo-dialog" id="fo-neu" aria-label="Neues Thema"><div class="ki-dinnen">
+<dialog class="ki-dialog fo-dialog" id="fo-neu" aria-label="Neue Diskussion"><div class="ki-dinnen">
 <button type="button" class="ki-zu" aria-label="Schliessen"></button>
-<p class="ki-kat">Forum</p><h3 class="ki-dtitel">Neues Thema</h3><div class="fo-neu-inhalt"></div></div></dialog>
+<p class="ki-kat">Forum</p><h3 class="ki-dtitel">Neue Diskussion</h3><div class="fo-neu-inhalt"></div></div></dialog>
 <dialog class="ki-dialog fo-dialog" id="fo-regeln" aria-label="Forenregeln"><div class="ki-dinnen">
 <button type="button" class="ki-zu" aria-label="Schliessen"></button>
 <p class="ki-kat">Forum</p><h3 class="ki-dtitel">Forenregeln</h3><div class="fo-regeln"><ol>
@@ -654,7 +654,7 @@ def forum() -> str:
 <li><b>Ehrliche Identität.</b> Keine falschen Rollen oder Titel. Niemand gibt sich als Admin, Dozentin oder Dozent, Assistenz, Hochschule oder als eine andere Person aus. Echte Rollen erscheinen als Abzeichen neben dem Namen.</li>
 <li><b>Redlichkeit.</b> Keine Hilfe bei Unredlichkeit: Aufgaben laufender Prüfungen oder benoteter Abgaben werden weder geteilt noch gelöst.</li>
 <li><b>Recht und Urheberrecht.</b> Nichts Rechtswidriges. Keine geschützten Unterlagen wie Bücher, Folien oder fremde Lösungen ohne Erlaubnis hochladen oder verlinken.</li>
-<li><b>Thema.</b> Beim Thema bleiben: Physik, der Stoff dieser Website, die Vorlesung und das Studium. Keine Werbung, kein Spam und keine anstössigen, gewaltverherrlichenden oder pornografischen Inhalte.</li>
+<li><b>Bezug zum Kurs.</b> Beim Gegenstand bleiben: Physik, der Stoff dieser Website, die Vorlesung und das Studium. Keine Werbung, kein Spam und keine anstössigen, gewaltverherrlichenden oder pornografischen Inhalte.</li>
 <li><b>Moderation.</b> Admins können Beiträge löschen, Namen zurücksetzen und Konten sperren. Fragen zu solchen Entscheiden bitte über «Rückmeldung geben», nicht im Forum.</li>
 </ol><p>Verstösse führen zur Löschung von Beiträgen und können eine Sperre des Kontos nach sich ziehen. Regelverstösse lassen sich mit «Melden» anzeigen; nach mehreren Meldungen wird ein Beitrag bis zur Überprüfung durch die Admins ausgeblendet.</p><p>Fehler und Vorschläge zu Website oder Skript bitte über die Rückmelde-Knöpfe senden, damit sie direkt bei der Überarbeitung landen.</p></div></div></dialog>
 <script type="module" src="assets/forum.js"></script>"""

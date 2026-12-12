@@ -57,7 +57,7 @@ async function liste() {
   // Übersicht der Bereiche über der Liste (nur in «Alle Themen», erste Seite, ohne Suche)
   const ueb = wurzel.querySelector(".fo-bereiche");
   ueb.hidden = !!(zustand.kategorie || zustand.q || zustand.seite);
-  ueb.innerHTML = BEREICHE.map((b) => `<li><button type="button" data-kat="${esc(b.slug)}"><span class="fb-t">${esc(b.titel)}</span>${b.beschreibung ? `<span class="fb-b">${esc(b.beschreibung)}</span>` : ""}<span class="fb-n">${zahl[b.slug] || 0} ${zahl[b.slug] === 1 ? "Thema" : "Themen"}</span></button></li>`).join("");
+  ueb.innerHTML = BEREICHE.map((b) => `<li><button type="button" data-kat="${esc(b.slug)}"><span class="fb-t">${esc(b.titel)}</span>${b.beschreibung ? `<span class="fb-b">${esc(b.beschreibung)}</span>` : ""}<span class="fb-n">${zahl[b.slug] || 0} ${zahl[b.slug] === 1 ? "Diskussion" : "Diskussionen"}</span></button></li>`).join("");
   const gesamt = j.zahlen.reduce((s, z) => s + z.n, 0);
   wurzel.querySelector(".fo-kategorien").innerHTML = [["", "Alle Themen", gesamt], ...Object.entries(KAT).map(([k, n]) => [k, n, zahl[k] || 0])]
     .map(([k, n, z]) => `<li><button type="button" data-kat="${k}"${k === zustand.kategorie ? ' aria-current="true"' : ""}><span>${esc(n)}</span><span class="fo-z">${z}</span></button></li>`).join("");
@@ -67,7 +67,7 @@ async function liste() {
   wurzel.querySelector(".fo-listentitel").textContent = zustand.kategorie || zustand.q ? "" : "Neueste Diskussionen";
   const ul = wurzel.querySelector(".fo-liste");
   if (!j.beitraege.length) {
-    ul.innerHTML = `<p class="fo-leer">${zustand.q ? "Keine Treffer." : "Noch keine Beiträge in dieser Kategorie. Stell die erste Frage."}</p>`;
+    ul.innerHTML = `<p class="fo-leer">${zustand.q ? "Keine Treffer." : "Noch keine Diskussionen in diesem Thema. Eröffne die erste mit «Neue Diskussion»."}</p>`;
   } else {
     ul.innerHTML = j.beitraege.map((b) => `<li class="fo-eintrag${b.versteckt ? " fo-versteckt" : ""}"><a href="#b=${b.id}">
       <span class="fo-zahlen"><span class="fo-antw${b.geloest ? " geloest" : ""}" title="${b.geloest ? "Gelöst" : "Antworten"}"><b>${b.antworten}</b>${b.geloest ? "gelöst" : b.antworten === 1 ? "Antwort" : "Antworten"}</span></span>
@@ -80,7 +80,9 @@ async function liste() {
   kopfzeile();
 }
 
-const wer = (x) => esc(x.name || "") + (x.rolle ? ` <span class="fo-rolle">${esc(x.rolle)}</span>` : "");
+// Admins: Verifiziert-Häkchen direkt am Namen, Rolle als Abzeichen
+const HAKEN = '<svg class="fo-verifiziert" viewBox="0 0 20 20" role="img" aria-label="Verifiziert"><title>Verifiziert: Admin dieser Website</title><path d="M10 1.6l2.1 1.5 2.6-.1.8 2.5 2.1 1.5-.8 2.5.8 2.5-2.1 1.5-.8 2.5-2.6-.1L10 18.4l-2.1-1.5-2.6.1-.8-2.5-2.1-1.5.8-2.5-.8-2.5 2.1-1.5.8-2.5 2.6.1z" fill="currentColor"/><path d="M6.6 10.2l2.3 2.3 4.6-4.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const wer = (x) => esc(x.name || "") + (x.rolle ? `${HAKEN} <span class="fo-rolle">${esc(x.rolle)}</span>` : "");
 function kopfzeile() {
   const box = wurzel.querySelector(".fo-ich");
   box.classList.toggle("mit-karte", !!(konto() && ich && !ich.gesperrt && !ich.freigeschaltet));
@@ -90,11 +92,11 @@ function kopfzeile() {
     box.textContent = "Dein Konto ist für das Forum gesperrt.";
   } else if (ich && !ich.freigeschaltet) {
     box.innerHTML = `<span class="fo-frei-karte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 11l2.2 2.2 4.8-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="fo-frei-text"><b>Forum freischalten</b><span>Einmal die Regeln bestätigen und einen Benutzernamen wählen, dann kannst du Themen eröffnen und antworten.</span></span>
+      <span class="fo-frei-text"><b>Forum freischalten</b><span>Einmal die Regeln bestätigen und einen Benutzernamen wählen, dann kannst du Diskussionen eröffnen und antworten.</span></span>
       <button type="button" class="knopf primaer fo-freischalten-knopf">Jetzt freischalten</button></span>`;
   } else {
-    box.innerHTML = (ich?.name ? `Du schreibst als <b>${esc(ich.name)}</b>${ich.rolle ? ` <span class="fo-rolle">${esc(ich.rolle)}</span>` : ""}. ` : ich?.admin ? "Noch kein Name hinterlegt. " : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
-      + (ich?.admin ? '<span class="fo-ich-hinweis">Name und Rolle werden in der Verwaltung festgelegt.</span>'
+    box.innerHTML = (ich?.name ? `Du schreibst als <b>${wer(ich)}</b>. ` : ich?.admin ? "Noch kein Name hinterlegt. " : "Beim ersten Beitrag erhältst du automatisch einen Namen. ")
+      + (ich?.admin ? '<span class="fo-ich-hinweis">Name und Rolle werden in der <a href="verwaltung.html#admins">Verwaltung</a> unter «Admins» festgelegt.</span>'
         : `<button type="button" class="textknopf fo-name-wahl">${ich?.name ? "Namen ändern" : "Eigenen Namen wählen"}</button>`);
   }
 }
@@ -134,16 +136,38 @@ async function thema(id) {
   let j;
   try { j = await holen("/forum/b/" + id); } catch (e) { ansicht.innerHTML = `<p><a href="#" class="fo-zurueck">‹ Alle Themen</a></p><p class="fo-leer">${esc(e.message)}</p>`; return; }
   ich = j.ich; admin = j.admin; bereicheSetzen(j.bereiche);
+  const seitenliste = wurzel.querySelector(".fo-kategorien");
+  if (!seitenliste.children.length) seitenliste.innerHTML = [["", "Alle Themen"], ...Object.entries(KAT)]
+    .map(([k, n]) => `<li><button type="button" data-kat="${k}"${k === j.beitrag.kategorie ? ' aria-current="true"' : ""}><span>${esc(n)}</span><span class="fo-z"></span></button></li>`).join("");
   const b = j.beitrag, gestimmt = new Set(j.gestimmt);
   const aktionen = (art, x) => `<div class="fo-aktionen">
     <button type="button" class="fo-hilfreich${gestimmt.has(art + x.id) ? " an" : ""}" data-art="${art}" data-id="${x.id}"${x.eigen ? " disabled" : ""} aria-pressed="${gestimmt.has(art + x.id)}">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4l5 6h-3.2v6H8.2v-6H5z" fill="currentColor"/></svg>${art === "b" ? stimmeText(b.kategorie) : "Hilfreich"} <span>${x.punkte}</span></button>
     ${art === "a" && b.eigen ? `<button type="button" class="fo-loesung" data-id="${x.id}">${b.loesung === x.id ? "Lösung aufheben" : "Als Lösung markieren"}</button>` : ""}
+    ${art === "a" ? `<button type="button" class="fo-antworten-knopf" data-id="${x.id}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5L3.5 9.5 8 14M4 9.5h7.5a5 5 0 0 1 5 5v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Antworten</button>` : ""}
     ${!x.eigen ? `<button type="button" class="fo-melden" data-art="${art}" data-id="${x.id}">Melden</button>` : ""}
     ${x.eigen || admin ? `<button type="button" class="fo-loeschen" data-art="${art}" data-id="${x.id}">Löschen</button>` : ""}
     ${admin && !x.eigen ? `<button type="button" class="fo-sperren" data-art="${art}" data-id="${x.id}">Autor sperren</button>` : ""}
   </div>`;
-  const loesungZuerst = [...j.antworten].sort((x, y) => (y.id === b.loesung) - (x.id === b.loesung));
+  // Antworten als Baum: jede Antwort kann selbst beantwortet werden (Verlauf wie in Reddit)
+  const kinder = new Map();
+  for (const a of j.antworten) { const k = a.eltern || 0; if (!kinder.has(k)) kinder.set(k, []); kinder.get(k).push(a); }
+  const ids = new Set(j.antworten.map((a) => a.id));
+  for (const a of j.antworten) if (a.eltern && !ids.has(a.eltern)) { kinder.get(a.eltern).splice(kinder.get(a.eltern).indexOf(a), 1); if (!kinder.has(0)) kinder.set(0, []); kinder.get(0).push(a); }
+  const oben = (kinder.get(0) || []).sort((x, y) => (y.id === b.loesung) - (x.id === b.loesung) || x.erstellt - y.erstellt);
+  const unter = (id) => (kinder.get(id) || []).reduce((n, k) => n + 1 + unter(k.id), 0);
+  const knoten = (a, tiefe) => {
+    const k = kinder.get(a.id) || [], n = unter(a.id);
+    return `<li class="fo-antwort${a.id === b.loesung ? " ist-loesung" : ""}${a.versteckt ? " fo-versteckt" : ""}${a.geloescht ? " fo-geloescht" : ""}" id="a${a.id}" data-tiefe="${Math.min(tiefe, 8)}">
+      ${a.id === b.loesung ? '<p class="fo-loesung-marke">Lösung</p>' : ""}
+      <p class="fo-meta">${k.length ? `<button type="button" class="fo-zuklappen" aria-expanded="true" title="Zweig ein- oder ausklappen"><span class="fo-zu-zeichen" aria-hidden="true"></span><span class="fo-zu-text">${n} ${n === 1 ? "Antwort" : "Antworten"}</span></button>` : ""}<span>${a.geloescht ? "gelöscht" : wer(a)}</span><span>${zeit(a.erstellt)}</span>${a.versteckt ? "<span>ausgeblendet</span>" : ""}</p>
+      <div class="fo-zweig">
+      ${a.geloescht ? '<p class="fo-text fo-leertext">Diese Antwort wurde gelöscht.</p>' : `<div class="fo-text">${textHtml(a.text)}</div>${aktionen("a", a)}`}
+      <div class="fo-inline"></div>
+      ${k.length ? `<ol class="fo-kinder">${k.map((c) => knoten(c, tiefe + 1)).join("")}</ol>` : ""}
+      </div></li>`;
+  };
+  const anzahl = j.antworten.filter((a) => !a.geloescht).length;
   ansicht.innerHTML = `<p><a href="#${zustand.kategorie ? "kategorie=" + zustand.kategorie : ""}" class="fo-zurueck">‹ ${esc(zustand.kategorie ? KAT[zustand.kategorie] : "Alle Themen")}</a></p>
     <article class="fo-beitrag${b.versteckt ? " fo-versteckt" : ""}">
       <p class="fo-meta"><a class="fo-kat" href="#kategorie=${b.kategorie}">${esc(KAT[b.kategorie] || "")}</a><span>${wer(b)}</span><span>${zeit(b.erstellt)}</span>${b.versteckt ? "<span>wegen Meldungen bis zur Überprüfung ausgeblendet</span>" : ""}</p>
@@ -151,28 +175,41 @@ async function thema(id) {
       <div class="fo-text">${textHtml(b.text)}</div>
       ${aktionen("b", b)}
     </article>
-    <h3 class="fo-antwortzahl">${j.antworten.length} ${j.antworten.length === 1 ? "Antwort" : "Antworten"}</h3>
-    <ol class="fo-antworten">${loesungZuerst.map((a) => `<li class="fo-antwort${a.id === b.loesung ? " ist-loesung" : ""}${a.versteckt ? " fo-versteckt" : ""}" id="a${a.id}">
-      ${a.id === b.loesung ? '<p class="fo-loesung-marke">Lösung</p>' : ""}
-      <p class="fo-meta"><span>${wer(a)}</span><span>${zeit(a.erstellt)}</span>${a.versteckt ? "<span>ausgeblendet</span>" : ""}</p>
-      <div class="fo-text">${textHtml(a.text)}</div>${aktionen("a", a)}</li>`).join("")}</ol>
+    <h3 class="fo-antwortzahl">${anzahl} ${anzahl === 1 ? "Antwort" : "Antworten"}</h3>
+    <ol class="fo-antworten">${oben.map((a) => knoten(a, 0)).join("")}</ol>
     <div class="fo-antworten-form">${schreibform("antwort")}</div>`;
   formeln(ansicht);
-  formularVerdrahten(ansicht.querySelector(".fo-form"), async (d) => { await post(`/forum/b/${b.id}/antwort`, d); thema(b.id); });
+  const nachSenden = async (neu) => { await thema(b.id); const z = neu && document.getElementById("a" + neu); if (z) z.scrollIntoView({ block: "center" }); };
+  formularVerdrahten(ansicht.querySelector(".fo-antworten-form .fo-form"), async (d) => { await post(`/forum/b/${b.id}/antwort`, d); nachSenden(); });
+  ansicht.onclick = (e) => {
+    const zu = e.target.closest(".fo-zuklappen");
+    if (zu) { const li = zu.closest(".fo-antwort"), auf = li.classList.toggle("zu"); zu.setAttribute("aria-expanded", String(!auf)); return; }
+    const ak = e.target.closest(".fo-antworten-knopf");
+    if (!ak) return;
+    const li = ak.closest(".fo-antwort"), platz = li.querySelector(":scope > .fo-zweig > .fo-inline");
+    if (platz.firstChild) { platz.innerHTML = ""; return; }
+    ansicht.querySelectorAll(".fo-inline").forEach((x) => { x.innerHTML = ""; });
+    platz.innerHTML = schreibform("antwort", +ak.dataset.id);
+    const form = platz.querySelector(".fo-form");
+    if (!form) return;
+    form.querySelector(".fo-abbrechen").addEventListener("click", () => { platz.innerHTML = ""; });
+    form.text.focus();
+    formularVerdrahten(form, async (d) => { const r = await post(`/forum/b/${b.id}/antwort`, d); nachSenden(r?.id); });
+  };
 }
 
 // ---------- Schreiben ----------
-function schreibform(art) {
+function schreibform(art, eltern) {
   if (!konto()) return `<div class="fo-hinweis"><p>${art === "antwort" ? "Zum Antworten" : "Zum Schreiben"} bitte anmelden. Dein Name im Forum wird automatisch erzeugt; dein echter Name erscheint nie.</p><button type="button" class="knopf primaer fo-anmelden">Anmelden</button></div>`;
   if (ich?.gesperrt) return '<div class="fo-hinweis"><p>Dein Konto ist für das Forum gesperrt.</p></div>';
   if (!ich?.freigeschaltet) return freischaltform();
-  const kat = art === "thema" ? `<label class="fo-feld"><span>Bereich</span><select name="kategorie">${BEREICHE.filter((b) => !b.nur_admin || admin).map((b) => `<option value="${esc(b.slug)}"${b.slug === (zustand.kategorie || "allgemein") ? " selected" : ""}>${esc(b.titel)}</option>`).join("")}</select></label>
+  const kat = art === "thema" ? `<label class="fo-feld"><span>Thema</span><select name="kategorie">${BEREICHE.filter((b) => !b.nur_admin || admin).map((b) => `<option value="${esc(b.slug)}"${b.slug === (zustand.kategorie || "allgemein") ? " selected" : ""}>${esc(b.titel)}</option>`).join("")}</select></label>
     <label class="fo-feld"><span>Titel</span><input name="titel" maxlength="140" required placeholder="Worum geht es? Möglichst konkret."></label>` : "";
-  return `<form class="fo-form" novalidate>${art === "antwort" ? '<h3 class="fo-formtitel">Antworten</h3>' : ""}${kat}
+  return `<form class="fo-form${eltern ? " fo-form-inline" : ""}" novalidate>${art === "antwort" && !eltern ? '<h3 class="fo-formtitel">Antworten</h3>' : ""}${eltern ? `<input type="hidden" name="eltern" value="${eltern}">` : ""}${kat}
     <label class="fo-feld"><span>${art === "thema" ? "Frage oder Beitrag" : "Deine Antwort"}</span><textarea name="text" rows="${art === "thema" ? 8 : 5}" maxlength="8000" required placeholder="Formeln mit $…$ oder $$…$$, zum Beispiel $F = ma$."></textarea></label>
     <div class="fo-vorschau" hidden></div>
     <p class="fo-regeln-kurz">Sachlich und respektvoll, keine persönlichen Daten. <button type="button" class="textknopf fo-regeln-zeigen">Regeln</button></p>
-    <div class="fo-formfuss"><button type="submit" class="knopf primaer">${art === "thema" ? "Veröffentlichen" : "Antwort senden"}</button><button type="button" class="knopf fo-vorschau-knopf">Vorschau</button><p class="fo-status" role="status" aria-live="polite"></p></div></form>`;
+    <div class="fo-formfuss"><button type="submit" class="knopf primaer">${art === "thema" ? "Veröffentlichen" : "Antwort senden"}</button><button type="button" class="knopf fo-vorschau-knopf">Vorschau</button>${eltern ? '<button type="button" class="textknopf fo-abbrechen">Abbrechen</button>' : ""}<p class="fo-status" role="status" aria-live="polite"></p></div></form>`;
 }
 // Einmalige Freischaltung: Regeln bestätigen, Namen wählen
 let vorschlag = "";
@@ -195,7 +232,7 @@ function freischaltform() {
 <li><b>Ehrliche Identität.</b> Keine falschen Rollen oder Titel. Niemand gibt sich als Admin, Dozentin oder Dozent, Assistenz, Hochschule oder als eine andere Person aus. Echte Rollen erscheinen als Abzeichen neben dem Namen.</li>
 <li><b>Redlichkeit.</b> Keine Hilfe bei Unredlichkeit: Aufgaben laufender Prüfungen oder benoteter Abgaben werden weder geteilt noch gelöst.</li>
 <li><b>Recht und Urheberrecht.</b> Nichts Rechtswidriges. Keine geschützten Unterlagen wie Bücher, Folien oder fremde Lösungen ohne Erlaubnis hochladen oder verlinken.</li>
-<li><b>Thema.</b> Beim Thema bleiben: Physik, der Stoff dieser Website, die Vorlesung und das Studium. Keine Werbung, kein Spam und keine anstössigen, gewaltverherrlichenden oder pornografischen Inhalte.</li>
+<li><b>Bezug zum Kurs.</b> Beim Gegenstand bleiben: Physik, der Stoff dieser Website, die Vorlesung und das Studium. Keine Werbung, kein Spam und keine anstössigen, gewaltverherrlichenden oder pornografischen Inhalte.</li>
 <li><b>Moderation.</b> Admins können Beiträge löschen, Namen zurücksetzen und Konten sperren. Fragen zu solchen Entscheiden bitte über «Rückmeldung geben», nicht im Forum.</li>
     </ol>
     <p class="fo-freitrenn">Fehler und Vorschläge zur Website gehören in <button type="button" class="textknopf fo-rm-web" aria-haspopup="dialog">Rückmeldung geben</button>, solche zum Skript in <a href="index.html?rm=skript#skript-titel">Rückmeldung zum Skript</a>. So landen sie direkt bei der Überarbeitung. Ins Forum nur, wenn eine Diskussion nötig ist.</p>

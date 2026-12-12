@@ -107,6 +107,8 @@ async function laden() {
   $(".vw-zugang").hidden = true; $(".vw-steuer").hidden = $(".vw-reiter").hidden = false;
   if (!Object.keys(fragenText).length) fragenText = await fetch("assets/fragen.json").then((x) => x.json()).catch(() => ({}));
   statistikZeigen();
+  const ziel = (location.hash.match(/^#(admins|forum|meldungen)$/) || [])[1];
+  if (ziel) wurzel.querySelector(`[data-reiter="${ziel}"]`)?.click();
 }
 
 function statistikZeigen() {
@@ -317,10 +319,10 @@ async function forumLaden() {
   if (!r || !r.ok) { box.innerHTML = '<p class="vw-leer">Forum konnte nicht geladen werden.</p>'; return; }
   const { meldungen = [], gesperrt = [], zahlen = {}, bereiche = [] } = await r.json();
   const zeitpunkt = (ts) => new Date(ts).toLocaleString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  box.innerHTML = `<ul class="vw-kacheln"><li><span class="vk-w">${zahlen.beitraege || 0}</span><span class="vk-n">Themen</span></li><li><span class="vk-w">${zahlen.antworten || 0}</span><span class="vk-n">Antworten</span></li><li><span class="vk-w">${zahlen.schreibende || 0}</span><span class="vk-n">Schreibende</span></li><li><span class="vk-w">${meldungen.length}</span><span class="vk-n">Offene Meldungen</span></li></ul>
+  box.innerHTML = `<ul class="vw-kacheln"><li><span class="vk-w">${zahlen.beitraege || 0}</span><span class="vk-n">Diskussionen</span></li><li><span class="vk-w">${zahlen.antworten || 0}</span><span class="vk-n">Antworten</span></li><li><span class="vk-w">${zahlen.schreibende || 0}</span><span class="vk-n">Schreibende</span></li><li><span class="vk-w">${meldungen.length}</span><span class="vk-n">Offene Meldungen</span></li></ul>
   <div class="vw-raster">
   ${karte("Gemeldete Beiträge", meldungen.length ? `<ol class="vw-issues">${meldungen.map((m) => `<li class="vw-issue">
-    <p class="vi-kopf"><a href="forum.html#b=${m.beitrag}" target="_blank" rel="noopener">${esc(m.titel || "Beitrag")}</a> <span class="vi-label">${m.art === "a" ? "Antwort" : "Thema"}</span>${m.versteckt ? ' <span class="vi-label">ausgeblendet</span>' : ""}${m.gesperrt ? ' <span class="vi-label">Autor gesperrt</span>' : ""}</p>
+    <p class="vi-kopf"><a href="forum.html#b=${m.beitrag}" target="_blank" rel="noopener">${esc(m.titel || "Beitrag")}</a> <span class="vi-label">${m.art === "a" ? "Antwort" : "Diskussion"}</span>${m.versteckt ? ' <span class="vi-label">ausgeblendet</span>' : ""}${m.gesperrt ? ' <span class="vi-label">Autor gesperrt</span>' : ""}</p>
     <p class="vi-meta">${esc(m.name || "")} · ${m.n} ${m.n === 1 ? "Meldung" : "Meldungen"} · zuletzt ${zeitpunkt(m.zuletzt)}</p>
     <blockquote class="vi-text">${esc((m.text || "(bereits gelöscht)").slice(0, 600))}</blockquote>
     ${m.gruende ? `<p class="vi-meta">Gründe: ${esc(m.gruende.slice(0, 400))}</p>` : ""}
@@ -329,16 +331,16 @@ async function forumLaden() {
     <button type="button" class="knopf leise fa-akt" data-aktion="name" data-art="${m.art}" data-id="${m.ziel}">Namen zurücksetzen</button>
     <button type="button" class="knopf leise fa-akt" data-aktion="verwerfen" data-art="${m.art}" data-id="${m.ziel}">Meldung verwerfen</button></p></li>`).join("")}</ol>`
     : '<p class="vw-leer">Keine offenen Meldungen.</p>')}
-  ${karte("Bereiche", `<ol class="vw-bereiche">${bereiche.map((b, i) => `<li><span class="va-name">${esc(b.titel)}${b.nur_admin ? ' <span class="vi-label">nur Admins eröffnen</span>' : ""}<small>${esc(b.beschreibung || "")}</small></span>
+  ${karte("Themen", `<ol class="vw-bereiche">${bereiche.map((b, i) => `<li><span class="va-name">${esc(b.titel)}${b.nur_admin ? ' <span class="vi-label">nur Admins eröffnen</span>' : ""}<small>${esc(b.beschreibung || "")}</small></span>
       <span class="va-knoepfe"><button type="button" class="knopf leise fb-akt" data-aktion="hoch" data-slug="${esc(b.slug)}"${i ? "" : " disabled"} aria-label="Nach oben">↑</button><button type="button" class="knopf leise fb-akt" data-aktion="runter" data-slug="${esc(b.slug)}"${i < bereiche.length - 1 ? "" : " disabled"} aria-label="Nach unten">↓</button>
       <button type="button" class="knopf leise fb-bearbeiten" data-slug="${esc(b.slug)}">Bearbeiten</button><button type="button" class="knopf leise fb-akt" data-aktion="loeschen" data-slug="${esc(b.slug)}">Löschen</button></span></li>`).join("")}</ol>
-    <form class="vw-bereichform"><input type="hidden" name="slug"><p class="vw-notiz fb-modus">Neuen Bereich anlegen</p>
+    <form class="vw-bereichform"><input type="hidden" name="slug"><p class="vw-notiz fb-modus">Neues Thema anlegen</p>
       <label class="rm-feld"><span>Titel</span><input name="titel" maxlength="60" required placeholder="z. B. Fragen zur Prüfung"></label>
       <label class="rm-feld"><span>Beschreibung</span><input name="beschreibung" maxlength="400"></label>
       <label class="rm-feld"><span>Bezeichnung der Zustimmung (leer = «Hilfreich»)</span><input name="stimme" maxlength="40" placeholder="z. B. Betrifft mich auch"></label>
-      <label class="zeile"><input type="checkbox" name="nur_admin"> Nur Admins dürfen hier Themen eröffnen (Antworten bleiben offen)</label>
+      <label class="zeile"><input type="checkbox" name="nur_admin"> Nur Admins dürfen hier Diskussionen eröffnen (Antworten bleiben offen)</label>
       <div class="rm-fuss"><button class="knopf primaer">Speichern</button></div></form>
-    <p class="vw-notiz">Beim Löschen werden die Themen nach «Allgemein» verschoben.</p>`)}
+    <p class="vw-notiz">Nur Admins legen Themen an; Diskussionen darin eröffnen alle freigeschalteten Nutzer. Beim Löschen eines Themas werden seine Diskussionen nach «Allgemein» verschoben.</p>`)}
   ${karte("Gesperrte Namen", (gesperrt.length ? `<ul class="vw-admliste">${gesperrt.map((g) => `<li><span class="va-name">${esc(g.name || "ohne Namen")}</span><span class="va-knoepfe"><button type="button" class="knopf leise fa-akt" data-aktion="entsperren" data-name="${esc(g.name || "")}">Entsperren</button></span></li>`).join("")}</ul>`
     : '<p class="vw-leer">Niemand gesperrt.</p>') + '<p class="vw-notiz">Im Forum selbst können Admins jeden Beitrag löschen und Autoren sperren. Beiträge mit drei Meldungen werden automatisch ausgeblendet, bis sie hier überprüft sind. «Namen zurücksetzen» ersetzt einen unpassenden selbst gewählten Namen durch einen zufälligen; die Person kann danach eine Woche lang keinen eigenen Namen wählen.</p>')}
   </div>`;
