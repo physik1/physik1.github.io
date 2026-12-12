@@ -1680,3 +1680,10 @@ body:has(.vw-seite) .rm-knopf { display: none; }
 .konto-einstellungen > summary::before { content: "›"; display: inline-block; margin-right: 6px; transition: transform .2s; }
 .konto-einstellungen[open] > summary::before { transform: rotate(90deg); }
 .konto-einstellungen .konto-loeschen { padding-left: 0; }
+.konto-einstellungen > summary::after { content: none !important; display: none !important; }
+.konto-einstellungen > summary::before { content: "›" !important; position: static !important; width: auto !important; height: auto !important; border: 0 !important; background: none !important; font-size: 16px; line-height: 1; }
+.vi-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.vi-aktionen .knopf { font-size: 13.5px; padding: 6px 14px; }
+.vi-aktionen .vi-link { margin: 0 0 0 auto; }
+.vi-meldung { color: #b3261e; font-size: 13px; width: 100%; }
+.vi-meldung:empty { display: none; }

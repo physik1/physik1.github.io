@@ -10,6 +10,7 @@
 //   POST /admin/beanspruchen  angemeldetes Konto mit Verwaltungsschlüssel zum Admin machen
 //   GET /admin/statistik?tage=N, GET /admin/issues   nur für Admins
 //   GET /admin/admins, POST /admin/einladung {notiz}, POST /admin/entziehen {sub}   Admins verwalten
+//   POST /admin/issue {quelle, nr, aktion: schliessen|oeffnen|loeschen}   Rückmeldung bearbeiten
 //   POST /einloesen {code}   angemeldetes Konto nimmt eine Admin-Einladung an (einmalig, 7 Tage gültig)
 //
 // Bindungen: DB (D1 «physik1»). Secrets: GITHUB_TOKEN (klassisch, public_repo),
@@ -204,7 +205,7 @@ async function issues(env) {
     if (!r.ok) return [{ quelle, fehler: r.status }];
     return (await r.json()).filter((i) => !i.pull_request).map((i) => ({
       quelle, nr: i.number, titel: i.title, zustand: i.state, erstellt: i.created_at, kommentare: i.comments,
-      labels: (i.labels || []).map((l) => l.name), url: i.html_url, text: String(i.body || "").slice(0, 3000),
+      labels: (i.labels || []).map((l) => l.name), url: i.html_url, id: i.node_id, grund: i.state_reason, text: String(i.body || "").slice(0, 3000),
     }));
   };
   const [a, b] = await Promise.all([holen(REPO, env.GITHUB_TOKEN, "Website"), holen(SKRIPT_REPO, env.SKRIPT_TOKEN, "Skript")]);
@@ -363,6 +364,25 @@ export default {
           return antwort(200, await statistik(env, tage), cors);
         }
         if (pfad === "/admin/issues") return antwort(200, { issues: await issues(env) }, cors);
+        if (pfad === "/admin/issue" && req.method === "POST") {
+          const d = await req.json().catch(() => ({}));
+          const [repo, token] = d.quelle === "Skript" ? [SKRIPT_REPO, env.SKRIPT_TOKEN] : [REPO, env.GITHUB_TOKEN];
+          const nr = parseInt(d.nr, 10);
+          if (!nr || !token) return antwort(400, { ok: false }, cors);
+          const gh = (url, opt = {}) => fetch(url, { ...opt, headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "User-Agent": "physik1-rueckmeldung", "Content-Type": "application/json" } });
+          let r;
+          if (d.aktion === "loeschen") {
+            const i = await (await gh(`https://api.github.com/repos/${repo}/issues/${nr}`)).json();
+            r = await gh("https://api.github.com/graphql", { method: "POST", body: JSON.stringify({ query: "mutation($id: ID!) { deleteIssue(input: {issueId: $id}) { clientMutationId } }", variables: { id: i.node_id } }) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || j.errors) return antwort(502, { ok: false, fehler: "Löschen nicht möglich: " + String(j.errors?.[0]?.message || r.status).slice(0, 120) }, cors);
+            return antwort(200, { ok: true }, cors);
+          }
+          const zustand = d.aktion === "oeffnen" ? { state: "open" } : { state: "closed", state_reason: "completed" };
+          r = await gh(`https://api.github.com/repos/${repo}/issues/${nr}`, { method: "PATCH", body: JSON.stringify(zustand) });
+          if (!r.ok) return antwort(502, { ok: false, fehler: "GitHub " + r.status }, cors);
+          return antwort(200, { ok: true }, cors);
+        }
         if (pfad === "/admin/admins" && req.method === "GET") {
           const r = await env.DB.prepare("SELECT sub, notiz, erstellt, zuletzt FROM nutzer WHERE admin = 1 ORDER BY erstellt").all();
           const offen = await env.DB.prepare("SELECT notiz, ablauf, erstellt FROM einladungen WHERE ablauf > ? ORDER BY erstellt DESC").bind(Date.now()).all();

@@ -217,7 +217,28 @@ async function meldungenLaden(neu = false) {
     ${gef.length ? `<ol class="vw-issues">${gef.map((m) => `<li class="${m.zustand}"><header><span class="vi-quelle">${esc(m.quelle)}</span><span class="vi-nr">#${m.nr}</span>
       ${m.labels.map((l) => `<span class="vi-label">${esc(l)}</span>`).join("")}<span class="vi-zeit">${datum(m.erstellt)}${m.kommentare ? ` · ${m.kommentare} Kommentar${m.kommentare > 1 ? "e" : ""}` : ""}</span></header>
       <h3>${esc(m.titel)}</h3><div class="vi-text">${text(m.text)}</div>
-      <a class="vi-link" href="${esc(m.url)}" target="_blank" rel="noopener">Auf GitHub öffnen und bearbeiten ›</a></li>`).join("")}</ol>` : '<p class="vw-leer">Keine Einträge.</p>'}`;
+      <div class="vi-aktionen">${m.zustand === "open"
+        ? `<button type="button" class="knopf primaer vi-akt" data-aktion="schliessen" data-quelle="${esc(m.quelle)}" data-nr="${m.nr}">Als erledigt markieren</button>`
+        : `<button type="button" class="knopf vi-akt" data-aktion="oeffnen" data-quelle="${esc(m.quelle)}" data-nr="${m.nr}">Wieder öffnen</button>`}
+        <button type="button" class="knopf leise vi-akt" data-aktion="loeschen" data-quelle="${esc(m.quelle)}" data-nr="${m.nr}">Löschen</button>
+        <a class="vi-link" href="${esc(m.url)}" target="_blank" rel="noopener">Auf GitHub ›</a><span class="vi-meldung" role="status"></span></div></li>`).join("")}</ol>` : '<p class="vw-leer">Keine Einträge.</p>'}`;
+}
+
+async function issueAktion(b) {
+  const li = b.closest("li"), meldung = li.querySelector(".vi-meldung");
+  if (b.dataset.aktion === "loeschen" && b.dataset.sicher !== "1") { b.dataset.sicher = "1"; b.textContent = "Endgültig löschen?"; return; }
+  li.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+  const r = await api("/admin/issue", { method: "POST", body: JSON.stringify({ quelle: b.dataset.quelle, nr: b.dataset.nr, aktion: b.dataset.aktion }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+  if (!r || !r.ok) {
+    const j = r ? await r.json().catch(() => ({})) : {};
+    meldung.textContent = j.fehler || "Fehlgeschlagen.";
+    li.querySelectorAll("button").forEach((x) => { x.disabled = false; });
+    return;
+  }
+  const m = meldungen.find((x) => x.quelle === b.dataset.quelle && String(x.nr) === b.dataset.nr);
+  if (b.dataset.aktion === "loeschen") meldungen = meldungen.filter((x) => x !== m);
+  else if (m) m.zustand = b.dataset.aktion === "oeffnen" ? "open" : "closed";
+  meldungenLaden();
 }
 
 // ---------- Admins ----------
@@ -282,6 +303,7 @@ wurzel.addEventListener("click", (e) => {
     if (b.dataset.reiter === "meldungen") meldungenLaden();
     if (b.dataset.reiter === "admins") adminsLaden();
   }
+  else if (b.classList.contains("vi-akt")) issueAktion(b);
   else if (b.dataset.quelle != null) { filterQuelle = b.dataset.quelle; meldungenLaden(); }
   else if (b.dataset.zustand) { filterZustand = b.dataset.zustand; meldungenLaden(); }
 });
