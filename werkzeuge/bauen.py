@@ -56,6 +56,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/auto-render.min.js"></script>
 <script type="module" src="assets/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}}'></script>
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
@@ -78,7 +79,7 @@ def _fuss() -> str:
             '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Grundgleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
-            'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert.</p>'
+            'Lernfortschritt und Antworten werden nur in diesem Browser gespeichert. Seitenaufrufe werden anonym und ohne Cookies gezählt.</p>'
             '</div></footer>')
 
 
