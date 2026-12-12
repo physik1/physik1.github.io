@@ -71,7 +71,7 @@ async function schema(db) {
   const nb = await db.prepare("SELECT COUNT(*) AS n FROM forum_bereiche").first();
   if (!nb?.n) await db.batch(BEREICHE_START.map(([slug, titel, beschreibung, stimme], i) =>
     db.prepare("INSERT OR IGNORE INTO forum_bereiche (slug, titel, beschreibung, reihenfolge, stimme) VALUES (?, ?, ?, ?, ?)").bind(slug, titel, beschreibung, i * 10, stimme || null)));
-  for (const spalte of ["notiz TEXT", "pseudonym TEXT", "gesperrt INTEGER DEFAULT 0"]) {
+  for (const spalte of ["notiz TEXT", "pseudonym TEXT", "gesperrt INTEGER DEFAULT 0", "name_zeit INTEGER DEFAULT 0", "name_eigen INTEGER DEFAULT 0", "forum_ok INTEGER DEFAULT 0"]) {
     try { await db.prepare("ALTER TABLE nutzer ADD COLUMN " + spalte).run(); } catch { /* Spalte existiert schon */ }
   }
   schemaBereit = true;
@@ -108,7 +108,7 @@ async function googlePruefen(token, clientId) {
 async function nutzerVon(req, env) {
   const m = (req.headers.get("Authorization") || "").match(/^Bearer ([0-9a-f]{64})$/);
   if (!m) return null;
-  const s = await env.DB.prepare("SELECT s.sub, s.hash, s.ablauf, n.admin, n.pseudonym, n.gesperrt FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
+  const s = await env.DB.prepare("SELECT s.sub, s.hash, s.ablauf, n.admin, n.pseudonym, n.gesperrt, n.forum_ok FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
     .bind(await sha256(m[1]), Date.now()).first();
   return s || null;
 }
@@ -259,21 +259,41 @@ function pseudonymNeu() {
   const [n, e] = NOMEN[z[0] % NOMEN.length], a = ADJ[z[1] % ADJ.length];
   return a[0].toUpperCase() + a.slice(1) + e + " " + n + " " + (10 + (z[2] % 90));
 }
+const nameFrei = async (env, p, sub) => !(await env.DB.prepare("SELECT 1 FROM nutzer WHERE lower(pseudonym) = lower(?) AND sub != ?").bind(p, sub).first());
+async function nameSetzen(env, sub, p, eigen) {
+  await env.DB.batch([
+    eigen ? env.DB.prepare("UPDATE nutzer SET pseudonym = ?, name_eigen = 1, name_zeit = ? WHERE sub = ?").bind(p, Date.now(), sub)
+      : env.DB.prepare("UPDATE nutzer SET pseudonym = ?, name_eigen = 0 WHERE sub = ?").bind(p, sub),
+    env.DB.prepare("UPDATE forum_beitraege SET name = ? WHERE autor = ?").bind(p, sub),
+    env.DB.prepare("UPDATE forum_antworten SET name = ? WHERE autor = ?").bind(p, sub),
+  ]);
+}
 async function pseudonym(env, nutzer, neu = false) {
   if (nutzer.pseudonym && !neu) return nutzer.pseudonym;
   for (let i = 0; i < 8; i++) {
     const p = pseudonymNeu();
-    const da = await env.DB.prepare("SELECT 1 FROM nutzer WHERE pseudonym = ?").bind(p).first();
-    if (da) continue;
-    await env.DB.prepare("UPDATE nutzer SET pseudonym = ? WHERE sub = ?").bind(p, nutzer.sub).run();
-    if (neu) await env.DB.batch([
-      env.DB.prepare("UPDATE forum_beitraege SET name = ? WHERE autor = ?").bind(p, nutzer.sub),
-      env.DB.prepare("UPDATE forum_antworten SET name = ? WHERE autor = ?").bind(p, nutzer.sub),
-    ]);
+    if (!(await nameFrei(env, p, nutzer.sub))) continue;
+    await nameSetzen(env, nutzer.sub, p, false);
     nutzer.pseudonym = p;
     return p;
   }
   throw new Error("Kein freier Name");
+}
+// Selbst gewählte Namen: Richtlinien
+const NAME_TAGE = 7;
+const NAME_RESERVIERT = ["admin", "moderat", "verwaltung", "physiki", "physik1", "offiziell", "official", "dozent", "dozier", "professor", "assistent", "tutor", "support", "system", "team", "anonym", "geloescht", "gelöscht", "eth"];
+const NAME_SCHIMPF = ["hurensohn", "missgeburt", "spast", "schwuchtel", "kanake", "nigg", "neger", "untermensch", "fotze", "wichser", "arschloch", "bastard", "idiot", "behindert", "retard", "faggot", "cunt", "nazi", "hitler", "fick", "fuck", "porn", "sex", "penis", "vagina", "schlampe", "hure", "nutte", "kys", "suizid", "kanacke", "zigeuner", "shit", "scheiss", "bitch", "pussy", "nsdap", "kkk", "1488"];
+function nameRegelwidrig(roh) {
+  const p = String(roh || "").replace(/\s+/g, " ").trim();
+  if (p.length < 3 || p.length > 24) return ["", "Der Name muss 3 bis 24 Zeichen lang sein."];
+  if (!/^[A-Za-zÄÖÜäöüÀ-ÿ][A-Za-zÄÖÜäöüÀ-ÿ0-9 ._-]*$/.test(p)) return ["", "Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich; am Anfang ein Buchstabe."];
+  if (/[ ._-]{2}/.test(p) || /[ ._-]$/.test(p)) return ["", "Keine doppelten oder abschliessenden Satzzeichen."];
+  if (/\d{5}/.test(p)) return ["", "Keine langen Zahlenfolgen (z. B. Telefon- oder Matrikelnummern)."];
+  const flach = p.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/[ ._-]/g, "");
+  if (NAME_SCHIMPF.some((w) => flach.includes(w)) || VERBOTEN.test(p)) return ["", "Dieser Name verstösst gegen die Forenregeln."];
+  const woerter = p.toLowerCase().split(/[ ._-]/);
+  if (NAME_RESERVIERT.some((w) => w.length <= 4 ? woerter.includes(w) : flach.includes(w))) return ["", "Der Name darf keine Rolle oder Zugehörigkeit vortäuschen (z. B. Admin, Dozent, offiziell)."];
+  return [p, ""];
 }
 // Grobe Vorprüfung: Beleidigungen, Hetze, Aufforderungen zur Selbstverletzung
 const VERBOTEN = /\b(hurensohn|hurens[oö]hne|missgeburt|spast(i|en)?|schwuchtel|kanake|nigg|neger|untermensch|fotze|wichser|arschloch|bastard|vollidiot|idiot(en)?|behindert|retard(ed)?|faggot|cunt|kys|kill yourself|bring dich um|häng dich auf|stirb)\b/i;
@@ -295,6 +315,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
   const schreiber = () => {
     if (!nutzer) return antwort(401, { ok: false, fehler: "Zum Schreiben bitte anmelden." }, cors);
     if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
+    if (!nutzer.forum_ok) return antwort(403, { ok: false, fehler: "Bitte zuerst die Forenregeln bestätigen.", freischalten: true }, cors);
     return null;
   };
   if (pfad === "/forum" && req.method === "GET") {
@@ -309,7 +330,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
       .bind(...p, seite * 30).all();
     const zahlen = await env.DB.prepare(`SELECT kategorie, COUNT(*) AS n FROM forum_beitraege WHERE ${sichtbar} GROUP BY kategorie`).all();
     return antwort(200, { ok: true, beitraege: r.results.slice(0, 30), weiter: r.results.length > 30, zahlen: zahlen.results, bereiche: liste,
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt } : null, admin }, cors);
+      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!nutzer.forum_ok } : null, admin }, cors);
   }
   let m = pfad.match(/^\/forum\/b\/(\d+)$/);
   if (m && req.method === "GET") {
@@ -320,11 +341,39 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (nutzer) gestimmt = (await env.DB.prepare("SELECT art || ziel AS k FROM forum_stimmen WHERE sub = ? AND ((art = 'b' AND ziel = ?) OR (art = 'a' AND ziel IN (SELECT id FROM forum_antworten WHERE beitrag = ?)))").bind(nutzer.sub, b.id, b.id).all()).results.map((x) => x.k);
     const ohne = (x) => { const { autor, ...rest } = x; return { ...rest, eigen: !!nutzer && autor === nutzer.sub }; };
     return antwort(200, { ok: true, beitrag: ohne(b), antworten: a.results.map(ohne), gestimmt, admin, bereiche: await bereiche(env),
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt } : null }, cors);
+      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!nutzer.forum_ok } : null }, cors);
+  }
+  if (pfad === "/forum/freischalten" && req.method === "POST") {
+    if (!nutzer) return antwort(401, { ok: false, fehler: "Zum Schreiben bitte anmelden." }, cors);
+    if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
+    const d = await req.json().catch(() => ({}));
+    if (d.regeln !== true || d.rueckmeldung !== true) return antwort(400, { ok: false, fehler: "Bitte beide Punkte bestätigen." }, cors);
+    let name = "";
+    if (d.name && String(d.name).trim() && String(d.name).trim() !== nutzer.pseudonym) {
+      const [p, fehler] = nameRegelwidrig(d.name);
+      if (fehler) return antwort(422, { ok: false, fehler }, cors);
+      if (!(await nameFrei(env, p, nutzer.sub))) return antwort(409, { ok: false, fehler: "Dieser Name ist schon vergeben." }, cors);
+      await nameSetzen(env, nutzer.sub, p, true);
+      name = p;
+    } else name = await pseudonym(env, nutzer);
+    await env.DB.prepare("UPDATE nutzer SET forum_ok = ? WHERE sub = ?").bind(jetzt, nutzer.sub).run();
+    return antwort(200, { ok: true, name }, cors);
   }
   if (pfad === "/forum/ich" && req.method === "POST") {
     if (!nutzer) return antwort(401, { ok: false }, cors);
+    if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
     const d = await req.json().catch(() => ({}));
+    if (d.name !== undefined) {
+      const [p, fehler] = nameRegelwidrig(d.name);
+      if (fehler) return antwort(422, { ok: false, fehler }, cors);
+      if (p === nutzer.pseudonym) return antwort(200, { ok: true, name: p }, cors);
+      const z = await env.DB.prepare("SELECT name_zeit FROM nutzer WHERE sub = ?").bind(nutzer.sub).first();
+      const bis = (z?.name_zeit || 0) + NAME_TAGE * 864e5;
+      if (bis > Date.now() && !admin) return antwort(429, { ok: false, fehler: "Den Namen kannst du nur einmal pro Woche ändern, wieder ab " + new Date(bis).toLocaleDateString("de-CH") + "." }, cors);
+      if (!(await nameFrei(env, p, nutzer.sub))) return antwort(409, { ok: false, fehler: "Dieser Name ist schon vergeben." }, cors);
+      await nameSetzen(env, nutzer.sub, p, true);
+      return antwort(200, { ok: true, name: p }, cors);
+    }
     const name = await pseudonym(env, nutzer, !!d.neu);
     return antwort(200, { ok: true, name }, cors);
   }
@@ -473,6 +522,12 @@ async function forumAdmin(req, env, pfad, cors) {
       const wert = d.aktion === "sperren" ? 1 : 0;
       if (d.name) await env.DB.prepare("UPDATE nutzer SET gesperrt = ? WHERE pseudonym = ?").bind(wert, kurz(d.name, 60)).run();
       else await env.DB.prepare(`UPDATE nutzer SET gesperrt = ? WHERE sub = (SELECT autor FROM ${tab} WHERE id = ?)`).bind(wert, id).run();
+    } else if (d.aktion === "name") {
+      const n = d.name ? await env.DB.prepare("SELECT sub, pseudonym FROM nutzer WHERE pseudonym = ?").bind(kurz(d.name, 60)).first()
+        : await env.DB.prepare(`SELECT sub, pseudonym FROM nutzer WHERE sub = (SELECT autor FROM ${tab} WHERE id = ?)`).bind(id).first();
+      if (!n) return antwort(404, { ok: false, fehler: "Nutzer nicht gefunden" }, cors);
+      await pseudonym(env, n, true);
+      await env.DB.prepare("UPDATE nutzer SET name_zeit = ? WHERE sub = ?").bind(Date.now(), n.sub).run();
     } else return antwort(400, { ok: false }, cors);
     return antwort(200, { ok: true }, cors);
   }

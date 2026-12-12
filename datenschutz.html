@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){var d=document.documentElement,e={},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{}}catch(x){}function an(){d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}window.p1Einst=function(n){if(n)e=n;an()};an();m.addEventListener("change",function(){an();dispatchEvent(new Event("p1-design"))});if(e.statistik!="aus"){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}');document.head.appendChild(b)}})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=0f105a89">
+<link rel="stylesheet" href="assets/style.css?v=948af7cd">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 <script type="module" src="assets/main.js?v=c19e7545"></script>
@@ -56,7 +56,7 @@
 <h2 id="ds-einstellungen">Einstellungen</h2>
 <p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>
 <h2 id="ds-forum">Forum</h2>
-<p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42», den du jederzeit neu erzeugen kannst. Gespeichert werden Text, Zeitpunkt, Kategorie und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
+<p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42» oder ein selbst gewählter Benutzername. Verwende dafür nicht deinen echten Namen. Einen eigenen Namen kannst du einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen. Unpassende Namen können Admins durch einen zufälligen ersetzen. Vor dem ersten Beitrag bestätigst du einmal die Forenregeln; gespeichert wird der Zeitpunkt. Gespeichert werden ausserdem Text, Zeitpunkt, Kategorie und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
 <h2 id="ds-rueckmeldung">Rückmeldungen</h2>
 <p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Bitte keine persönlichen Angaben in den Text schreiben.</p>
 </article>
