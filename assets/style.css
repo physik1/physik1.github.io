@@ -1677,11 +1677,12 @@ body:has(.vw-seite) .rm-knopf { display: none; }
 .konto-einstellungen { margin-top: 22px; border-top: 1px solid var(--linie); padding-top: 12px; }
 .konto-einstellungen > summary { cursor: pointer; font-size: 14px; color: var(--text-3); list-style: none; background: none; padding: 0; }
 .konto-einstellungen > summary::-webkit-details-marker { display: none; }
-.konto-einstellungen > summary::before { content: "›"; display: inline-block; margin-right: 6px; transition: transform .2s; }
-.konto-einstellungen[open] > summary::before { transform: rotate(90deg); }
 .konto-einstellungen .konto-loeschen { padding-left: 0; }
-.konto-einstellungen > summary::after { content: none !important; display: none !important; }
-.konto-einstellungen > summary::before { content: "›" !important; position: static !important; width: auto !important; height: auto !important; border: 0 !important; background: none !important; font-size: 16px; line-height: 1; }
+.konto-einstellungen > summary::before, .konto-einstellungen > summary::after { content: none !important; display: none !important; }
+.konto-einstellungen > summary { display: inline-flex; align-items: center; gap: 7px; }
+.konto-einstellungen > summary svg { width: 15px; height: 15px; flex: none; transition: transform .3s; }
+.konto-einstellungen[open] > summary svg { transform: rotate(60deg); }
+.konto-einstellungen > summary:hover { color: var(--text-2, var(--text)); }
 .vi-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .vi-aktionen .knopf { font-size: 13.5px; padding: 6px 14px; }
 .vi-aktionen .vi-link { margin: 0 0 0 auto; }
