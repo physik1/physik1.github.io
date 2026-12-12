@@ -118,7 +118,8 @@ async function abmelden() {
   dispatchEvent(new Event("p1-konto-geaendert"));
 }
 export async function kontoEntfernen() {
-  try { await api("/konto", { method: "DELETE" }); } catch {}
+  const r = await api("/konto", { method: "DELETE" }).catch(() => null);
+  if (r && r.status === 409) { const j = await r.json().catch(() => ({})); throw new Error(j.fehler || "Admins müssen zuerst ihre Rechte abgeben."); }
   schreibenJSON(KONTO, null);
   anzeigen();
   dispatchEvent(new Event("p1-konto-geaendert"));

@@ -676,6 +676,7 @@ export default {
           return antwort(200, { ok: true, daten: {}, admin: !!nutzer.admin }, cors);
         }
         if (req.method === "DELETE" && pfad === "/konto") {
+      if (nutzer.admin) return antwort(409, { ok: false, fehler: "Als Admin zuerst die Admin-Rechte abgeben (Verwaltung → Admins), dann lässt sich das Konto löschen." }, cors);
           await env.DB.batch([
             env.DB.prepare("DELETE FROM fortschritt WHERE sub = ?").bind(nutzer.sub),
             env.DB.prepare("DELETE FROM einstellungen WHERE sub = ?").bind(nutzer.sub),

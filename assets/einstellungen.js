@@ -2,7 +2,7 @@
 // Gespeichert im Browser (p1-einstellungen); mit Anmeldung zusätzlich beim Konto, damit sie auf
 // allen Geräten gleich sind (die neuere Fassung gewinnt). Angewendet werden sie schon im <head>
 // durch ein kleines Skript (window.p1Einst), damit beim Laden nichts aufblitzt.
-import { api, konto, kontoEntfernen } from "./konto.js?v=166b5e24";
+import { api, konto, kontoEntfernen } from "./konto.js?v=8f14b554";
 
 const SPEICHER = "p1-einstellungen", FORTSCHRITT = "physik1-fortschritt-v1";
 const STANDARD = { design: "auto", schrift: "normal", bewegung: "auto", tempo: 0.5, statistik: "an" };
@@ -82,7 +82,11 @@ function anzeigen() {
       ? "Angemeldet. Fortschritt und Einstellungen werden mit dem Konto abgeglichen."
       : "Nicht angemeldet. Fortschritt und Einstellungen gelten nur in diesem Browser.";
     box.querySelector(".es-anmelden").textContent = k ? "Konto verwalten" : "Anmelden";
-    box.querySelector(".es-loeschen").hidden = !k;
+    const l = box.querySelector(".es-loeschen");
+    l.hidden = !k; l.disabled = !!k?.admin;
+    box.querySelector(".es-loeschen-text").innerHTML = k?.admin
+      ? 'Als Admin kannst du dein Konto erst löschen, wenn du deine Admin-Rechte abgegeben hast (<a href="verwaltung.html">Verwaltung</a> → Admins → «Eigene Rechte abgeben»).'
+      : "Löscht die anonyme Kennung samt gespeichertem Fortschritt und Einstellungen endgültig.";
     box.hidden = !document.querySelector(".konto-knopf") || document.querySelector(".konto-knopf").hidden;
   }
 }
@@ -108,7 +112,7 @@ if (dlg) {
     setTimeout(() => location.reload(), 700);
   });
   sicher(dlg.querySelector(".es-loeschen"), "Wirklich löschen? Nochmals klicken", async () => {
-    await kontoEntfernen();
+    try { await kontoEntfernen(); } catch (err) { hinweis(err.message); return; }
     hinweis("Konto gelöscht. Der Fortschritt in diesem Browser bleibt erhalten.");
     anzeigen();
   });

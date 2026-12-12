@@ -161,7 +161,7 @@ EINSTELLUNGEN = (
     '<button type="button" class="knopf leise es-zuruecksetzen">Zurücksetzen</button></div>'
     '</div><div class="es-gruppe es-konto" hidden><h4>Konto</h4>'
     '<div class="es-zeile"><p class="es-erkl es-konto-text"></p><button type="button" class="knopf es-anmelden">Anmelden</button></div>'
-    '<div class="es-zeile"><p class="es-erkl">Löscht die anonyme Kennung samt gespeichertem Fortschritt und Einstellungen endgültig.</p><button type="button" class="knopf leise es-loeschen" hidden>Konto löschen</button></div>'
+    '<div class="es-zeile"><p class="es-erkl es-loeschen-text">Löscht die anonyme Kennung samt gespeichertem Fortschritt und Einstellungen endgültig.</p><button type="button" class="knopf leise es-loeschen" hidden>Konto löschen</button></div>'
     '</div><p class="es-status" role="status" aria-live="polite"></p></div></dialog>'
 )
 FUSS = _fuss() + RUECKMELDUNG + KONTO + EINSTELLUNGEN
