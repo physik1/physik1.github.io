@@ -75,8 +75,8 @@ if (knopf && nav) knopf.addEventListener("click", () => knopf.setAttribute("aria
 // Kapitel-Menü im Kopf (Desktop): Klick öffnet, Klick daneben oder Esc schliesst
 {
   const kk = document.querySelector(".nav-kap-knopf"), kap = kk?.parentElement;
-  const zu = () => { kap?.classList.remove("offen"); kk?.setAttribute("aria-expanded", "false"); };
-  kk?.addEventListener("click", (e) => { e.stopPropagation(); kk.setAttribute("aria-expanded", kap.classList.toggle("offen")); });
+  const zu = () => { kap?.classList.remove("offen"); kk?.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("kap-offen"); };
+  kk?.addEventListener("click", (e) => { e.stopPropagation(); const auf = kap.classList.toggle("offen"); kk.setAttribute("aria-expanded", auf); document.documentElement.classList.toggle("kap-offen", auf); });
   document.addEventListener("click", (e) => { if (kap && !kap.contains(e.target)) zu(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && kap?.classList.contains("offen")) { zu(); kk.focus(); } });
 }

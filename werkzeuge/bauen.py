@@ -50,10 +50,17 @@ H2 = re.compile(r'<h2 id="([^"]+)"><span class="nr">([^<]*)</span>(.*?)</h2>', r
 
 
 def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
-    kap = "\n".join(
-        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == aktiv else ""}><span class="nr">{nr if str(nr).isdigit() else "∫"}</span>{name}</a>'
-        for slug, nr, name, _ in KAPITEL
-    )
+    cur = lambda sl: ' aria-current="page"' if sl == aktiv else ""
+    haupt = "\n".join(f'<a href="{slug}.html"{cur(slug)}><span class="nr">{nr}</span>{name}</a>'
+                      for slug, nr, name, _ in KAPITEL if str(nr).isdigit())
+    mathe = "\n".join(f'<a class="nk-mathe" href="{slug}.html"{cur(slug)}><span class="nr">∫</span>{name}</a>'
+                       for slug, nr, name, _ in KAPITEL if not str(nr).isdigit())
+    kap = (f'<div class="nk-innen"><div class="nk-spalte nk-haupt"><p class="nk-kopf">Kapitel</p>\n{haupt}\n</div>'
+           f'<div class="nk-spalte"><p class="nk-kopf">Ergänzung</p>\n{mathe}\n'
+           '<p class="nk-kopf nk-extra">Nachschlagen</p><a class="nk-extra" href="formelsammlung.html">Formelsammlung</a>'
+           '<a class="nk-extra" href="skript/Physik1_Skript.pdf" target="_blank" rel="noopener">Skript (PDF)</a></div>'
+           '<div class="nk-spalte nk-extra"><p class="nk-kopf">Üben</p><a href="index.html#galerie-titel">Simulationen</a>'
+           '<a href="index.html#formeln-titel">Grundgleichungen</a><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a><a href="forum.html">Forum</a></div></div>')
     im_kapitel = any(slug == aktiv for slug, *_ in KAPITEL)
     nav = ('<div class="nav-kap"><button type="button" class="nav-kap-knopf" aria-expanded="false" aria-controls="nav-kap-liste"'
            + (' data-aktiv' if im_kapitel else '') + '>Kapitel<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
@@ -91,6 +98,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 {nav}
 </nav>
 </div></header>
+<div class="nav-schleier" aria-hidden="true"></div>
 """
 
 

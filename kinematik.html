@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){var d=document.documentElement,e={},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{}}catch(x){}function an(){d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}window.p1Einst=function(n){if(n)e=n;an()};an();m.addEventListener("change",function(){an();dispatchEvent(new Event("p1-design"))});if(e.statistik!="aus"){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}');document.head.appendChild(b)}})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=5a1a30db">
+<link rel="stylesheet" href="assets/style.css?v=4ac29474">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
-<script type="module" src="assets/main.js?v=07213705"></script>
+<script type="module" src="assets/main.js?v=b44b4a71"></script>
 <script type="module" src="assets/statistik.js?v=b2a33403"></script>
 <script type="module" src="assets/konto.js?v=166b5e24"></script>
 <script type="module" src="assets/einstellungen.js?v=afde7431"></script>
@@ -25,6 +25,7 @@
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Menü</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
 <div class="nav-kap"><button type="button" class="nav-kap-knopf" aria-expanded="false" aria-controls="nav-kap-liste" data-aktiv>Kapitel<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-kap-liste" id="nav-kap-liste">
+<div class="nk-innen"><div class="nk-spalte nk-haupt"><p class="nk-kopf">Kapitel</p>
 <a href="einfuehrung.html"><span class="nr">1</span>Einführung</a>
 <a href="kinematik.html" aria-current="page"><span class="nr">2</span>Kinematik</a>
 <a href="dynamik.html"><span class="nr">3</span>Dynamik</a>
@@ -32,12 +33,15 @@
 <a href="starre-koerper.html"><span class="nr">5</span>Starre Körper</a>
 <a href="schwingungen.html"><span class="nr">6</span>Schwingungen</a>
 <a href="thermodynamik.html"><span class="nr">7</span>Thermodynamik</a>
-<a href="mathematik.html"><span class="nr">∫</span>Mathematische Werkzeuge</a>
+</div><div class="nk-spalte"><p class="nk-kopf">Ergänzung</p>
+<a class="nk-mathe" href="mathematik.html"><span class="nr">∫</span>Mathematische Werkzeuge</a>
+<p class="nk-kopf nk-extra">Nachschlagen</p><a class="nk-extra" href="formelsammlung.html">Formelsammlung</a><a class="nk-extra" href="skript/Physik1_Skript.pdf" target="_blank" rel="noopener">Skript (PDF)</a></div><div class="nk-spalte nk-extra"><p class="nk-kopf">Üben</p><a href="index.html#galerie-titel">Simulationen</a><a href="index.html#formeln-titel">Grundgleichungen</a><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a><a href="forum.html">Forum</a></div></div>
 </div></div>
 <a class="nav-formeln" href="formelsammlung.html">Formeln</a>
 <a class="nav-skript" href="index.html#skript-titel">Skript</a>
 </nav>
 </div></header>
+<div class="nav-schleier" aria-hidden="true"></div>
 <div class="seite">
 <button type="button" class="leiste-knopf" aria-controls="abschnitte" aria-expanded="false"><span class="lk-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span class="lk-text"><small>Kapitel 2</small><span class="lk-ab">Inhalt</span></span></button><div class="leiste-schleier" hidden></div><nav class="seitenleiste" id="abschnitte" aria-label="Abschnitte"><button type="button" class="leiste-zu" aria-label="Inhalt schliessen"></button><div class="titel"><small>Kapitel 2</small>Kinematik</div><div class="fortschritt" data-kapitel-fragen="k2-z1 k2-1 k2-2 k2-z2 k2-z3 k2-z4 k2-3 k2-4 k2-z5 k2-5 k2-6 ue2-1b ue2-1c ue2-1d ue2-2a ue2-2b ue2-3c ue2-3d ue2-4c ue2-5b ue2-5c ue2-5d ue2-6a ue2-6b ue2-7b ue2-7c ue2-7d ue2-8a ue2-8b ue2-9b ue2-9c ue2-9d"><div class="fb"><i></i></div><span class="ft"></span></div><ol>
 <li data-ziel="ort"><a href="#ort"><span class="nr">2.1</span><span>Ort, Bahn und Verschiebung</span><span class="haken">✓</span></a></li>
