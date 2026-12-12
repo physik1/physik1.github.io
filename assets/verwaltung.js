@@ -82,17 +82,30 @@ function zugangZeigen(meldung = "") {
   $(".vw-steuer").hidden = $(".vw-reiter").hidden = true;
   $(".vw-statistik").innerHTML = ""; $(".vw-meldungen").hidden = true;
   const z = $(".vw-zugang"); z.hidden = false;
+  const an = !!konto();
   z.innerHTML = `<div class="vw-karte vw-schmal"><h2>Zugang</h2>
-    <p>Diese Seite ist nur für die Betreiber. Den Verwaltungsschlüssel einmal eingeben; er bleibt in diesem Browser gespeichert. Alternativ mit einem Konto anmelden, das Verwaltungsrechte hat.</p>
+    <p>Diese Seite ist nur für Admins. ${an ? "Dein Konto hat keine Verwaltungsrechte." : "Mit einem Konto anmelden, das Verwaltungsrechte hat."}</p>
+    ${an ? "" : '<div class="rm-fuss"><button type="button" class="knopf primaer konto-oeffnen-vw">Mit Konto anmelden</button></div>'}
+    ${an ? `<details class="vw-notfall"><summary>Notfallzugang über GitHub</summary>
+      <p>Für den Fall, dass der Hauptadmin keinen Zugang mehr hat. Funktioniert nur mit dem GitHub-Konto, dem die Website gehört.</p>
+      <ol><li>Hier einen Code anfordern (30 Minuten gültig).</li><li>Auf GitHub im Repository der Website: Actions → «Notfallzugang» → «Run workflow», Code einfügen, starten.</li><li>Nach etwa einer Minute diese Seite neu laden: Dieses Konto ist dann Hauptadmin.</li></ol>
+      <div class="rm-fuss"><button type="button" class="knopf vw-notfall-code">Code anfordern</button></div><p class="vw-notfall-aus" role="status"></p></details>` : ""}
+    <details class="vw-notfall"><summary>Mit Verwaltungsschlüssel öffnen</summary>
     <form class="vw-schluessel"><label class="rm-feld"><span>Verwaltungsschlüssel</span><input type="password" autocomplete="current-password" required></label>
-    <div class="rm-fuss"><button class="knopf primaer">Öffnen</button><button type="button" class="knopf konto-oeffnen-vw">Mit Konto anmelden</button></div>
-    <p class="rm-status" role="status">${esc(meldung)}</p></form></div>`;
+    <div class="rm-fuss"><button class="knopf">Öffnen</button></div></form></details>
+    <p class="rm-status" role="status">${esc(meldung)}</p></div>`;
   z.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();
     try { localStorage.setItem("p1-verwaltung", z.querySelector("input").value.trim()); } catch {}
     laden();
   });
-  z.querySelector(".konto-oeffnen-vw").addEventListener("click", () => document.querySelector(".konto-knopf")?.click());
+  z.querySelector(".vw-notfall-code")?.addEventListener("click", async () => {
+    const aus = z.querySelector(".vw-notfall-aus");
+    const r = await api("/notfall/anfordern", { method: "POST", body: "{}", headers: { "Content-Type": "text/plain" } }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    aus.innerHTML = r?.ok ? `Code: <b class="vw-code">${esc(j.code)}</b> (gültig bis ${new Date(j.ablauf).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" })})` : esc(j.fehler || "Nicht möglich.");
+  });
+  z.querySelector(".konto-oeffnen-vw")?.addEventListener("click", () => document.querySelector(".konto-knopf")?.click());
 }
 
 // ---------- Laden ----------
@@ -253,14 +266,13 @@ async function adminsLaden() {
   const tag = (ts) => (ts ? new Date(ts).toLocaleDateString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", year: "numeric" }) : "–");
   box.innerHTML = `<div class="vw-raster">
     ${karte("Konten mit Verwaltungsrechten", (admins.length ? `<ol class="vw-admliste">${admins.map((a) => `<li>
-      <span class="va-name">${esc(a.notiz || "Ohne Bezeichnung")}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>Im Forum: ${a.name ? esc(a.name) : "noch kein Name"} <span class="fo-rolle">${esc(a.rolle || "Admin")}</span></small><small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
+      <span class="va-name">${esc(a.notiz || "Ohne Bezeichnung")}${a.haupt ? ' <span class="vi-label vi-haupt">Hauptadmin</span>' : ""}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>Im Forum: ${a.name ? esc(a.name) : "noch kein Name"} <span class="fo-rolle">${esc(a.rolle || "Admin")}</span></small><small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
       <span class="va-knoepfe"><button type="button" class="knopf leise va-umbenennen" data-sub="${esc(a.sub)}" data-notiz="${esc(a.notiz || "")}">Umbenennen</button>
       ${schluessel ? `<button type="button" class="knopf leise va-forumname" data-sub="${esc(a.sub)}" data-name="${esc(a.name || "")}" data-rolle="${esc(a.rolle || "Admin")}">Name und Rolle</button>` : ""}
-      ${a.ich && (admins.length > 1 || schluessel) ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Eigene Rechte abgeben</button>` : ""}
-      ${!a.ich && schluessel ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Rechte entziehen</button>` : ""}</span></li>`).join("")}</ol>`
+      ${a.ich && !a.haupt && (admins.length > 1 || schluessel) ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Eigene Rechte abgeben</button>` : ""}
+      ${!a.ich && !a.haupt && schluessel ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Rechte entziehen</button>` : ""}</span></li>`).join("")}</ol>`
       : '<p class="vw-leer">Noch kein Konto mit Verwaltungsrechten. Melde dich auf diesem Gerät mit Google an; weil der Verwaltungsschlüssel hier gespeichert ist, erhält dein Konto die Rechte automatisch.</p>')
-      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung. Die Bezeichnung dient dazu, die Konten auseinanderzuhalten. Name und Rolle im Forum werden beim Einladen festgelegt und lassen sich danach nur mit dem Verwaltungsschlüssel ändern; wer die Rechte abgibt, schreibt danach wieder unter einem Zufallsnamen. Jeder Admin kann nur die eigenen Rechte abgeben.'
-      + (schluessel ? ' Auf diesem Gerät ist der Verwaltungsschlüssel gespeichert (Notfallzugang): damit lassen sich auch anderen Konten die Rechte entziehen, und wer sich hier anmeldet, wird automatisch Admin.</p>' : ' Anderen Konten die Rechte entziehen geht nur mit dem Verwaltungsschlüssel.</p>'))}
+      + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung; die Bezeichnung hilft, die Konten auseinanderzuhalten. Alle Admins können neue Admins einladen und die eigenen Rechte abgeben. Nur der Hauptadmin kann anderen die Rechte entziehen und Name und Rolle im Forum festlegen; ihm selbst lassen sich die Rechte nicht entziehen. Wer die Rechte abgibt, schreibt danach unter einem Zufallsnamen. Notfall: Auf der Verwaltungsseite mit dem gewünschten Konto einen Code anfordern und auf GitHub den Workflow «Notfallzugang» starten.</p>')}
     ${karte("Neuen Admin einladen", `<form class="vw-einladen"><label class="rm-feld"><span>Bezeichnung (intern, z. B. Vorname)</span><input name="notiz" maxlength="60" required></label>
       <label class="rm-feld"><span>Name im Forum (mit Titel, z. B. Prof. Dr. Anna Muster)</span><input name="name" maxlength="48"></label>
       <label class="rm-feld"><span>Rolle im Forum (z. B. Dozentin, Assistenz, Admin)</span><input name="rolle" maxlength="30" value="Admin"></label>

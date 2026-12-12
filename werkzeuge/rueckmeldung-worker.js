@@ -71,7 +71,7 @@ async function schema(db) {
   const nb = await db.prepare("SELECT COUNT(*) AS n FROM forum_bereiche").first();
   if (!nb?.n) await db.batch(BEREICHE_START.map(([slug, titel, beschreibung, stimme], i) =>
     db.prepare("INSERT OR IGNORE INTO forum_bereiche (slug, titel, beschreibung, reihenfolge, stimme) VALUES (?, ?, ?, ?, ?)").bind(slug, titel, beschreibung, i * 10, stimme || null)));
-  for (const spalte of ["notiz TEXT", "pseudonym TEXT", "gesperrt INTEGER DEFAULT 0", "name_zeit INTEGER DEFAULT 0", "name_eigen INTEGER DEFAULT 0", "forum_ok INTEGER DEFAULT 0", "rolle TEXT"]) {
+  for (const spalte of ["notiz TEXT", "pseudonym TEXT", "gesperrt INTEGER DEFAULT 0", "name_zeit INTEGER DEFAULT 0", "name_eigen INTEGER DEFAULT 0", "forum_ok INTEGER DEFAULT 0", "rolle TEXT", "haupt INTEGER DEFAULT 0"]) {
     try { await db.prepare("ALTER TABLE nutzer ADD COLUMN " + spalte).run(); } catch { /* Spalte existiert schon */ }
   }
   for (const spalte of ["name TEXT", "rolle TEXT"]) {
@@ -81,6 +81,10 @@ async function schema(db) {
     try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN rolle TEXT`).run(); } catch { /* Spalte existiert schon */ }
   }
   try { await db.prepare("ALTER TABLE forum_antworten ADD COLUMN eltern INTEGER").run(); } catch { /* Spalte existiert schon */ }
+  await db.prepare("CREATE TABLE IF NOT EXISTS notfall (hash TEXT PRIMARY KEY, sub TEXT, ablauf INTEGER)").run();
+  // Hauptadmin: gibt es keinen, wird das älteste Admin-Konto dazu (einmalige Umstellung)
+  const h = await db.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE haupt = 1 AND admin = 1").first();
+  if (!h?.n) await db.prepare("UPDATE nutzer SET haupt = 1 WHERE sub = (SELECT sub FROM nutzer WHERE admin = 1 ORDER BY erstellt LIMIT 1)").run();
   schemaBereit = true;
 }
 
@@ -94,6 +98,30 @@ async function googleSchluessel() {
   const j = await r.json();
   await cache.put(k, new Response(JSON.stringify(j), { headers: { "Cache-Control": "max-age=3600" } }));
   return j;
+}
+async function jwtPruefen(token, schluesselHolen) {
+  const [k, n, s] = String(token).split(".");
+  if (!k || !n || !s) throw new Error("Token unvollständig");
+  const kopf = JSON.parse(new TextDecoder().decode(b64url(k)));
+  const daten = JSON.parse(new TextDecoder().decode(b64url(n)));
+  if (kopf.alg !== "RS256") throw new Error("Algorithmus");
+  const jwk = (await schluesselHolen()).keys.find((x) => x.kid === kopf.kid);
+  if (!jwk) throw new Error("Schlüssel unbekannt");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(s), new TextEncoder().encode(k + "." + n)))) throw new Error("Signatur");
+  if (!(daten.exp * 1000 > Date.now())) throw new Error("abgelaufen");
+  return daten;
+}
+// Notfallzugang über GitHub: nur ein von Martins GitHub-Konto gestarteter Workflow im Website-Repo
+// (GitHub-OIDC-Token, kein gespeichertes Geheimnis) kann ein Konto zum Hauptadmin machen.
+const NOTFALL = { aud: "physik1-notfall", repository_id: "1491855810", actor_id: "208366142" };
+async function githubPruefen(token) {
+  const d = await jwtPruefen(token, async () => (await fetch("https://token.actions.githubusercontent.com/.well-known/jwks")).json());
+  if (d.iss !== "https://token.actions.githubusercontent.com") throw new Error("Aussteller");
+  if (d.aud !== NOTFALL.aud) throw new Error("Empfänger");
+  if (String(d.repository_id) !== NOTFALL.repository_id || String(d.actor_id) !== NOTFALL.actor_id) throw new Error("Nicht berechtigt");
+  if (d.event_name !== "workflow_dispatch" || d.ref !== "refs/heads/main") throw new Error("Falscher Auslöser");
+  return d;
 }
 async function googlePruefen(token, clientId) {
   const [k, n, s] = String(token).split(".");
@@ -115,7 +143,7 @@ async function googlePruefen(token, clientId) {
 async function nutzerVon(req, env) {
   const m = (req.headers.get("Authorization") || "").match(/^Bearer ([0-9a-f]{64})$/);
   if (!m) return null;
-  const s = await env.DB.prepare("SELECT s.sub, s.hash, s.ablauf, n.admin, n.pseudonym, n.gesperrt, n.forum_ok, n.rolle FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
+  const s = await env.DB.prepare("SELECT s.sub, s.hash, s.ablauf, n.admin, n.haupt, n.pseudonym, n.gesperrt, n.forum_ok, n.rolle FROM sitzungen s JOIN nutzer n ON n.sub = s.sub WHERE s.hash = ? AND s.ablauf > ?")
     .bind(await sha256(m[1]), Date.now()).first();
   return s || null;
 }
@@ -733,6 +761,36 @@ export default {
         }
         return antwort(200, { ok: true, daten, admin: !!nutzer.admin, ablauf }, cors);
       }
+      if (pfad === "/notfall/anfordern" && req.method === "POST") {
+        if (!nutzer) return antwort(401, { ok: false, fehler: "Zuerst anmelden." }, cors);
+        const zeichen = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", z = crypto.getRandomValues(new Uint8Array(8));
+        const code = [...z].map((b) => zeichen[b % zeichen.length]).join("").replace(/^(.{4})/, "$1-");
+        await env.DB.batch([
+          env.DB.prepare("DELETE FROM notfall WHERE sub = ? OR ablauf < ?").bind(nutzer.sub, Date.now()),
+          env.DB.prepare("INSERT INTO notfall (hash, sub, ablauf) VALUES (?, ?, ?)").bind(await sha256(code), nutzer.sub, Date.now() + 30 * 6e4),
+        ]);
+        return antwort(200, { ok: true, code, ablauf: Date.now() + 30 * 6e4 }, cors);
+      }
+      if (pfad === "/notfall/bestaetigen" && req.method === "POST") {
+        const t = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+        try { await githubPruefen(t); } catch (e) { return antwort(403, { ok: false, fehler: "GitHub-Nachweis ungültig: " + e.message }, cors); }
+        const d = await req.json().catch(() => ({}));
+        const code = String(d.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^(.{4})/, "$1-");
+        const n = await env.DB.prepare("SELECT sub FROM notfall WHERE hash = ? AND ablauf > ?").bind(await sha256(code), Date.now()).first();
+        if (!n) return antwort(404, { ok: false, fehler: "Code unbekannt oder abgelaufen. Auf der Verwaltungsseite einen neuen anfordern." }, cors);
+        const st = [
+          env.DB.prepare("DELETE FROM notfall WHERE hash = ?").bind(await sha256(code)),
+          env.DB.prepare("UPDATE nutzer SET haupt = 0 WHERE sub != ?").bind(n.sub),
+          env.DB.prepare("UPDATE nutzer SET admin = 1, haupt = 1, forum_ok = 1, notiz = COALESCE(notiz, 'Hauptadmin') WHERE sub = ?").bind(n.sub),
+        ];
+        if (d.alle_entfernen === true || d.alle_entfernen === "true") st.push(
+          env.DB.prepare("UPDATE nutzer SET admin = 0, rolle = NULL WHERE sub != ? AND admin = 1").bind(n.sub),
+          env.DB.prepare("UPDATE forum_beitraege SET rolle = NULL WHERE autor != ?").bind(n.sub),
+          env.DB.prepare("UPDATE forum_antworten SET rolle = NULL WHERE autor != ?").bind(n.sub),
+          env.DB.prepare("DELETE FROM einladungen"));
+        await env.DB.batch(st);
+        return antwort(200, { ok: true, alle_entfernt: st.length > 3 }, cors);
+      }
       if (pfad === "/admin/beanspruchen" && req.method === "POST") {
         const key = req.headers.get("X-Verwaltung") || "";
         if (!nutzer || (await sha256(key)) !== ADMIN_HASH) return antwort(403, { ok: false }, cors);
@@ -780,9 +838,9 @@ export default {
           return antwort(200, { ok: true }, cors);
         }
         if (pfad === "/admin/admins" && req.method === "GET") {
-          const r = await env.DB.prepare("SELECT sub, notiz, erstellt, zuletzt, pseudonym AS name, rolle FROM nutzer WHERE admin = 1 ORDER BY erstellt").all();
+          const r = await env.DB.prepare("SELECT sub, notiz, erstellt, zuletzt, pseudonym AS name, rolle, haupt FROM nutzer WHERE admin = 1 ORDER BY haupt DESC, erstellt").all();
           const offen = await env.DB.prepare("SELECT notiz, name, rolle, ablauf, erstellt FROM einladungen WHERE ablauf > ? ORDER BY erstellt DESC").bind(Date.now()).all();
-          return antwort(200, { admins: r.results.map((a) => ({ ...a, ich: a.sub === nutzer?.sub })), einladungen: offen.results, schluessel: await schluesselOk(req) }, cors);
+          return antwort(200, { admins: r.results.map((a) => ({ ...a, ich: a.sub === nutzer?.sub })), einladungen: offen.results, schluessel: await schluesselOk(req) || !!nutzer?.haupt, haupt: !!nutzer?.haupt }, cors);
         }
         if (pfad === "/admin/einladung" && req.method === "POST") {
           const d = await req.json().catch(() => ({}));
@@ -795,8 +853,10 @@ export default {
         // Verwaltungsschlüssel (Notfallzugang), der auch das letzte Konto entfernen darf.
         if (pfad === "/admin/entziehen" && req.method === "POST") {
           const d = await req.json().catch(() => ({}));
-          const ziel = kurz(d.sub, 64), schluessel = await schluesselOk(req);
-          if (ziel !== nutzer?.sub && !schluessel) return antwort(403, { ok: false, fehler: "Anderen Admins lassen sich die Rechte nur mit dem Verwaltungsschlüssel entziehen." }, cors);
+          const ziel = kurz(d.sub, 64), schluessel = await schluesselOk(req) || !!nutzer?.haupt;
+          const zh = await env.DB.prepare("SELECT haupt FROM nutzer WHERE sub = ?").bind(ziel).first();
+          if (zh?.haupt) return antwort(403, { ok: false, fehler: "Dem Hauptadmin lassen sich die Rechte nicht entziehen (nur über den Notfallzugang auf GitHub)." }, cors);
+          if (ziel !== nutzer?.sub && !schluessel) return antwort(403, { ok: false, fehler: "Anderen Admins kann nur der Hauptadmin die Rechte entziehen." }, cors);
           const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE admin = 1").first();
           if ((n?.n || 0) <= 1 && !schluessel) return antwort(409, { ok: false, fehler: "Mindestens ein Admin muss bleiben" }, cors);
           await env.DB.batch([
@@ -808,7 +868,7 @@ export default {
           return antwort(200, { ok: true }, cors);
         }
         if (pfad === "/admin/forumname" && req.method === "POST") {
-          if (!(await schluesselOk(req))) return antwort(403, { ok: false, fehler: "Name und Rolle lassen sich nur mit dem Verwaltungsschlüssel ändern." }, cors);
+          if (!(await schluesselOk(req)) && !nutzer?.haupt) return antwort(403, { ok: false, fehler: "Name und Rolle legt der Hauptadmin fest." }, cors);
           const d = await req.json().catch(() => ({}));
           const z = await env.DB.prepare("SELECT sub FROM nutzer WHERE sub = ? AND admin = 1").bind(kurz(d.sub, 64)).first();
           if (!z) return antwort(404, { ok: false, fehler: "Admin nicht gefunden" }, cors);

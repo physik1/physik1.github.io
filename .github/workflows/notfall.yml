@@ -1,0 +1,38 @@
+# Notfallzugang zur Verwaltung: macht das Konto, das auf der Verwaltungsseite den Code
+# angefordert hat, zum Hauptadmin. Wirkt nur, wenn der Inhaber des Repositorys den
+# Workflow selbst startet (geprüft über das GitHub-OIDC-Token, kein gespeichertes Geheimnis).
+name: Notfallzugang
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code von der Verwaltungsseite (z. B. ABCD-EFGH)"
+        required: true
+      alle_entfernen:
+        description: "Allen anderen Admins die Rechte entziehen"
+        type: boolean
+        default: false
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  notfall:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hauptadmin setzen
+        env:
+          CODE: ${{ inputs.code }}
+          ALLE: ${{ inputs.alle_entfernen }}
+        run: |
+          TOKEN=$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=physik1-notfall" | jq -r .value)
+          BODY=$(jq -cn --arg code "$CODE" --argjson alle "$ALLE" '{code: $code, alle_entfernen: $alle}')
+          ANTWORT=$(curl -sS -X POST https://rueckmeldung.physik1.workers.dev/notfall/bestaetigen \
+            -H "Origin: https://physik1.github.io" -H "Content-Type: text/plain" \
+            -H "Authorization: Bearer $TOKEN" --data "$BODY")
+          echo "$ANTWORT"
+          if [ "$(echo "$ANTWORT" | jq -r .ok)" = "true" ]; then
+            echo "### Erledigt: Das Konto ist jetzt Hauptadmin. Verwaltungsseite neu laden." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Fehlgeschlagen: $(echo "$ANTWORT" | jq -r .fehler)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
