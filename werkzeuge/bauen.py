@@ -324,7 +324,7 @@ def startseite() -> str:
                             f'<p class="galerie-fuss">Insgesamt {n_sims} Simulationen, jeweils direkt im zugehörigen Abschnitt.</p>')
     inhalt = inhalt.replace("<!--SKRIPT-RM-->", SKRIPT_RUECKMELDUNG)
     inhalt = inhalt.replace("<!--GESAMTSTAND-->", '<div class="gesamtstand"><div><p class="gs-titel">Fortschritt über alle Kapitel</p>'
-                            f'<p class="gs-text">{len(alle_fragen)} Kontrollfragen und Aufgabenteile, gespeichert nur in diesem Browser.</p></div>'
+                            f'<p class="gs-text">{len(alle_fragen)} Kontrollfragen und Aufgabenteile. Der Stand wird im Browser gespeichert, mit Anmeldung auf allen Geräten.</p></div>'
                             f'<div class="fortschritt gross" data-kapitel-fragen="{" ".join(alle_fragen)}"><div class="fb"><i></i></div><span class="ft"></span></div>'
                             '<a class="knopf primaer" href="einfuehrung.html">Weiterlernen</a></div>')
     inhalt = inhalt.replace("<!--INHALT-->", '<div class="reihe"><ol class="inhalt karten">\n' + "\n".join(eintraege) + "\n</ol></div>"

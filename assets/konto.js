@@ -3,7 +3,7 @@
 // gelösten Fragen, keine E-Mail-Adresse und kein Name. Ohne Anmeldung bleibt alles lokal.
 export const API = "https://rueckmeldung.physik1.workers.dev";
 // Öffentliche OAuth-Client-ID (Google Cloud, Webanwendung). Leer = Anmeldung ausgeblendet.
-const CLIENT_ID = "";
+const CLIENT_ID = "139311893113-7sk9ik2rjlm7r9pr52hsmrf5fi3mga0b.apps.googleusercontent.com";
 const SPEICHER = "physik1-fortschritt-v1", KONTO = "p1-konto", VERWALTUNG = "p1-verwaltung";
 
 const lesenJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
