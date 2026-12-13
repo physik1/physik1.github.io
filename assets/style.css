@@ -1665,7 +1665,7 @@ body:has(.vw-seite) .rm-knopf { display: none; }
   .kapitelnav a:last-child { border-bottom: 0; }
   .kapitelnav .nav-formeln { margin-left: 0 !important; padding-left: 4px !important; border-left: 0 !important; }
 }
-.vw-einladen input { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; margin-top: 6px; }
+.vw-einladen input { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; margin-top: 0; }
 .vw-einladen .rm-fuss { margin-top: 12px; }
 .vi-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .vi-aktionen .knopf { font-size: 13.5px; padding: 6px 14px; }
@@ -1973,11 +1973,13 @@ body:has(.fo) .rm-knopf { display: none; }
 .fo-ich b .fo-rolle { margin-left: 5px; }
 /* Kopf immer deckend (Martin: kein Durchschimmern) */
 .kopf { background: var(--papier) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-.vw-admliste li > .va-bearbeiten-form { flex: 1 1 100%; width: 100%; display: grid; gap: 14px; padding-bottom: 6px; }
+.vw-admliste li > .va-bearbeiten-form { flex: 1 1 100%; width: 100%; display: grid; gap: 16px; padding-bottom: 6px; }
 /* Logo: Apfel mit Newton-Pendel */
 :root { --logo: #121826; }
 :root[data-dunkel] { --logo: #f2f3f7; }
 .marke .signet { width: 32px; height: 32px; margin-top: -3px; }
 
 .vw-admliste + .vw-notiz, .vw-admliste ~ .vw-notiz { margin-top: 18px; }
-.va-bearbeiten-form .rm-feld > span { display: block; margin-bottom: 6px; }
+.vw-einladen { display: grid; gap: 16px; }
+.vw-einladen .rm-feld { gap: 4px; }
+.vw-einladen .rm-fuss { margin-top: 2px; }
