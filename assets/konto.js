@@ -46,10 +46,10 @@ async function abgleichen() {
     return;
   }
   if (!r.ok) return;
-  const { daten = {}, admin, ablauf, name = null, haupt = false } = await r.json();
+  const { daten = {}, admin, ablauf, name = null, haupt = false, eth } = await r.json();
   // Sitzung gleitend verlängert: neues Ablaufdatum übernehmen, damit man angemeldet bleibt
   const k = konto();
-  if (k && (k.admin !== admin || k.name !== name || k.haupt !== haupt || (ablauf && ablauf > k.ablauf))) { k.admin = admin; k.name = name; k.haupt = haupt; if (ablauf > k.ablauf) k.ablauf = ablauf; schreibenJSON(KONTO, k); anzeigen(); }
+  if (k && (k.admin !== admin || k.name !== name || k.haupt !== haupt || (eth !== undefined && k.eth !== eth) || (ablauf && ablauf > k.ablauf))) { k.admin = admin; k.name = name; k.haupt = haupt; if (eth !== undefined) k.eth = eth; if (ablauf > k.ablauf) k.ablauf = ablauf; schreibenJSON(KONTO, k); anzeigen(); }
   const lokal = lesenJSON(SPEICHER, {});
   let neuLokal = false, neuServer = false;
   for (const [id, v] of Object.entries(daten)) {
@@ -102,7 +102,7 @@ async function angemeldet(antwort) {
     const r = await fetch(API + "/anmelden", { method: "POST", body: JSON.stringify({ credential: antwort.credential }), headers: { "Content-Type": "text/plain" } });
     const j = await r.json();
     if (!r.ok || !j.token) throw new Error(j.fehler || "Anmeldung fehlgeschlagen");
-    schreibenJSON(KONTO, { token: j.token, ablauf: j.ablauf, admin: !!j.admin });
+    schreibenJSON(KONTO, { token: j.token, ablauf: j.ablauf, admin: !!j.admin, eth: false });
     await abgleichen();
     forumEinrichten();
   } catch (e) {
@@ -132,7 +132,7 @@ export async function kontoEntfernen() {
 async function forumEinrichten() {
   try {
     const r = await api("/forum?seite=0"); const j = await r.json();
-    if (!j.ich || j.ich.freigeschaltet) return;
+    if (!j.ich || j.ich.freigeschaltet || j.ich.darf === false) return;
     document.getElementById("konto")?.close();
     if (/forum(\.html)?$/.test(location.pathname)) dispatchEvent(new Event("p1-forum-freischalten"));
     else location.href = "forum.html#freischalten";
@@ -155,41 +155,49 @@ function anzeigen() {
   }
   document.querySelectorAll(".konto-nur").forEach((el) => { el.hidden = !CLIENT_ID; });
   document.querySelectorAll(".verwaltung-nur").forEach((el) => { el.hidden = !(k?.admin || verwaltungsSchluessel()); });
-  const box = document.querySelector("#konto .konto-inhalt");
+  const dlg = document.getElementById("konto");
+  const box = dlg?.querySelector(".konto-inhalt");
   // Inhalt nur bei offenem Dialog aufbauen: Googles Skript lädt erst, wenn jemand die Anmeldung öffnet
-  if (!box || !document.getElementById("konto")?.open) return;
+  if (!box || !dlg.open) return;
+  dlg.classList.toggle("werbung", werbung && !k);
+  const titel = dlg.querySelector(".ki-dtitel");
   const verwaltung = k?.admin || verwaltungsSchluessel()
     ? '<p class="konto-verwaltung"><a class="knopf" href="verwaltung.html">Verwaltung: Statistik und Rückmeldungen</a></p>' : "";
   const hinweis = einladungHinweis ? `<p class="konto-einladung">${einladungHinweis}</p>` : "";
   if (k) {
-    const titel = document.querySelector("#konto .ki-dtitel"); if (titel) titel.textContent = "Dein Konto";
-    box.innerHTML = `${hinweis}<p>Du bist angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
+    if (titel) titel.textContent = "Dein Konto";
+    const nurGoogle = k.eth === false && !k.admin;
+    box.innerHTML = `${hinweis}<p>Du bist ${k.eth ? "mit dem ETH-Login " : k.eth === false ? "mit Google " : ""}angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
+      ${nurGoogle ? `<p class="konto-klein">Im Forum schreiben geht nur mit dem ETH-Login. Damit entsteht ein eigenes Konto; der Fortschritt dieses Browsers wird übernommen.</p>${ethKnopf()}` : ""}
       ${verwaltung}
-      <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button></p>
-      <p class="konto-klein">Fortschritt zurücksetzen und Konto löschen: <button type="button" class="textknopf konto-einst">Einstellungen</button></p>`;
+      <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button></p>`;
     box.querySelector(".konto-abmelden").addEventListener("click", abmelden);
-    box.querySelector(".konto-einst").addEventListener("click", () => {
-      document.getElementById("konto")?.close();
-      dispatchEvent(new Event("p1-einstellungen-oeffnen"));
-    });
     return;
   }
-  const titel = document.querySelector("#konto .ki-dtitel"); if (titel) titel.textContent = "Mitreden im Forum";
+  if (titel) titel.textContent = "Mitreden im Forum";
   const ende = lesenJSON("p1-konto-ende", null);
   const endeText = ende && Date.now() - ende.zeit < 30 * 864e5
     ? `<p class="konto-klein">Zuletzt abgemeldet am ${new Date(ende.zeit).toLocaleString("de-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. ${ende.grund || ""}</p>` : "";
+  // Hauptweg: ETH-Login. Google nur, wenn jemand das Konto-Fenster selbst öffnet (nicht im Angebot beim Besuch)
+  const googleTeil = !werbung && CLIENT_ID
+    ? `<div class="konto-andere"><p class="konto-oder"><span>Andere Anmeldung</span></p><div class="konto-google"></div><p class="konto-klein">Mit Google wird nur der Lernfortschritt abgeglichen. Im Forum schreiben geht damit nicht.</p></div>` : "";
   box.innerHTML = `${hinweis}${endeText}<ul class="konto-vorteile"><li><b>Im Forum mitschreiben:</b> Fragen zur Vorlesung stellen, antworten und mitdiskutieren, unter einem selbst gewählten Benutzernamen statt deinem echten Namen.</li><li><b>Fortschritt auf allen Geräten:</b> Gelöste Fragen und Aufgaben werden mit dem Konto abgeglichen; ohne Anmeldung bleiben sie nur in diesem Browser.</li></ul>
-    <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
-    <div class="konto-google"></div>${ETH_LOGIN ? `<p class="konto-eth"><a class="knopf konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">Mit ETH-Login anmelden</a></p>` : ""}<p class="konto-status" role="status"></p>${verwaltung}${werbung ? '<p class="konto-ohne"><button type="button" class="textknopf konto-ohne-knopf">Ohne Anmeldung weiter</button></p>' : ""}`;
-  box.querySelector(".konto-ohne-knopf")?.addEventListener("click", () => document.getElementById("konto")?.close());
+    ${ETH_LOGIN ? ethKnopf() + '<p class="konto-eth-hinweis">Mit deinem ETH-Konto über SWITCH edu-ID. Gespeichert wird nur eine anonyme Kennung, kein Name und keine E-Mail-Adresse. <a href="datenschutz.html">Datenschutz</a></p>' : ""}
+    <p class="konto-status" role="status"></p>${googleTeil}${verwaltung}${werbung ? '<p class="konto-ohne"><button type="button" class="textknopf konto-ohne-knopf">Ohne Anmeldung weiter</button></p>' : ""}`;
+  box.querySelector(".konto-ohne-knopf")?.addEventListener("click", () => dlg.close());
   { let fehler = ""; try { fehler = sessionStorage.getItem("p1-anmeldung-fehler") || ""; sessionStorage.removeItem("p1-anmeldung-fehler"); } catch {}
     if (fehler) box.querySelector(".konto-status").textContent = fehler === "abgebrochen" ? "Die Anmeldung wurde abgebrochen." : "Die Anmeldung mit dem ETH-Login hat nicht geklappt. Bitte nochmals versuchen."; }
-  if (!CLIENT_ID) { box.querySelector(".konto-status").textContent = "Die Anmeldung ist noch nicht eingerichtet."; return; }
+  if (!googleTeil) return;
   gis().then(() => {
+    const dunkel = document.documentElement.hasAttribute("data-dunkel");
     google.accounts.id.initialize({ client_id: CLIENT_ID, callback: angemeldet, ux_mode: "popup", auto_select: false, itp_support: true });
-    google.accounts.id.renderButton(box.querySelector(".konto-google"), { theme: "outline", size: "large", text: "signin_with", shape: "pill", locale: "de-CH", width: 280 });
+    google.accounts.id.renderButton(box.querySelector(".konto-google"), { theme: dunkel ? "filled_black" : "outline", size: "large", text: "signin_with", shape: "pill", locale: "de-CH", width: 300 });
   }).catch(() => { box.querySelector(".konto-status").textContent = "Der Anmeldedienst von Google ist nicht erreichbar."; });
 }
+
+// ETH-Logo (Wortmarke) für den Anmeldeknopf
+const ETH_LOGO = '<svg class="eth-logo" viewBox="0 11.8 82.4 31.04" role="img" aria-label="ETH"><polygon fill="currentColor" points="70.16 23.83 63.18 23.83 65.63 11.8 6.26 11.8 0.03 42.84 23.7 42.84 25.25 35.08 11.27 35.08 12.12 30.81 26.09 30.81 27.5 23.83 13.52 23.83 14.37 19.56 36.52 19.56 31.84 42.84 41.55 42.84 46.22 19.56 54.37 19.56 49.69 42.84 59.4 42.84 61.79 30.81 68.78 30.81 66.38 42.84 76.08 42.84 82.32 11.8 72.62 11.8 70.16 23.83"/></svg>';
+const ethKnopf = () => `<p class="konto-eth"><a class="konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">${ETH_LOGO}<span>Mit ETH-Login anmelden</span></a></p>`;
 
 // ETH-Login (SWITCH edu-ID): true, sobald SWITCH/ETH den Dienst freigegeben hat
 const ETH_LOGIN = true;
@@ -198,7 +206,7 @@ const ETH_LOGIN = true;
   const f = location.hash.match(/anmeldung-fehler=([^&]*)/);
   if (a || f) history.replaceState(null, "", location.pathname + location.search);
   if (a) {
-    schreibenJSON(KONTO, { token: a[1], ablauf: Date.now() + 365 * 864e5, admin: false });
+    schreibenJSON(KONTO, { token: a[1], ablauf: Date.now() + 365 * 864e5, admin: false, eth: true });
     queueMicrotask(async () => { try { await abgleichen(); } catch {} anzeigen(); forumEinrichten(); dispatchEvent(new Event("p1-konto-geaendert")); });
   } else if (f) {
     try { sessionStorage.setItem("p1-anmeldung-fehler", decodeURIComponent(f[1])); } catch {}

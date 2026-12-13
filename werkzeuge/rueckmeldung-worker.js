@@ -366,11 +366,17 @@ async function bremse(env, sub) {
   if (r.tag >= 40) return "Tageslimit erreicht. Morgen geht es weiter.";
   return "";
 }
+// Im Forum schreiben nur Konten mit ETH-Login (SWITCH edu-ID); Admins mit jeder Anmeldung
+const ethKonto = (n) => !!n && String(n.sub || "").startsWith("eduid:");
+const darfForum = (n) => !!n && (n.admin || ethKonto(n));
+const NUR_ETH = "Im Forum schreiben geht nur mit dem ETH-Login. Bitte mit dem ETH-Login anmelden.";
+const ichDaten = (nutzer) => nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, haupt: !!nutzer.haupt, nameSetzbar: !!nutzer.admin, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null, eth: ethKonto(nutzer), darf: darfForum(nutzer) } : null;
 async function forum(req, env, pfad, nutzer, admin, cors) {
   const url = new URL(req.url), jetzt = Date.now();
   const sichtbar = admin ? "geloescht = 0" : "geloescht = 0 AND versteckt = 0";
   const schreiber = () => {
     if (!nutzer) return antwort(401, { ok: false, fehler: "Zum Schreiben bitte anmelden." }, cors);
+    if (!darfForum(nutzer)) return antwort(403, { ok: false, fehler: NUR_ETH, nurEth: true }, cors);
     if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
     if (!nutzer.forum_ok && !nutzer.admin) return antwort(403, { ok: false, fehler: "Bitte zuerst die Forenregeln bestätigen.", freischalten: true }, cors);
     return null;
@@ -387,7 +393,7 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
       .bind(...p, seite * 30).all();
     const zahlen = await env.DB.prepare(`SELECT kategorie, COUNT(*) AS n FROM forum_beitraege WHERE ${sichtbar} GROUP BY kategorie`).all();
     return antwort(200, { ok: true, beitraege: r.results.slice(0, 30), weiter: r.results.length > 30, zahlen: zahlen.results, bereiche: liste,
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, haupt: !!nutzer.haupt, nameSetzbar: !!nutzer.admin, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null, admin }, cors);
+      ich: ichDaten(nutzer), admin }, cors);
   }
   let m = pfad.match(/^\/forum\/b\/(\d+)$/);
   if (m && req.method === "GET") {
@@ -400,10 +406,11 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (nutzer) gestimmt = (await env.DB.prepare("SELECT art || ziel AS k FROM forum_stimmen WHERE sub = ? AND ((art = 'b' AND ziel = ?) OR (art = 'a' AND ziel IN (SELECT id FROM forum_antworten WHERE beitrag = ?)))").bind(nutzer.sub, b.id, b.id).all()).results.map((x) => x.k);
     const ohne = (x) => { const { autor, ...rest } = x; return { ...rest, eigen: !!nutzer && autor === nutzer.sub }; };
     return antwort(200, { ok: true, beitrag: ohne(b), antworten: a.results.map(ohne), gestimmt, admin, bereiche: await bereiche(env),
-      ich: nutzer ? { name: nutzer.pseudonym || null, gesperrt: !!nutzer.gesperrt, freigeschaltet: !!(nutzer.forum_ok || nutzer.admin), admin: !!nutzer.admin, haupt: !!nutzer.haupt, nameSetzbar: !!nutzer.admin, rolle: nutzer.admin ? (nutzer.rolle || "Admin") : null } : null }, cors);
+      ich: ichDaten(nutzer) }, cors);
   }
   if (pfad === "/forum/freischalten" && req.method === "POST") {
     if (!nutzer) return antwort(401, { ok: false, fehler: "Zum Schreiben bitte anmelden." }, cors);
+    if (!darfForum(nutzer)) return antwort(403, { ok: false, fehler: NUR_ETH, nurEth: true }, cors);
     if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
     const d = await req.json().catch(() => ({}));
     if (d.regeln !== true || d.rueckmeldung !== true) return antwort(400, { ok: false, fehler: "Bitte beide Punkte bestätigen." }, cors);
@@ -854,7 +861,7 @@ export default {
             env.DB.prepare("UPDATE nutzer SET zuletzt = ? WHERE sub = ?").bind(Date.now(), nutzer.sub),
           ]);
         }
-        return antwort(200, { ok: true, daten, admin: !!nutzer.admin, haupt: !!nutzer.haupt, name: nutzer.pseudonym || null, ablauf }, cors);
+        return antwort(200, { ok: true, daten, admin: !!nutzer.admin, haupt: !!nutzer.haupt, name: nutzer.pseudonym || null, eth: String(nutzer.sub).startsWith("eduid:"), ablauf }, cors);
       }
       if (pfad === "/notfall/anfordern" && req.method === "POST") {
         if (!nutzer) return antwort(401, { ok: false, fehler: "Zuerst anmelden." }, cors);

@@ -1,6 +1,6 @@
 // Forum: Fragen und Diskussionen zum Stoff. Lesen öffentlich, Schreiben mit Anmeldung.
 // Ansicht über den Hash: #kategorie=…  bzw.  #b=ID (ein Thema mit Antworten).
-import { api, konto, kontoName } from "./konto.js?v=66216f2f";
+import { API, api, konto, kontoName } from "./konto.js?v=d1409d85";
 
 // Bereiche kommen vom Server (Admins legen sie in der Verwaltung an)
 let BEREICHE = [];
@@ -42,7 +42,8 @@ async function holen(pfad, opt) {
   return j;
 }
 const post = (pfad, daten) => holen(pfad, { method: "POST", body: JSON.stringify(daten), headers: { "Content-Type": "text/plain" } });
-const anmelden = () => document.querySelector(".konto-knopf")?.click();
+// Schreiben im Forum: direkt zum ETH-Login (Google-Konten können nur lesen; Admins melden sich über das Konto-Symbol an)
+const anmelden = () => { location.href = `${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}`; };
 
 // ---------- Liste ----------
 async function liste() {
@@ -53,7 +54,7 @@ async function liste() {
   let j;
   try { j = await holen("/forum?" + p); } catch (e) { wurzel.querySelector(".fo-liste").innerHTML = `<p class="fo-leer">Das Forum ist im Moment nicht erreichbar. Bitte später nochmals versuchen.</p>`; return; }
   ich = j.ich; admin = j.admin; bereicheSetzen(j.bereiche);
-  if (freiWunsch && ich) { freiWunsch = false; if (!ich.freigeschaltet) freischaltDialog(true); }
+  if (freiWunsch && ich) { freiWunsch = false; if (!ich.freigeschaltet && ich.darf !== false) freischaltDialog(true); }
   const zahl = Object.fromEntries(j.zahlen.map((z) => [z.kategorie, z.n]));
   // Übersicht der Bereiche über der Liste (nur in «Alle Themen», erste Seite, ohne Suche)
   const ueb = wurzel.querySelector(".fo-bereiche");
@@ -91,9 +92,11 @@ const HAKEN = '<svg class="fo-verifiziert" viewBox="0 0 20 20" role="img" aria-l
 const wer = (x) => esc(x.name || "") + (x.rolle ? `${HAKEN} <span class="fo-rolle">${esc(x.rolle)}</span>` : "");
 function kopfzeile() {
   const box = wurzel.querySelector(".fo-ich");
-  box.classList.toggle("mit-karte", !!(konto() && ich && !ich.gesperrt && !ich.freigeschaltet));
+  box.classList.toggle("mit-karte", !!(konto() && ich && !ich.gesperrt && !ich.freigeschaltet && ich.darf !== false));
   if (!konto()) {
-    box.innerHTML = 'Lesen ist offen. Zum Schreiben <button type="button" class="textknopf fo-anmelden">anmelden</button>.';
+    box.innerHTML = 'Lesen ist offen. Zum Schreiben mit dem <button type="button" class="textknopf fo-anmelden">ETH-Login anmelden</button>.';
+  } else if (ich?.darf === false) {
+    box.innerHTML = 'Lesen ist offen. Im Forum schreiben geht nur mit dem <button type="button" class="textknopf fo-anmelden">ETH-Login</button>.';
   } else if (ich?.gesperrt) {
     box.textContent = "Dein Konto ist für das Forum gesperrt.";
   } else if (ich && !ich.freigeschaltet) {
@@ -213,7 +216,7 @@ async function thema(id) {
 
 // ---------- Schreiben ----------
 function schreibform(art, eltern) {
-  if (!konto()) return `<div class="fo-hinweis"><p>${art === "antwort" ? "Zum Antworten" : "Zum Schreiben"} bitte anmelden. Dein Name im Forum wird automatisch erzeugt; dein echter Name erscheint nie.</p><button type="button" class="knopf primaer fo-anmelden">Anmelden</button></div>`;
+  if (!konto() || ich?.darf === false) return `<div class="fo-hinweis"><p>${art === "antwort" ? "Zum Antworten" : "Zum Schreiben"} mit dem ETH-Login anmelden.${konto() ? " Mit einem Google-Konto lässt sich das Forum nur lesen." : ""} Im Forum erscheint ein selbst gewählter Benutzername, nie dein echter Name.</p><button type="button" class="knopf primaer fo-anmelden">Mit ETH-Login anmelden</button></div>`;
   if (ich?.gesperrt) return '<div class="fo-hinweis"><p>Dein Konto ist für das Forum gesperrt.</p></div>';
   if (!ich?.freigeschaltet) return freischaltform();
   const kat = art === "thema" ? `<label class="fo-feld"><span>Thema</span><select name="kategorie">${BEREICHE.filter((b) => !b.nur_admin || admin).map((b) => `<option value="${esc(b.slug)}"${b.slug === (zustand.kategorie || "allgemein") ? " selected" : ""}>${esc(b.titel)}</option>`).join("")}</select></label>

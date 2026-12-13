@@ -91,7 +91,6 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <header class="kopf"><div class="kopf-innen">
 <a class="marke" href="index.html" aria-label="Physik I, Startseite"><svg class="signet" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 19.5c-3.2-2.4-8.6-3.6-13.4-1.6C11.3 21 8.6 29.4 10.2 37.6c1.7 8.6 7.3 17.4 13.6 18.6 3.2.6 5.2-1 8.2-1s5 1.6 8.2 1c6.3-1.2 11.9-10 13.6-18.6 1.6-8.2-1.1-16.6-8.4-19.7-4.8-2-10.2-.8-13.4 1.6z" fill="var(--logo,#121826)"/><path d="M33.6 15.2c.6-4.8 4.6-8.6 11-9.4-.4 5.6-4.6 9.6-11 9.4z" fill="var(--logo,#121826)"/><path d="M31.6 19.2c.2-4.2-1.2-7.6-4.4-10" fill="none" stroke="var(--logo,#121826)" stroke-width="2.8" stroke-linecap="round"/><g stroke="var(--papier,#fff)" stroke-linecap="round" fill="none"><path d="M17.6 26.5h28.8" stroke-width="2.4"/><path d="M25.6 26.5v11.1M32 26.5v11.1M38.4 26.5v11.1M44.8 26.5v11.1M19.2 26.5l-7.2 11.6" stroke-width="1.5"/></g><g fill="var(--papier,#fff)"><circle cx="25.6" cy="40.6" r="3"/><circle cx="32" cy="40.6" r="3"/><circle cx="38.4" cy="40.6" r="3"/><circle cx="44.8" cy="40.6" r="3"/></g><circle cx="11.7" cy="38.5" r="3" fill="var(--papier,#fff)" stroke="var(--logo,#121826)" stroke-width="1.4"/></svg><span class="marke-wort">Physik I</span></a>
 {forum_knopf}
-<button class="einst-knopf einst-oeffnen" type="button" data-dialog="einstellungen" aria-haspopup="dialog" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <button class="konto-knopf konto-oeffnen" type="button" data-dialog="konto" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 16.5c.9-3 3.4-4.6 6.2-4.6s5.3 1.6 6.2 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Anmelden</span></button>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="kapitelnav">Menü</button>
 <nav class="kapitelnav" id="kapitelnav" aria-label="Kapitel">
@@ -112,7 +111,7 @@ def _fuss() -> str:
             '<li><a href="index.html#galerie-titel">Simulationen</a></li><li><a href="index.html#formeln-titel">Grundgleichungen</a></li><li><a href="formelsammlung.html">Formelsammlung</a></li><li><a href="forum.html">Forum</a></li><li><a href="skript/Physik1_Skript.pdf" class="sk-pdf" target="_blank" rel="noopener">Skript (PDF)</a></li><li class="rm-nur"><button type="button" class="rm-oeffnen fuss-rm" data-dialog="rueckmeldung" aria-haspopup="dialog">Rückmeldung geben</button></li>'
             '<li><a href="index.html#pruefung-titel">Prüfungsvorbereitung</a></li><li><a href="index.html#darstellung">Notation und Farben</a></li>'
             '<li class="konto-nur" hidden><button type="button" class="konto-oeffnen fuss-rm" data-dialog="konto" aria-haspopup="dialog">Anmelden und Fortschritt synchronisieren</button></li>'
-            '<li><button type="button" class="einst-oeffnen fuss-rm" data-dialog="einstellungen" aria-haspopup="dialog">Einstellungen</button></li>'
+            '<li><button type="button" class="konto-oeffnen einst-link fuss-rm" data-dialog="konto" aria-haspopup="dialog">Einstellungen</button></li>'
             '<li class="verwaltung-nur" hidden><a href="verwaltung.html">Verwaltung</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>'
             '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
             'Der Lernfortschritt wird in diesem Browser gespeichert, mit freiwilliger Anmeldung auch geräteübergreifend. Die Nutzung wird anonym und ohne Cookies ausgewertet (<a href="datenschutz.html">Datenschutz</a>).</p>'
@@ -140,15 +139,11 @@ RUECKMELDUNG = (
     '</form></div></dialog>'
 )
 KONTO = (
-    '<dialog class="ki-dialog konto-dialog" id="konto" aria-label="Konto"><div class="ki-dinnen">'
+    '<dialog class="ki-dialog konto-dialog es-dialog" id="konto" aria-label="Konto und Einstellungen"><div class="ki-dinnen">'
     '<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
-    '<p class="ki-kat">Konto</p><h3 class="ki-dtitel">Fortschritt auf allen Geräten</h3>'
-    '<div class="konto-inhalt"></div></div></dialog>'
-)
-EINSTELLUNGEN = (
-    '<dialog class="ki-dialog es-dialog" id="einstellungen" aria-label="Einstellungen"><div class="ki-dinnen">'
-    '<button type="button" class="ki-zu" aria-label="Schliessen"></button>'
-    '<p class="ki-kat">Einstellungen</p><h3 class="ki-dtitel">Darstellung und Daten</h3>'
+    '<p class="ki-kat">Konto</p><h3 class="ki-dtitel">Mitreden im Forum</h3>'
+    '<div class="konto-inhalt"></div>'
+    '<section class="es-teil" id="einstellungen" aria-labelledby="es-ueberschrift"><h3 class="es-ueberschrift" id="es-ueberschrift">Einstellungen</h3>'
     '<div class="es-gruppe"><h4>Darstellung</h4>'
     '<fieldset class="es-wahl"><legend>Design</legend><div class="es-seg"><label><input type="radio" name="design" value="auto"><span>Automatisch</span></label><label><input type="radio" name="design" value="hell"><span>Hell</span></label><label><input type="radio" name="design" value="dunkel"><span>Dunkel</span></label></div><p class="es-erkl">«Automatisch» folgt der Einstellung des Geräts.</p></fieldset>'
     '<fieldset class="es-wahl"><legend>Schriftgrösse im Text</legend><div class="es-seg"><label><input type="radio" name="schrift" value="normal"><span>Normal</span></label><label><input type="radio" name="schrift" value="gross"><span>Gross</span></label><label><input type="radio" name="schrift" value="sehr-gross"><span>Sehr gross</span></label></div></fieldset>'
@@ -160,11 +155,11 @@ EINSTELLUNGEN = (
     '<div class="es-zeile"><div><p class="es-titel">Lernfortschritt</p><p class="es-erkl">Setzt alle beantworteten Fragen und Aufgaben zurück, mit Anmeldung auch beim Konto.</p></div>'
     '<button type="button" class="knopf leise es-zuruecksetzen">Zurücksetzen</button></div>'
     '</div><div class="es-gruppe es-konto" hidden><h4>Konto</h4>'
-    '<div class="es-zeile"><p class="es-erkl es-konto-text"></p><button type="button" class="knopf es-anmelden">Anmelden</button></div>'
-    '<div class="es-zeile"><p class="es-erkl es-loeschen-text">Löscht die anonyme Kennung samt gespeichertem Fortschritt und Einstellungen endgültig.</p><button type="button" class="knopf leise es-loeschen" hidden>Konto löschen</button></div>'
-    '</div><p class="es-status" role="status" aria-live="polite"></p></div></dialog>'
+    '<div class="es-zeile"><div><p class="es-titel">Konto löschen</p><p class="es-erkl es-loeschen-text">Löscht die anonyme Kennung samt gespeichertem Fortschritt und Einstellungen endgültig.</p></div><button type="button" class="knopf leise es-loeschen" hidden>Konto löschen</button></div>'
+    '</div><p class="es-status" role="status" aria-live="polite"></p></section></div></dialog>'
 )
-FUSS = _fuss() + RUECKMELDUNG + KONTO + EINSTELLUNGEN
+
+FUSS = _fuss() + RUECKMELDUNG + KONTO
 
 # Rückmeldung zum Skript-PDF (Startseite, Bereich «Das Skript»), landet als Issue im Skript-Repo
 SKRIPT_RUECKMELDUNG = (
@@ -609,7 +604,7 @@ def datenschutz() -> str:
 </ul>
 <p>Zusätzlich zählt Cloudflare Web Analytics Seitenaufrufe ohne Cookies und ohne Fingerprinting.</p>
 <h2 id="ds-konto">Freiwillige Anmeldung</h2>
-<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto oder mit dem ETH-Login (SWITCH edu-ID) anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest; beim ETH-Login wirst du zur Anmeldeseite von SWITCH weitergeleitet. Gespeichert werden nur die anonyme Kennung, die Google bzw. SWITCH für diese Website ausgibt, die Liste der gelösten Fragen, die Einstellungen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert. Die Anmeldung bleibt in diesem Browser bestehen, bis du dich abmeldest oder die Website ein Jahr lang nicht nutzt.</p>
+<p>Wer im Forum schreiben oder den Fortschritt auf mehreren Geräten nutzen will, kann sich mit dem ETH-Login (SWITCH edu-ID) anmelden; im Forum schreiben ist nur damit möglich. Für den Fortschritt allein geht auch ein Google-Konto. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest; beim ETH-Login wirst du zur Anmeldeseite von SWITCH weitergeleitet. Gespeichert werden nur die anonyme Kennung, die Google bzw. SWITCH für diese Website ausgibt, die Liste der gelösten Fragen, die Einstellungen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert. Die Anmeldung bleibt in diesem Browser bestehen, bis du dich abmeldest oder die Website ein Jahr lang nicht nutzt.</p>
 <p>In den Einstellungen lässt sich das Konto samt gespeichertem Fortschritt und Einstellungen jederzeit vollständig löschen.</p>
 <h2 id="ds-einstellungen">Einstellungen</h2>
 <p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>

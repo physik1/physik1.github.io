@@ -2,7 +2,7 @@
 // Gespeichert im Browser (p1-einstellungen); mit Anmeldung zusätzlich beim Konto, damit sie auf
 // allen Geräten gleich sind (die neuere Fassung gewinnt). Angewendet werden sie schon im <head>
 // durch ein kleines Skript (window.p1Einst), damit beim Laden nichts aufblitzt.
-import { api, konto, kontoEntfernen } from "./konto.js?v=66216f2f";
+import { api, konto, kontoEntfernen } from "./konto.js?v=d1409d85";
 
 const SPEICHER = "p1-einstellungen", FORTSCHRITT = "physik1-fortschritt-v1";
 const STANDARD = { design: "auto", schrift: "normal", bewegung: "auto", tempo: 0.5, statistik: "an" };
@@ -78,16 +78,12 @@ function anzeigen() {
   const k = konto();
   const box = dlg.querySelector(".es-konto");
   if (box) {
-    box.querySelector(".es-konto-text").textContent = k
-      ? "Angemeldet. Fortschritt und Einstellungen werden mit dem Konto abgeglichen."
-      : "Nicht angemeldet. Fortschritt und Einstellungen gelten nur in diesem Browser.";
-    box.querySelector(".es-anmelden").textContent = k ? "Konto verwalten" : "Anmelden";
     const l = box.querySelector(".es-loeschen");
     l.hidden = !k; l.disabled = !!k?.admin;
     box.querySelector(".es-loeschen-text").innerHTML = k?.admin
       ? 'Als Admin kannst du dein Konto erst löschen, wenn du deine Admin-Rechte abgegeben hast (<a href="verwaltung.html">Verwaltung</a> → Admins → «Eigene Rechte abgeben»).'
       : "Löscht die anonyme Kennung samt gespeichertem Fortschritt und Einstellungen endgültig.";
-    box.hidden = !document.querySelector(".konto-knopf") || document.querySelector(".konto-knopf").hidden;
+    box.hidden = !k;
   }
 }
 
@@ -116,12 +112,10 @@ if (dlg) {
     hinweis("Konto gelöscht. Der Fortschritt in diesem Browser bleibt erhalten.");
     anzeigen();
   });
-  dlg.querySelector(".es-anmelden")?.addEventListener("click", () => {
-    dlg.close();
-    document.querySelector(".konto-knopf")?.click();
-  });
-  document.querySelectorAll(".einst-oeffnen").forEach((b) => b.addEventListener("click", () => { hinweis(""); anzeigen(); }));
-  addEventListener("p1-einstellungen-oeffnen", () => { document.querySelector(".einst-knopf")?.click(); });
+  // Die Einstellungen stehen im Konto-Fenster (Konto-Symbol im Kopf); «Einstellungen» in der Fusszeile springt dorthin
+  const zeigen = () => requestAnimationFrame(() => dlg.scrollIntoView({ block: "start", behavior: "instant" }));
+  document.querySelectorAll(".konto-oeffnen").forEach((b) => b.addEventListener("click", () => { hinweis(""); anzeigen(); if (b.classList.contains("einst-link")) zeigen(); }));
+  addEventListener("p1-einstellungen-oeffnen", () => { const d = document.getElementById("konto"); if (!d?.open) document.querySelector(".konto-knopf")?.click(); zeigen(); });
   addEventListener("p1-konto-geaendert", anzeigen);
   anzeigen();
 }
