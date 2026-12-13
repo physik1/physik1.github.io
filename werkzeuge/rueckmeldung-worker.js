@@ -713,7 +713,7 @@ async function eduid(req, env, pfad) {
       env.DB.prepare("INSERT INTO eduid_anfragen (state, verifier, nonce, zurueck, ablauf) VALUES (?, ?, ?, ?, ?)").bind(state, verifier, nonce, zurueckPfad(url.searchParams.get("zurueck")), Date.now() + 15 * 6e4),
     ]);
     const z = new URL(EDUID.authorize);
-    for (const [k, v] of Object.entries({ response_type: "code", client_id: EDUID.client, redirect_uri: EDUID.rueckruf, scope: "openid", state, nonce, code_challenge: challenge, code_challenge_method: "S256" })) z.searchParams.set(k, v);
+    for (const [k, v] of Object.entries({ response_type: "code", client_id: EDUID.client, redirect_uri: EDUID.rueckruf, scope: "openid https://eduid.ch/scope/userinfo.read", state, nonce, code_challenge: challenge, code_challenge_method: "S256" })) z.searchParams.set(k, v);
     return Response.redirect(z.href, 302);
   }
   if (pfad === "/eduid/rueckruf") {
