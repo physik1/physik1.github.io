@@ -1,6 +1,6 @@
 // Forum: Fragen und Diskussionen zum Stoff. Lesen öffentlich, Schreiben mit Anmeldung.
 // Ansicht über den Hash: #kategorie=…  bzw.  #b=ID (ein Thema mit Antworten).
-import { API, api, konto, kontoName } from "./konto.js?v=d1409d85";
+import { API, api, konto, kontoName } from "./konto.js?v=62fdddeb";
 
 // Bereiche kommen vom Server (Admins legen sie in der Verwaltung an)
 let BEREICHE = [];

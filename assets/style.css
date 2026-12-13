@@ -2000,13 +2000,13 @@ body:has(.fo) .rm-knopf { display: none; }
 
 /* Konto-Fenster: ETH-Login als Hauptanmeldung, Google zweitrangig, Einstellungen darunter */
 .konto-eth { margin: 22px 0 8px; }
-.konto-eth-knopf { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 380px; height: 54px; padding: 0 22px; box-sizing: border-box; border-radius: 14px; background: #215caf; color: #fff !important; font: 600 16px var(--sans); letter-spacing: .005em; text-decoration: none !important; box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 8px 22px rgba(33,92,175,.30); transition: background .2s, transform .2s, box-shadow .2s; }
-.konto-eth-knopf:hover { background: #1b4f99; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,.16), 0 12px 28px rgba(33,92,175,.36); }
-.konto-eth-knopf:focus-visible { outline: 3px solid color-mix(in srgb, #215caf 45%, transparent); outline-offset: 3px; }
-.konto-eth-knopf .eth-logo { height: 21px; width: auto; flex: none; }
+.konto-eth-knopf { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 440px; height: 56px; padding: 0 24px; box-sizing: border-box; border-radius: 14px; background: #1f407a; color: #fff !important; font: 600 16px var(--sans); letter-spacing: .005em; text-decoration: none !important; box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 8px 22px rgba(31,64,122,.32); transition: background .2s, transform .2s, box-shadow .2s; }
+.konto-eth-knopf:hover { background: #18335f; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,.16), 0 12px 28px rgba(31,64,122,.38); }
+.konto-eth-knopf:focus-visible { outline: 3px solid color-mix(in srgb, #1f407a 45%, transparent); outline-offset: 3px; }
+.konto-eth-knopf .eth-logo { height: 22px; width: auto; flex: none; }
 .konto-eth-knopf span { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.38); line-height: 24px; }
-:root[data-dunkel] .konto-eth-knopf { background: #2f6fcc; box-shadow: 0 8px 22px rgba(0,0,0,.4); }
-:root[data-dunkel] .konto-eth-knopf:hover { background: #3a7ad6; }
+:root[data-dunkel] .konto-eth-knopf { background: #28508f; box-shadow: 0 8px 22px rgba(0,0,0,.4); }
+:root[data-dunkel] .konto-eth-knopf:hover { background: #2f5ca3; }
 .konto-eth-hinweis { font: 400 13px/1.5 var(--sans); color: var(--text-3); margin: 0 0 4px; max-width: 420px; }
 .konto-andere { margin-top: 26px; }
 .konto-oder { display: flex; align-items: center; gap: 12px; font: 600 12px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); margin: 0 0 14px; }
