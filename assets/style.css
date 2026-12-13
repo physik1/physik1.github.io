@@ -1983,3 +1983,11 @@ body:has(.fo) .rm-knopf { display: none; }
 .vw-einladen { display: grid; gap: 16px; }
 .vw-einladen .rm-feld { gap: 4px; }
 .vw-einladen .rm-fuss { margin-top: 2px; }
+/* Einheitliche Eingabefelder in allen Formularen */
+:is(.rm-feld, .fo-feld, .vw-einladen) input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]) { font: 15px/1.5 var(--sans); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; margin-top: 0; min-height: 46px; }
+:is(.rm-feld, .fo-feld, .vw-einladen) input:not([type=checkbox]):not([type=radio]):focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akzent) 18%, transparent); }
+:is(.rm-feld, .fo-feld) select, :is(.rm-feld, .fo-feld) textarea { font: 15px/1.5 var(--sans); }
+.vw-bereichform { gap: 16px; }
+.vw-bereichform .rm-feld { gap: 4px; }
+.vw-bereichform label.zeile { font-size: 15px; }
+.fo-feld .fo-namenzeile input:not([type=checkbox]) { flex: 1; width: auto; }
