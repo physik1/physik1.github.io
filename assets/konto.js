@@ -85,7 +85,7 @@ async function verwaltungBeanspruchen() {
 }
 
 // ---------- Google-Anmeldung ----------
-let gisLaden;
+let gisLaden, werbung = false;
 function gis() {
   gisLaden ??= new Promise((ok, nein) => {
     const s = document.createElement("script");
@@ -166,7 +166,8 @@ function anzeigen() {
     ? `<p class="konto-klein">Zuletzt abgemeldet am ${new Date(ende.zeit).toLocaleString("de-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. ${ende.grund || ""}</p>` : "";
   box.innerHTML = `${hinweis}${endeText}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google oder den ETH-Login (SWITCH edu-ID) ist er auf allen Geräten verfügbar.</p>
     <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
-    <div class="konto-google"></div>${ETH_LOGIN ? `<p class="konto-eth"><a class="knopf konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">Mit ETH-Login anmelden</a></p>` : ""}<p class="konto-status" role="status"></p>${verwaltung}`;
+    <div class="konto-google"></div>${ETH_LOGIN ? `<p class="konto-eth"><a class="knopf konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">Mit ETH-Login anmelden</a></p>` : ""}<p class="konto-status" role="status"></p>${verwaltung}${werbung ? '<p class="konto-ohne"><button type="button" class="textknopf konto-ohne-knopf">Ohne Anmeldung weiter</button></p>' : ""}`;
+  box.querySelector(".konto-ohne-knopf")?.addEventListener("click", () => document.getElementById("konto")?.close());
   { let fehler = ""; try { fehler = sessionStorage.getItem("p1-anmeldung-fehler") || ""; sessionStorage.removeItem("p1-anmeldung-fehler"); } catch {}
     if (fehler) box.querySelector(".konto-status").textContent = fehler === "abgebrochen" ? "Die Anmeldung wurde abgebrochen." : "Die Anmeldung mit dem ETH-Login hat nicht geklappt. Bitte nochmals versuchen."; }
   if (!CLIENT_ID) { box.querySelector(".konto-status").textContent = "Die Anmeldung ist noch nicht eingerichtet."; return; }
@@ -219,4 +220,20 @@ async function einladungEinloesen() {
 }
 document.querySelectorAll(".konto-oeffnen").forEach((b) => b.addEventListener("click", () => setTimeout(anzeigen, 0)));
 anzeigen();
-abgleichen().then(einladungEinloesen);
+abgleichen().then(einladungEinloesen).then(anmeldungAnbieten);
+
+// Nicht angemeldete Besucher: Anmeldung einmal anbieten, nach «Ohne Anmeldung weiter»
+// (oder Schliessen) erst nach 7 Tagen wieder. Nicht auf Verwaltung/Datenschutz.
+function anmeldungAnbieten() {
+  const PAUSE = "p1-anmeldung-angeboten";
+  if (konto() || !CLIENT_ID || /verwaltung|datenschutz/.test(location.pathname)) return;
+  if (Date.now() - (lesenJSON(PAUSE, 0) || 0) < 7 * 864e5) return;
+  setTimeout(() => {
+    const dlg = document.getElementById("konto");
+    if (!dlg || dlg.open || konto() || document.querySelector("dialog[open]")) return;
+    schreibenJSON(PAUSE, Date.now());
+    werbung = true;
+    dlg.addEventListener("close", () => { werbung = false; }, { once: true });
+    document.querySelector(".konto-knopf")?.click();
+  }, 1500);
+}
