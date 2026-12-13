@@ -266,7 +266,7 @@ async function adminsLaden() {
   const tag = (ts) => (ts ? new Date(ts).toLocaleDateString("de-CH", { timeZone: "Europe/Zurich", day: "numeric", month: "short", year: "numeric" }) : "–");
   box.innerHTML = `<div class="vw-raster">
     ${karte("Konten mit Verwaltungsrechten", (admins.length ? `<ol class="vw-admliste">${admins.map((a) => `<li>
-      <span class="va-name">${esc(a.name || a.notiz || "Noch kein Name")} <span class="fo-rolle">${esc(a.rolle || "Admin")}</span>${a.haupt ? ' <span class="vi-label vi-haupt">Hauptadmin</span>' : ""}${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
+      <span class="va-name">${esc(a.name || a.notiz || "Noch kein Name")} <span class="fo-rolle">${esc(a.rolle || "Admin")}</span>${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
       <span class="va-knoepfe">${a.ich || schluessel ? `<button type="button" class="knopf leise va-bearbeiten" data-sub="${esc(a.sub)}" data-name="${esc(a.name || a.notiz || "")}" data-rolle="${esc(a.rolle || "Admin")}">Bearbeiten</button>` : ""}
       ${a.ich && !a.haupt && (admins.length > 1 || schluessel) ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Eigene Rechte abgeben</button>` : ""}
       ${!a.ich && !a.haupt && schluessel ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Rechte entziehen</button>` : ""}</span></li>`).join("")}</ol>`
