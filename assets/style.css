@@ -2019,3 +2019,10 @@ body:has(.fo) .rm-knopf { display: none; }
 .es-teil .es-ueberschrift { font: 700 22px/1.25 var(--sans); letter-spacing: -.01em; color: var(--text); margin: 22px 0 0; }
 .es-teil .es-gruppe:first-of-type { border-top: 0; margin-top: 10px; padding-top: 8px; }
 .konto-dialog.werbung .es-teil { display: none; }
+/* Konto-Fenster: Zahnrad-Knopf öffnet die Einstellungen in einem eigenen Fenster */
+.konto-einst { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--linie); }
+.konto-einst-knopf { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 0; border-radius: 999px; background: var(--flaeche); color: var(--text); font: 550 15px var(--sans); cursor: pointer; transition: background .2s; }
+.konto-einst-knopf:hover { background: var(--flaeche-2); }
+.konto-einst-knopf svg { width: 19px; height: 19px; color: var(--text-2); transition: transform .4s; }
+.konto-einst-knopf:hover svg { transform: rotate(45deg); }
+.konto-dialog.werbung .konto-einst { display: none; }
