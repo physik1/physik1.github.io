@@ -164,9 +164,9 @@ function anzeigen() {
   const ende = lesenJSON("p1-konto-ende", null);
   const endeText = ende && Date.now() - ende.zeit < 30 * 864e5
     ? `<p class="konto-klein">Zuletzt abgemeldet am ${new Date(ende.zeit).toLocaleString("de-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. ${ende.grund || ""}</p>` : "";
-  box.innerHTML = `${hinweis}${endeText}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
-    <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Google-Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
-    <div class="konto-google"></div>${ETH_LOGIN ? `<p class="konto-eth"><a class="knopf konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">Mit ETH-Login (SWITCH edu-ID) anmelden</a></p>` : ""}<p class="konto-status" role="status"></p>${verwaltung}`;
+  box.innerHTML = `${hinweis}${endeText}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google oder den ETH-Login (SWITCH edu-ID) ist er auf allen Geräten verfügbar.</p>
+    <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
+    <div class="konto-google"></div>${ETH_LOGIN ? `<p class="konto-eth"><a class="knopf konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">Mit ETH-Login anmelden</a></p>` : ""}<p class="konto-status" role="status"></p>${verwaltung}`;
   { let fehler = ""; try { fehler = sessionStorage.getItem("p1-anmeldung-fehler") || ""; sessionStorage.removeItem("p1-anmeldung-fehler"); } catch {}
     if (fehler) box.querySelector(".konto-status").textContent = fehler === "abgebrochen" ? "Die Anmeldung wurde abgebrochen." : "Die Anmeldung mit dem ETH-Login hat nicht geklappt. Bitte nochmals versuchen."; }
   if (!CLIENT_ID) { box.querySelector(".konto-status").textContent = "Die Anmeldung ist noch nicht eingerichtet."; return; }
@@ -177,7 +177,7 @@ function anzeigen() {
 }
 
 // ETH-Login (SWITCH edu-ID): true, sobald SWITCH/ETH den Dienst freigegeben hat
-const ETH_LOGIN = false;
+const ETH_LOGIN = true;
 {
   const a = location.hash.match(/anmeldung=([0-9a-f]{64})/);
   const f = location.hash.match(/anmeldung-fehler=([^&]*)/);

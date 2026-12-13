@@ -8,13 +8,13 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){var d=document.documentElement,e={},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{}}catch(x){}function an(){d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}window.p1Einst=function(n){if(n)e=n;an()};an();m.addEventListener("change",function(){an();dispatchEvent(new Event("p1-design"))});if(e.statistik!="aus"){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}');document.head.appendChild(b)}})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=f7e13fa0">
+<link rel="stylesheet" href="assets/style.css?v=bd5afd4f">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 <script type="module" src="assets/main.js?v=42ae7032"></script>
 <script type="module" src="assets/statistik.js?v=b2a33403"></script>
-<script type="module" src="assets/konto.js?v=dd6bf728"></script>
-<script type="module" src="assets/einstellungen.js?v=a59fd829"></script>
+<script type="module" src="assets/konto.js?v=65e434f8"></script>
+<script type="module" src="assets/einstellungen.js?v=a56f49bc"></script>
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
@@ -57,7 +57,7 @@
 </ul>
 <p>Zusätzlich zählt Cloudflare Web Analytics Seitenaufrufe ohne Cookies und ohne Fingerprinting.</p>
 <h2 id="ds-konto">Freiwillige Anmeldung</h2>
-<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest. Gespeichert werden nur die anonyme Kennung, die Google für diese Website ausgibt, die Liste der gelösten Fragen, die Einstellungen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert. Die Anmeldung bleibt in diesem Browser bestehen, bis du dich abmeldest oder die Website ein Jahr lang nicht nutzt.</p>
+<p>Wer den Fortschritt auf mehreren Geräten nutzen will, kann sich mit einem Google-Konto oder mit dem ETH-Login (SWITCH edu-ID) anmelden. Googles Anmeldedienst wird erst geladen, wenn du die Anmeldung öffnest; beim ETH-Login wirst du zur Anmeldeseite von SWITCH weitergeleitet. Gespeichert werden nur die anonyme Kennung, die Google bzw. SWITCH für diese Website ausgibt, die Liste der gelösten Fragen, die Einstellungen und der Zeitpunkt der letzten Nutzung. E-Mail-Adresse, Name und Profilbild werden nicht gespeichert. Die Anmeldung bleibt in diesem Browser bestehen, bis du dich abmeldest oder die Website ein Jahr lang nicht nutzt.</p>
 <p>In den Einstellungen lässt sich das Konto samt gespeichertem Fortschritt und Einstellungen jederzeit vollständig löschen.</p>
 <h2 id="ds-einstellungen">Einstellungen</h2>
 <p>Einstellungen wie Design, Schriftgrösse oder Wiedergabetempo werden im Browser gespeichert, mit Anmeldung zusätzlich beim Konto. Die anonyme Nutzungsstatistik lässt sich in den Einstellungen abschalten; dann sendet der Browser keine Nutzungsdaten mehr, auch nicht an Cloudflare Web Analytics.</p>
