@@ -166,12 +166,29 @@ function anzeigen() {
     ? `<p class="konto-klein">Zuletzt abgemeldet am ${new Date(ende.zeit).toLocaleString("de-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. ${ende.grund || ""}</p>` : "";
   box.innerHTML = `${hinweis}${endeText}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google ist er auf allen Geräten verfügbar.</p>
     <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Google-Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
-    <div class="konto-google"></div><p class="konto-status" role="status"></p>${verwaltung}`;
+    <div class="konto-google"></div>${ETH_LOGIN ? `<p class="konto-eth"><a class="knopf konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">Mit ETH-Login (SWITCH edu-ID) anmelden</a></p>` : ""}<p class="konto-status" role="status"></p>${verwaltung}`;
+  { let fehler = ""; try { fehler = sessionStorage.getItem("p1-anmeldung-fehler") || ""; sessionStorage.removeItem("p1-anmeldung-fehler"); } catch {}
+    if (fehler) box.querySelector(".konto-status").textContent = fehler === "abgebrochen" ? "Die Anmeldung wurde abgebrochen." : "Die Anmeldung mit dem ETH-Login hat nicht geklappt. Bitte nochmals versuchen."; }
   if (!CLIENT_ID) { box.querySelector(".konto-status").textContent = "Die Anmeldung ist noch nicht eingerichtet."; return; }
   gis().then(() => {
     google.accounts.id.initialize({ client_id: CLIENT_ID, callback: angemeldet, ux_mode: "popup", auto_select: false, itp_support: true });
     google.accounts.id.renderButton(box.querySelector(".konto-google"), { theme: "outline", size: "large", text: "signin_with", shape: "pill", locale: "de-CH", width: 280 });
   }).catch(() => { box.querySelector(".konto-status").textContent = "Der Anmeldedienst von Google ist nicht erreichbar."; });
+}
+
+// ETH-Login (SWITCH edu-ID): true, sobald SWITCH/ETH den Dienst freigegeben hat
+const ETH_LOGIN = false;
+{
+  const a = location.hash.match(/anmeldung=([0-9a-f]{64})/);
+  const f = location.hash.match(/anmeldung-fehler=([^&]*)/);
+  if (a || f) history.replaceState(null, "", location.pathname + location.search);
+  if (a) {
+    schreibenJSON(KONTO, { token: a[1], ablauf: Date.now() + 365 * 864e5, admin: false });
+    queueMicrotask(async () => { try { await abgleichen(); } catch {} anzeigen(); dispatchEvent(new Event("p1-konto-geaendert")); });
+  } else if (f) {
+    try { sessionStorage.setItem("p1-anmeldung-fehler", decodeURIComponent(f[1])); } catch {}
+    queueMicrotask(() => { if (!konto()) document.querySelector(".konto-knopf")?.click(); });
+  }
 }
 
 // Verwaltungsschlüssel (#verwaltung=…) bzw. Admin-Einladung (#einladung=…) aus dem Link übernehmen

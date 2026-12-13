@@ -82,6 +82,8 @@ async function schema(db) {
   }
   try { await db.prepare("ALTER TABLE forum_antworten ADD COLUMN eltern INTEGER").run(); } catch { /* Spalte existiert schon */ }
   await db.prepare("CREATE TABLE IF NOT EXISTS notfall (hash TEXT PRIMARY KEY, sub TEXT, ablauf INTEGER)").run();
+  await db.prepare("CREATE TABLE IF NOT EXISTS eduid_schluessel (id INTEGER PRIMARY KEY, privat TEXT, oeffentlich TEXT, erstellt INTEGER)").run();
+  await db.prepare("CREATE TABLE IF NOT EXISTS eduid_anfragen (state TEXT PRIMARY KEY, verifier TEXT, nonce TEXT, zurueck TEXT, ablauf INTEGER)").run();
   // Hauptadmin: gibt es keinen, wird das älteste Admin-Konto dazu (einmalige Umstellung)
   const h = await db.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE haupt = 1 AND admin = 1").first();
   if (!h?.n) await db.prepare("UPDATE nutzer SET haupt = 1 WHERE sub = (SELECT sub FROM nutzer WHERE admin = 1 ORDER BY erstellt LIMIT 1)").run();
@@ -654,6 +656,94 @@ function antwort(status, daten, cors) {
   return new Response(JSON.stringify(daten), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
+
+// ---------- SWITCH edu-ID (ETH-Login), OpenID Connect mit private_key_jwt ----------
+// Der Worker erzeugt sein Schlüsselpaar selbst und legt es in D1 ab; SWITCH liest den
+// öffentlichen Teil unter /eduid/jwks. Kein Geheimnis muss von Hand eingetragen werden.
+const EDUID = {
+  client: "ethz_physik1",
+  authorize: "https://login.eduid.ch/idp/profile/oidc/authorize",
+  token: "https://login.eduid.ch/idp/profile/oidc/token",
+  jwks: "https://login.eduid.ch/idp/profile/oidc/keyset",
+  issuer: "https://login.eduid.ch/",
+  rueckruf: "https://rueckmeldung.physik1.workers.dev/eduid/rueckruf",
+};
+const b64urlKodieren = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const textB64url = (s) => b64urlKodieren(new TextEncoder().encode(s));
+async function eduidSchluessel(env) {
+  let r = await env.DB.prepare("SELECT privat, oeffentlich FROM eduid_schluessel WHERE id = 1").first();
+  if (!r) {
+    const paar = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+    const privat = await crypto.subtle.exportKey("jwk", paar.privateKey);
+    const pub = await crypto.subtle.exportKey("jwk", paar.publicKey);
+    const kid = (await sha256(pub.n)).slice(0, 16);
+    const oeffentlich = { kty: "RSA", n: pub.n, e: pub.e, use: "sig", alg: "RS256", kid };
+    privat.kid = kid;
+    await env.DB.prepare("INSERT OR IGNORE INTO eduid_schluessel (id, privat, oeffentlich, erstellt) VALUES (1, ?, ?, ?)").bind(JSON.stringify(privat), JSON.stringify(oeffentlich), Date.now()).run();
+    r = await env.DB.prepare("SELECT privat, oeffentlich FROM eduid_schluessel WHERE id = 1").first();
+  }
+  return { privat: JSON.parse(r.privat), oeffentlich: JSON.parse(r.oeffentlich) };
+}
+async function eduidAssertion(env) {
+  const { privat } = await eduidSchluessel(env);
+  const jetzt = Math.floor(Date.now() / 1000);
+  const kopf = textB64url(JSON.stringify({ alg: "RS256", typ: "JWT", kid: privat.kid }));
+  const inhalt = textB64url(JSON.stringify({ iss: EDUID.client, sub: EDUID.client, aud: EDUID.token, jti: zufall(16), iat: jetzt, exp: jetzt + 300 }));
+  const { kid, ...jwk } = privat;
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(kopf + "." + inhalt));
+  return kopf + "." + inhalt + "." + b64urlKodieren(sig);
+}
+function zurueckPfad(p) {
+  p = String(p || "/");
+  return /^\/(?!\/)[\w\-./?=&%#]*$/.test(p) ? p.split("#")[0] : "/";
+}
+async function eduid(req, env, pfad) {
+  const url = new URL(req.url);
+  const weiter = (ziel, hash) => Response.redirect(ERLAUBT[0] + ziel + "#" + hash, 302);
+  if (pfad === "/eduid/jwks") {
+    const { oeffentlich } = await eduidSchluessel(env);
+    return new Response(JSON.stringify({ keys: [oeffentlich] }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=300", "Access-Control-Allow-Origin": "*" } });
+  }
+  if (pfad === "/eduid/start") {
+    const state = zufall(16), nonce = zufall(16), verifier = zufall(32);
+    const challenge = b64urlKodieren(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM eduid_anfragen WHERE ablauf < ?").bind(Date.now()),
+      env.DB.prepare("INSERT INTO eduid_anfragen (state, verifier, nonce, zurueck, ablauf) VALUES (?, ?, ?, ?, ?)").bind(state, verifier, nonce, zurueckPfad(url.searchParams.get("zurueck")), Date.now() + 15 * 6e4),
+    ]);
+    const z = new URL(EDUID.authorize);
+    for (const [k, v] of Object.entries({ response_type: "code", client_id: EDUID.client, redirect_uri: EDUID.rueckruf, scope: "openid", state, nonce, code_challenge: challenge, code_challenge_method: "S256" })) z.searchParams.set(k, v);
+    return Response.redirect(z.href, 302);
+  }
+  if (pfad === "/eduid/rueckruf") {
+    const state = url.searchParams.get("state") || "", code = url.searchParams.get("code") || "";
+    const a = await env.DB.prepare("SELECT verifier, nonce, zurueck FROM eduid_anfragen WHERE state = ? AND ablauf > ?").bind(state, Date.now()).first();
+    if (!a) return weiter("/", "anmeldung-fehler=abgelaufen");
+    await env.DB.prepare("DELETE FROM eduid_anfragen WHERE state = ?").bind(state).run();
+    if (!code) return weiter(a.zurueck, "anmeldung-fehler=abgebrochen");
+    try {
+      const body = new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: EDUID.rueckruf, client_id: EDUID.client, code_verifier: a.verifier,
+        client_assertion_type: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer", client_assertion: await eduidAssertion(env) });
+      const r = await fetch(EDUID.token, { method: "POST", body, headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.id_token) throw new Error("Token " + r.status + " " + String(j.error || "").slice(0, 40));
+      const d = await jwtPruefen(j.id_token, async () => (await fetch(EDUID.jwks)).json());
+      const aud = Array.isArray(d.aud) ? d.aud : [d.aud];
+      if (d.iss !== EDUID.issuer || !aud.includes(EDUID.client) || d.nonce !== a.nonce || !d.sub) throw new Error("ID-Token");
+      const sub = "eduid:" + d.sub, jetzt = Date.now(), token = zufall();
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO nutzer (sub, erstellt, admin, zuletzt) VALUES (?1, ?2, 0, ?2) ON CONFLICT(sub) DO UPDATE SET zuletzt = ?2").bind(sub, jetzt),
+        env.DB.prepare("INSERT INTO sitzungen (hash, sub, ablauf) VALUES (?, ?, ?)").bind(await sha256(token), sub, jetzt + SITZUNG_TAGE * 864e5),
+      ]);
+      return weiter(a.zurueck, "anmeldung=" + token);
+    } catch (e) {
+      return weiter(a.zurueck, "anmeldung-fehler=" + encodeURIComponent(String(e.message || e).slice(0, 60)));
+    }
+  }
+  return null;
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -666,6 +756,11 @@ export default {
     };
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const pfad = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
+    // ETH-Login: Weiterleitungen von und zu SWITCH (ohne Origin/Referer der Website)
+    if (pfad.startsWith("/eduid/") && req.method === "GET" && env.DB) {
+      try { await schema(env.DB); const r = await eduid(req, env, pfad); if (r) return r; }
+      catch (e) { return Response.redirect(ERLAUBT[0] + "/#anmeldung-fehler=server", 302); }
+    }
     const referer = req.headers.get("Referer") || "";
     const vonSeite = ERLAUBT.includes(origin) || (!origin && ERLAUBT.some((e) => referer.startsWith(e + "/")));
     if (!vonSeite) return antwort(403, { ok: false }, cors);

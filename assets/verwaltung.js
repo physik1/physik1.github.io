@@ -1,5 +1,5 @@
 // Verwaltung: Nutzungsstatistik und Rückmeldungen (nur mit Verwaltungsschlüssel oder Admin-Konto).
-import { api, konto, verwaltungsSchluessel } from "./konto.js?v=0de42c9a";
+import { api, konto, verwaltungsSchluessel } from "./konto.js?v=dd6bf728";
 
 const KAP = {
   index: "Startseite", einfuehrung: "1 Einführung", kinematik: "2 Kinematik", dynamik: "3 Dynamik",
