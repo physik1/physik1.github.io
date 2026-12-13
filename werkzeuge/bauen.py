@@ -724,9 +724,6 @@ def versionieren() -> None:
     for imp in ("verwaltung.js", "einstellungen.js", "forum.js"):
         vw = WURZEL / "assets" / imp
         vw.write_text(re.sub(r'from "\./konto\.js(\?v=\w+)?"', f'from "./konto.js?v={h("konto.js")}"', vw.read_text(encoding="utf-8")), encoding="utf-8")
-    # main.js lädt newton.js nach: Version mitgeben (vor dem Hash von main.js)
-    mj = WURZEL / "assets" / "main.js"
-    mj.write_text(re.sub(r'import\("\./newton\.js(\?v=\w+)?"\)', f'import("./newton.js?v={h("newton.js")}")', mj.read_text(encoding="utf-8")), encoding="utf-8")
     namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js", "forum.js"]
     for datei in WURZEL.glob("*.html"):
         t = datei.read_text(encoding="utf-8")

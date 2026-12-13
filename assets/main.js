@@ -887,6 +887,3 @@ const RUECKMELDUNG_SKRIPT = true;
   }
 }
 
-// Startseite: Logo-Animation (Apfel, Newton, Pendel)
-const newtonFig = document.querySelector(".held-newton");
-if (newtonFig) import("./newton.js?v=10d4d6f4").then((m) => m.newtonIntro(newtonFig)).catch(() => {});

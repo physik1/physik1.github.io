@@ -1978,21 +1978,4 @@ body:has(.fo) .rm-knopf { display: none; }
 :root { --logo: #121826; }
 :root[data-dunkel] { --logo: #f2f3f7; }
 .marke .signet { width: 32px; height: 32px; margin-top: -3px; }
-/* Startseite: Logo-Animation */
-.held-newton { margin: 8px auto -20px; max-width: 1100px; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  --hn-wiese: #dcebd5; --hn-huegel: #edf4ea; --hn-stamm: #c9b8a3; --hn-krone: #cfe3c6; --hn-rock: #9aa7bd; --hn-bein: #7f8ba1; --hn-peruecke: #eceef3; --hn-gesicht: #ead7c5; }
-:root[data-dunkel] .held-newton { --hn-wiese: #1d2a22; --hn-huegel: #161d19; --hn-stamm: #4a4036; --hn-krone: #22342a; --hn-rock: #4b566b; --hn-bein: #3b4456; --hn-peruecke: #c9ccd4; --hn-gesicht: #b9a594; }
-.held-newton svg { display: block; width: 100%; height: auto; max-height: 52vh; }
-.hn-wiese { fill: var(--hn-wiese); } .hn-huegel { fill: var(--hn-huegel); }
-.hn-stamm { fill: var(--hn-stamm); stroke: var(--hn-stamm); } .hn-krone circle { fill: var(--hn-krone); }
-.hn-rock { fill: var(--hn-rock); } .hn-bein, .hn-arm { stroke: var(--hn-bein); } .hn-peruecke { fill: var(--hn-peruecke); } .hn-gesicht { fill: var(--hn-gesicht); }
-.hn-zweig { stroke: var(--hn-stamm); }
-.hn-apfel { fill: var(--logo); } .hn-stiel { stroke: var(--logo); }
-.hn-pendel { stroke: var(--papier); stroke-linecap: round; fill: none; }
-.hn-kugel { fill: var(--papier); stroke: none; }
-.hn-pendel > g:first-of-type .hn-kugel { stroke: var(--logo); stroke-width: 1.4; }
-@media (max-width: 700px) { .held-newton { margin: 0 -20px -10px; } }
-.hn-kugel { stroke: var(--logo); stroke-width: 1.4; }
-.held-newton svg { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
+
