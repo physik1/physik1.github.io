@@ -1,0 +1,13 @@
+# Cloudflare Worker «rueckmeldung»: wird vom Workflow .github/workflows/worker.yml hochgeladen.
+# Secrets (GITHUB_TOKEN, SKRIPT_TOKEN) und Variablen (GOOGLE_CLIENT_ID) bleiben im Dashboard (keep_vars).
+name = "rueckmeldung"
+main = "rueckmeldung-worker.js"
+account_id = "5d5c9590738b4cbc5b7af7642e6e3dac"
+compatibility_date = "2024-11-01"
+workers_dev = true
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "physik1"
+database_id = "cd63959a-f0dd-4d21-b4fc-5d562ebc79f7"

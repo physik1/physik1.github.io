@@ -1,0 +1,24 @@
+name: Worker hochladen
+# Lädt den Cloudflare Worker «rueckmeldung» hoch, sobald sich sein Code auf main ändert.
+# Braucht das Repo-Secret CLOUDFLARE_API_TOKEN (Cloudflare-Vorlage «Edit Cloudflare Workers»).
+on:
+  push:
+    branches: [main]
+    paths: [werkzeuge/rueckmeldung-worker.js, werkzeuge/wrangler.toml]
+  workflow_dispatch:
+concurrency: worker
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hochladen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Secret CLOUDFLARE_API_TOKEN fehlt – nichts hochgeladen."; exit 0; fi
+          cd werkzeuge && npx --yes wrangler@3 deploy
+      - name: Prüfen
+        run: |
+          sleep 5
+          curl -sf -o /dev/null -w "GET /forum: %{http_code}\n" -H "Origin: https://physik1.github.io" https://rueckmeldung.physik1.workers.dev/forum
