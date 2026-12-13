@@ -1,6 +1,6 @@
 // Forum: Fragen und Diskussionen zum Stoff. Lesen öffentlich, Schreiben mit Anmeldung.
 // Ansicht über den Hash: #kategorie=…  bzw.  #b=ID (ein Thema mit Antworten).
-import { api, konto, kontoName } from "./konto.js?v=791aa4b2";
+import { api, konto, kontoName } from "./konto.js?v=66216f2f";
 
 // Bereiche kommen vom Server (Admins legen sie in der Verwaltung an)
 let BEREICHE = [];
@@ -53,6 +53,7 @@ async function liste() {
   let j;
   try { j = await holen("/forum?" + p); } catch (e) { wurzel.querySelector(".fo-liste").innerHTML = `<p class="fo-leer">Das Forum ist im Moment nicht erreichbar. Bitte später nochmals versuchen.</p>`; return; }
   ich = j.ich; admin = j.admin; bereicheSetzen(j.bereiche);
+  if (freiWunsch && ich) { freiWunsch = false; if (!ich.freigeschaltet) freischaltDialog(true); }
   const zahl = Object.fromEntries(j.zahlen.map((z) => [z.kategorie, z.n]));
   // Übersicht der Bereiche über der Liste (nur in «Alle Themen», erste Seite, ohne Suche)
   const ueb = wurzel.querySelector(".fo-bereiche");
@@ -224,6 +225,16 @@ function schreibform(art, eltern) {
     <div class="fo-formfuss"><button type="submit" class="knopf primaer">${art === "thema" ? "Veröffentlichen" : "Antwort senden"}</button><button type="button" class="knopf fo-vorschau-knopf">Vorschau</button>${eltern ? '<button type="button" class="textknopf fo-abbrechen">Abbrechen</button>' : ""}<p class="fo-status" role="status" aria-live="polite"></p></div></form>`;
 }
 // Einmalige Freischaltung: Regeln bestätigen, Namen wählen
+// (direkt nach der ersten Anmeldung: forum.html#freischalten bzw. Ereignis aus konto.js)
+let freiWunsch = location.hash === "#freischalten", nachLogin = false;
+if (freiWunsch) history.replaceState(null, "", location.pathname + location.search);
+addEventListener("p1-forum-freischalten", () => { freiWunsch = true; liste(); });
+function freischaltDialog(login) {
+  nachLogin = login;
+  const dlg = document.getElementById("fo-neu");
+  neuesThema();
+  if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add("overlay-offen"); }
+}
 let vorschlag = "";
 async function vorschlagHolen(neu) {
   const felder = [...document.querySelectorAll(".fo-freischalten input[name=name]")];
@@ -236,8 +247,8 @@ async function vorschlagHolen(neu) {
 function freischaltform() {
   setTimeout(() => vorschlagHolen(false), 0);
   return `<form class="fo-freischalten">
-    <h3 class="fo-formtitel">Forum freischalten</h3>
-    <p>Vor dem ersten Beitrag einmal bestätigen. Danach schreibst du direkt.</p>
+    <h3 class="fo-formtitel">${nachLogin ? "Willkommen im Forum" : "Einmal bestätigen"}</h3>
+    <p>${nachLogin ? "Wähle deinen Benutzernamen und bestätige einmal die Regeln. Danach kannst du direkt Fragen stellen und antworten." : "Vor dem ersten Beitrag einmal bestätigen. Danach schreibst du direkt."}</p>
     <ol class="fo-freiregeln">
 <li><b>Respekt.</b> Sachlich und respektvoll bleiben, auch bei Meinungsverschiedenheiten. Keine Beleidigungen, Drohungen, Belästigung oder Mobbing. Keine Diskriminierung wegen Herkunft, Geschlecht, Religion, Behinderung, sexueller Orientierung oder anderer Merkmale.</li>
 <li><b>Privatsphäre.</b> Keine persönlichen Daten, weder eigene noch fremde: keine echten Namen, Adressen, Telefonnummern, Matrikelnummern, Fotos oder Profile in sozialen Netzwerken. Keine Beiträge über erkennbare Personen, die diese blossstellen.</li>
@@ -263,11 +274,7 @@ document.addEventListener("click", (e) => {
   if (e.target.closest(".fo-regeln-zeigen")) regelnZeigen();
   if (e.target.closest(".fo-vorschlag-neu")) vorschlagHolen(true);
   if (e.target.closest(".fo-rm-web")) document.querySelector(".fuss-rm, .rm-knopf")?.click();
-  if (e.target.closest(".fo-freischalten-knopf")) {
-    const dlg = document.getElementById("fo-neu");
-    neuesThema();
-    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add("overlay-offen"); }
-  }
+  if (e.target.closest(".fo-freischalten-knopf")) freischaltDialog(false);
 });
 document.addEventListener("submit", async (e) => {
   const form = e.target.closest(".fo-freischalten"); if (!form) return;
@@ -280,7 +287,8 @@ document.addEventListener("submit", async (e) => {
     ich = { ...(ich || {}), name: j.name, freigeschaltet: true };
     kopfzeile();
     const dlg = form.closest("dialog");
-    if (dlg) neuesThema(); else if (aktuellesThema()) thema(aktuellesThema());
+    if (dlg && nachLogin) { nachLogin = false; dlg.close(); liste(); }
+    else if (dlg) neuesThema(); else if (aktuellesThema()) thema(aktuellesThema());
   } catch (err) { status.textContent = err.message; knopf.disabled = false; }
 });
 function formularVerdrahten(form, senden) {
@@ -330,6 +338,7 @@ function themaDialog(b = null) {
 }
 function neuesThema() {
   const dlg = document.getElementById("fo-neu");
+  dlg.querySelector(".ki-dtitel").textContent = ich && !ich.freigeschaltet ? (nachLogin ? "Benutzername wählen" : "Forum freischalten") : "Neue Diskussion";
   dlg.querySelector(".fo-neu-inhalt").innerHTML = schreibform("thema");
   formularVerdrahten(dlg.querySelector(".fo-form"), async (d) => {
     const j = await post("/forum/b", d);

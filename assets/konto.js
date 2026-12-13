@@ -104,6 +104,7 @@ async function angemeldet(antwort) {
     if (!r.ok || !j.token) throw new Error(j.fehler || "Anmeldung fehlgeschlagen");
     schreibenJSON(KONTO, { token: j.token, ablauf: j.ablauf, admin: !!j.admin });
     await abgleichen();
+    forumEinrichten();
   } catch (e) {
     if (status) status.textContent = "Die Anmeldung hat nicht geklappt. Bitte später nochmals versuchen.";
   }
@@ -125,6 +126,17 @@ export async function kontoEntfernen() {
   schreibenJSON(KONTO, null);
   anzeigen();
   dispatchEvent(new Event("p1-konto-geaendert"));
+}
+
+// Neue Konten: direkt nach der Anmeldung im Forum den Benutzernamen festlegen
+async function forumEinrichten() {
+  try {
+    const r = await api("/forum?seite=0"); const j = await r.json();
+    if (!j.ich || j.ich.freigeschaltet) return;
+    document.getElementById("konto")?.close();
+    if (/forum(\.html)?$/.test(location.pathname)) dispatchEvent(new Event("p1-forum-freischalten"));
+    else location.href = "forum.html#freischalten";
+  } catch {}
 }
 
 // ---------- Oberfläche ----------
@@ -150,6 +162,7 @@ function anzeigen() {
     ? '<p class="konto-verwaltung"><a class="knopf" href="verwaltung.html">Verwaltung: Statistik und Rückmeldungen</a></p>' : "";
   const hinweis = einladungHinweis ? `<p class="konto-einladung">${einladungHinweis}</p>` : "";
   if (k) {
+    const titel = document.querySelector("#konto .ki-dtitel"); if (titel) titel.textContent = "Dein Konto";
     box.innerHTML = `${hinweis}<p>Du bist angemeldet. Gelöste Fragen und Aufgaben werden mit deinem Konto abgeglichen und erscheinen auf jedem Gerät, auf dem du dich anmeldest.</p>
       ${verwaltung}
       <p class="konto-knoepfe"><button type="button" class="knopf konto-abmelden">Abmelden</button></p>
@@ -161,10 +174,11 @@ function anzeigen() {
     });
     return;
   }
+  const titel = document.querySelector("#konto .ki-dtitel"); if (titel) titel.textContent = "Mitreden im Forum";
   const ende = lesenJSON("p1-konto-ende", null);
   const endeText = ende && Date.now() - ende.zeit < 30 * 864e5
     ? `<p class="konto-klein">Zuletzt abgemeldet am ${new Date(ende.zeit).toLocaleString("de-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. ${ende.grund || ""}</p>` : "";
-  box.innerHTML = `${hinweis}${endeText}<p>Ohne Anmeldung wird der Fortschritt nur in diesem Browser gespeichert. Mit einer Anmeldung über Google oder den ETH-Login (SWITCH edu-ID) ist er auf allen Geräten verfügbar.</p>
+  box.innerHTML = `${hinweis}${endeText}<ul class="konto-vorteile"><li><b>Im Forum mitschreiben:</b> Fragen zur Vorlesung stellen, antworten und mitdiskutieren, unter einem selbst gewählten Benutzernamen statt deinem echten Namen.</li><li><b>Fortschritt auf allen Geräten:</b> Gelöste Fragen und Aufgaben werden mit dem Konto abgeglichen; ohne Anmeldung bleiben sie nur in diesem Browser.</li></ul>
     <p class="konto-klein">Gespeichert werden nur eine anonyme Kennung des Kontos und die Liste der gelösten Fragen, keine E-Mail-Adresse und kein Name. Die Anmeldung ist freiwillig und lässt sich jederzeit samt Daten löschen. <a href="datenschutz.html">Datenschutz</a></p>
     <div class="konto-google"></div>${ETH_LOGIN ? `<p class="konto-eth"><a class="knopf konto-eth-knopf" href="${API}/eduid/start?zurueck=${encodeURIComponent(location.pathname + location.search)}">Mit ETH-Login anmelden</a></p>` : ""}<p class="konto-status" role="status"></p>${verwaltung}${werbung ? '<p class="konto-ohne"><button type="button" class="textknopf konto-ohne-knopf">Ohne Anmeldung weiter</button></p>' : ""}`;
   box.querySelector(".konto-ohne-knopf")?.addEventListener("click", () => document.getElementById("konto")?.close());
@@ -185,7 +199,7 @@ const ETH_LOGIN = true;
   if (a || f) history.replaceState(null, "", location.pathname + location.search);
   if (a) {
     schreibenJSON(KONTO, { token: a[1], ablauf: Date.now() + 365 * 864e5, admin: false });
-    queueMicrotask(async () => { try { await abgleichen(); } catch {} anzeigen(); dispatchEvent(new Event("p1-konto-geaendert")); });
+    queueMicrotask(async () => { try { await abgleichen(); } catch {} anzeigen(); forumEinrichten(); dispatchEvent(new Event("p1-konto-geaendert")); });
   } else if (f) {
     try { sessionStorage.setItem("p1-anmeldung-fehler", decodeURIComponent(f[1])); } catch {}
     queueMicrotask(() => { if (!konto()) document.querySelector(".konto-knopf")?.click(); });
