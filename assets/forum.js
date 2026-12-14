@@ -122,7 +122,7 @@ function namensformular() {
       <button type="button" class="textknopf fo-name-abbruch">Abbrechen</button>
     </div>
     ${ich?.admin ? '<p class="fo-namenregeln">Als Admin schreibst du unter deinem eigenen Namen; die Rolle (z. B. Admin, Dozentin, Assistenz) erscheint als Abzeichen neben jedem deiner Beiträge.</p>' : ""}
-    <p class="fo-namenregeln"${ich?.admin ? " hidden" : ""}>3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen. Keine Rollen oder Titel vortäuschen (z. B. Admin, Prof., Dr., Tutor, Assistenz, ETH, offiziell) und keine Namen von Admins verwenden: echte Rollen erscheinen als Abzeichen. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
+    <p class="fo-namenregeln"${ich?.admin ? " hidden" : ""}>3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. <strong>Verwende nicht deinen echten Namen, auch nicht teilweise oder abgewandelt</strong>, und keine persönlichen Daten. Keine Beleidigungen. Keine Rollen oder Titel vortäuschen (z. B. Admin, Prof., Dr., Tutor, Assistenz, ETH, offiziell) und keine Namen von Admins verwenden: echte Rollen erscheinen als Abzeichen. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
     <p class="fo-namenfehler" role="alert"></p>
   </form>`;
   const form = box.querySelector("form");
@@ -265,7 +265,7 @@ function freischaltform() {
     <label class="fo-check"><input type="checkbox" name="regeln" required> Ich akzeptiere die Regeln und weiss, dass Verstösse zur Löschung von Beiträgen und zur Sperre meines Kontos führen können.</label>
     <label class="fo-check"><input type="checkbox" name="rueckmeldung" required> Rückmeldungen zu Website und Skript gebe ich über die Rückmelde-Knöpfe.</label>
     <label class="fo-feld"><span>Benutzername</span><span class="fo-namenzeile"><input name="name" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(ich?.name || "")}" placeholder="Wird erzeugt …"><button type="button" class="knopf leise fo-vorschlag-neu">Anderer Vorschlag</button></span></label>
-    <p class="fo-namenregeln">Zufällig erzeugter Vorschlag; du kannst ihn übernehmen oder ändern, auch später noch. 3 bis 24 Zeichen, nicht der echte Name. Rollen wie Admin oder Dozent sind den echten Rolleninhabern vorbehalten und erscheinen bei ihnen als Abzeichen.</p>
+    <p class="fo-namenregeln">Zufällig erzeugter Vorschlag; du kannst ihn übernehmen oder ändern, auch später noch. 3 bis 24 Zeichen. <strong>Verwende nicht deinen echten Namen, auch nicht teilweise oder abgewandelt.</strong> Rollen wie Admin oder Dozent sind den echten Rolleninhabern vorbehalten und erscheinen bei ihnen als Abzeichen.</p>
     <div class="fo-formfuss"><button type="submit" class="knopf primaer">Bestätigen und freischalten</button><p class="fo-status" role="status" aria-live="polite"></p></div>
   </form>`;
 }
