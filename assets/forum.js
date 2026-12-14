@@ -122,7 +122,7 @@ function namensformular() {
       <button type="button" class="textknopf fo-name-abbruch">Abbrechen</button>
     </div>
     ${ich?.admin ? '<p class="fo-namenregeln">Als Admin schreibst du unter deinem eigenen Namen; die Rolle (z. B. Admin, Dozentin, Assistenz) erscheint als Abzeichen neben jedem deiner Beiträge.</p>' : ""}
-    <p class="fo-namenregeln"${ich?.admin ? " hidden" : ""}>3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen. Keine Rollen wie Admin, Dozent oder offiziell vortäuschen: echte Rollen erscheinen als Abzeichen. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
+    <p class="fo-namenregeln"${ich?.admin ? " hidden" : ""}>3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich, Unterstrich. Nicht den echten Namen verwenden und keine persönlichen Daten. Keine Beleidigungen. Keine Rollen oder Titel vortäuschen (z. B. Admin, Prof., Dr., Tutor, Assistenz, ETH, offiziell) und keine Namen von Admins verwenden: echte Rollen erscheinen als Abzeichen. Ein eigener Name lässt sich einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen.</p>
     <p class="fo-namenfehler" role="alert"></p>
   </form>`;
   const form = box.querySelector("form");

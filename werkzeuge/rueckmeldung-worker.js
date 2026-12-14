@@ -338,18 +338,64 @@ async function adminNameSetzen(env, sub, name, rolle) {
 }
 // Selbst gewählte Namen: Richtlinien
 const NAME_TAGE = 7;
-const NAME_RESERVIERT = ["admin", "moderat", "verwaltung", "physiki", "physik1", "offiziell", "official", "dozent", "dozier", "professor", "assistent", "tutor", "support", "system", "team", "anonym", "geloescht", "gelöscht", "eth"];
+// Rollen, Titel und Zugehörigkeiten, die nur echte Rolleninhaber (als Abzeichen) tragen.
+// Kurze Einträge (bis 4 Zeichen) gelten nur als ganzes Wort, längere auch als Wortteil.
+const NAME_RESERVIERT = ["admin", "adm", "moderat", "mod", "mods", "verwaltung", "physiki", "physik1", "offiziell", "official", "officiel",
+  "dozent", "dozier", "doz", "professor", "prof", "profs", "doktor", "doctor", "dr", "phd", "assistent", "assistant", "assist", "assi", "hilfsassist", "ta", "tutor", "tutorin",
+  "lehrer", "lehrkraft", "lehrperson", "leitung", "kursleit", "betreuer", "betreuung", "korrektor", "rektor", "dekan", "praesident", "staff", "owner", "inhaber", "betreiber",
+  "gruender", "founder", "hauptadmin", "superuser", "root", "sysop", "system", "support", "team", "bot", "anonym", "geloescht", "eth", "ethz", "ethzurich", "ethzuerich",
+  "uzh", "epfl", "unizh", "hochschule", "universitaet", "institut", "departement", "rupp"];
 const NAME_SCHIMPF = ["hurensohn", "missgeburt", "spast", "schwuchtel", "kanake", "nigg", "neger", "untermensch", "fotze", "wichser", "arschloch", "bastard", "idiot", "behindert", "retard", "faggot", "cunt", "nazi", "hitler", "fick", "fuck", "porn", "sex", "penis", "vagina", "schlampe", "hure", "nutte", "kys", "suizid", "kanacke", "zigeuner", "shit", "scheiss", "bitch", "pussy", "nsdap", "kkk", "1488"];
+// Vergleichsform: klein, Umlaute aufgelöst, Akzente weg, Leetspeak zurückübersetzt, ohne Trennzeichen
+function nameFlach(t) {
+  return String(t || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/8/g, "b").replace(/9/g, "g")
+    .replace(/[^a-z]/g, "");
+}
+function abstand(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// Nicht-Admins dürfen keinen Admin-Namen, keinen Teil davon und keine Abwandlung davon verwenden.
+// Grundlage sind die aktuellen Admin-Namen (pseudonym und notiz), neue Admins zählen automatisch mit.
+const NAME_FUELL = new Set(["prof", "professor", "dr", "doktor", "phd", "msc", "bsc", "dipl", "ing", "von", "van", "der", "den", "de", "und", "admin", "moderator", "dozentin", "dozent", "assistent", "assistentin", "tutor", "tutorin", "team", "eth", "ethz"]);
+async function adminNameAehnlich(env, p) {
+  const r = await env.DB.prepare("SELECT pseudonym, notiz FROM nutzer WHERE admin = 1").all();
+  const teile = new Set();
+  for (const a of r.results) for (const n of [a.pseudonym, a.notiz]) {
+    if (!n) continue;
+    const ganz = nameFlach(n); if (ganz.length >= 4) teile.add(ganz);
+    for (const w of String(n).split(/[\s._,-]+/)) { const f = nameFlach(w); if (f.length >= 3 && !NAME_FUELL.has(f)) teile.add(f); }
+  }
+  if (!teile.size) return "";
+  const flach = nameFlach(p), verdichtet = flach.replace(/(.)\1+/g, "$1");
+  const woerter = p.split(/[\s._-]+/).map(nameFlach).filter(Boolean);
+  for (const t of teile) {
+    const tv = t.replace(/(.)\1+/g, "$1");
+    const treffer = t.length >= 4
+      ? flach.includes(t) || verdichtet.includes(tv) || woerter.some((w) => w.length >= 4 && abstand(w, t) <= (t.length >= 6 ? 1 : 0))
+      : woerter.includes(t);
+    if (treffer) return "Dieser Name ist einem Admin-Namen zu ähnlich. Bitte einen anderen wählen.";
+  }
+  return "";
+}
 function nameRegelwidrig(roh, admin = false) {
   const p = String(roh || "").replace(/\s+/g, " ").trim();
   if (p.length < 3 || p.length > (admin ? 48 : 24)) return ["", `Der Name muss 3 bis ${admin ? 48 : 24} Zeichen lang sein.`];
   if (!/^[A-Za-zÄÖÜäöüÀ-ÿ][A-Za-zÄÖÜäöüÀ-ÿ0-9 ._-]*$/.test(p)) return ["", "Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich; am Anfang ein Buchstabe."];
   if (!admin && (/[ ._-]{2}/.test(p) || /[ ._-]$/.test(p))) return ["", "Keine doppelten oder abschliessenden Satzzeichen."];
   if (/\d{5}/.test(p)) return ["", "Keine langen Zahlenfolgen (z. B. Telefon- oder Matrikelnummern)."];
-  const flach = p.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/[ ._-]/g, "");
+  const flach = nameFlach(p);
   if (NAME_SCHIMPF.some((w) => flach.includes(w)) || VERBOTEN.test(p)) return ["", "Dieser Name verstösst gegen die Forenregeln."];
-  const woerter = p.toLowerCase().split(/[ ._-]/);
-  if (!admin && NAME_RESERVIERT.some((w) => w.length <= 4 ? woerter.includes(w) : flach.includes(w))) return ["", "Der Name darf keine Rolle oder Zugehörigkeit vortäuschen (z. B. Admin, Dozent, offiziell)."];
+  const woerter = p.split(/[ ._-]+/).map(nameFlach).filter(Boolean);
+  const verdichtet = flach.replace(/(.)\1+/g, "$1");
+  if (!admin && NAME_RESERVIERT.some((w) => w.length <= 4 ? woerter.some((x) => x === w || x.replace(/(.)\1+/g, "$1") === w) : flach.includes(w) || verdichtet.includes(w)))
+    return ["", "Der Name darf keine Rolle, keinen Titel und keine Zugehörigkeit vortäuschen (z. B. Admin, Prof., Dr., Tutor, Assistenz, ETH, offiziell)."];
   return [p, ""];
 }
 // Grobe Vorprüfung: Beleidigungen, Hetze, Aufforderungen zur Selbstverletzung
@@ -416,8 +462,10 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (d.regeln !== true || d.rueckmeldung !== true) return antwort(400, { ok: false, fehler: "Bitte beide Punkte bestätigen." }, cors);
     let name = "";
     if (d.name && String(d.name).trim() && String(d.name).trim() !== nutzer.pseudonym) {
-      const [p, fehler] = nameRegelwidrig(d.name);
+      const [p, fehler] = nameRegelwidrig(d.name, !!nutzer.admin);
       if (fehler) return antwort(422, { ok: false, fehler }, cors);
+      const aehnlich = nutzer.admin ? "" : await adminNameAehnlich(env, p);
+      if (aehnlich) return antwort(422, { ok: false, fehler: aehnlich }, cors);
       if (!(await nameFrei(env, p, nutzer.sub))) return antwort(409, { ok: false, fehler: "Dieser Name ist schon vergeben." }, cors);
       await nameSetzen(env, nutzer.sub, p, true);
       name = p;
@@ -433,6 +481,8 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     if (d.name !== undefined) {
       const [p, fehler] = nameRegelwidrig(d.name, !!nutzer.admin);
       if (fehler) return antwort(422, { ok: false, fehler }, cors);
+      const aehnlich = nutzer.admin ? "" : await adminNameAehnlich(env, p);
+      if (aehnlich) return antwort(422, { ok: false, fehler: aehnlich }, cors);
       if (p === nutzer.pseudonym) return antwort(200, { ok: true, name: p }, cors);
       const z = await env.DB.prepare("SELECT name_zeit FROM nutzer WHERE sub = ?").bind(nutzer.sub).first();
       const bis = (z?.name_zeit || 0) + NAME_TAGE * 864e5;
@@ -532,6 +582,17 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
   return null;
 }
 async function forumAdmin(req, env, pfad, cors) {
+  // Bestehende Namen von Nicht-Admins gegen die Regeln prüfen (Rollen/Titel, Admin-Namen)
+  if (pfad === "/admin/namenpruefung" && req.method === "GET") {
+    const r = await env.DB.prepare("SELECT pseudonym FROM nutzer WHERE admin = 0 AND pseudonym IS NOT NULL AND name_eigen = 1").all();
+    const aus = [];
+    for (const n of r.results) {
+      const [, f1] = nameRegelwidrig(n.pseudonym);
+      const f2 = f1 ? "" : await adminNameAehnlich(env, n.pseudonym);
+      if (f1 || f2) aus.push({ name: n.pseudonym, grund: f1 || f2 });
+    }
+    return antwort(200, { ok: true, geprueft: r.results.length, verstoesse: aus }, cors);
+  }
   if (pfad === "/admin/forum-bereich" && req.method === "POST") {
     const d = await req.json().catch(() => ({}));
     const liste = await bereiche(env);
