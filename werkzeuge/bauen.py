@@ -715,6 +715,7 @@ def main() -> None:
     (WURZEL / "forum.html").write_text(forum(), encoding="utf-8")
     fragen_index()
     versionieren()
+    suchmaschinen()
 
 
 def versionieren() -> None:
@@ -732,6 +733,44 @@ def versionieren() -> None:
             t = re.sub(rf'"assets/{re.escape(n)}(\?v=\w+)?"', f'"assets/{n}?v={h(n)}"', t)
         datei.write_text(t, encoding="utf-8")
     print("Seiten erzeugt:", 2 + len(KAPITEL))
+
+
+# Google Search Console: Inhalt des Bestätigungs-Meta-Tags (google-site-verification); leer = kein Tag
+GOOGLE_VERIFIZIERUNG = ""
+BASIS = "https://physik1.github.io/"
+
+
+def suchmaschinen() -> None:
+    """Kanonische Adresse und Vorschau-Angaben in jede öffentliche Seite, dazu sitemap.xml und robots.txt."""
+    import datetime
+    import subprocess
+    seiten = []
+    for datei in sorted(WURZEL.glob("*.html")):
+        t = datei.read_text(encoding="utf-8")
+        t = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:[^>]*>|\n<meta name="google-site-verification"[^>]*>', "", t)
+        if "noindex" in t:
+            datei.write_text(t, encoding="utf-8")
+            continue
+        url = BASIS + ("" if datei.name == "index.html" else datei.name)
+        titel = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
+        beschr = html.unescape((re.search(r'<meta name="description" content="([^"]*)"', t) or [None, ""])[1])
+        zusatz = (f'\n<link rel="canonical" href="{url}">'
+                  f'\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Physik I">'
+                  f'\n<meta property="og:title" content="{html.escape(titel)}">\n<meta property="og:description" content="{html.escape(beschr)}">'
+                  f'\n<meta property="og:url" content="{url}">\n<meta property="og:locale" content="de_CH">')
+        if GOOGLE_VERIFIZIERUNG and datei.name == "index.html":
+            zusatz += f'\n<meta name="google-site-verification" content="{GOOGLE_VERIFIZIERUNG}">'
+        t = re.sub(r'(<meta name="description" content="[^"]*">)', lambda m: m.group(1) + zusatz, t, count=1)
+        datei.write_text(t, encoding="utf-8")
+        quellen = ["seiten/" + datei.name, "werkzeuge/bauen.py"]
+        try:
+            stand = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *quellen], cwd=WURZEL, capture_output=True, text=True).stdout.strip()
+        except OSError:
+            stand = ""
+        seiten.append((url, stand or datetime.date.today().isoformat(), "1.0" if datei.name == "index.html" else "0.8"))
+    zeilen = "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>\n" for u, d, p in seiten)
+    (WURZEL / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + zeilen + "</urlset>\n", encoding="utf-8")
+    (WURZEL / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /verwaltung.html\n\nSitemap: " + BASIS + "sitemap.xml\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
