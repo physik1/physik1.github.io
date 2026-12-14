@@ -736,7 +736,7 @@ def versionieren() -> None:
 
 
 # Google Search Console: Inhalt des Bestätigungs-Meta-Tags (google-site-verification); leer = kein Tag
-GOOGLE_VERIFIZIERUNG = ""
+GOOGLE_VERIFIZIERUNG = "i-w_l8L_cIWWIxr3J39rGw0EtbZfXJ_UXB7mqMzVtdE"
 BASIS = "https://physik1.github.io/"
 
 
