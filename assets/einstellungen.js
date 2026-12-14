@@ -112,7 +112,7 @@ async function nameSpeichern(e) {
     const neu = j.name || name;
     kontoName(neu);
     dispatchEvent(new CustomEvent("p1-forumname", { detail: { name: neu, rolle: adm ? (form.elements.rolle.value.trim() || "Admin") : null } }));
-    hinweis("Benutzername gespeichert: " + neu);
+    hinweis((adm ? "Name und Rolle gespeichert: " : "Benutzername gespeichert: ") + neu);
     await forumName();
   } catch (err) { fehler.textContent = err.message; }
   knopf.disabled = false;
