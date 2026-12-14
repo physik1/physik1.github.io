@@ -528,8 +528,15 @@ async function forum(req, env, pfad, nutzer, admin, cors) {
     await env.DB.prepare("UPDATE nutzer SET forum_ok = ? WHERE sub = ?").bind(jetzt, nutzer.sub).run();
     return antwort(200, { ok: true, name }, cors);
   }
+  if (pfad === "/forum/ich" && req.method === "GET") {
+    if (!nutzer) return antwort(401, { ok: false }, cors);
+    const z = await env.DB.prepare("SELECT name_zeit FROM nutzer WHERE sub = ?").bind(nutzer.sub).first();
+    const bis = (z?.name_zeit || 0) + NAME_TAGE * 864e5;
+    return antwort(200, { ok: true, ich: { ...ichDaten(nutzer), nameAb: !nutzer.admin && bis > jetzt ? bis : 0 } }, cors);
+  }
   if (pfad === "/forum/ich" && req.method === "POST") {
     if (!nutzer) return antwort(401, { ok: false }, cors);
+    if (!darfForum(nutzer)) return antwort(403, { ok: false, fehler: NUR_ETH, nurEth: true }, cors);
     if (nutzer.gesperrt) return antwort(403, { ok: false, fehler: "Dein Konto ist für das Forum gesperrt." }, cors);
     const d = await req.json().catch(() => ({}));
     if (nutzer.admin && (d.name !== undefined || d.rolle !== undefined || d.neu)) return antwort(403, { ok: false, fehler: "Name und Rolle von Admins werden in der Verwaltung festgelegt." }, cors);

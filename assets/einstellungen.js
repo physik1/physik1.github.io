@@ -2,7 +2,7 @@
 // Gespeichert im Browser (p1-einstellungen); mit Anmeldung zusätzlich beim Konto, damit sie auf
 // allen Geräten gleich sind (die neuere Fassung gewinnt). Angewendet werden sie schon im <head>
 // durch ein kleines Skript (window.p1Einst), damit beim Laden nichts aufblitzt.
-import { api, konto, kontoEntfernen } from "./konto.js?v=d03158c7";
+import { api, konto, kontoEntfernen, kontoName } from "./konto.js?v=d03158c7";
 
 const SPEICHER = "p1-einstellungen", FORTSCHRITT = "physik1-fortschritt-v1";
 const STANDARD = { design: "auto", schrift: "normal", bewegung: "auto", tempo: 0.5, statistik: "an" };
@@ -67,6 +67,56 @@ function setzen(k, v) {
   if (k === "statistik") hinweis(v === "aus" ? "Von diesem Browser werden keine Nutzungsdaten mehr gesendet." : "");
 }
 
+// ---------- Benutzername im Forum (gleiche Regeln wie im Forum, Prüfung im Worker) ----------
+let ichForum = null;
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+async function forumName() {
+  const box = dlg?.querySelector(".es-forumname");
+  if (!box) return;
+  if (!konto()) { box.hidden = true; return; }
+  let j;
+  try { const r = await api("/forum/ich"); if (!r.ok) { box.hidden = true; return; } j = await r.json(); } catch { box.hidden = true; return; }
+  ichForum = j.ich;
+  const form = box.querySelector(".es-namenform"), ohne = box.querySelector(".es-name-ohne");
+  box.hidden = false;
+  form.querySelector(".es-namenfehler").textContent = "";
+  let sperre = "";
+  if (!ichForum.darf) sperre = 'Einen Benutzernamen gibt es nur mit dem ETH-Login, weil nur damit im Forum geschrieben werden kann.';
+  else if (ichForum.gesperrt) sperre = "Dein Konto ist für das Forum gesperrt.";
+  else if (!ichForum.freigeschaltet) sperre = 'Den Benutzernamen wählst du beim Freischalten des Forums. <a href="forum.html">Zum Forum</a>';
+  form.hidden = !!sperre; ohne.hidden = !sperre; ohne.innerHTML = sperre;
+  if (sperre) return;
+  const adm = ichForum.admin, name = form.elements.name, rolle = form.elements.rolle;
+  name.value = ichForum.name || ""; name.maxLength = adm ? 48 : 24;
+  rolle.hidden = !adm; rolle.value = adm ? (ichForum.rolle || "Admin") : "";
+  form.querySelector("label").textContent = adm ? "Name und Rolle im Forum" : "Benutzername";
+  form.querySelector(".es-name-erkl").innerHTML = adm
+    ? "Als Admin schreibst du unter deinem eigenen Namen; die Rolle erscheint als Abzeichen neben deinen Beiträgen."
+    : "3 bis 24 Zeichen. <strong>Nicht den echten Namen verwenden</strong>, auch nicht teilweise; keine Namen anderer oder bekannter Personen, keine Titel oder Rollen. "
+      + (ichForum.nameAb ? `Nächste Änderung möglich ab ${new Date(ichForum.nameAb).toLocaleDateString("de-CH")}.` : "Änderbar einmal pro Woche; der Name erscheint auch bei bisherigen Beiträgen.");
+}
+async function nameSpeichern(e) {
+  e.preventDefault();
+  const form = e.currentTarget, fehler = form.querySelector(".es-namenfehler"), knopf = form.querySelector("button");
+  fehler.textContent = "";
+  const name = form.elements.name.value.replace(/\s+/g, " ").trim();
+  if (name === (ichForum?.name || "") && !ichForum?.admin) { hinweis("Der Name ist unverändert."); return; }
+  knopf.disabled = true;
+  try {
+    const adm = !!ichForum?.admin;
+    const r = await api(adm ? "/admin/forumname" : "/forum/ich", { method: "POST", headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(adm ? { name, rolle: form.elements.rolle.value } : { name }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.ok === false) throw new Error(j.fehler || "Speichern fehlgeschlagen.");
+    const neu = j.name || name;
+    kontoName(neu);
+    dispatchEvent(new CustomEvent("p1-forumname", { detail: { name: neu, rolle: adm ? (form.elements.rolle.value.trim() || "Admin") : null } }));
+    hinweis("Benutzername gespeichert: " + neu);
+    await forumName();
+  } catch (err) { fehler.textContent = err.message; }
+  knopf.disabled = false;
+}
+
 // ---------- Oberfläche ----------
 const dlg = document.getElementById("einstellungen");
 function hinweis(t) { const p = dlg?.querySelector(".es-status"); if (p) p.textContent = t; }
@@ -120,8 +170,9 @@ if (dlg) {
     dlg.close();
     document.querySelector(".konto-knopf")?.click();
   });
-  document.querySelectorAll(".einst-oeffnen").forEach((b) => b.addEventListener("click", () => { hinweis(""); anzeigen(); }));
+  document.querySelectorAll(".einst-oeffnen").forEach((b) => b.addEventListener("click", () => { hinweis(""); anzeigen(); forumName(); }));
+  dlg.querySelector(".es-namenform")?.addEventListener("submit", nameSpeichern);
   addEventListener("p1-einstellungen-oeffnen", () => { document.querySelector(".einst-oeffnen")?.click(); });
-  addEventListener("p1-konto-geaendert", anzeigen);
+  addEventListener("p1-konto-geaendert", () => { anzeigen(); if (dlg.open) forumName(); });
   anzeigen();
 }

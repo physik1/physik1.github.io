@@ -2036,3 +2036,15 @@ details.konto-andere > summary:hover { color: var(--text); }
 details.konto-andere[open] > summary { margin-bottom: 14px; }
 details.konto-andere .konto-google { margin: 0 0 8px; min-height: 44px; }
 details.konto-andere > summary::before { content: none !important; display: none !important; }
+
+/* Benutzername in den Einstellungen */
+.es-namenform { display: grid; gap: 0; }
+.es-namenform[hidden] { display: none; }
+.es-namenzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.es-namenzeile input { font: 15px/1.4 var(--sans); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); flex: 1 1 220px; min-width: 0; }
+.es-namenzeile input.es-rolle { flex: 0 1 150px; }
+.es-namenzeile input[hidden] { display: none; }
+.es-namenzeile .knopf { flex: none; margin: 0 !important; }
+.es-namenfehler { margin: 8px 0 0; font-size: 13.5px; color: #c0392b; }
+.es-namenfehler:empty { display: none; }
+.es-name-ohne a { color: var(--akzent); }

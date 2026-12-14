@@ -110,6 +110,9 @@ function kopfzeile() {
   }
 }
 
+// Name in den Einstellungen geändert: Anzeige im Forum nachführen
+addEventListener("p1-forumname", (e) => { if (!ich) return; ich = { ...ich, name: e.detail.name, ...(e.detail.rolle ? { rolle: e.detail.rolle } : {}) }; kopfzeile(); });
+
 function namensformular() {
   const box = wurzel.querySelector(".fo-ich");
   box.innerHTML = `<form class="fo-namenform">
