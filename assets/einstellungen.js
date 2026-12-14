@@ -88,6 +88,7 @@ async function forumName() {
   if (sperre) return;
   const adm = ichForum.admin, name = form.elements.name, rolle = form.elements.rolle;
   name.value = ichForum.name || ""; name.maxLength = adm ? 48 : 24;
+  box.querySelector(".es-zufall").hidden = adm;
   rolle.hidden = !adm; rolle.value = adm ? (ichForum.rolle || "Admin") : "";
   form.querySelector("label").textContent = adm ? "Name und Rolle im Forum" : "Benutzername";
   form.querySelector(".es-name-erkl").innerHTML = adm
@@ -172,6 +173,20 @@ if (dlg) {
   });
   document.querySelectorAll(".einst-oeffnen").forEach((b) => b.addEventListener("click", () => { hinweis(""); anzeigen(); forumName(); }));
   dlg.querySelector(".es-namenform")?.addEventListener("submit", nameSpeichern);
+  dlg.querySelector(".es-zufall")?.addEventListener("click", async (e) => {
+    const knopf = e.currentTarget, fehler = dlg.querySelector(".es-namenfehler");
+    fehler.textContent = ""; knopf.disabled = true;
+    try {
+      const r = await api("/forum/ich", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ neu: true }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.name) throw new Error(j.fehler || "Kein neuer Name möglich.");
+      kontoName(j.name);
+      dispatchEvent(new CustomEvent("p1-forumname", { detail: { name: j.name } }));
+      hinweis("Neuer Benutzername: " + j.name);
+      await forumName();
+    } catch (err) { fehler.textContent = err.message; }
+    knopf.disabled = false;
+  });
   addEventListener("p1-einstellungen-oeffnen", () => { document.querySelector(".einst-oeffnen")?.click(); });
   addEventListener("p1-konto-geaendert", () => { anzeigen(); if (dlg.open) forumName(); });
   anzeigen();

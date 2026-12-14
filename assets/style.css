@@ -2043,7 +2043,8 @@ details.konto-andere > summary::before { content: none !important; display: none
 .es-namenzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .es-namenzeile input { font: 15px/1.4 var(--sans); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); flex: 1 1 220px; min-width: 0; }
 .es-namenzeile input.es-rolle { flex: 0 1 150px; }
-.es-namenzeile input[hidden] { display: none; }
+.es-namenzeile input[hidden], .es-namenzeile .knopf[hidden] { display: none; }
+.es-dialog .es-namenzeile .knopf.leise { background: var(--flaeche) !important; color: var(--text) !important; }
 .es-namenzeile .knopf { flex: none; margin: 0 !important; }
 .es-namenfehler { margin: 8px 0 0; font-size: 13.5px; color: #c0392b; }
 .es-namenfehler:empty { display: none; }
