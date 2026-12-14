@@ -419,10 +419,19 @@ const BERUEHMT = new Set(("einstein newton feynman planck bohr heisenberg schroe
   + "dicaprio pitt jolie clooney depp cruise hanks streep kardashian jenner hilton "
   + "hitler stalin mussolini mao napoleon caesar cleopatra churchill gandhi mandela luther jesus mohammed buddha "
   + "elon taylorswift billieeilish harrypotter potter dumbledore voldemort batman superman spiderman").split(" "));
+// Umstrittene Personen und Gruppen (Diktatoren, NS-Täter, Terroristen, Verbrecher, Extremisten, umstrittene Politiker und Influencer)
+const UMSTRITTEN = new Set(("hitler adolf fuehrer fuhrer goebbels himmler goering heydrich eichmann mengele hess bormann speer ribbentrop rudolfhess "
+  + "stalin lenin beria trotzki mussolini franco pinochet polpot khomeini khamenei gaddafi gadaffi saddam hussein assad kimjongun kimjongil kimilsung "
+  + "idiamin mugabe ceausescu milosevic mladic karadzic lukaschenko lukashenko kadyrow kadyrov prigoschin prigozhin "
+  + "binladen osama zarqawi baghdadi breivik tarrant mcveigh kaczynski unabomber manson bundy dahmer gacy zodiac "
+  + "epstein maxwell weinstein cosby rkelly savile diddy tate andrewtate escobar elchapo capone madoff bankmanfried "
+  + "hoecke hocke weidel lepen orban bolsonaro duterte netanyahu bannon tucker carlson alexjones milei salvini meloni "
+  + "nazi nazis neonazi hamas hisbollah hezbollah isis daesh taliban alkaida qaida kkk antifa").split(" "));
 function personenname(p) {
   const w = p.split(/[\s._-]+/).filter(Boolean).map(nameFlach);
   const ganz = nameFlach(p);
   if (w.some((x) => BERUEHMT.has(x)) || [...BERUEHMT].some((b) => b.length >= 6 && ganz.includes(b))) return true;
+  if (w.some((x) => UMSTRITTEN.has(x)) || [...UMSTRITTEN].some((b) => b.length >= 6 && b !== "maxwell" && b !== "tucker" && b !== "franco" && ganz.includes(b))) return true;
   if (w.length < 2) return false;
   const vor = w.some((x) => VORNAMEN.has(x)), nach = w.some((x) => NACHNAMEN.has(x));
   const initiale = p.split(/[\s._-]+/).some((x) => /^[A-Za-zÄÖÜäöü]$/.test(x));
