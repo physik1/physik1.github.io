@@ -384,6 +384,37 @@ async function adminNameAehnlich(env, p) {
   }
   return "";
 }
+// Namen, die wie echte Personennamen aussehen (Vorname + Nachname), sind für Nicht-Admins gesperrt:
+// So kann niemand unter dem echten Namen einer anderen Person schreiben. Listen: häufige Namen CH/DACH (vereinfachte Schreibweise).
+const VORNAMEN = new Set(("anna lena laura sara sarah lea leah mia emma lara julia lisa nina elena elina alina selina michelle jessica jennifer vanessa vera eva maria marie "
+  + "sophie sofia sophia luisa louisa olivia emilia nora noemi jana jasmin yasmin chiara aurora livia lina leonie amelie alessia giulia valentina martina andrea "
+  + "sandra claudia nicole melanie stefanie daniela barbara monika katharina kathrin katrin christina carmen ruth susanne silvia simone sabine petra ursula elisabeth "
+  + "hanna hannah johanna charlotte clara klara ella zoe lia alice aline celine fabienne carla nadine tamara rebecca rahel deborah miriam isabelle isabel natalie "
+  + "luca luka noah liam leon leo lukas lucas elias levin levi nico niklas nicolas jonas julian julien david daniel samuel simon tim timo jan janis joel "
+  + "matteo mattia gabriel diego alessandro andrea marco mario fabio fabian florian dominik dominic patrick pascal philipp philip raphael rafael michael "
+  + "thomas markus marcus martin stefan stephan christian christoph peter paul hans urs beat reto roger rolf bruno kurt walter werner heinz franz josef "
+  + "andreas alexander alex sebastian benjamin tobias matthias mathias manuel adrian cedric cyrill kevin marcel marc robin sandro silvan severin yannick yanick "
+  + "jonathan nathan aaron ben finn max maximilian moritz felix oliver oskar oscar anton emil theo jakob jacob johannes lorenz louis mathis maxim milan "
+  + "elia ryan sven lars nils jens kai karl carl lino laurin gian dario enea nevio luan arian ali mohammed mohamed ahmed ivan luis jose juan carlos lucia "
+  + "albert isaac richard niels erwin werner marie mirjam salome sina selin aylin elif zeynep mila lana luana elea malea ladina seraina flurina corina tanja sonja manuela").split(" "));
+const NACHNAMEN = new Set(("mueller muller meier meyer maier mayer schmid schmidt schmitt keller weber huber schneider fischer gerber brunner baumann frei frey "
+  + "zimmermann moser widmer wyss graf roth suter steiner bachmann kaufmann buehler buhler berger koch hofmann hoffmann schmid luethi luthi marti "
+  + "lehmann zbinden kuhn wenger hess ammann fuchs wagner becker schulz hoffmann schaefer schafer bauer richter klein wolf schroeder neumann schwarz "
+  + "braun hofer lang weiss walther walter ziegler kunz egli stucki studer siegrist rieder rossi bianchi russo ferrari romano colombo ricci marino "
+  + "bruno gallo costa fontana conti esposito martin bernard dubois durand favre bonvin rochat perrin morel girard blanc fournier muster mustermann "
+  + "senn rupp nguyen tran garcia rodriguez martinez fernandez lopez gonzalez sanchez perez da silva santos oliveira pereira ferreira rodrigues "
+  + "yilmaz kaya demir sahin celik krasniqi berisha gashi hoxha shala morina smith johnson williams brown jones miller davis wilson taylor anderson "
+  + "thompson white harris clark lewis walker young allen king wright scott hill green adams baker nelson carter mitchell roberts turner phillips "
+  + "campbell parker evans edwards collins stewart morris murphy cook rogers morgan cooper peterson bailey reed kelly howard ward cox richardson "
+  + "wood watson brooks bennett gray james hughes price sanders myers long ross foster einstein newton feynman planck bohr heisenberg schroedinger curie").split(" "));
+function personenname(p) {
+  const w = p.split(/[\s._-]+/).filter(Boolean).map(nameFlach);
+  if (w.length < 2) return false;
+  const vor = w.some((x) => VORNAMEN.has(x)), nach = w.some((x) => NACHNAMEN.has(x));
+  const initiale = p.split(/[\s._-]+/).some((x) => /^[A-Za-zÄÖÜäöü]$/.test(x));
+  // Vorname + Nachname, Vorname + Initiale, Initiale + Nachname, zwei Vornamen (einer kann Nachname sein, z. B. «Martin»)
+  return (vor && nach) || (vor && initiale) || (nach && initiale) || w.filter((x) => VORNAMEN.has(x)).length >= 2;
+}
 function nameRegelwidrig(roh, admin = false) {
   const p = String(roh || "").replace(/\s+/g, " ").trim();
   if (p.length < 3 || p.length > (admin ? 48 : 24)) return ["", `Der Name muss 3 bis ${admin ? 48 : 24} Zeichen lang sein.`];
@@ -396,6 +427,7 @@ function nameRegelwidrig(roh, admin = false) {
   const verdichtet = flach.replace(/(.)\1+/g, "$1");
   if (!admin && NAME_RESERVIERT.some((w) => w.length <= 4 ? woerter.some((x) => x === w || x.replace(/(.)\1+/g, "$1") === w) : flach.includes(w) || verdichtet.includes(w)))
     return ["", "Der Name darf keine Rolle, keinen Titel und keine Zugehörigkeit vortäuschen (z. B. Admin, Prof., Dr., Tutor, Assistenz, ETH, offiziell)."];
+  if (!admin && personenname(p)) return ["", "Der Name sieht wie ein echter Vor- und Nachname aus. Bitte einen Fantasienamen wählen, nicht den eigenen oder den einer anderen Person."];
   return [p, ""];
 }
 // Grobe Vorprüfung: Beleidigungen, Hetze, Aufforderungen zur Selbstverletzung

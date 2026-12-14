@@ -383,7 +383,7 @@ wurzel.addEventListener("click", async (e) => {
       await post("/forum/loesung", { id }); thema(aktuellesThema());
     } else if (t.matches(".fo-melden")) {
       if (!konto()) return anmelden();
-      const grund = prompt("Was verstösst gegen die Regeln? (kurz)");
+      const grund = prompt("Was verstösst gegen die Regeln? (kurz, z. B. «Gibt sich als andere Person aus», «Beleidigung», «persönliche Daten»)");
       if (grund === null) return;
       await post("/forum/melden", { art, id, grund });
       t.textContent = "Gemeldet"; t.disabled = true;
