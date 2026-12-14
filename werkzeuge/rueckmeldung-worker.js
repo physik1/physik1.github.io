@@ -407,8 +407,22 @@ const NACHNAMEN = new Set(("mueller muller meier meyer maier mayer schmid schmid
   + "thompson white harris clark lewis walker young allen king wright scott hill green adams baker nelson carter mitchell roberts turner phillips "
   + "campbell parker evans edwards collins stewart morris murphy cook rogers morgan cooper peterson bailey reed kelly howard ward cox richardson "
   + "wood watson brooks bennett gray james hughes price sanders myers long ross foster einstein newton feynman planck bohr heisenberg schroedinger curie").split(" "));
+// Unverwechselbare Namen bekannter Persönlichkeiten: schon ein einzelnes Wort genügt (z. B. «Einstein», «Federer»)
+const BERUEHMT = new Set(("einstein newton feynman planck bohr heisenberg schroedinger curie hawking galilei galileo kepler kopernikus copernicus tesla edison "
+  + "faraday maxwell boltzmann dirac pauli fermi oppenheimer noether gauss euler leibniz riemann hilbert godel goedel turing darwin pasteur lavoisier "
+  + "archimedes pythagoras aristoteles platon sokrates descartes kant nietzsche hegel marx engels freud jung "
+  + "federer nadal djokovic messi ronaldo neymar mbappe haaland lewandowski beckenbauer maradona pele zidane jordan lebron kobe bolt phelps schumacher "
+  + "hamilton verstappen vettel odermatt shaqiri xhaka sommer hingis wawrinka cologna "
+  + "trump biden obama clinton merkel scholz macron putin selenskyj zelensky erdogan johnson sunak starmer musk bezos zuckerberg gates jobs "
+  + "berset blocher cassis amherd keller-sutter parmelin baumeschneider jans rosti "
+  + "beyonce rihanna madonna shakira adele swift eilish drake eminem kanye ye snoop jayz bieber gaga sheeran mozart beethoven bach chopin vivaldi "
+  + "dicaprio pitt jolie clooney depp cruise hanks streep kardashian jenner hilton "
+  + "hitler stalin mussolini mao napoleon caesar cleopatra churchill gandhi mandela luther jesus mohammed buddha "
+  + "elon taylorswift billieeilish harrypotter potter dumbledore voldemort batman superman spiderman").split(" "));
 function personenname(p) {
   const w = p.split(/[\s._-]+/).filter(Boolean).map(nameFlach);
+  const ganz = nameFlach(p);
+  if (w.some((x) => BERUEHMT.has(x)) || [...BERUEHMT].some((b) => b.length >= 6 && ganz.includes(b))) return true;
   if (w.length < 2) return false;
   const vor = w.some((x) => VORNAMEN.has(x)), nach = w.some((x) => NACHNAMEN.has(x));
   const initiale = p.split(/[\s._-]+/).some((x) => /^[A-Za-zÄÖÜäöü]$/.test(x));
@@ -427,7 +441,7 @@ function nameRegelwidrig(roh, admin = false) {
   const verdichtet = flach.replace(/(.)\1+/g, "$1");
   if (!admin && NAME_RESERVIERT.some((w) => w.length <= 4 ? woerter.some((x) => x === w || x.replace(/(.)\1+/g, "$1") === w) : flach.includes(w) || verdichtet.includes(w)))
     return ["", "Der Name darf keine Rolle, keinen Titel und keine Zugehörigkeit vortäuschen (z. B. Admin, Prof., Dr., Tutor, Assistenz, ETH, offiziell)."];
-  if (!admin && personenname(p)) return ["", "Der Name sieht wie ein echter Vor- und Nachname aus. Bitte einen Fantasienamen wählen, nicht den eigenen oder den einer anderen Person."];
+  if (!admin && personenname(p)) return ["", "Der Name sieht wie der Name einer echten oder bekannten Person aus. Bitte einen Fantasienamen wählen, nicht den eigenen oder den einer anderen Person."];
   return [p, ""];
 }
 // Grobe Vorprüfung: Beleidigungen, Hetze, Aufforderungen zur Selbstverletzung
