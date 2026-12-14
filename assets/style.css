@@ -2026,3 +2026,13 @@ body:has(.fo) .rm-knopf { display: none; }
 .konto-einst-knopf svg { width: 19px; height: 19px; color: var(--text-2); transition: transform .4s; }
 .konto-einst-knopf:hover svg { transform: rotate(45deg); }
 .konto-dialog.werbung .konto-einst { display: none; }
+/* «Andere Anmeldung» (Google) eingeklappt: im Konto-Fenster steht nur der ETH-Login im Vordergrund */
+details.konto-andere { margin-top: 22px; }
+details.konto-andere > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 500 14px var(--sans); color: var(--text-3); }
+details.konto-andere > summary::-webkit-details-marker { display: none; }
+details.konto-andere > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+details.konto-andere[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+details.konto-andere > summary:hover { color: var(--text); }
+details.konto-andere[open] > summary { margin-bottom: 14px; }
+details.konto-andere .konto-google { margin: 0 0 8px; min-height: 44px; }
+details.konto-andere > summary::before { content: none !important; display: none !important; }

@@ -180,7 +180,7 @@ function anzeigen() {
     ? `<p class="konto-klein">Zuletzt abgemeldet am ${new Date(ende.zeit).toLocaleString("de-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. ${ende.grund || ""}</p>` : "";
   // Hauptweg: ETH-Login. Google nur, wenn jemand das Konto-Fenster selbst öffnet (nicht im Angebot beim Besuch)
   const googleTeil = !werbung && CLIENT_ID
-    ? `<div class="konto-andere"><p class="konto-oder"><span>Andere Anmeldung</span></p><div class="konto-google"></div><p class="konto-klein">Mit Google wird nur der Lernfortschritt abgeglichen. Im Forum schreiben geht damit nicht.</p></div>` : "";
+    ? `<details class="konto-andere"><summary>Andere Anmeldung</summary><div class="konto-google"></div><p class="konto-klein">Mit Google wird nur der Lernfortschritt abgeglichen. Im Forum schreiben geht damit nicht.</p></details>` : "";
   box.innerHTML = `${hinweis}${endeText}<ul class="konto-vorteile"><li><b>Im Forum mitschreiben:</b> Fragen zur Vorlesung stellen, antworten und mitdiskutieren, unter einem selbst gewählten Benutzernamen statt deinem echten Namen.</li><li><b>Fortschritt auf allen Geräten:</b> Gelöste Fragen und Aufgaben werden mit dem Konto abgeglichen; ohne Anmeldung bleiben sie nur in diesem Browser.</li></ul>
     ${ETH_LOGIN ? ethKnopf() + '<p class="konto-eth-hinweis">Mit deinem ETH-Konto über SWITCH edu-ID. Gespeichert wird nur eine anonyme Kennung, kein Name und keine E-Mail-Adresse. <a href="datenschutz.html">Datenschutz</a></p>' : ""}
     <p class="konto-status" role="status"></p>${googleTeil}${verwaltung}${werbung ? '<p class="konto-ohne"><button type="button" class="textknopf konto-ohne-knopf">Ohne Anmeldung weiter</button></p>' : ""}`;
@@ -188,11 +188,17 @@ function anzeigen() {
   { let fehler = ""; try { fehler = sessionStorage.getItem("p1-anmeldung-fehler") || ""; sessionStorage.removeItem("p1-anmeldung-fehler"); } catch {}
     if (fehler) box.querySelector(".konto-status").textContent = fehler === "abgebrochen" ? "Die Anmeldung wurde abgebrochen." : "Die Anmeldung mit dem ETH-Login hat nicht geklappt. Bitte nochmals versuchen."; }
   if (!googleTeil) return;
-  gis().then(() => {
-    const dunkel = document.documentElement.hasAttribute("data-dunkel");
-    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: angemeldet, ux_mode: "popup", auto_select: false, itp_support: true });
-    google.accounts.id.renderButton(box.querySelector(".konto-google"), { theme: dunkel ? "filled_black" : "outline", size: "large", text: "signin_with", shape: "pill", locale: "de-CH", width: 300 });
-  }).catch(() => { box.querySelector(".konto-status").textContent = "Der Anmeldedienst von Google ist nicht erreichbar."; });
+  // Googles Knopf erst laden, wenn jemand «Andere Anmeldung» ausdrücklich aufklappt
+  const andere = box.querySelector(".konto-andere");
+  andere.addEventListener("toggle", () => {
+    if (!andere.open || andere.dataset.geladen) return;
+    andere.dataset.geladen = "1";
+    gis().then(() => {
+      const dunkel = document.documentElement.hasAttribute("data-dunkel");
+      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: angemeldet, ux_mode: "popup", auto_select: false, itp_support: true });
+      google.accounts.id.renderButton(box.querySelector(".konto-google"), { theme: dunkel ? "filled_black" : "outline", size: "large", text: "signin_with", shape: "pill", locale: "de-CH", width: 300 });
+    }).catch(() => { box.querySelector(".konto-status").textContent = "Der Anmeldedienst von Google ist nicht erreichbar."; });
+  });
 }
 
 // ETH-Zürich-Logo (Wortmarke) für den Anmeldeknopf
