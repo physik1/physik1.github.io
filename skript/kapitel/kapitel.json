@@ -45,14 +45,14 @@
   "nr": "7",
   "titel": "Thermodynamik",
   "datei": "kapitel-7.pdf",
-  "seiten": 27,
-  "mb": 0.6
+  "seiten": 42,
+  "mb": 0.8
  },
  {
   "nr": "A",
   "titel": "Mathematische Hilfsmittel",
   "datei": "kapitel-a.pdf",
-  "seiten": 40,
+  "seiten": 43,
   "mb": 0.8
  }
 ]
