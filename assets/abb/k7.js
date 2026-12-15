@@ -229,4 +229,56 @@ export default {
     f(c, "∮ p dV", X(2.5), Y(2.5), C.energie, "center", 17);
     t(c, "Uhrzeigersinn: Wärmekraftmaschine", w * 0.12, h * 0.04, { farbe: C.text_2 });
   },
+
+  // Carnot-Prozess: zwei Isothermen, zwei Adiabaten (κ = 5/3), Uhrzeigersinn
+  carnot(c, w, h) {
+    const b = { x0: w * 0.1, x1: w * 0.86, y0: h * 0.1, y1: h * 0.86 };
+    const { X, Y } = achsen(c, b, { xmin: 0, xmax: 5, ymin: 0, ymax: 3.2 }, { xl: "V", yl: "p" });
+    const k = 5 / 3, Th = 1.7, Tk = 1.0, cst = 1.25;
+    const V1 = 0.75, V2 = 1.6;
+    const V4 = V1 * Math.pow(Th / Tk, 1 / (k - 1)), V3 = V2 * Math.pow(Th / Tk, 1 / (k - 1));
+    const sk = 4.4 / V3, v1 = V1 * sk, v2 = V2 * sk, v3 = V3 * sk, v4 = V4 * sk;
+    const c0 = cst * v1 * 1.45;
+    const iso = (T) => (v) => c0 * T / v;
+    const adi = (va, T) => (v) => c0 * T / va * Math.pow(va / v, k);
+    const teil = (f0, a, e, n = 80) => { const pts = []; for (let i = 0; i <= n; i++) { const v = a + (e - a) * i / n; pts.push([X(v), Y(f0(v))]); } return pts; };
+    const p12 = teil(iso(Th), v1, v2), p23 = teil(adi(v2, Th), v2, v3), p34 = teil(iso(Tk), v3, v4), p41 = teil(adi(v4, Tk), v4, v1);
+    flaeche(c, [...p12, ...p23, ...p34, ...p41], C.energie, 0.13);
+    kurve(c, X, Y, iso(Th), v1 * 0.85, 4.9, C.F, 1, [4, 4]);
+    kurve(c, X, Y, iso(Tk), v1 * 0.85, 4.9, C.ort, 1, [4, 4]);
+    for (const [pts, farbe] of [[p12, C.F], [p23, C.text_2], [p34, C.ort], [p41, C.text_2]]) {
+      linie(c, pts, farbe, 2.6);
+      const a = pts[38], e = pts[42];
+      pfeil(c, a[0], a[1], e[0], e[1], farbe, 2.6, 10);
+    }
+    const ecken = [[v1, iso(Th)(v1), "1", -14, -6], [v2, iso(Th)(v2), "2", 10, -8], [v3, iso(Tk)(v3), "3", 2, 16], [v4, iso(Tk)(v4), "4", -12, 14]];
+    for (const [v, pp, lab, dx, dy] of ecken) { punkt(c, X(v), Y(pp), C.text, 4); f(c, lab, X(v) + dx, Y(pp) + dy, C.text, "center", 14); }
+    f(c, "T_{hoch}", X(4.98), Y(iso(Th)(4.98)) - 12, C.F, "right", 14);
+    f(c, "T_{tief}", X(4.98), Y(iso(Tk)(4.98)) - 12, C.ort, "right", 14);
+    const vm = (v1 + v2) / 2;
+    pfeil(c, X(vm) + 46, Y(iso(Th)(vm)) - 40, X(vm) + 6, Y(iso(Th)(vm)) - 6, C.F, 2, 9);
+    f(c, "Q_{zu}", X(vm) + 50, Y(iso(Th)(vm)) - 46, C.F, "left", 14);
+    const vn = (v3 + v4) / 2;
+    pfeil(c, X(vn), Y(iso(Tk)(vn)) + 6, X(vn) - 30, Y(iso(Tk)(vn)) + 34, C.ort, 2, 9);
+    f(c, "Q_{ab}", X(vn) - 36, Y(iso(Tk)(vn)) + 40, C.ort, "right", 14);
+  },
+
+
+
+  // Freie Expansion: vorher (Gas links, Vakuum rechts) und nachher
+  expansion(c, w, h) {
+    const sp = w / 2, bh = h * 0.66, oy = h * 0.05;
+    let z = 7;
+    const zufall = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
+    for (let i = 0; i < 2; i++) {
+      const bx = i * sp + sp * 0.06, bw = sp * 0.82;
+      rechteck(c, bx, oy, bw, bh, C.flaeche_2, C.text_2, 4, 3);
+      const breite = i === 0 ? bw / 2 : bw;
+      flaeche(c, [[bx + 2, oy + 2], [bx + breite - 2, oy + 2], [bx + breite - 2, oy + bh - 2], [bx + 2, oy + bh - 2]], C.ort, 0.13);
+      if (i === 0) { rechteck(c, bx + bw / 2 - 2, oy, 4, bh, C.text_2); t(c, "Vakuum", bx + bw * 0.75, oy + bh / 2, { ausr: "center", farbe: C.text_3 }); }
+      for (let n = 0; n < 30; n++) punkt(c, bx + 8 + zufall() * (breite - 16), oy + 8 + zufall() * (bh - 16), C.ort, 3.4);
+      t(c, i === 0 ? "vorher: alle N Teilchen in V/2" : "nachher: gleichmässig in V", bx + bw / 2, oy + bh + 22, { ausr: "center", farbe: C.text, gew: 600, gr: 13 });
+      f(c, i === 0 ? "Q = 0,  W = 0" : "ΔU = 0,  ΔS = νR ln 2", bx + bw / 2, oy + bh + 46, i === 0 ? C.text_2 : C.energie, "center", 14);
+    }
+  },
 };

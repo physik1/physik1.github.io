@@ -57,3 +57,22 @@ $$pV^\kappa = \text{const},\qquad TV^{\kappa-1} = \text{const}.$$
 <li><b>Wirkungsgrad:</b> \(\eta = |W|/Q_\mathrm{zu} = 1 - |Q_\mathrm{ab}|/Q_\mathrm{zu}\).</li>
 </ol>
 <p>Läuft der Zyklus im Diagramm im Uhrzeigersinn, gibt er Arbeit ab (Wärmekraftmaschine). Gegen den Uhrzeigersinn nimmt er Arbeit auf (Wärmepumpe, Kältemaschine); dann beschreibt die Leistungszahl \(\varepsilon\) das Verhältnis von Nutzwärme zu aufgewendeter Arbeit.</p>
+=== Reversible Prozesse und Carnot-Prozess | Wirkungsgrad eines Carnot-Prozesses | Schritt für Schritt
+<ol>
+<li><b>Isothermen:</b> Auf \(1\to2\) bei \(T_\mathrm{hoch}\) nimmt das Gas \(Q_\mathrm{zu} = \nu RT_\mathrm{hoch}\ln(V_2/V_1)\) auf, auf \(3\to4\) gibt es \(Q_\mathrm{ab} = \nu RT_\mathrm{tief}\ln(V_3/V_4)\) ab.</li>
+<li><b>Adiabaten:</b> Kein Wärmeaustausch; ihre Arbeiten sind entgegengesetzt gleich, \(W_{23} = -W_{41}\), weil sie dieselbe Temperaturdifferenz in beiden Richtungen überbrücken.</li>
+<li><b>Poisson:</b> \(T_\mathrm{hoch}V_2^{\kappa-1} = T_\mathrm{tief}V_3^{\kappa-1}\) und \(T_\mathrm{hoch}V_1^{\kappa-1} = T_\mathrm{tief}V_4^{\kappa-1}\).</li>
+<li><b>Dividieren:</b> Die Temperaturen fallen heraus, \(V_2/V_1 = V_3/V_4\).</li>
+<li><b>Einsetzen:</b> \(Q_\mathrm{ab}/Q_\mathrm{zu} = T_\mathrm{tief}/T_\mathrm{hoch}\), die Logarithmen kürzen sich.</li>
+</ol>
+$$\eta_\mathrm C = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}}$$
+<p>Beispiel: Zwischen 600 K und 300 K wird höchstens die Hälfte der aufgenommenen Wärme zu Arbeit. Der Rest muss an das kalte Reservoir, weil er die mit \(Q_\mathrm{zu}\) aufgenommene Entropie \(Q_\mathrm{zu}/T_\mathrm{hoch}\) abführt.</p>
+=== Multiplizität und Entropie | Warum der Logarithmus? | Schritt für Schritt
+<ol>
+<li>Zwei unabhängige Systeme \(A\) und \(B\): Jeder Mikrozustand von \(A\) lässt sich mit jedem von \(B\) kombinieren, also \(\Omega_{AB} = \Omega_A\Omega_B\).</li>
+<li>Eine sinnvolle Zustandsgrösse wie Masse oder Energie soll sich addieren: \(S_{AB} = S_A + S_B\).</li>
+<li>Nur der Logarithmus verwandelt ein Produkt in eine Summe: \(\ln(\Omega_A\Omega_B) = \ln\Omega_A + \ln\Omega_B\).</li>
+<li>Der Faktor \(k_B\) gibt \(S\) die Einheit J/K, dieselbe wie \(Q/T\).</li>
+</ol>
+<p>Für das ideale Gas ist \(\Omega\propto V^N\), also \(S = Nk_B\ln V + \text{const}\): proportional zur Teilchenzahl, wie es sich für eine extensive Grösse gehört.</p>
+

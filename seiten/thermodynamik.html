@@ -559,7 +559,43 @@ $$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links ein Kreisprozess von einem Mol Luft in der \(pV\)-Ebene. Rot sind die Teilwege, auf denen das Gas Wärme aufnimmt, blau jene, auf denen es Wärme abgibt, grau die adiabatischen; die getönte Fläche ist die Nettoarbeit. Rechts die Energieflüsse pro Umlauf. <strong>Ausprobieren.</strong> Beim Stirling-Prozess wird Wärme auf der heissen Isotherme aufgenommen und auf der kalten abgegeben; auch auf den Isochoren wird Wärme ausgetauscht. Kehre den Umlaufsinn um: Alle Pfeile kehren sich um, aus der Wärmekraftmaschine wird eine Wärmepumpe, und die Leistungszahl ist grösser als eins. Vergrössere beim Otto-Prozess das Volumenverhältnis \(r\): Der Wirkungsgrad steigt nach \(\eta = 1 - r^{1-\kappa}\), unabhängig von \(T_\mathrm{hoch}\). Bei keinem Prozess und keiner Einstellung erreicht \(\eta\) den Wert eins: \(Q_\mathrm{ab}\) bleibt stets positiv.</p>
 
-<p>Ob sich \(Q_\mathrm{ab}\) bei einer Wärmekraftmaschine durch eine geschicktere Prozessführung beliebig klein machen lässt, beantwortet der erste Hauptsatz nicht. Das ist die Frage des zweiten Hauptsatzes.</p>
+<p>Ob sich \(Q_\mathrm{ab}\) bei einer Wärmekraftmaschine durch eine geschicktere Prozessführung beliebig klein machen lässt, beantwortet der erste Hauptsatz nicht. Die Antwort beginnt mit der Frage, welche Prozesse umkehrbar sind.</p>
+
+<h3><span class="nr">7.5.6</span>Reversible Prozesse und Carnot-Prozess</h3>
+<p>Gibt es für eine Wärmekraftmaschine zwischen zwei Reservoirs eine obere Grenze des Wirkungsgrads? Die Antwort hängt daran, ob ein Prozess umkehrbar ist.</p>
+<div class="kern"><span class="etikett">Reversibel und irreversibel</span>
+<p>Ein Prozess heisst <strong>reversibel</strong>, wenn er so rückwärts ablaufen kann, dass System <em>und</em> Umgebung wieder in ihren Anfangszustand zurückkehren. Dazu muss er quasistatisch (nur Gleichgewichtszustände) und dissipationsfrei (keine Reibung, keine Umwandlung von Arbeit in Wärme) sein. Sonst heisst er <strong>irreversibel</strong>.</p>
+</div>
+<p>Alle realen Prozesse sind mehr oder weniger irreversibel; der reversible Prozess ist ein Grenzfall. Besonders wichtig: Wärmeübertrag über eine <em>endliche</em> Temperaturdifferenz ist immer irreversibel, denn die Wärme fliesst nicht von selbst zurück. Reversibel ist ein Wärmeaustausch nur im Grenzfall \(\Delta T\to0\).</p>
+<aside class="randnotiz"><span class="etikett">Zeitsymmetrie</span><p>Ein reversibler Prozess ist zeitsymmetrisch: rückwärts abgespielt zeigt er wieder einen möglichen Ablauf. Eis im Tripelpunktgefäss schmilzt oder gefriert bei einer winzigen Temperaturänderung; Eis in Wasser von 20 °C schmilzt nur.</p></aside>
+<p>Soll ein Kreisprozess zwischen zwei Reservoirs vollständig reversibel sein, darf das Gas Wärme nur aufnehmen oder abgeben, wenn es die Temperatur des Reservoirs hat: Wärmeaustausch nur auf Isothermen. Zwischen den beiden Temperaturen bleibt nur die reversible Adiabate. Das ergibt den <strong>Carnot-Prozess</strong>:</p>
+<ol>
+<li>\(1\to2\): isotherme Expansion bei \(T_\mathrm{hoch}\), das Gas nimmt \(Q_\mathrm{zu}\) auf;</li>
+<li>\(2\to3\): adiabatische Expansion, das Gas kühlt sich auf \(T_\mathrm{tief}\) ab;</li>
+<li>\(3\to4\): isotherme Kompression bei \(T_\mathrm{tief}\), das Gas gibt \(Q_\mathrm{ab}\) ab;</li>
+<li>\(4\to1\): adiabatische Kompression zurück auf \(T_\mathrm{hoch}\).</li>
+</ol>
+<figure class="abb breit" data-abb="k7/carnot" data-verh="0.55"><figcaption>Carnot-Prozess eines einatomigen idealen Gases im Uhrzeigersinn. Wärme wird nur auf den Isothermen ausgetauscht; die Arbeiten auf den beiden Adiabaten heben sich weg. Die umschlossene Fläche ist die Nettoarbeit.</figcaption></figure>
+<details class="herleitung" open><summary>Herleitung des Carnot-Wirkungsgrads<span class="zusatz">Isothermen und Poisson-Gleichung</span></summary><div class="inhalt">
+<p><span class="schritt">Isothermen</span>Auf \(1\to2\) und \(3\to4\) gilt \(Q = \nu RT\ln(V_\mathrm{end}/V_\mathrm{anf})\):</p>
+$$Q_\mathrm{zu} = \nu RT_\mathrm{hoch}\ln\frac{V_2}{V_1},\qquad Q_\mathrm{ab} = \nu RT_\mathrm{tief}\ln\frac{V_3}{V_4}.$$
+<p><span class="schritt">Adiabaten</span>Beide überbrücken dieselbe Temperaturdifferenz in entgegengesetzter Richtung: \(W_{23} = \nu C_{V,\mathrm{mol}}(T_\mathrm{tief}-T_\mathrm{hoch}) = -W_{41}\). Die Poisson-Gleichung \(TV^{\kappa-1} = \text{const}\) liefert</p>
+$$T_\mathrm{hoch}V_2^{\kappa-1} = T_\mathrm{tief}V_3^{\kappa-1},\qquad T_\mathrm{hoch}V_1^{\kappa-1} = T_\mathrm{tief}V_4^{\kappa-1}.$$
+<p><span class="schritt">Division</span>Der Quotient der beiden Gleichungen eliminiert die Temperaturen: \((V_2/V_1)^{\kappa-1} = (V_3/V_4)^{\kappa-1}\), also \(V_2/V_1 = V_3/V_4\).</p>
+<p><span class="schritt">Ergebnis</span>In \(\eta = 1 - Q_\mathrm{ab}/Q_\mathrm{zu}\) kürzen sich die Logarithmen.</p>
+</div></details>
+<div class="kern"><span class="etikett">Carnot-Wirkungsgrad</span>
+$$\eta_\mathrm{C} = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}},\qquad \frac{Q_\mathrm{zu}}{T_\mathrm{hoch}} = \frac{Q_\mathrm{ab}}{T_\mathrm{tief}}$$
+</div>
+<ul>
+<li>\(\eta_\mathrm{C}\) hängt nur von den absoluten Temperaturen der Reservoirs ab, nicht vom Arbeitsstoff: \(\kappa\) ist herausgefallen.</li>
+<li>Zwischen 600 K und 300 K ist \(\eta_\mathrm{C} = 0.5\); ein Dampfkraftwerk mit 800 K und Kühlwasser von 300 K hat \(\eta_\mathrm{C}\approx0.63\), real werden etwa 0.45 erreicht.</li>
+<li>Die Grösse \(Q/T\) bleibt beim reversiblen Umlauf erhalten. In 7.6 zeigt sich, dass sie die Entropieänderung ist.</li>
+</ul>
+<p>Rückwärts durchlaufen wird der Carnot-Prozess zur idealen Wärmepumpe bzw. Kältemaschine. Mit \(W = Q_\mathrm{ab} - Q_\mathrm{zu}\) und \(Q_\mathrm{ab}/Q_\mathrm{zu} = T_\mathrm{hoch}/T_\mathrm{tief}\) folgen die grösstmöglichen Leistungszahlen</p>
+<div class="formel">$$\varepsilon_\mathrm{WP,C} = \frac{T_\mathrm{hoch}}{T_\mathrm{hoch} - T_\mathrm{tief}},\qquad \varepsilon_\mathrm{KS,C} = \frac{T_\mathrm{tief}}{T_\mathrm{hoch} - T_\mathrm{tief}}.$$</div>
+<p>Je kleiner die Temperaturdifferenz, desto weniger Arbeit braucht der Wärmetransport: Eine Wärmepumpe von Grundwasser (283 K) in eine Fussbodenheizung (308 K) erreicht höchstens \(\varepsilon = 308/25\approx12\).</p>
+<aside class="randnotiz"><span class="etikett">Stirling mit Regenerator</span><p>Der Stirling-Prozess (zwei Isothermen, zwei Isochoren) tauscht auf den Isochoren Wärme über endliche Temperaturdifferenzen aus und bleibt unter \(\eta_\mathrm C\). Ein Regenerator speichert diese Wärme intern und gibt sie zurück; dann ist \(\eta = 1 - T_\mathrm{tief}/T_\mathrm{hoch}\).</p></aside>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 7.5</h4>
 <div class="zahl" data-id="k7-z6" data-wert="208" data-tol="0.02" data-einheit="J">
@@ -596,14 +632,109 @@ $$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{
 </ul>
 <div class="erklaerung"><p>Die Kompression verläuft nun bei höherem Druck als die Expansion; die umschlossene Fläche ist die aufgewendete Arbeit. Das ist der Betrieb als Wärmepumpe oder Kühlschrank.</p></div>
 </div>
+<div class="zahl" data-id="k7-z10" data-wert="37.5" data-tol="0.01" data-einheit="%">
+<p class="f">Wie gross ist der Carnot-Wirkungsgrad einer Maschine zwischen 480 K und 300 K?</p>
+<div class="erklaerung"><p>\(\eta_\mathrm C = 1 - 300/480 = 0.375 = 37.5\,\%\). Er hängt nur von den beiden absoluten Temperaturen ab.</p></div>
+</div>
+<div class="mc" data-id="k7-10">
+<p class="f">Warum ist ein Wärmeübertrag zwischen zwei Körpern verschiedener Temperatur irreversibel?</p>
+<ul>
+<li data-hinweis="Auch langsamer Wärmefluss über eine endliche Temperaturdifferenz ist irreversibel.">Weil er zu schnell abläuft.</li>
+<li data-richtig>Weil die Wärme nicht von selbst vom kälteren zum wärmeren Körper zurückfliesst; nur für \(\Delta T\to0\) lässt sich die Richtung umkehren.</li>
+<li data-hinweis="Die Energie bleibt erhalten; es geht um die Richtung.">Weil dabei Energie verloren geht.</li>
+</ul>
+<div class="erklaerung"><p>Reversibel heisst: System und Umgebung können in den Anfangszustand zurück. Deshalb tauscht der Carnot-Prozess Wärme nur isotherm bei der Temperatur des jeweiligen Reservoirs aus.</p></div>
+</div>
 </div>
 
 <!-- ================================================================ -->
-<h2 id="uebungen"><span class="nr">7.6</span>Übungsaufgaben</h2>
+<h2 id="entropie"><span class="nr">7.6</span>Zweiter Hauptsatz und Entropie</h2>
+<p>Der erste Hauptsatz verbietet weder eine Maschine, die Wärme vollständig in Arbeit umwandelt, noch einen Wärmestrom vom kalten zum warmen Körper. Beides wird nie beobachtet. Der zweite Hauptsatz fasst diese Erfahrung als Gesetz, und die Entropie erklärt, woher sie kommt.</p>
+
+<h3><span class="nr">7.6.1</span>Formulierungen des zweiten Hauptsatzes</h3>
+<div class="kern"><span class="etikett">Zweiter Hauptsatz (gleichwertige Formulierungen)</span>
+<p><strong>Kelvin-Planck:</strong> Keine periodisch arbeitende Maschine kann einem einzigen Reservoir Wärme entziehen und vollständig in Arbeit umwandeln (kein Perpetuum mobile zweiter Art).</p>
+<p><strong>Clausius:</strong> Wärme geht nicht von selbst von einem kälteren auf einen wärmeren Körper über.</p>
+<p><strong>Carnot:</strong> Keine Wärmekraftmaschine zwischen zwei Reservoirs übertrifft den Carnot-Wirkungsgrad, \(\eta\le1 - T_\mathrm{tief}/T_\mathrm{hoch}\); Gleichheit genau für reversible Maschinen.</p>
+</div>
+<details class="herleitung"><summary>Warum Clausius die Carnot-Grenze erzwingt<span class="zusatz">zwei Maschinen koppeln</span></summary><div class="inhalt">
+<p><span class="schritt">Annahme</span>Eine Maschine X habe \(\eta_X > \eta_\mathrm C\). Sie nimmt pro Umlauf \(Q_X\) aus dem warmen Reservoir auf und gibt \(W = \eta_XQ_X\) ab.</p>
+<p><span class="schritt">Kopplung</span>Diese Arbeit treibt eine rückwärts laufende Carnot-Maschine an. Sie gibt dem warmen Reservoir \(W/\eta_\mathrm C\) ab.</p>
+<p><span class="schritt">Bilanz</span>Das warme Reservoir erhält netto \(W/\eta_\mathrm C - Q_X = Q_X(\eta_X/\eta_\mathrm C - 1) > 0\), das kalte verliert genau diese Wärme; sonst geschieht nichts.</p>
+<p><span class="schritt">Widerspruch</span>Wärme flösse ohne Arbeit vom kalten zum warmen Reservoir, im Widerspruch zu Clausius. Also \(\eta_X\le\eta_\mathrm C\). Ist X reversibel, gilt auch die Umkehrung: Alle reversiblen Maschinen haben denselben Wirkungsgrad, gleich mit welchem Stoff.</p>
+</div></details>
+
+<h3><span class="nr">7.6.2</span>Multiplizität und Entropie</h3>
+<p>Die Bewegungsgleichungen der Mechanik sind zeitumkehrinvariant. Warum sammelt sich ein Gas dann nie von selbst wieder in einer Hälfte seines Behälters? Die Antwort ist statistisch.</p>
+<figure class="abb breit" data-abb="k7/expansion" data-verh="0.38"><figcaption>Freie Expansion in einem thermisch isolierten Behälter: Nach dem Entfernen der Trennwand füllt das Gas das ganze Volumen. Es wird weder Wärme zugeführt noch Arbeit verrichtet, und doch läuft der Vorgang nur in einer Richtung ab.</figcaption></figure>
+<p><span class="schritt">Ein Teilchen</span>Die Wahrscheinlichkeit, ein bestimmtes Teilchen im Teilvolumen \(V_1\) eines Behälters \(V_0\) zu finden, ist \(V_1/V_0\).</p>
+<p><span class="schritt">N Teilchen</span>Die Teilchen eines idealen Gases bewegen sich unabhängig; die Wahrscheinlichkeiten multiplizieren sich:</p>
+<div class="formel">$$P(N, V_1) = \Bigl(\frac{V_1}{V_0}\Bigr)^N .$$</div>
+<p>Für \(V_1 = V_0/2\) und ein Mol ist \(P = 2^{-6\cdot10^{23}}\approx10^{-1.8\cdot10^{23}}\). Der Vorgang ist nicht verboten, aber praktisch ausgeschlossen.</p>
+<p>Ein <strong>Makrozustand</strong> ist durch wenige Grössen wie \(U, V, N\) festgelegt, ein <strong>Mikrozustand</strong> durch Ort und Impuls jedes Teilchens. Die <strong>Multiplizität</strong> \(\Omega\) zählt die Mikrozustände, die einen Makrozustand realisieren. Sind alle Mikrozustände gleich wahrscheinlich, so ist \(P = \Omega_1/\Omega_0 = (V_1/V_0)^N\), also \(\Omega\propto V^N\) bei fester Temperatur.</p>
+<div class="kern"><span class="etikett">Boltzmann-Entropie</span>
+$$S = k_B\ln\Omega,\qquad [S] = \mathrm{J/K}$$
+</div>
+<ul>
+<li>Für zwei unabhängige Systeme multiplizieren sich die Multiplizitäten, \(\Omega_{AB} = \Omega_A\Omega_B\); der Logarithmus macht daraus eine Summe: \(S_{AB} = S_A + S_B\). Die Entropie ist extensiv.</li>
+<li>\(S\) ist eine Zustandsgrösse: \(\oint dS = 0\) für jeden Kreisprozess.</li>
+</ul>
+<details class="herleitung" open><summary>Entropieänderung bei Volumenänderung<span class="zusatz">ideales Gas, T konstant</span></summary><div class="inhalt">
+<p><span class="schritt">Einsetzen</span>Mit \(\Omega\propto V^N\) kürzt sich die Proportionalitätskonstante im Quotienten:</p>
+$$\Delta S = k_B\ln\frac{\Omega_2}{\Omega_1} = k_B\ln\Bigl(\frac{V_2}{V_1}\Bigr)^N = Nk_B\ln\frac{V_2}{V_1} = \nu R\ln\frac{V_2}{V_1}.$$
+<p><span class="schritt">Vergleich</span>Bei der reversiblen isothermen Expansion nimmt das Gas \(Q_\mathrm{rev} = \nu RT\ln(V_2/V_1)\) auf. Also ist \(\Delta S = Q_\mathrm{rev}/T\): die Grösse, die im Carnot-Prozess erhalten blieb. Allgemein gilt für reversible Prozesse \(dS = \delta Q_\mathrm{rev}/T\).</p>
+</div></details>
+
+<h3><span class="nr">7.6.3</span>Entropiesatz</h3>
+<p>Ein isoliertes System geht in Makrozustände grösserer Multiplizität über, weil diese bei \(10^{23}\) Teilchen überwältigend wahrscheinlicher sind.</p>
+<div class="kern"><span class="etikett">Zweiter Hauptsatz, Entropieformulierung</span>
+$$\Delta S_\mathrm{isoliert}\ge0,\qquad \Delta S = 0\ \text{reversibel},\quad \Delta S > 0\ \text{irreversibel}$$
+</div>
+<p><span class="schritt">Freie Expansion</span>Isoliert und ins Vakuum: \(Q = 0\), \(W = 0\), also \(\Delta U = 0\) und beim idealen Gas \(\Delta T = 0\). Weil \(S\) eine Zustandsgrösse ist, rechnet man über den reversiblen Ersatzweg, die Isotherme: \(\Delta S = \nu R\ln2 > 0\). Der Prozess ist irreversibel, obwohl keine Wärme floss; \(dS = \delta Q/T\) gilt nur für reversible Prozesse.</p>
+<p><span class="schritt">Carnot-Grenze</span>Maschine und Reservoirs bilden ein isoliertes System. Die Maschine kehrt in ihren Anfangszustand zurück; das warme Reservoir verliert \(Q_\mathrm{zu}/T_\mathrm{hoch}\), das kalte gewinnt \(Q_\mathrm{ab}/T_\mathrm{tief}\):</p>
+<div class="formel">$$-\frac{Q_\mathrm{zu}}{T_\mathrm{hoch}} + \frac{Q_\mathrm{ab}}{T_\mathrm{tief}}\ge0\quad\Longleftrightarrow\quad\eta = 1 - \frac{Q_\mathrm{ab}}{Q_\mathrm{zu}}\le1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}}.$$</div>
+<p>Die Maschine muss Wärme an das kalte Reservoir abgeben, weil sie nur so die mit \(Q_\mathrm{zu}\) aufgenommene Entropie loswird; Arbeit trägt keine Entropie.</p>
+<aside class="randnotiz"><span class="etikett">Richtung der Zeit</span><p>Ein Prozess, der die Entropie des isolierten Gesamtsystems erhöht, kann nicht von selbst rückwärts laufen. Bei 100 Teilchen ist die Rückkehr in eine Hälfte mit \(2^{-100}\approx10^{-30}\) schon unbeobachtbar selten.</p></aside>
+
+<div class="sim" data-sim="expansion" data-nr="7.10"></div>
+
+<p class="aufgabe"><strong>Was du siehst.</strong> Links ein isolierter Behälter mit \(N\) Teilchen eines idealen Gases, zunächst alle in der linken Hälfte. Rechts der Anteil der Teilchen links über der Zeit, gestrichelt die Gleichverteilung und die typische Schwankung \(\pm1/(2\sqrt N)\). <strong>Ausprobieren.</strong> Entferne die Trennwand: Der Anteil fällt auf \(1/2\) und schwankt danach nur noch. Bei \(N = 4\) kommen gelegentlich alle Teilchen links zusammen (Wahrscheinlichkeit \(1/16\)); bei \(N = 400\) nie, und die Schwankungen werden zehnmal kleiner. Die Zeile \(\Delta S/k_B = N\ln2\) zeigt, wie schnell die Entropiezunahme mit \(N\) wächst.</p>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.6</h4>
+<div class="mc" data-id="k7-11">
+<p class="f">Ein Erfinder behauptet, seine Maschine nehme zwischen 400 K und 300 K pro Umlauf 1000 J Wärme auf und gebe 300 J Arbeit ab. Was gilt?</p>
+<ul>
+<li data-hinweis="Der Carnot-Wirkungsgrad ist eine obere Grenze für jede Maschine.">Möglich, wenn die Maschine reibungsfrei läuft.</li>
+<li data-richtig>Unmöglich: \(\eta = 0.30\) übertrifft \(\eta_\mathrm C = 0.25\), und die Gesamtentropie nähme ab.</li>
+<li data-hinweis="Die Energiebilanz 1000 J = 300 J + 700 J ist erfüllt; das Problem liegt anderswo.">Unmöglich, weil die Energie nicht erhalten ist.</li>
+</ul>
+<div class="erklaerung"><p>\(\eta_\mathrm C = 1 - 300/400 = 0.25\). Entropiebilanz: \(-1000/400 + 700/300 = -0.17\,\mathrm{J/K} < 0\). Höchstens 250 J Arbeit wären möglich.</p></div>
+</div>
+<div class="zahl" data-id="k7-z12" data-wert="6.4" data-tol="0.02" data-einheit="">
+<p class="f">Ein Kühlschrank hält −18 °C in einer Küche von 22 °C. Wie viel Wärme kann er höchstens pro Joule Arbeit aus dem Innenraum entfernen (Leistungszahl)?</p>
+<div class="erklaerung"><p>\(\varepsilon_\mathrm{KS,C} = T_\mathrm{tief}/(T_\mathrm{hoch} - T_\mathrm{tief}) = 255/40 = 6.4\).</p></div>
+</div>
+<div class="zahl" data-id="k7-z13" data-wert="5.76" data-tol="0.02" data-einheit="J/K">
+<p class="f">Ein Mol eines idealen Gases expandiert frei ins Vakuum auf das doppelte Volumen. Um wie viel nimmt die Entropie zu?</p>
+<div class="erklaerung"><p>\(\Delta S = \nu R\ln2 = 8.314\cdot0.693\,\mathrm{J/K} = 5.76\,\mathrm{J/K}\), obwohl keine Wärme zugeführt wurde.</p></div>
+</div>
+<div class="mc" data-id="k7-12">
+<p class="f">Warum ist die Entropie als \(S = k_B\ln\Omega\) definiert und nicht proportional zu \(\Omega\)?</p>
+<ul>
+<li data-hinweis="Die Einheit kommt von \(k_B\), nicht vom Logarithmus.">Damit \(S\) die Einheit J/K hat.</li>
+<li data-richtig>Weil sich Multiplizitäten unabhängiger Systeme multiplizieren; erst der Logarithmus macht \(S\) additiv (extensiv).</li>
+<li data-hinweis="\(\Omega\) ist eine sehr grosse positive Zahl; das spielt keine Rolle.">Weil \(\Omega\) negativ sein kann.</li>
+</ul>
+<div class="erklaerung"><p>\(\Omega_{AB} = \Omega_A\Omega_B\) ergibt \(S_{AB} = S_A + S_B\). Zudem wächst \(\ln\Omega\) proportional zu \(N\), \(\Omega\) dagegen exponentiell.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="uebungen"><span class="nr">7.7</span>Übungsaufgaben</h2>
 <p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
 <!--UEBUNGEN-->
 
-<h2 id="zusammenfassung"><span class="nr">7.7</span>Zusammenfassung</h2>
+<h2 id="zusammenfassung"><span class="nr">7.8</span>Zusammenfassung</h2>
 <table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
 <tbody>
@@ -621,5 +752,7 @@ $$\eta_\mathrm{WKM} = \frac{W}{Q_\mathrm{zu}} = \frac{Q_\mathrm{zu} - Q_\mathrm{
 <tr><td>Adiabatisch</td><td>\(pV^\kappa\), \(TV^{\kappa-1}\), \(T^\kappa p^{1-\kappa}\) konstant; \(W = \Delta U\); Adiabate steiler als Isotherme.</td></tr>
 <tr><td>Rüchardt</td><td>\(\omega_0^2 = \kappa p_0A^2/(mV_0)\); misst \(\kappa\) und damit \(f\).</td></tr>
 <tr><td>Kreisprozess</td><td>\(Q_\mathrm{zu} - Q_\mathrm{ab} = \oint p\,dV\) = Fläche; \(\eta = W/Q_\mathrm{zu} &lt; 1\), \(\varepsilon_\mathrm{WP} = Q_\mathrm{ab}/W = \varepsilon_\mathrm{KS} + 1\).</td></tr>
+<tr><td>Carnot</td><td>\(\eta_\mathrm C = 1 - T_\mathrm{tief}/T_\mathrm{hoch}\); obere Grenze für jede Wärmekraftmaschine.</td></tr>
+<tr><td>Entropie</td><td>\(S = k_B\ln\Omega\); \(\Delta S = \nu R\ln(V_2/V_1)\); \(\Delta S_\mathrm{isoliert}\ge0\).</td></tr>
 </tbody></table>
-<p>Offen bleiben zwei Fragen: Warum fliesst Wärme von selbst nur vom wärmeren zum kälteren Körper, und warum lässt sich die abgegebene Wärme einer Wärmekraftmaschine nicht beliebig klein machen? Die Antwort gibt der zweite Hauptsatz mit dem Begriff der Entropie.</p>
+<p>Der zweite Hauptsatz begrenzt jede Wärmekraftmaschine durch den Carnot-Wirkungsgrad, und die Entropie \(S = k_B\ln\Omega\) erklärt die Richtung der Vorgänge: Ein isoliertes System geht in wahrscheinlichere Makrozustände über, \(\Delta S_\mathrm{isoliert}\ge0\).</p>

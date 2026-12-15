@@ -912,7 +912,7 @@ $$\lambda^2+a_1\lambda+a_0 = 0\qquad\Longrightarrow\qquad\lambda_{1,2} = -\frac{
 <p>Das Vorzeichen des Radikanden entscheidet über drei Fälle:</p>
 <ol>
 <li><strong>Zwei reelle Nullstellen</strong>, \((a_1/2)^2>a_0\): \(y_\text h = A\,e^{\lambda_1t}+B\,e^{\lambda_2t}\).</li>
-<li><strong>Doppelte Nullstelle</strong> \(\lambda = -a_1/2\): \(y_\text h = (A+Bt)\,e^{\lambda t}\). Die zweite Lösung \(t\,e^{\lambda t}\) rechnet man durch Einsetzen nach: Es bleibt \(\bigl[t(\lambda^2+a_1\lambda+a_0)+(2\lambda+a_1)\bigr]e^{\lambda t}\), und beide Klammern verschwinden.</li>
+<li><strong>Doppelte Nullstelle</strong> \(\lambda = -a_1/2\): \(y_\text h = (A+Bt)\,e^{\lambda t}\). Der Exponentialansatz liefert hier nur eine Lösung; die zweite findet man durch Variation der Konstanten: Mit \(y = c(t)\,e^{\lambda t}\) wird aus der DGL \(\ddot c+(2\lambda+a_1)\,\dot c+(\lambda^2+a_1\lambda+a_0)\,c = 0\). Beide Klammern verschwinden bei der doppelten Nullstelle, es bleibt \(\ddot c = 0\), also \(c = A+Bt\).</li>
 <li><strong>Komplexes Paar</strong> \(\lambda = \alpha\pm i\beta\): \(y_\text h = e^{\alpha t}\bigl(C_1\cos\beta t+C_2\sin\beta t\bigr)\). Die reelle Form folgt mit der Eulerschen Formel; reelles \(y\) verlangt, dass die komplexen Koeffizienten konjugiert sind.</li>
 </ol>
 <p>Beim gedämpften Oszillator, \(a_1 = 2\delta\) und \(a_0 = \omega_0^2\), sind das Kriechfall, aperiodischer Grenzfall und Schwingfall (<a href="schwingungen.html#gedaempft">gedämpfte Schwingung</a>).</p>
@@ -949,15 +949,7 @@ $$(\omega_0^2-\Omega^2)\,a-2\delta\Omega\,b = \varepsilon,\qquad 2\delta\Omega\,
 $$a = \frac{(\omega_0^2-\Omega^2)\,\varepsilon}N,\qquad b = -\frac{2\delta\Omega\,\varepsilon}N .$$
 <p><span class="schritt">Deutung</span>Obwohl das freie Pendel gar nicht schwingt, schwingt das angetriebene nach dem Abklingen von \(\varphi_\text h\) mit der Antriebsfrequenz. Dasselbe Verfahren mit komplexem Ansatz liefert Amplitude und Phase des getriebenen Oszillators.</p>
 </div></details>
-<div class="merke"><span class="etikett">Vorgehen bei Bewegungsgleichungen</span>
-<ol>
-<li>Kräfte ansetzen und die Bewegungsgleichung aufstellen.</li>
-<li>Wenn nötig linearisieren (Taylorentwicklung, <a href="#taylor">Abschnitt 4</a>).</li>
-<li>Homogene Lösung mit dem Exponentialansatz, partikuläre Lösung mit einem Ansatz vom Typ der rechten Seite.</li>
-<li>Konstanten aus den Anfangsbedingungen bestimmen.</li>
-<li>Kontrollieren: Einheiten, Grenzfälle, Verhalten für \(t\to\infty\).</li>
-</ol>
-</div>
+<p>Wie man von einem physikalischen Problem zu dieser Gleichung kommt und welche Methode wann passt, fasst <a href="#dgl-vorgehen">Abschnitt 11.8</a> zusammen.</p>
 
 <h3><span class="nr">11.6</span>Fadenpendel und numerische Lösung</h3>
 <p>Für ein Fadenpendel der Länge \(l\) liefert die Tangentialkomponente des Bewegungsgesetzes</p>
@@ -983,6 +975,53 @@ $$\alpha = \varphi_1+\varphi_2:\ \ \ddot\alpha = -\omega_0^2\,\alpha,\qquad \bet
 <p>Das sind zwei entkoppelte harmonische Oszillatoren. In der Mode \(\alpha\) schwingen die Pendel gleichphasig, und die Feder bleibt entspannt. In der Mode \(\beta\) schwingen sie gegenphasig mit \(\omega' = \sqrt{\omega_0^2+2\kappa}\). Lenkt man nur das erste Pendel aus, entsteht eine Schwebung: Die Energie wandert zwischen den Pendeln hin und her.</p>
 <figure class="abb breit" data-abb="k6/schwebung" data-verh="0.3"><figcaption>Überlagerung der beiden Normalmoden mit nahe beieinanderliegenden Frequenzen. Die Summe schwingt mit der mittleren Frequenz, ihre Amplitude ändert sich langsam mit der halben Differenzfrequenz.</figcaption></figure>
 <p>Die Methode ist allgemein: Gekoppelte lineare Gleichungen schreibt man als Matrixgleichung \(\ddot{\vec\varphi} = -K\vec\varphi\). Die Normalkoordinaten sind die Komponenten längs der Eigenvektoren von \(K\), die Quadrate der Eigenfrequenzen dessen Eigenwerte (<a href="#transformation">Abschnitt 5</a>, <a href="schwingungen.html#gekoppelt">gekoppelte Schwingungen</a>).</p>
+
+<details class="herleitung"><summary>Beispiel<span class="zusatz">zwei Massen, drei Federn</span></summary><div class="inhalt">
+<p><span class="schritt">Aufstellen</span>Zwei gleiche Massen \(m\) gleiten reibungsfrei zwischen zwei Wänden und sind durch drei gleiche Federn \(D\) verbunden. Mit den Auslenkungen \(x_1, x_2\) aus der Ruhelage ist</p>
+$$m\ddot x_1 = -Dx_1-D(x_1-x_2),\qquad m\ddot x_2 = -Dx_2-D(x_2-x_1) .$$
+<p><span class="schritt">Entkoppeln</span>Summe und Differenz: \(m\ddot\alpha = -D\alpha\) für \(\alpha = x_1+x_2\), \(m\ddot\beta = -3D\beta\) für \(\beta = x_1-x_2\).</p>
+<p><span class="schritt">Kontrolle mit dem Exponentialansatz</span>\(x_j = a_je^{i\omega t}\) macht aus den DGL ein lineares Gleichungssystem für \(a_1, a_2\). Es hat nur dann eine Lösung ungleich null, wenn die Determinante verschwindet:</p>
+$$\det\begin{pmatrix}2D-m\omega^2 & -D\\ -D & 2D-m\omega^2\end{pmatrix} = 0\quad\Longrightarrow\quad\omega_1 = \sqrt{D/m},\ \ \omega_2 = \sqrt{3D/m} .$$
+<p><span class="schritt">Deutung</span>Gleichphasig (\(a_1 = a_2\)) bleibt die mittlere Feder unverändert; gegenphasig (\(a_1 = -a_2\)) wird sie doppelt gedehnt, und jede Masse spürt die Rückstellkraft \(3D\,|x_1|\).</p>
+</div></details>
+
+<h3 id="dgl-vorgehen"><span class="nr">11.8</span>Vom physikalischen Problem zur Lösung</h3>
+<p>Eine Differentialgleichung beschreibt einen Vorgang durch eine gesuchte Funktion und ihre Ableitungen; in der Mechanik ist das meist ein Ort \(x(t)\) oder Winkel \(\varphi(t)\), die Ableitungen sind Geschwindigkeit und Beschleunigung. Alle Probleme des Kurses löst man in vier Schritten:</p>
+<div class="kern"><span class="etikett">Vier Schritte</span>
+<ol>
+<li><strong>DGL aufstellen</strong>, meist mit dem Kräfteansatz \(m\ddot{\vec r} = \sum\vec F\): Welche Kräfte wirken, in welche Richtung? Welches Koordinatensystem macht das Problem einfach, am besten eindimensional?</li>
+<li><strong>Allgemeine Lösung</strong>: Ansatz wählen, ableiten, einsetzen, freie Parameter bestimmen; wenn nötig vorher linearisieren.</li>
+<li><strong>Spezielle Lösung</strong>: Konstanten aus den Anfangsbedingungen.</li>
+<li><strong>Frage beantworten</strong> und deuten: Einheiten, Grenzfälle, physikalisch sinnvolle Lösung.</li>
+</ol>
+</div>
+<div class="merke"><span class="etikett">Beispiel: fallender Ball</span>
+<p>Ein Ball ruht in der Höhe \(h\) und wird losgelassen. Wann trifft er auf den Boden?</p>
+<ol>
+<li>\(x\) nach oben: \(m\ddot x = -mg\), also \(\ddot x = -g\); linear, inhomogen, 2. Ordnung.</li>
+<li>Zweimal integrieren: \(x(t) = -\tfrac12gt^2+v_0t+x_0\). Dabei ist \(-\tfrac12gt^2\) eine partikuläre Lösung, \(t\) und \(1\) sind die beiden Lösungen von \(\ddot x = 0\).</li>
+<li>\(x(0) = h\), \(\dot x(0) = 0\): \(x(t) = h-\tfrac12gt^2\).</li>
+<li>\(x(t_\text F) = 0\) ergibt \(t_\text F = \pm\sqrt{2h/g}\); physikalisch ist nur \(t_\text F = \sqrt{2h/g}>0\).</li>
+</ol>
+</div>
+<p>Die Oszillatorgleichungen schreibt man in einer <strong>Normalform</strong>, deren Parameter in der Lösung direkt ablesbar sind:</p>
+<table class="tabelle">
+<thead><tr><th>Fall</th><th>Kräfte</th><th>Normalform</th></tr></thead>
+<tbody>
+<tr><td>ungedämpft</td><td>\(m\ddot x = -Dx\)</td><td>\(\ddot x+\omega_0^2x = 0\)</td></tr>
+<tr><td>gedämpft</td><td>\(m\ddot x = -Dx-b\dot x\)</td><td>\(\ddot x+2\delta\dot x+\omega_0^2x = 0\)</td></tr>
+<tr><td>gedämpft, getrieben</td><td>\(m\ddot x = -Dx-b\dot x+F_0\cos\Omega t\)</td><td>\(\ddot x+2\delta\dot x+\omega_0^2x = \frac{F_0}m\cos\Omega t\)</td></tr>
+</tbody></table>
+<p>Mit \(\omega_0^2 = D/m\) und \(2\delta = b/m\) ist \(\omega_0\) die Eigenkreisfrequenz und \(\delta\) die Abklingkonstante, beide in \(\mathrm{s^{-1}}\). Wer die Lösung der Normalform kennt, liest \(\omega_0\) an jeder neuen Gleichung dieser Gestalt sofort ab.</p>
+<table class="tabelle">
+<thead><tr><th>Methode</th><th>geeignet für</th></tr></thead>
+<tbody>
+<tr><td>direkte Integration</td><td>\(y^{(n)} = f(t)\): die Funktion selbst kommt nicht vor</td></tr>
+<tr><td>Trennung der Variablen</td><td>\(dy/dx = f(x)\,g(y)\)</td></tr>
+<tr><td>Exponentialansatz \(e^{\lambda t}\)</td><td>homogene lineare DGL mit konstanten Koeffizienten</td></tr>
+<tr><td>Variation der Konstanten</td><td>partikuläre Lösung; zweite Lösung bei doppelter Nullstelle</td></tr>
+<tr><td>Ansatz vom Typ der rechten Seite</td><td>partikuläre Lösung bei Polynomen, Exponential- und Winkelfunktionen</td></tr>
+</tbody></table>
 
 <div class="kontrolle"><h4>Kontrollfragen zu Abschnitt 11</h4>
 <div class="mc" data-id="kM-17">
@@ -1010,6 +1049,10 @@ $$\alpha = \varphi_1+\varphi_2:\ \ \ddot\alpha = -\omega_0^2\,\alpha,\qquad \bet
 <div class="zahl" data-id="kM-z15" data-wert="49.05" data-tol="0.01" data-einheit="m/s">
 <p class="f">Ein Körper mit \(m = 0.10\,\mathrm{kg}\) fällt mit laminarer Reibung, \(b = 0.020\,\mathrm{kg/s}\), \(g = 9.81\,\mathrm{m/s^2}\). Wie gross ist seine Grenzgeschwindigkeit?</p>
 <div class="erklaerung"><p>\(v_\infty = mg/b = 0.10\cdot9.81/0.020\,\mathrm{m/s} = 49\,\mathrm{m/s}\). Die Zeitkonstante \(m/b = 5\,\mathrm s\) sagt, dass nach etwa 15 s (drei Zeitkonstanten) 95 % davon erreicht sind.</p></div>
+</div>
+<div class="zahl" data-id="kM-z17" data-wert="1.73" data-tol="0.01" data-einheit="">
+<p class="f">Zwei gleiche Massen sind durch drei gleiche Federn zwischen zwei Wänden verbunden. Um welchen Faktor ist die gegenphasige Eigenfrequenz grösser als die gleichphasige?</p>
+<div class="erklaerung"><p>\(\omega_2/\omega_1 = \sqrt{3D/m}/\sqrt{D/m} = \sqrt3 = 1.73\). Gegenphasig wird die mittlere Feder doppelt gedehnt; zusammen mit der äusseren wirkt auf jede Masse \(3D\).</p></div>
 </div>
 <div class="zahl" data-id="kM-z16" data-wert="0.788" data-tol="0.01" data-einheit="">
 <p class="f">Isotherme Atmosphäre mit Skalenhöhe \(H = 8.42\,\mathrm{km}\): Welcher Bruchteil des Bodendrucks herrscht in 2000 m Höhe?</p>

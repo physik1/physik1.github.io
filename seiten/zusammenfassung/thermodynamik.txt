@@ -32,3 +32,13 @@ $ \omega_0^2 = \frac{\kappa\, p_0 A^2}{m V_0} ;; Die Schwingungsfrequenz liefert
 $ Q_\mathrm{zu} - Q_\mathrm{ab} = \oint p\,dV ;; Die eingeschlossene Fläche ist die abgegebene Arbeit.
 $ \eta = \frac{W}{Q_\mathrm{zu}} < 1 ;; Wirkungsgrad der Wärmekraftmaschine.
 $ \varepsilon_\mathrm{WP} = \frac{Q_\mathrm{ab}}{W} = \varepsilon_\mathrm{KS} + 1 ;; Leistungszahlen von Wärmepumpe und Kältemaschine.
+=== Carnot-Prozess
+$ \eta_\mathrm C = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} ;; Zwei Isothermen und zwei Adiabaten, vollständig reversibel; unabhängig vom Arbeitsstoff.
+$ \varepsilon_\mathrm{WP,C} = \frac{T_\mathrm{hoch}}{T_\mathrm{hoch} - T_\mathrm{tief}}, \qquad \varepsilon_\mathrm{KS,C} = \frac{T_\mathrm{tief}}{T_\mathrm{hoch} - T_\mathrm{tief}} ;; Grösstmögliche Leistungszahlen.
+=== Zweiter Hauptsatz
+$ \eta \le \eta_\mathrm C ;; Gleichwertig: keine vollständige Umwandlung von Wärme aus einem Reservoir in Arbeit (Kelvin-Planck); kein selbständiger Wärmefluss von kalt nach warm (Clausius).
+=== Entropie
+$ S = k_B \ln\Omega ;; \(\Omega\): Zahl der Mikrozustände eines Makrozustands; \(S\) ist additiv.
+$ \Delta S = \nu R \ln\frac{V_2}{V_1} = \frac{Q_\mathrm{rev}}{T} ;; Ideales Gas bei konstanter Temperatur.
+$ \Delta S_\mathrm{isoliert} \ge 0 ;; Gleichheit nur für reversible Prozesse; freie Expansion: \(\Delta S = \nu R\ln 2\).
+

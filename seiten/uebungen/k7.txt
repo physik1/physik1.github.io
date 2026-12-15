@@ -118,3 +118,33 @@ Summe | \(Q_\mathrm{zu} = 6500\,\mathrm J\).
 zahl: 0.154 | | 0.02
 loesung:
 Definition | \(\eta = W/Q_\mathrm{zu} = 1000/6500 = 0.154\). Nur gut ein Siebtel der aufgenommenen Wärme wird zu Arbeit; der Rest geht auf der Isochore bei 20 L und der Isobare bei 1 bar wieder an die Umgebung.
+
+=== Carnot-Maschine und Entropie
+ziel: Carnot-Wirkungsgrad, Wärmebilanz und Entropiebilanz einer reversiblen Maschine.
+Eine Carnot-Maschine arbeitet zwischen einem Reservoir von 500 K und einem von 300 K und nimmt pro Umlauf 2.0 kJ Wärme aus dem heissen Reservoir auf.
+abb: k7/carnot 0.55 | Wärme wird nur auf den Isothermen ausgetauscht.
+--- Wie gross ist der Wirkungsgrad?
+zahl: 0.4 | | 0.01
+loesung:
+Carnot | \(\eta_\mathrm C = 1 - T_\mathrm{tief}/T_\mathrm{hoch} = 1 - 300/500 = 0.40\).
+--- Welche Arbeit gibt sie pro Umlauf ab (in J)?
+zahl: 800 | J | 0.01
+loesung:
+Definition | \(W = \eta_\mathrm C Q_\mathrm{zu} = 0.40\cdot2000\,\mathrm J = 800\,\mathrm J\).
+--- Welche Wärme gibt sie an das kalte Reservoir ab (in J)?
+tipp: Energiebilanz über einen Umlauf: \(Q_\mathrm{zu} = W + Q_\mathrm{ab}\).
+zahl: 1200 | J | 0.01
+loesung:
+Energiebilanz | \(Q_\mathrm{ab} = Q_\mathrm{zu} - W = 1200\,\mathrm J\).
+Kontrolle | \(Q_\mathrm{ab}/T_\mathrm{tief} = 1200/300 = 4.0\,\mathrm{J/K} = Q_\mathrm{zu}/T_\mathrm{hoch} = 2000/500\).
+--- Um wie viel ändert sich die Entropie des heissen Reservoirs pro Umlauf (in J/K)?
+tipp: Das Reservoir gibt die Wärme bei konstanter Temperatur ab.
+zahl: -4 | J/K | 0.01
+loesung:
+Reservoir | \(\Delta S_\mathrm{hoch} = -Q_\mathrm{zu}/T_\mathrm{hoch} = -2000/500\,\mathrm{J/K} = -4.0\,\mathrm{J/K}\); das kalte Reservoir gewinnt \(+4.0\,\mathrm{J/K}\), die Maschine kehrt in ihren Anfangszustand zurück. Insgesamt \(\Delta S = 0\): Der Prozess ist reversibel.
+--- Eine reale Maschine gibt zwischen denselben Reservoirs bei gleichem \(Q_\mathrm{zu}\) nur 600 J Arbeit ab. Um wie viel nimmt die Gesamtentropie pro Umlauf zu (in J/K)?
+zahl: 0.667 | J/K | 0.02
+loesung:
+Abwärme | \(Q_\mathrm{ab} = 2000 - 600 = 1400\,\mathrm J\).
+Bilanz | \(\Delta S_\mathrm{ges} = -2000/500 + 1400/300 = -4.0 + 4.667 = 0.667\,\mathrm{J/K} > 0\): irreversibel, wie es der zweite Hauptsatz verlangt.
+

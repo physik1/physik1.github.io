@@ -24,3 +24,4 @@ $ e^{i\varphi} = \cos\varphi+i\sin\varphi ;; Multiplikation streckt und dreht. Z
 $ y = y_\text h+y_\text p ;; Lineare Gleichungen: allgemeine homogene Lösung plus eine partikuläre. n-te Ordnung, n Anfangsbedingungen, Lösung eindeutig.
 $ \lambda^2+a_1\lambda+a_0 = 0 ;; Exponentialansatz: zwei reelle Nullstellen, doppelte Nullstelle oder komplexes Paar. Partikulär: Ansatz vom Typ der rechten Seite.
 - Trennung der Variablen für \(\dot u = a(t)\,h(u)\); Variation der Konstanten für lineare Gleichungen erster Ordnung; Normalkoordinaten entkoppeln gekoppelte Oszillatoren.
+- Vorgehen in vier Schritten: DGL aufstellen (Kräfteansatz), allgemeine Lösung, Konstanten aus den Anfangsbedingungen, Frage beantworten und deuten. Doppelte Nullstelle: zweite Lösung \(t\,e^{\lambda t}\) durch Variation der Konstanten.

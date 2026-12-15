@@ -14,3 +14,12 @@ $$\Delta U = \Delta Q + \Delta W,\qquad \Delta W = -\int p\,dV .$$
 <p>Bei \(\Delta Q = 0\) geht die ganze Kompressionsarbeit in innere Energie. Aus \(\nu C_V\,dT = -p\,dV\) und der Zustandsgleichung folgen die Poisson-Gleichungen mit \(\kappa = C_p/C_V\):</p>
 $$TV^{\kappa-1} = \text{const},\qquad pV^\kappa = \text{const}.$$
 <p>Die Adiabate ist im \(pV\)-Diagramm steiler als die Isotherme. Ein Dieselmotor nutzt das: Verdichtung auf ein Achtzehntel heizt die Luft auf über \(700\,{}^\circ\mathrm C\).</p>
+=== hell | Carnot | Die obere Grenze jeder Wärmekraftmaschine. | k7/carnot 0.55
+<p>Ein vollständig reversibler Kreisprozess zwischen zwei Reservoirs tauscht Wärme nur auf Isothermen aus und verbindet die Temperaturen durch Adiabaten. Sein Wirkungsgrad hängt nur von den absoluten Temperaturen ab:</p>
+$$\eta_\mathrm C = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} .$$
+<p>Der zweite Hauptsatz besagt, dass keine Maschine diesen Wert übertrifft.</p>
+=== dunkel | Entropie | Ein isoliertes System wird wahrscheinlicher. | S = k_B\ln\Omega
+<p>Die Multiplizität \(\Omega\) zählt die Mikrozustände eines Makrozustands; für das ideale Gas ist \(\Omega\propto V^N\). Die Entropie \(S = k_B\ln\Omega\) ist additiv, und bei der isothermen Volumenänderung ist</p>
+$$\Delta S = \nu R\ln\frac{V_2}{V_1} = \frac{Q_\mathrm{rev}}{T} .$$
+<p>Ein isoliertes System geht in Zustände grösserer Multiplizität über: \(\Delta S_\mathrm{isoliert}\ge0\).</p>
+
