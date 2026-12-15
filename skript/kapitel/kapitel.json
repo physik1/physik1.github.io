@@ -1,0 +1,58 @@
+[
+ {
+  "nr": "1",
+  "titel": "Einführung",
+  "datei": "kapitel-1.pdf",
+  "seiten": 10,
+  "mb": 0.4
+ },
+ {
+  "nr": "2",
+  "titel": "Kinematik",
+  "datei": "kapitel-2.pdf",
+  "seiten": 30,
+  "mb": 0.6
+ },
+ {
+  "nr": "3",
+  "titel": "Dynamik von Massenpunkten",
+  "datei": "kapitel-3.pdf",
+  "seiten": 42,
+  "mb": 1.0
+ },
+ {
+  "nr": "4",
+  "titel": "Erhaltungsgrössen der Mechanik",
+  "datei": "kapitel-4.pdf",
+  "seiten": 48,
+  "mb": 1.2
+ },
+ {
+  "nr": "5",
+  "titel": "Starre Körper",
+  "datei": "kapitel-5.pdf",
+  "seiten": 36,
+  "mb": 1.1
+ },
+ {
+  "nr": "6",
+  "titel": "Schwingungen",
+  "datei": "kapitel-6.pdf",
+  "seiten": 39,
+  "mb": 0.8
+ },
+ {
+  "nr": "7",
+  "titel": "Thermodynamik",
+  "datei": "kapitel-7.pdf",
+  "seiten": 27,
+  "mb": 0.6
+ },
+ {
+  "nr": "A",
+  "titel": "Mathematische Hilfsmittel",
+  "datei": "kapitel-a.pdf",
+  "seiten": 40,
+  "mb": 0.8
+ }
+]

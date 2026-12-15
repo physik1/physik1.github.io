@@ -37,6 +37,15 @@ def kap_marke(nr) -> str:
     return f"Kapitel {nr}" if str(nr).isdigit() else "Ergänzung"
 
 
+def skript_pdf_link(nr) -> str:
+    """Link auf das passende Kapitel-PDF des Skripts (skript/kapitel/, vom Skript-Workflow erzeugt)."""
+    datei = f"kapitel-{nr}.pdf" if str(nr).isdigit() else "kapitel-a.pdf"
+    if not (WURZEL / "skript" / "kapitel" / datei).exists():
+        return ""
+    text = f"Skript-Kapitel {nr} als PDF" if str(nr).isdigit() else "Skript-Anhang A als PDF"
+    return f'<a class="kk-formeln kk-pdf" href="skript/kapitel/{datei}" target="_blank" rel="noopener">{text} ›</a>'
+
+
 def nr_praefix(nr) -> str:
     """Präfix für Abbildungs- und Aufgabennummern: «3.» in Kapiteln, leer im Werkzeugteil."""
     return f"{nr}." if str(nr).isdigit() else ""
@@ -265,7 +274,7 @@ def kapitelseite(i: int) -> str:
                 f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> {kap_marke(nr)}</p>\n'
                 f'<h1>{knr}{name}</h1>\n'
                 f'<p class="kk-lead">{lead}</p>\n'
-                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Ergänzung", "den Werkzeugen")} ›</a></p>\n'
+                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Ergänzung", "den Werkzeugen")} ›</a>{skript_pdf_link(nr)}</p>\n'
                 f'{fbalken}\n'
                 f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
                 f'</header>\n' + kernideen(nr))

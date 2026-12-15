@@ -15,10 +15,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){var d=document.documentElement,e={},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{}}catch(x){}function an(){d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}window.p1Einst=function(n){if(n)e=n;an()};an();m.addEventListener("change",function(){an();dispatchEvent(new Event("p1-design"))});if(e.statistik!="aus"){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}');document.head.appendChild(b)}})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=1b9489ff">
+<link rel="stylesheet" href="assets/style.css?v=af87bfe9">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
-<script type="module" src="assets/main.js?v=42ae7032"></script>
+<script type="module" src="assets/main.js?v=8027b6f2"></script>
 <script type="module" src="assets/statistik.js?v=b2a33403"></script>
 <script type="module" src="assets/konto.js?v=d03158c7"></script>
 <script type="module" src="assets/einstellungen.js?v=97199511"></script>
@@ -69,7 +69,7 @@
 <p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> Kapitel 4</p>
 <h1><span class="knr">4</span>Erhaltungsgrössen</h1>
 <p class="kk-lead">Viele Bewegungen sind zu kompliziert, um die Bewegungsgleichung im Detail zu lösen. Erhaltungsgrössen umgehen dieses Problem: Energie, Impuls und Drehimpuls verknüpfen Anfang und Ende eines Vorgangs, ohne dass man wissen muss, was dazwischen geschieht.</p>
-<p class="kk-meta"><span>14 Abschnitte</span><span>39 Aufgaben</span><span>6 Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel=4">Formeln zu Kapitel 4 ›</a></p>
+<p class="kk-meta"><span>14 Abschnitte</span><span>39 Aufgaben</span><span>6 Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel=4">Formeln zu Kapitel 4 ›</a><a class="kk-formeln kk-pdf" href="skript/kapitel/kapitel-4.pdf" target="_blank" rel="noopener">Skript-Kapitel 4 als PDF ›</a></p>
 <div class="fortschritt" data-kapitel-fragen="k4-z1 k4-1 k4-z2 k4-2 k4-3 k4-z3 k4-z4 k4-z5 k4-z6 k4-4 k4-z7 k4-5 k4-z8 k4-z9 k4-6 k4-z10 k4-7 ue4-1a ue4-1b ue4-1c ue4-2a ue4-2b ue4-3a ue4-3b ue4-3c ue4-4a ue4-4b ue4-5a ue4-5b ue4-6a ue4-6b ue4-6c ue4-7a ue4-8a ue4-9a ue4-10b ue4-10c ue4-11a ue4-11b"><div class="fb"><i></i></div><span class="ft"></span></div>
 <div class="kk-liste"><div class="kk-titel">Inhalt</div><ol class="kk-abschnitte">
 <li data-ziel="symmetrie"><a href="#symmetrie"><span class="nr">4.1</span><span class="t">Erhaltungssätze und Symmetrien</span><span class="haken" aria-label="gelöst">✓</span></a></li>
