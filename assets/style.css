@@ -2160,3 +2160,12 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vs-chip:hover { background: var(--flaeche-2); }
 .vs-chip.aktiv { background: var(--akzent-hell); border-color: var(--akzent); color: var(--akzent); }
 .vs-hinweis .vs-erkl { margin: 6px 4px 0; }
+/* Sichtbarkeit: schlichte Zeilen mit feinen Trennlinien statt grauer Flächen */
+.vs-eintrag { margin: 0; border-bottom: 1px solid var(--linie); }
+.vw-sicht-gruppe .vs-eintrag:last-child { border-bottom: 0; }
+.vw-sicht-zeile { background: none; border-radius: 0; padding: 12px 0; min-height: 0; }
+.vs-erkl { margin: -6px 0 12px; }
+.vw-sicht-gruppe h3 { margin: 6px 0 2px; }
+.vw-sicht-gruppe { border-top: 1px solid var(--linie); padding: 12px 0 4px; }
+.vw-sicht-gruppe:first-of-type { border-top: 0; }
+.vs-hinweis { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--linie); }
