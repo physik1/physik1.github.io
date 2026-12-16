@@ -1169,6 +1169,11 @@ html.anim .fk-raster > li.auf.da2 { transform: none; }
 .startseite .hinweise { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 56px; border-top: 1px solid var(--linie); margin-bottom: 80px; }
 .startseite .hinweise h2 { text-align: left; font-size: 24px; margin: 0 0 14px; max-width: none; letter-spacing: -0.02em !important; }
 .startseite .hinweise p { color: var(--text-2); font-size: 16.5px; }
+.startseite .hw-karte { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin: 56px 0 72px; padding: 40px 48px; border-radius: 24px; border: 1px solid var(--linie); background: var(--papier, transparent); }
+.startseite .hw-karte h2 { text-align: left; font-size: 22px; margin: 0 0 12px; max-width: none; letter-spacing: -0.02em !important; }
+.startseite .hw-karte p { color: var(--text-2); font-size: 16.5px; line-height: 1.6; margin: 0 0 12px; }
+.startseite .hw-karte .hw-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+@media (max-width: 800px) { .startseite .hw-karte { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; } }
 .farbcode { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .farbcode li { margin: 0; padding: 6px 14px 6px 10px; border-radius: 980px; background: var(--flaeche); font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
 .farbcode li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
@@ -2069,3 +2074,4 @@ details.konto-andere > summary::before { content: none !important; display: none
 :root[data-dunkel] .sk-karte { background: linear-gradient(135deg, #1b2140 0%, #22211d 100%); }
 :root[data-dunkel] .sk-stand { color: #8ea2f2; }
 @media (max-width: 520px) { .sk-k-titel { white-space: normal; } .sk-kliste a { grid-template-columns: 22px 1fr auto 18px; gap: 8px; } }
+.startseite .hw-knoepfe .knopf { font: 600 15px var(--sans); padding: 10px 18px; border-radius: 999px; }

@@ -122,7 +122,9 @@ def _fuss() -> str:
             '<li class="konto-nur" hidden><button type="button" class="konto-oeffnen fuss-rm" data-dialog="konto" aria-haspopup="dialog">Anmelden und Fortschritt synchronisieren</button></li>'
             '<li><button type="button" class="einst-oeffnen fuss-rm" data-dialog="einstellungen" aria-haspopup="dialog">Einstellungen</button></li>'
             '<li class="verwaltung-nur" hidden><a href="verwaltung.html">Verwaltung</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>'
-            '<p class="fuss-klein">Inoffizielles Lernangebot von Studierenden, kein offizielles Material einer Vorlesung oder Hochschule. '
+            '<p class="fuss-klein">Es handelt sich um eine studentische Ausarbeitung. Offensichtliche Rechen- und Vorzeichenfehler der Mitschrift wurden stillschweigend korrigiert. '
+            'Massgebend sind die Vorlesung und die offiziellen Unterlagen der Dozierenden. '
+            'Fehler im Skript oder auf der Website bitte <a href="index.html#hinweis">melden</a>, auch wenn du dir nicht sicher bist; die Meldungen sind anonym. '
             'Der Lernfortschritt wird in diesem Browser gespeichert, mit freiwilliger Anmeldung auch geräteübergreifend. Die Nutzung wird anonym und ohne Cookies ausgewertet (<a href="datenschutz.html">Datenschutz</a>).</p>'
             '</div></footer>')
 
@@ -143,7 +145,7 @@ RUECKMELDUNG = (
     '<label class="rm-feld"><span>Beschreibung</span><textarea name="text" rows="6" maxlength="4000" required '
     'placeholder="Was ist falsch oder unklar? Nenne wenn möglich die Gleichung, Abbildung oder Aufgabe."></textarea></label>'
     '<label class="rm-topf" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
-    '<p class="rm-hinweis">Die Meldung wird ohne Namen übermittelt. Bitte keine persönlichen Angaben machen.</p>'
+    '<p class="rm-hinweis">Auch bei Unsicherheit gerne melden, jede Meldung hilft. Die Meldung ist anonym und wird ohne Namen übermittelt. Bitte keine persönlichen Angaben machen.</p>'
     '<div class="rm-fuss"><button type="submit" class="knopf primaer">Senden</button><p class="rm-status" role="status" aria-live="polite"></p></div>'
     '</form></div></dialog>'
 )
@@ -202,7 +204,7 @@ SKRIPT_RUECKMELDUNG = (
     '<label class="rm-feld"><span>Was ist falsch oder unklar?</span><textarea name="text" rows="6" maxlength="4000" required '
     'placeholder="Beschreibe den Fehler und, wenn möglich, wie es richtig wäre."></textarea></label>'
     '<label class="rm-topf" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
-    '<p class="rm-hinweis">Die Meldung wird ohne Namen übermittelt. Bitte keine persönlichen Angaben machen.</p>'
+    '<p class="rm-hinweis">Auch bei Unsicherheit gerne melden, jede Meldung hilft. Die Meldung ist anonym und wird ohne Namen übermittelt. Bitte keine persönlichen Angaben machen.</p>'
     '<div class="rm-fuss"><button type="submit" class="knopf primaer">Senden</button><p class="rm-status" role="status" aria-live="polite"></p></div>'
     '</form></div></dialog>'
 )
