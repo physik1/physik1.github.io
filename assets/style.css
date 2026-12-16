@@ -2185,3 +2185,8 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-zeile input:checked::after { transform: translateX(20px); }
 .vw-sicht-zeile input:active::after { width: 42px; }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(15px); }
+/* Knopf 40 px (Martin 16.12.) */
+.vw-sicht-zeile input::after { width: 40px; }
+.vw-sicht-zeile input:checked::after { transform: translateX(17px); }
+.vw-sicht-zeile input:active::after { width: 45px; }
+.vw-sicht-zeile input:checked:active::after { transform: translateX(12px); }
