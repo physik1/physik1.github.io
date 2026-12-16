@@ -3,28 +3,28 @@
   "nr": "1",
   "titel": "Einführung",
   "datei": "kapitel-1.pdf",
-  "seiten": 10,
+  "seiten": 11,
   "mb": 0.4
  },
  {
   "nr": "2",
   "titel": "Kinematik",
   "datei": "kapitel-2.pdf",
-  "seiten": 30,
+  "seiten": 31,
   "mb": 0.6
  },
  {
   "nr": "3",
   "titel": "Dynamik von Massenpunkten",
   "datei": "kapitel-3.pdf",
-  "seiten": 42,
+  "seiten": 46,
   "mb": 1.0
  },
  {
   "nr": "4",
   "titel": "Erhaltungsgrössen der Mechanik",
   "datei": "kapitel-4.pdf",
-  "seiten": 48,
+  "seiten": 49,
   "mb": 1.2
  },
  {
