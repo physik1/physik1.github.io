@@ -331,6 +331,12 @@ const SICHT = [
 ];
 const NUR_SKRIPT = ["kap-einfuehrung", "kap-kinematik", "kap-dynamik", "kap-erhaltungsgroessen", "kap-starre-koerper", "kap-schwingungen",
   "kap-thermodynamik", "mathematik", "simulationen", "fragen", "formelsammlung"];
+const HINWEISE = [
+  ["Überarbeitung", "Dieser Teil der Website wird zurzeit überarbeitet und ist bald wieder verfügbar. Das Skript steht weiterhin als PDF zur Verfügung."],
+  ["Schrittweise Freigabe", "Weitere Inhalte werden schrittweise freigeschaltet. Bis dahin steht das Skript als PDF zur Verfügung."],
+  ["Vorübergehend ausgeblendet", "Ein Teil der Inhalte ist vorübergehend ausgeblendet. Das Skript als PDF, das Forum und die Rückmeldung bleiben verfügbar."],
+  ["Kein Hinweis", ""],
+];
 async function sichtbarkeitLaden() {
   const box = $(".vw-sichtbarkeit");
   if (!box.innerHTML) box.innerHTML = '<p class="vw-leer">Lade …</p>';
@@ -348,7 +354,10 @@ function sichtbarkeitZeigen(st, meldung = "") {
       ${SICHT.map(([titel, zeilen]) => `<div class="vw-sicht-gruppe"><h3>${titel}</h3>${zeilen.map(([id, name, erkl]) => `
         <div class="vs-eintrag"><label class="vw-sicht-zeile${zu.has(id) ? " zu" : ""}"><span>${esc(name)}</span>
         <input type="checkbox" name="${id}" role="switch"${zu.has(id) ? "" : " checked"} aria-label="${esc(name)} sichtbar"></label>${erkl ? `<p class="vs-erkl">${esc(erkl)}</p>` : ""}</div>`).join("")}</div>`).join("")}
-      <label class="rm-feld"><span>Hinweis für Besucher (freiwillig)</span><textarea name="text" rows="2" maxlength="300" placeholder="Zum Beispiel: Die Lernseiten werden zurzeit überarbeitet. Das Skript steht weiterhin als PDF zur Verfügung.">${esc(st.text || "")}</textarea></label>
+      <div class="vs-hinweis"><p class="vs-hinweis-titel">Hinweis für Besucher (freiwillig)</p>
+      <div class="vs-vorlagen" role="group" aria-label="Standardnachricht wählen">${HINWEISE.map(([n, t]) => `<button type="button" class="vs-chip${t === (st.text || "") ? " aktiv" : ""}" data-text="${esc(t)}">${esc(n)}</button>`).join("")}</div>
+      <textarea name="text" rows="3" maxlength="300" aria-label="Hinweis für Besucher" placeholder="Standardnachricht wählen oder eigenen Text schreiben">${esc(st.text || "")}</textarea>
+      <p class="vs-erkl">Erscheint auf der Startseite und auf ausgeblendeten Seiten, nur solange etwas ausgeblendet ist.</p></div>
       <div class="rm-fuss"><button class="knopf primaer">Speichern</button><a class="knopf leise" href="index.html" data-vorschau>Besucheransicht öffnen</a><span class="vi-meldung" role="status">${esc(meldung)}</span></div>
       <p class="vw-notiz">${stand}</p></form>`)}
     ${karte("So funktioniert es", `<ol>
@@ -369,6 +378,13 @@ function sichtbarkeitZeigen(st, meldung = "") {
       c.dispatchEvent(new Event("change", { bubbles: true }));
     });
   }));
+  const feld = form.elements.text;
+  const chipsAbgleichen = () => form.querySelectorAll(".vs-chip").forEach((c) => c.classList.toggle("aktiv", c.dataset.text === feld.value.trim()));
+  form.querySelectorAll(".vs-chip").forEach((c) => c.addEventListener("click", () => {
+    feld.value = c.dataset.text; chipsAbgleichen();
+    form.querySelector(".vi-meldung").textContent = "Noch nicht gespeichert.";
+  }));
+  feld.addEventListener("input", chipsAbgleichen);
   form.querySelector("[data-vorschau]").addEventListener("click", () => { try { sessionStorage.setItem("p1-sperre-vorschau", "1"); } catch {} });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

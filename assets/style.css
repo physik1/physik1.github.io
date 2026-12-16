@@ -2153,3 +2153,10 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(12px); }
 :root[data-dunkel] .vw-sicht-zeile input { background: #39393d; }
 :root[data-dunkel] .vw-sicht-zeile input:checked { background: #30d158; }
+.vs-hinweis { margin-top: 8px; }
+.vs-hinweis-titel { font-size: 13.5px; font-weight: 600; color: var(--text-2); margin: 0 0 8px; }
+.vs-vorlagen { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.vs-chip { font: 550 13px var(--sans); color: var(--text); background: var(--flaeche); border: 1px solid transparent; border-radius: 980px; padding: 6px 13px; cursor: pointer; transition: background .15s, border-color .15s; }
+.vs-chip:hover { background: var(--flaeche-2); }
+.vs-chip.aktiv { background: var(--akzent-hell); border-color: var(--akzent); color: var(--akzent); }
+.vs-hinweis .vs-erkl { margin: 6px 4px 0; }
