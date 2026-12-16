@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){var d=document.documentElement,e={},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{}}catch(x){}function an(){d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}window.p1Einst=function(n){if(n)e=n;an()};an();m.addEventListener("change",function(){an();dispatchEvent(new Event("p1-design"))});if(e.statistik!="aus"){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}');document.head.appendChild(b)}})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=38c9dcf9">
+<link rel="stylesheet" href="assets/style.css?v=cb57f950">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 <script type="module" src="assets/main.js?v=8027b6f2"></script>
@@ -181,6 +181,7 @@
 <li><b data-skript="kapitel">7</b><span>Kapitel</span></li>
 </ul>
 <p class="ein-knoepfe sk-knoepfe"><a class="knopf primaer gross sk-pdf" href="skript/Physik1_Skript.pdf" download="Physik1_Skript.pdf">PDF herunterladen <span class="sk-mb">(<span data-skript="mb">3.1</span> MB)</span></a><a class="knopf gross sk-pdf" href="skript/Physik1_Skript.pdf" target="_blank" rel="noopener">Im Browser öffnen</a></p>
+<p class="sk-hinweis">Studentische Ausarbeitung, kein offizielles Material. Massgebend sind die Vorlesung und die offiziellen Unterlagen der Dozierenden. <a href="#hinweis">Zum Hinweis</a></p>
 <details class="sk-kapitel" hidden><summary>Einzelne Kapitel als PDF</summary><p class="sk-k-hinweis">Jedes Kapitel mit den Lösungen seiner Verständnisfragen; der Anhang mit den mathematischen Hilfsmitteln separat.</p><ul class="sk-kliste"></ul></details>
 <p class="sk-rm skrm-nur"><button type="button" class="sk-rm-oeffnen" data-dialog="rueckmeldung-skript" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5h13v8.5H9l-3.5 3v-3h-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Rückmeldung zum Skript</span></button><span class="sk-rm-text">Fehler, Unklarheiten oder Vorschläge, mit Angabe von Kapitel und Stelle.</span></p>
 </div>
