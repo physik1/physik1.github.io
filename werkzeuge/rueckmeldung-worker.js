@@ -167,7 +167,7 @@ async function istAdmin(req, env) {
 // Ausblenden, keine echte Zugangssperre: Die Seiten liegen öffentlich auf GitHub Pages.
 // Standard (keine Zeile in der Tabelle): nichts gesperrt.
 const SPERR_BEREICHE = ["kap-einfuehrung", "kap-kinematik", "kap-dynamik", "kap-erhaltungsgroessen", "kap-starre-koerper",
-  "kap-schwingungen", "kap-thermodynamik", "mathematik", "simulationen", "fragen", "formelsammlung", "skript", "forum"];
+  "kap-schwingungen", "kap-thermodynamik", "mathematik", "simulationen", "fragen", "formelsammlung", "skript", "forum", "nur-eth"];
 async function sperreLesen(env) {
   const z = await env.DB.prepare("SELECT bereiche, text, zeit, von FROM sperre WHERE id = 1").first();
   let bereiche = []; try { bereiche = JSON.parse(z?.bereiche || "[]").filter((b) => SPERR_BEREICHE.includes(b)); } catch {}

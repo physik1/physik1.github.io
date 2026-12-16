@@ -21,6 +21,9 @@ const ANKER = { "galerie-titel": "simulationen", "formeln-titel": "formelsammlun
 const d = document.documentElement;
 const seite = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
 const lesen = (k, s = localStorage) => { try { return JSON.parse(s.getItem(k)); } catch { return null; } };
+const kontoDaten = () => { const k = lesen("p1-konto"); return k && k.token && (!k.ablauf || k.ablauf > Date.now()) ? k : null; };
+// Zugang nur mit ETH-Login: ETH-Konten und Admins (Google oder ETH) kommen durch
+const ethZugang = () => { const k = kontoDaten(); try { return !!(k && (k.eth || k.admin)) || !!localStorage.getItem("p1-verwaltung"); } catch { return false; } };
 const istAdmin = () => { try { return !!lesen("p1-konto")?.admin || !!localStorage.getItem("p1-verwaltung"); } catch { return false; } };
 const vorschau = () => { try { return sessionStorage.getItem(VORSCHAU) === "1"; } catch { return false; } };
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -74,6 +77,25 @@ function seiteSperren(text) {
     <p>${esc(text) || "Der Inhalt ist vorübergehend ausgeblendet und wird später wieder freigegeben."}</p>
     <p class="sperr-knoepfe">${knoepfe}</p></div>`;
   (document.querySelector(".fuss") ? document.querySelector(".fuss").before(m) : document.body.append(m));
+}
+
+function torSperren() {
+  const k = kontoDaten();
+  d.setAttribute("data-tor", "");
+  for (const el of document.body.children) {
+    if (el.matches(".kopf, .nav-schleier, dialog, script, .sperr-leiste")) continue;
+    weg(el);
+  }
+  document.querySelectorAll(".kopf .kapitelnav, .kopf .kopf-forum, .kopf .menue-knopf").forEach(weg);
+  const zurueck = location.pathname.split("/").pop() || "index.html";
+  const m = document.createElement("main");
+  m.className = "sperr-seite";
+  m.innerHTML = `<div class="sperr-karte"><p class="sperr-kz">Physik I</p><h1>Zugang nur mit ETH-Login</h1>
+    <p>Diese Website ist zurzeit nur für Angehörige der ETH Zürich zugänglich. Bitte melde dich mit deinem ETH-Konto an.</p>
+    ${k && !k.eth ? "<p>Du bist mit einem anderen Konto angemeldet. Für den Zugang braucht es den ETH-Login.</p>" : ""}
+    <p class="sperr-knoepfe"><a class="knopf primaer" href="${API}/eduid/start?zurueck=${encodeURIComponent(zurueck + location.search)}">Mit ETH-Login anmelden</a></p>
+    <p class="sperr-klein">Gespeichert wird nur eine anonyme Kennung, kein Name und keine E-Mail-Adresse. <a href="datenschutz.html">Datenschutz</a></p></div>`;
+  document.body.append(m);
 }
 
 function aufraeumen() {
@@ -130,15 +152,16 @@ function anwenden(cfg) {
 function leiste(cfg, alsBesucher) {
   document.querySelector(".sperr-leiste")?.remove();
   const alleKap = KAP_BEREICHE.every((b) => cfg.bereiche?.includes(b));
+  const nurEth = cfg.bereiche?.includes("nur-eth");
   const liste = [...(alleKap ? ["alle Kapitel und die Mathematischen Werkzeuge"] : []),
     ...(cfg.bereiche || []).filter((b) => !(alleKap && KAP_BEREICHE.includes(b))).map((b) => NAMEN[b]).filter(Boolean)];
-  if (!liste.length) return;
+  if (!liste.length && !nurEth) return;
   const el = document.createElement("div");
   el.className = "sperr-leiste" + (alsBesucher ? " vorschau" : "");
   const sb = seitenBereich(seite);
   const dieseSeite = sb && cfg.bereiche.includes(sb);
   el.innerHTML = `<div class="sl-innen"><span class="sl-marke">${alsBesucher ? "Besucheransicht" : "Admin-Ansicht"}</span>
-    <span class="sl-text">${alsBesucher ? "So sehen Besucher die Website." : `${dieseSeite ? "<b>Diese Seite ist für Besucher ausgeblendet.</b> " : ""}Für Besucher ausgeblendet: ${esc(liste.join(", "))}.`}</span>
+    <span class="sl-text">${alsBesucher ? "So sehen Besucher die Website." : `${nurEth ? "<b>Zugang nur mit ETH-Login.</b> " : ""}${dieseSeite ? "<b>Diese Seite ist für Besucher ausgeblendet.</b> " : ""}${liste.length ? `Für Besucher ausgeblendet: ${esc(liste.join(", "))}.` : ""}`}</span>
     <span class="sl-knoepfe"><button type="button" class="sl-wechsel">${alsBesucher ? "Zur Admin-Ansicht" : "Als Besucher ansehen"}</button>
     <a href="verwaltung.html#sichtbarkeit">Ändern</a></span></div>`;
   el.querySelector(".sl-wechsel").addEventListener("click", () => {
@@ -152,7 +175,9 @@ const schluessel = (c) => JSON.stringify([(c?.bereiche || []).slice().sort(), c?
 let angewendet = null;
 function zeigen(cfg) {
   const admin = istAdmin(), alsBesucher = admin && vorschau();
-  if (!admin || alsBesucher) anwenden(cfg);
+  const tor = (cfg.bereiche || []).includes("nur-eth") && (alsBesucher || !ethZugang()) && !["datenschutz", "verwaltung"].includes(seite);
+  if (tor) torSperren();
+  else if (!admin || alsBesucher) anwenden(cfg);
   if (admin && seite !== "verwaltung") leiste(cfg, alsBesucher);
   angewendet = schluessel(cfg);
   d.removeAttribute("data-sperre-warten");
@@ -171,6 +196,14 @@ if (cache) zeigen(cache);
   // Einstellung hat sich seit dem letzten Besuch geändert
   if (istAdmin() && !vorschau()) leiste(cfg, false); else location.reload();
 })();
+
+// Nach An- oder Abmelden: Zugang neu prüfen
+let zugangVorher = ethZugang();
+addEventListener("p1-konto-geaendert", () => {
+  const jetzt = ethZugang();
+  if (jetzt !== zugangVorher && (lesen(CACHE)?.bereiche || []).includes("nur-eth")) location.reload();
+  zugangVorher = jetzt;
+});
 
 // Verwaltung: nach dem Speichern sofort übernehmen
 addEventListener("p1-sperre", (e) => { try { localStorage.setItem(CACHE, JSON.stringify(e.detail)); } catch {} });

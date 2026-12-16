@@ -2185,3 +2185,5 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-zeile input:checked::after { transform: translateX(20px); }
 .vw-sicht-zeile input:active::after { width: 42px; }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(15px); }
+.sperr-karte .sperr-klein { font-size: 13px; color: var(--text-3); margin-top: 18px; }
+html[data-tor] .kopf .konto-knopf { margin-left: auto; }

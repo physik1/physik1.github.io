@@ -352,6 +352,9 @@ function sichtbarkeitZeigen(st, meldung = "") {
     ${karte("Für Besucher sichtbar", `<form class="vw-sicht">
       <div class="vw-sicht-vorlagen"><button type="button" class="knopf leise vs-vorlage" data-vorlage="nur-skript">Nur Skript, Forum und Rückmeldung</button>
       <button type="button" class="knopf leise vs-vorlage" data-vorlage="alles">Alles sichtbar</button></div>
+      <div class="vw-sicht-gruppe"><h3>Zugang</h3><div class="vs-eintrag"><label class="vw-sicht-zeile"><span>Nur mit ETH-Login</span>
+        <input type="checkbox" class="vs-eth" name="nur-eth" role="switch"${zu.has("nur-eth") ? " checked" : ""} aria-label="Zugang nur mit ETH-Login"></label>
+        <p class="vs-erkl">Eingeschaltet sieht die Website nur, wer mit dem ETH-Login angemeldet ist. Alle anderen sehen nur eine Anmeldeseite. Admins sehen weiterhin alles, auch mit Google-Login.</p></div></div>
       ${SICHT.map(([titel, zeilen]) => `<div class="vw-sicht-gruppe"><h3>${titel}</h3>${zeilen.map(([id, name, erkl]) => `
         <div class="vs-eintrag"><label class="vw-sicht-zeile${zu.has(id) ? " zu" : ""}"><span>${esc(name)}</span>
         <input type="checkbox" name="${id}" role="switch"${zu.has(id) ? "" : " checked"} aria-label="${esc(name)} sichtbar"></label>${erkl ? `<p class="vs-erkl">${esc(erkl)}</p>` : ""}</div>`).join("")}</div>`).join("")}
@@ -364,6 +367,7 @@ function sichtbarkeitZeigen(st, meldung = "") {
     ${karte("So funktioniert es", `<ol>
       <li>Ausgeblendete Bereiche verschwinden für Besucher aus Navigation, Startseite und Fusszeile. Wer eine ausgeblendete Seite direkt aufruft, sieht einen kurzen Hinweis mit Links zur Startseite, zum Skript und zum Forum.</li>
       <li>Admins sehen weiterhin alles. Oben auf jeder Seite steht dann eine Leiste mit den ausgeblendeten Bereichen; «Als Besucher ansehen» zeigt die Website so, wie Besucher sie sehen (nur im aktuellen Tab).</li>
+      <li>«Nur mit ETH-Login» zeigt allen ohne ETH-Anmeldung nur eine Anmeldeseite. ETH-Konten und Admins (auch mit Google) sehen die Website normal.</li>
       <li>Die Änderung gilt sofort nach dem Speichern, ohne neuen Upload. Die Rückmeldung bleibt immer erreichbar.</li>
       <li>Es ist ein Ausblenden, kein Zugriffsschutz: Die Seiten liegen öffentlich auf GitHub, wer den Quellcode kennt, findet die Inhalte weiterhin.</li></ol>`)}
   </div>`;
@@ -374,7 +378,7 @@ function sichtbarkeitZeigen(st, meldung = "") {
     form.querySelector(".vi-meldung").textContent = "Noch nicht gespeichert.";
   });
   form.querySelectorAll(".vs-vorlage").forEach((b) => b.addEventListener("click", () => {
-    form.querySelectorAll('input[type="checkbox"]').forEach((c) => {
+    form.querySelectorAll('input[type="checkbox"]:not(.vs-eth)').forEach((c) => {
       c.checked = !(b.dataset.vorlage === "nur-skript" && NUR_SKRIPT.includes(c.name));
       c.dispatchEvent(new Event("change", { bubbles: true }));
     });
@@ -401,12 +405,14 @@ function sichtbarkeitZeigen(st, meldung = "") {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const knopf = form.querySelector(".knopf.primaer"); knopf.disabled = true;
-    const bereiche = [...form.querySelectorAll('input[type="checkbox"]:not(:checked)')].map((c) => c.name);
+    const bereiche = [...form.querySelectorAll('input[type="checkbox"]:not(.vs-eth):not(:checked)')].map((c) => c.name);
+    if (form.querySelector(".vs-eth").checked) bereiche.push("nur-eth");
     const r = await api("/admin/sperre", { method: "POST", body: JSON.stringify({ bereiche, text: form.elements.text.value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
     if (!r || !r.ok) { knopf.disabled = false; form.querySelector(".vi-meldung").textContent = "Speichern fehlgeschlagen."; return; }
     const j = await r.json();
     try { localStorage.setItem("p1-sperre", JSON.stringify({ bereiche: j.bereiche, text: j.text, zeit: j.zeit })); } catch {}
-    sichtbarkeitZeigen(j, j.bereiche.length ? `Gespeichert: ${j.bereiche.length} Bereich${j.bereiche.length > 1 ? "e" : ""} ausgeblendet.` : "Gespeichert: Alles ist sichtbar.");
+    const n = j.bereiche.filter((b) => b !== "nur-eth").length, eth = j.bereiche.includes("nur-eth") ? " Zugang nur mit ETH-Login." : "";
+    sichtbarkeitZeigen(j, (n ? `Gespeichert: ${n} Bereich${n > 1 ? "e" : ""} ausgeblendet.` : "Gespeichert: Alle Bereiche sichtbar.") + eth);
   });
 }
 
