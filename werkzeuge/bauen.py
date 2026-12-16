@@ -87,6 +87,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <meta name="description" content="{html.escape(beschreibung)}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){{var d=document.documentElement,e={{}},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{{}}}}catch(x){{}}function an(){{d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}}window.p1Einst=function(n){{if(n)e=n;an()}};an();m.addEventListener("change",function(){{an();dispatchEvent(new Event("p1-design"))}});if(e.statistik!="aus"){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}}');document.head.appendChild(b)}}}})();</script>
+<script>/* Ausgeblendete Bereiche: Abfrage sofort starten, Inhalt bis zur Antwort verbergen (höchstens 1.5 s) */(function(){{var d=document.documentElement,c=null,a=false,v=false;try{{c=JSON.parse(localStorage.getItem("p1-sperre"));var k=JSON.parse(localStorage.getItem("p1-konto"));a=!!(k&&k.admin)||!!localStorage.getItem("p1-verwaltung");v=sessionStorage.getItem("p1-sperre-vorschau")=="1"}}catch(x){{}}window.p1Sperre=fetch("https://rueckmeldung.physik1.workers.dev/sperre").then(function(r){{return r.json()}}).catch(function(){{return null}});if((!a||v)&&(!c||(c.bereiche&&c.bereiche.length))){{d.setAttribute("data-sperre-warten","");setTimeout(function(){{d.removeAttribute("data-sperre-warten")}},1500)}}}})();</script>
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script defer src="{KATEX}/katex.min.js"></script>
@@ -95,6 +96,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <script type="module" src="assets/statistik.js"></script>
 <script type="module" src="assets/konto.js"></script>
 <script type="module" src="assets/einstellungen.js"></script>
+<script type="module" src="assets/sperre.js"></script>
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
@@ -276,7 +278,7 @@ def kapitelseite(i: int) -> str:
                 f'<p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> {kap_marke(nr)}</p>\n'
                 f'<h1>{knr}{name}</h1>\n'
                 f'<p class="kk-lead">{lead}</p>\n'
-                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span>{len(fragen)} Aufgaben</span><span>{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Ergänzung", "den Werkzeugen")} ›</a>{skript_pdf_link(nr)}</p>\n'
+                f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span class="kk-fragen">{len(fragen)} Aufgaben</span><span class="kk-sims">{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Ergänzung", "den Werkzeugen")} ›</a>{skript_pdf_link(nr)}</p>\n'
                 f'{fbalken}\n'
                 f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
                 f'</header>\n' + kernideen(nr))
@@ -688,12 +690,13 @@ def verwaltung() -> str:
 <div class="vw-steuer" hidden><div class="vw-seg" role="group" aria-label="Zeitraum">
 <button type="button" data-tage="1">24 h</button><button type="button" data-tage="7">7 Tage</button><button type="button" data-tage="30" class="aktiv">30 Tage</button><button type="button" data-tage="90">90 Tage</button><button type="button" data-tage="365">1 Jahr</button></div>
 <button type="button" class="knopf vw-neu">Aktualisieren</button></div></header>
-<nav class="vw-reiter" hidden><button type="button" class="aktiv" data-reiter="statistik">Statistik</button><button type="button" data-reiter="meldungen">Rückmeldungen und Issues</button><button type="button" data-reiter="forum">Forum</button><button type="button" data-reiter="admins">Admins</button></nav>
+<nav class="vw-reiter" hidden><button type="button" class="aktiv" data-reiter="statistik">Statistik</button><button type="button" data-reiter="meldungen">Rückmeldungen und Issues</button><button type="button" data-reiter="forum">Forum</button><button type="button" data-reiter="admins">Admins</button><button type="button" data-reiter="sichtbarkeit">Sichtbarkeit</button></nav>
 <div class="vw-zugang" hidden></div>
 <div class="vw-statistik" data-teil="statistik"></div>
 <div class="vw-meldungen" data-teil="meldungen" hidden></div>
 <div class="vw-forum" data-teil="forum" hidden></div>
 <div class="vw-admins" data-teil="admins" hidden></div>
+<div class="vw-sichtbarkeit" data-teil="sichtbarkeit" hidden></div>
 </div>
 <script type="module" src="assets/verwaltung.js"></script>"""
     k = kopf("Verwaltung · Physik I", "Verwaltung", None).replace('<meta name="description"', '<meta name="robots" content="noindex, nofollow">\n<meta name="description"', 1)
@@ -745,7 +748,7 @@ def versionieren() -> None:
     for imp in ("verwaltung.js", "einstellungen.js", "forum.js"):
         vw = WURZEL / "assets" / imp
         vw.write_text(re.sub(r'from "\./konto\.js(\?v=\w+)?"', f'from "./konto.js?v={h("konto.js")}"', vw.read_text(encoding="utf-8")), encoding="utf-8")
-    namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js", "forum.js"]
+    namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js", "forum.js", "sperre.js"]
     for datei in WURZEL.glob("*.html"):
         t = datei.read_text(encoding="utf-8")
         for n in namen:

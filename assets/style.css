@@ -2077,3 +2077,55 @@ details.konto-andere > summary::before { content: none !important; display: none
 .startseite .hw-knoepfe .knopf { font: 600 15px var(--sans); padding: 10px 18px; border-radius: 999px; }
 .sk-text > p.sk-hinweis { font-size: 14px; line-height: 1.5; color: var(--text-3); margin: 14px 0 0; }
 .sk-hinweis a { color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Ausgeblendete Bereiche (sperre.js, Verwaltung → Sichtbarkeit) ---------- */
+[data-gesperrt] { display: none !important; }
+html[data-sperre-warten] body > :not(.kopf):not(.nav-schleier):not(dialog) { visibility: hidden; }
+a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
+.sperr-leiste { background: var(--flaeche); border-bottom: 1px solid var(--linie); font: 13.5px/1.45 var(--sans); color: var(--text-2); }
+.sperr-leiste .sl-innen { max-width: 1280px; margin: 0 auto; padding: 9px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.sperr-leiste .sl-marke { font-weight: 650; font-size: 12px; letter-spacing: .02em; color: var(--akzent); background: var(--akzent-hell); border-radius: 980px; padding: 2px 10px; }
+.sperr-leiste.vorschau .sl-marke { color: var(--tipp); background: var(--tipp-hell); }
+.sperr-leiste .sl-text { flex: 1 1 320px; min-width: 0; }
+.sperr-leiste .sl-text b { color: var(--text); font-weight: 600; }
+.sperr-leiste .sl-knoepfe { display: flex; gap: 16px; align-items: center; }
+.sperr-leiste .sl-wechsel { font: 600 13.5px var(--sans); color: var(--akzent); background: none; border: 0; padding: 0; cursor: pointer; }
+.sperr-leiste a { font-weight: 600; }
+.sperr-seite { max-width: 640px; margin: 0 auto; padding: 96px 24px 120px; }
+.sperr-karte { border: 1px solid var(--linie); border-radius: 24px; padding: 40px 44px; background: var(--papier); }
+.sperr-karte .sperr-kz { color: var(--text-3); font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.sperr-karte h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 14px; }
+.sperr-karte p { color: var(--text-2); margin: 0 0 8px; }
+.sperr-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px !important; }
+.sperr-knoepfe .knopf { text-decoration: none; }
+.startseite .sperr-hinweis { margin: 28px auto 0; max-width: 720px; padding: 16px 22px; border-radius: 16px; background: var(--flaeche); color: var(--text); font-size: 16px; text-align: center; }
+@media (max-width: 640px) {
+  .sperr-leiste .sl-innen { padding: 8px 16px; }
+  .sperr-seite { padding: 48px 16px 80px; }
+  .sperr-karte { padding: 28px 22px; border-radius: 18px; }
+  .sperr-karte h1 { font-size: 24px; }
+}
+/* Verwaltung → Sichtbarkeit */
+.vw-sicht-gruppe { border-top: 1px solid var(--linie); padding: 14px 0 6px; }
+.vw-sicht-gruppe:first-of-type { border-top: 0; padding-top: 0; }
+.vw-sicht-gruppe h3 { font-size: 13px; font-weight: 650; color: var(--text-3); text-transform: none; margin: 0 0 6px; letter-spacing: 0; }
+.vw-sicht-zeile { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; cursor: pointer; font-size: 14.5px; }
+.vw-sicht-zeile small { display: block; color: var(--text-3); font-size: 12.5px; }
+.vw-sicht-zeile input { appearance: none; -webkit-appearance: none; flex: none; width: 42px; height: 25px; border-radius: 980px; background: var(--linie-2); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+.vw-sicht-zeile input::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.vw-sicht-zeile input:checked { background: #e08a2c; }
+.vw-sicht-zeile input:checked::after { transform: translateX(17px); }
+.vw-sicht-zeile input:focus-visible { outline: 3px solid color-mix(in srgb, var(--akzent) 35%, transparent); outline-offset: 2px; }
+.vw-sicht-zeile .vs-zustand { font-size: 12.5px; color: var(--text-3); margin-left: auto; white-space: nowrap; }
+.vw-sicht-zeile.zu .vs-zustand { color: #c26a12; font-weight: 600; }
+.vw-sicht-vorlagen { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.vw-sicht textarea { font: 15px/1.5 var(--sans); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); width: 100%; box-sizing: border-box; resize: vertical; }
+.vw-sicht textarea:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akzent) 18%, transparent); }
+.vw-sicht .rm-fuss { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.vw-sicht ol { margin: 6px 0 0; padding-left: 20px; color: var(--text-2); font-size: 14px; }
+.vw-sicht ol li { margin: 4px 0; }
+.vw-sicht .knopf.leise { background: var(--flaeche); color: var(--text); text-decoration: none; }
+.vw-sicht .knopf.leise:hover { background: var(--flaeche-2); }
+.vw-reiter { overflow-x: auto; scrollbar-width: none; }
+.vw-reiter::-webkit-scrollbar { display: none; }
+.vw-reiter button { white-space: nowrap; flex: none; }

@@ -120,7 +120,7 @@ async function laden() {
   $(".vw-zugang").hidden = true; $(".vw-steuer").hidden = $(".vw-reiter").hidden = false;
   if (!Object.keys(fragenText).length) fragenText = await fetch("assets/fragen.json").then((x) => x.json()).catch(() => ({}));
   statistikZeigen();
-  const ziel = (location.hash.match(/^#(admins|forum|meldungen)$/) || [])[1];
+  const ziel = (location.hash.match(/^#(admins|forum|meldungen|sichtbarkeit)$/) || [])[1];
   if (ziel) wurzel.querySelector(`[data-reiter="${ziel}"]`)?.click();
 }
 
@@ -319,6 +319,69 @@ async function adminsLaden() {
 }
 function alertText(t) { const p = document.createElement("p"); p.className = "vw-warn"; p.textContent = t; $(".vw-admins").prepend(p); }
 
+// ---------- Sichtbarkeit: Bereiche für Besucher ausblenden ----------
+const SICHT = [
+  ["Kapitel", [["kap-einfuehrung", "1 Einführung"], ["kap-kinematik", "2 Kinematik"], ["kap-dynamik", "3 Dynamik"],
+    ["kap-erhaltungsgroessen", "4 Erhaltungsgrössen"], ["kap-starre-koerper", "5 Starre Körper"], ["kap-schwingungen", "6 Schwingungen"],
+    ["kap-thermodynamik", "7 Thermodynamik"], ["mathematik", "M Mathematische Werkzeuge"]]],
+  ["Inhalte auf allen Seiten", [["simulationen", "Simulationen", "In den Kapiteln und die Galerie auf der Startseite"],
+    ["fragen", "Kontrollfragen und Übungsaufgaben", "Mit Fortschrittsanzeige und Prüfungsvorbereitung"]]],
+  ["Weitere Seiten", [["formelsammlung", "Formelsammlung", "Auch die Grundgleichungen auf der Startseite"],
+    ["skript", "Skript-PDF", "Download, Kapitel-PDFs und Rückmeldung zum Skript"], ["forum", "Forum"]]],
+];
+const NUR_SKRIPT = ["kap-einfuehrung", "kap-kinematik", "kap-dynamik", "kap-erhaltungsgroessen", "kap-starre-koerper", "kap-schwingungen",
+  "kap-thermodynamik", "mathematik", "simulationen", "fragen", "formelsammlung"];
+async function sichtbarkeitLaden() {
+  const box = $(".vw-sichtbarkeit");
+  if (!box.innerHTML) box.innerHTML = '<p class="vw-leer">Lade …</p>';
+  const r = await api("/admin/sperre").catch(() => null);
+  if (!r || !r.ok) { box.innerHTML = '<p class="vw-leer">Einstellung konnte nicht geladen werden.</p>'; return; }
+  sichtbarkeitZeigen(await r.json());
+}
+function sichtbarkeitZeigen(st, meldung = "") {
+  const box = $(".vw-sichtbarkeit"), zu = new Set(st.bereiche || []);
+  const stand = st.zeit ? `Zuletzt geändert ${zeit(st.zeit)}${st.von ? " von " + esc(st.von) : ""}.` : "Noch nie geändert: Alles ist sichtbar.";
+  box.innerHTML = `<div class="vw-raster">
+    ${karte("Für Besucher ausblenden", `<form class="vw-sicht">
+      <div class="vw-sicht-vorlagen"><button type="button" class="knopf leise vs-vorlage" data-vorlage="nur-skript">Nur Skript, Forum und Rückmeldung</button>
+      <button type="button" class="knopf leise vs-vorlage" data-vorlage="alles">Alles sichtbar</button></div>
+      ${SICHT.map(([titel, zeilen]) => `<div class="vw-sicht-gruppe"><h3>${titel}</h3>${zeilen.map(([id, name, erkl]) => `
+        <label class="vw-sicht-zeile${zu.has(id) ? " zu" : ""}"><span>${esc(name)}${erkl ? `<small>${esc(erkl)}</small>` : ""}</span>
+        <span class="vs-zustand">${zu.has(id) ? "ausgeblendet" : "sichtbar"}</span><input type="checkbox" name="${id}" role="switch"${zu.has(id) ? " checked" : ""} aria-label="${esc(name)} ausblenden"></label>`).join("")}</div>`).join("")}
+      <label class="rm-feld"><span>Hinweis für Besucher (freiwillig)</span><textarea name="text" rows="2" maxlength="300" placeholder="Zum Beispiel: Die Lernseiten werden zurzeit überarbeitet. Das Skript steht weiterhin als PDF zur Verfügung.">${esc(st.text || "")}</textarea></label>
+      <div class="rm-fuss"><button class="knopf primaer">Speichern</button><a class="knopf leise" href="index.html" data-vorschau>Besucheransicht öffnen</a><span class="vi-meldung" role="status">${esc(meldung)}</span></div>
+      <p class="vw-notiz">${stand}</p></form>`)}
+    ${karte("So funktioniert es", `<ol>
+      <li>Ausgeblendete Bereiche verschwinden für Besucher aus Navigation, Startseite und Fusszeile. Wer eine ausgeblendete Seite direkt aufruft, sieht einen kurzen Hinweis mit Links zur Startseite, zum Skript und zum Forum.</li>
+      <li>Admins sehen weiterhin alles. Oben auf jeder Seite steht dann eine Leiste mit den ausgeblendeten Bereichen; «Als Besucher ansehen» zeigt die Website so, wie Besucher sie sehen (nur im aktuellen Tab).</li>
+      <li>Die Änderung gilt sofort nach dem Speichern, ohne neuen Upload. Die Rückmeldung bleibt immer erreichbar.</li>
+      <li>Es ist ein Ausblenden, kein Zugriffsschutz: Die Seiten liegen öffentlich auf GitHub, wer den Quellcode kennt, findet die Inhalte weiterhin.</li></ol>`)}
+  </div>`;
+  const form = box.querySelector("form");
+  form.addEventListener("change", (e) => {
+    const l = e.target.closest(".vw-sicht-zeile"); if (!l) return;
+    l.classList.toggle("zu", e.target.checked); l.querySelector(".vs-zustand").textContent = e.target.checked ? "ausgeblendet" : "sichtbar";
+    form.querySelector(".vi-meldung").textContent = "Noch nicht gespeichert.";
+  });
+  form.querySelectorAll(".vs-vorlage").forEach((b) => b.addEventListener("click", () => {
+    form.querySelectorAll('input[type="checkbox"]').forEach((c) => {
+      c.checked = b.dataset.vorlage === "nur-skript" && NUR_SKRIPT.includes(c.name);
+      c.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }));
+  form.querySelector("[data-vorschau]").addEventListener("click", () => { try { sessionStorage.setItem("p1-sperre-vorschau", "1"); } catch {} });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const knopf = form.querySelector(".knopf.primaer"); knopf.disabled = true;
+    const bereiche = [...form.querySelectorAll('input[type="checkbox"]:checked')].map((c) => c.name);
+    const r = await api("/admin/sperre", { method: "POST", body: JSON.stringify({ bereiche, text: form.elements.text.value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+    if (!r || !r.ok) { knopf.disabled = false; form.querySelector(".vi-meldung").textContent = "Speichern fehlgeschlagen."; return; }
+    const j = await r.json();
+    try { localStorage.setItem("p1-sperre", JSON.stringify({ bereiche: j.bereiche, text: j.text, zeit: j.zeit })); } catch {}
+    sichtbarkeitZeigen(j, j.bereiche.length ? `Gespeichert: ${j.bereiche.length} Bereich${j.bereiche.length > 1 ? "e" : ""} ausgeblendet.` : "Gespeichert: Alles ist sichtbar.");
+  });
+}
+
 // ---------- Forum-Moderation ----------
 async function forumLaden() {
   const box = $(".vw-forum");
@@ -394,6 +457,7 @@ wurzel.addEventListener("click", (e) => {
     if (b.dataset.reiter === "meldungen") meldungenLaden();
     if (b.dataset.reiter === "admins") adminsLaden();
     if (b.dataset.reiter === "forum") forumLaden();
+    if (b.dataset.reiter === "sichtbarkeit") sichtbarkeitLaden();
   }
   else if (b.classList.contains("fa-akt")) forumAktion(b);
   else if (b.classList.contains("fb-akt")) bereichAktion(b);

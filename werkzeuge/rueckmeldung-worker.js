@@ -17,6 +17,8 @@
 //   POST /forum/b, /forum/b/ID/antwort   schreiben (angemeldet, Pseudonym, Vorprüfung, Bremse)
 //   POST /forum/hilfreich|loesung|melden|loeschen|ich   Bewertung, Lösung, Meldung, Löschen, Pseudonym
 //   GET|POST /admin/forum                Meldungen prüfen, verwerfen, Autor sperren
+//   GET /sperre              öffentlich: für Besucher ausgeblendete Bereiche der Website
+//   POST /admin/sperre {bereiche, text}   Admins legen fest, welche Bereiche ausgeblendet sind
 //   POST /einloesen {code}   angemeldetes Konto nimmt eine Admin-Einladung an (einmalig, 7 Tage gültig)
 //
 // Bindungen: DB (D1 «physik1»). Secrets: GITHUB_TOKEN (klassisch, public_repo),
@@ -66,6 +68,7 @@ async function schema(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS forum_a_beitrag ON forum_antworten(beitrag)"),
     db.prepare("CREATE TABLE IF NOT EXISTS forum_stimmen (sub TEXT, art TEXT, ziel INTEGER, PRIMARY KEY (sub, art, ziel))"),
     db.prepare("CREATE TABLE IF NOT EXISTS forum_bereiche (slug TEXT PRIMARY KEY, titel TEXT, beschreibung TEXT, reihenfolge INTEGER, nur_admin INTEGER DEFAULT 0, stimme TEXT)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS sperre (id INTEGER PRIMARY KEY CHECK (id = 1), bereiche TEXT, text TEXT, zeit INTEGER, von TEXT)"),
     db.prepare("CREATE TABLE IF NOT EXISTS forum_meldungen (id INTEGER PRIMARY KEY AUTOINCREMENT, art TEXT, ziel INTEGER, grund TEXT, sub TEXT, erstellt INTEGER, erledigt INTEGER DEFAULT 0, UNIQUE (art, ziel, sub))"),
   ]);
   const nb = await db.prepare("SELECT COUNT(*) AS n FROM forum_bereiche").first();
@@ -158,6 +161,17 @@ async function istAdmin(req, env) {
   if (key && (await sha256(key)) === ADMIN_HASH) return true;
   const n = await nutzerVon(req, env);
   return !!(n && n.admin);
+}
+
+// ---------- Bereiche sperren ----------
+// Ausblenden, keine echte Zugangssperre: Die Seiten liegen öffentlich auf GitHub Pages.
+// Standard (keine Zeile in der Tabelle): nichts gesperrt.
+const SPERR_BEREICHE = ["kap-einfuehrung", "kap-kinematik", "kap-dynamik", "kap-erhaltungsgroessen", "kap-starre-koerper",
+  "kap-schwingungen", "kap-thermodynamik", "mathematik", "simulationen", "fragen", "formelsammlung", "skript", "forum"];
+async function sperreLesen(env) {
+  const z = await env.DB.prepare("SELECT bereiche, text, zeit, von FROM sperre WHERE id = 1").first();
+  let bereiche = []; try { bereiche = JSON.parse(z?.bereiche || "[]").filter((b) => SPERR_BEREICHE.includes(b)); } catch {}
+  return { bereiche, text: z?.text || "", zeit: z?.zeit || 0, von: z?.von || "" };
 }
 
 // ---------- Ereignisse ----------
@@ -918,6 +932,10 @@ export default {
 
       const nutzer = await nutzerVon(req, env);
       if (pfad === "/ich" && req.method === "GET") return antwort(200, { ok: !!nutzer, admin: !!nutzer?.admin }, cors);
+      if (pfad === "/sperre" && req.method === "GET") {
+        const { bereiche, text, zeit } = await sperreLesen(env);
+        return antwort(200, { ok: true, bereiche, text, zeit }, { ...cors, "Cache-Control": "no-store" });
+      }
       if (pfad === "/abmelden" && req.method === "POST") {
         const m = (req.headers.get("Authorization") || "").match(/^Bearer ([0-9a-f]{64})$/);
         if (m) await env.DB.prepare("DELETE FROM sitzungen WHERE hash = ?").bind(await sha256(m[1])).run();
@@ -1103,6 +1121,16 @@ export default {
           const fehler = await adminNameSetzen(env, z.sub, d.name, d.rolle);
           if (fehler) return antwort(422, { ok: false, fehler }, cors);
           return antwort(200, { ok: true }, cors);
+        }
+        if (pfad === "/admin/sperre") {
+          if (req.method === "POST") {
+            const d = await req.json().catch(() => ({}));
+            const bereiche = [...new Set((Array.isArray(d.bereiche) ? d.bereiche : []).map(String))].filter((b) => SPERR_BEREICHE.includes(b));
+            const von = nutzer?.admin ? (nutzer.pseudonym || "Admin") : "Verwaltungsschlüssel";
+            await env.DB.prepare("INSERT INTO sperre (id, bereiche, text, zeit, von) VALUES (1, ?1, ?2, ?3, ?4) ON CONFLICT(id) DO UPDATE SET bereiche = ?1, text = ?2, zeit = ?3, von = ?4")
+              .bind(JSON.stringify(bereiche), kurz(d.text, 300).replace(/[<>]/g, ""), Date.now(), kurz(von, 60)).run();
+          }
+          return antwort(200, { ok: true, ...(await sperreLesen(env)), moeglich: SPERR_BEREICHE }, cors);
         }
         if (pfad === "/admin/notiz" && req.method === "POST") {
           const d = await req.json().catch(() => ({}));

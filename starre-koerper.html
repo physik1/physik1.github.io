@@ -14,14 +14,16 @@
 <meta property="og:locale" content="de_CH">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>/* Einstellungen vor dem ersten Zeichnen anwenden */(function(){var d=document.documentElement,e={},m=matchMedia("(prefers-color-scheme: dark)"),r=matchMedia("(prefers-reduced-motion: reduce)");try{e=JSON.parse(localStorage.getItem("p1-einstellungen"))||{}}catch(x){}function an(){d.toggleAttribute("data-dunkel",e.design=="dunkel"||(e.design!="hell"&&m.matches));d.toggleAttribute("data-ruhig",e.bewegung=="reduziert"||r.matches);if(e.schrift=="gross"||e.schrift=="sehr-gross")d.setAttribute("data-schrift",e.schrift);else d.removeAttribute("data-schrift")}window.p1Einst=function(n){if(n)e=n;an()};an();m.addEventListener("change",function(){an();dispatchEvent(new Event("p1-design"))});if(e.statistik!="aus"){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "dfbb563fdbab43fb80fe500fa1ead89a"}');document.head.appendChild(b)}})();</script>
+<script>/* Ausgeblendete Bereiche: Abfrage sofort starten, Inhalt bis zur Antwort verbergen (höchstens 1.5 s) */(function(){var d=document.documentElement,c=null,a=false,v=false;try{c=JSON.parse(localStorage.getItem("p1-sperre"));var k=JSON.parse(localStorage.getItem("p1-konto"));a=!!(k&&k.admin)||!!localStorage.getItem("p1-verwaltung");v=sessionStorage.getItem("p1-sperre-vorschau")=="1"}catch(x){}window.p1Sperre=fetch("https://rueckmeldung.physik1.workers.dev/sperre").then(function(r){return r.json()}).catch(function(){return null});if((!a||v)&&(!c||(c.bereiche&&c.bereiche.length))){d.setAttribute("data-sperre-warten","");setTimeout(function(){d.removeAttribute("data-sperre-warten")},1500)}})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=cb57f950">
+<link rel="stylesheet" href="assets/style.css?v=79350cc7">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 <script type="module" src="assets/main.js?v=8027b6f2"></script>
 <script type="module" src="assets/statistik.js?v=b2a33403"></script>
 <script type="module" src="assets/konto.js?v=d03158c7"></script>
 <script type="module" src="assets/einstellungen.js?v=97199511"></script>
+<script type="module" src="assets/sperre.js?v=52d2ec81"></script>
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
@@ -63,7 +65,7 @@
 <p class="pfad"><a href="index.html">Physik I</a> <span aria-hidden="true">›</span> Kapitel 5</p>
 <h1><span class="knr">5</span>Starre Körper</h1>
 <p class="kk-lead">Ein starrer Körper ist ein System von Massenpunkten mit festen Abständen. Er kann sich verschieben und drehen. Wie er auf Kräfte reagiert, hängt davon ab, wo sie angreifen und wie seine Masse verteilt ist.</p>
-<p class="kk-meta"><span>8 Abschnitte</span><span>25 Aufgaben</span><span>6 Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel=5">Formeln zu Kapitel 5 ›</a><a class="kk-formeln kk-pdf" href="skript/kapitel/kapitel-5.pdf" target="_blank" rel="noopener">Skript-Kapitel 5 als PDF ›</a></p>
+<p class="kk-meta"><span>8 Abschnitte</span><span class="kk-fragen">25 Aufgaben</span><span class="kk-sims">6 Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel=5">Formeln zu Kapitel 5 ›</a><a class="kk-formeln kk-pdf" href="skript/kapitel/kapitel-5.pdf" target="_blank" rel="noopener">Skript-Kapitel 5 als PDF ›</a></p>
 <div class="fortschritt" data-kapitel-fragen="k5-z1 k5-1 k5-z2 k5-z3 k5-2 k5-3 k5-z4 k5-z5 k5-4 ue5-1a ue5-1b ue5-2a ue5-2b ue5-2c ue5-3a ue5-3b ue5-4b ue5-5a ue5-5b ue5-6a ue5-6b ue5-7a ue5-8a ue5-8b ue5-8c"><div class="fb"><i></i></div><span class="ft"></span></div>
 <div class="kk-liste"><div class="kk-titel">Inhalt</div><ol class="kk-abschnitte">
 <li data-ziel="schwerpunkt"><a href="#schwerpunkt"><span class="nr">5.1</span><span class="t">Schwerpunkt</span><span class="haken" aria-label="gelöst">✓</span></a></li>
