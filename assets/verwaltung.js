@@ -333,6 +333,7 @@ const NUR_SKRIPT = ["kap-einfuehrung", "kap-kinematik", "kap-dynamik", "kap-erha
   "kap-thermodynamik", "mathematik", "simulationen", "fragen", "formelsammlung"];
 const HINWEISE = [
   ["Überarbeitung", "Dieser Teil der Website wird zurzeit überarbeitet und ist bald wieder verfügbar. Das Skript steht weiterhin als PDF zur Verfügung."],
+  ["Im Aufbau", "Dieser Teil der Website befindet sich noch im Aufbau und wird freigeschaltet, sobald er fertig ist. Das Skript steht bereits als PDF zur Verfügung."],
   ["Schrittweise Freigabe", "Weitere Inhalte werden schrittweise freigeschaltet. Bis dahin steht das Skript als PDF zur Verfügung."],
   ["Vorübergehend ausgeblendet", "Ein Teil der Inhalte ist vorübergehend ausgeblendet. Das Skript als PDF, das Forum und die Rückmeldung bleiben verfügbar."],
   ["Kein Hinweis", ""],
