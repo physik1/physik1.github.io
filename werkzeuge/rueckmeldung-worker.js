@@ -11,7 +11,7 @@
 //   GET /ich               Anmeldestatus (admin ja/nein)
 //   POST /admin/beanspruchen  angemeldetes Konto mit Verwaltungsschlüssel zum Admin machen
 //   GET /admin/statistik?tage=N, GET /admin/issues   nur für Admins
-//   GET /admin/admins, POST /admin/einladung {notiz}, POST /admin/entziehen {sub}   Admins verwalten
+//   GET /admin/admins, POST /admin/einladung {notiz}, POST /admin/entziehen {sub}, POST /admin/hauptuebertragen {sub}   Admins verwalten
 //   POST /admin/issue {quelle, nr, aktion: schliessen|oeffnen|loeschen}   Rückmeldung bearbeiten
 //   GET /forum, GET /forum/b/ID          Forum lesen (öffentlich)
 //   POST /forum/b, /forum/b/ID/antwort   schreiben (angemeldet, Pseudonym, Vorprüfung, Bremse)
@@ -969,7 +969,7 @@ export default {
           return antwort(200, { ok: true, daten: {}, admin: !!nutzer.admin }, cors);
         }
         if (req.method === "DELETE" && pfad === "/konto") {
-      if (nutzer.admin) return antwort(409, { ok: false, fehler: "Als Admin zuerst die Admin-Rechte abgeben (Verwaltung → Admins), dann lässt sich das Konto löschen." }, cors);
+      if (nutzer.admin) return antwort(409, { ok: false, fehler: nutzer.haupt ? "Als Hauptadmin zuerst die Hauptadmin-Rolle an einen anderen Admin übertragen und dann die Admin-Rechte abgeben (Verwaltung → Admins). Danach lässt sich das Konto löschen." : "Als Admin zuerst die Admin-Rechte abgeben (Verwaltung → Admins), dann lässt sich das Konto löschen." }, cors);
           await env.DB.batch([
             env.DB.prepare("DELETE FROM fortschritt WHERE sub = ?").bind(nutzer.sub),
             env.DB.prepare("DELETE FROM einstellungen WHERE sub = ?").bind(nutzer.sub),
@@ -1098,7 +1098,7 @@ export default {
           const d = await req.json().catch(() => ({}));
           const ziel = kurz(d.sub, 64), schluessel = await schluesselOk(req) || !!nutzer?.haupt;
           const zh = await env.DB.prepare("SELECT haupt FROM nutzer WHERE sub = ?").bind(ziel).first();
-          if (zh?.haupt) return antwort(403, { ok: false, fehler: "Dem Hauptadmin lassen sich die Rechte nicht entziehen (nur über den Notfallzugang auf GitHub)." }, cors);
+          if (zh?.haupt) return antwort(403, { ok: false, fehler: ziel === nutzer?.sub ? "Zuerst die Hauptadmin-Rolle an einen anderen Admin übertragen, dann lassen sich die eigenen Rechte abgeben." : "Dem Hauptadmin lassen sich die Rechte nicht entziehen. Er kann die Rolle selbst übertragen (oder über den Notfallzugang auf GitHub)." }, cors);
           if (ziel !== nutzer?.sub && !schluessel) return antwort(403, { ok: false, fehler: "Anderen Admins kann nur der Hauptadmin die Rechte entziehen." }, cors);
           const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE admin = 1").first();
           if ((n?.n || 0) <= 1 && !schluessel) return antwort(409, { ok: false, fehler: "Mindestens ein Admin muss bleiben" }, cors);
@@ -1108,6 +1108,21 @@ export default {
       env.DB.prepare("UPDATE forum_antworten SET rolle = NULL WHERE autor = ?").bind(ziel),
     ]);
           await pseudonym(env, { sub: ziel }, true);
+          return antwort(200, { ok: true }, cors);
+        }
+        // Hauptadmin-Rolle übertragen: nur der Hauptadmin selbst (oder der Verwaltungsschlüssel).
+        // Es gibt danach immer genau einen Hauptadmin.
+        if (pfad === "/admin/hauptuebertragen" && req.method === "POST") {
+          const d = await req.json().catch(() => ({}));
+          if (!nutzer?.haupt && !(await schluesselOk(req))) return antwort(403, { ok: false, fehler: "Nur der Hauptadmin kann die Rolle übertragen." }, cors);
+          const ziel = kurz(d.sub, 64);
+          const z = await env.DB.prepare("SELECT sub, haupt FROM nutzer WHERE sub = ? AND admin = 1").bind(ziel).first();
+          if (!z) return antwort(404, { ok: false, fehler: "Admin nicht gefunden" }, cors);
+          if (z.haupt) return antwort(200, { ok: true }, cors);
+          await env.DB.batch([
+            env.DB.prepare("UPDATE nutzer SET haupt = 1 WHERE sub = ? AND admin = 1").bind(z.sub),
+            env.DB.prepare("UPDATE nutzer SET haupt = 0 WHERE sub != ?").bind(z.sub),
+          ]);
           return antwort(200, { ok: true }, cors);
         }
         if (pfad === "/admin/forumname" && req.method === "POST") {
