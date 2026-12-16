@@ -2113,7 +2113,7 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-zeile small { display: block; color: var(--text-3); font-size: 12.5px; }
 .vw-sicht-zeile input { appearance: none; -webkit-appearance: none; flex: none; width: 42px; height: 25px; border-radius: 980px; background: var(--linie-2); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
 .vw-sicht-zeile input::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
-.vw-sicht-zeile input:checked { background: #e08a2c; }
+.vw-sicht-zeile input:checked { background: #34c759; }
 .vw-sicht-zeile input:checked::after { transform: translateX(17px); }
 .vw-sicht-zeile input:focus-visible { outline: 3px solid color-mix(in srgb, var(--akzent) 35%, transparent); outline-offset: 2px; }
 .vw-sicht-zeile .vs-zustand { font-size: 12.5px; color: var(--text-3); margin-left: auto; white-space: nowrap; }

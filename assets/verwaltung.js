@@ -342,12 +342,12 @@ function sichtbarkeitZeigen(st, meldung = "") {
   const box = $(".vw-sichtbarkeit"), zu = new Set(st.bereiche || []);
   const stand = st.zeit ? `Zuletzt geändert ${zeit(st.zeit)}${st.von ? " von " + esc(st.von) : ""}.` : "Noch nie geändert: Alles ist sichtbar.";
   box.innerHTML = `<div class="vw-raster">
-    ${karte("Für Besucher ausblenden", `<form class="vw-sicht">
+    ${karte("Für Besucher sichtbar", `<form class="vw-sicht">
       <div class="vw-sicht-vorlagen"><button type="button" class="knopf leise vs-vorlage" data-vorlage="nur-skript">Nur Skript, Forum und Rückmeldung</button>
       <button type="button" class="knopf leise vs-vorlage" data-vorlage="alles">Alles sichtbar</button></div>
       ${SICHT.map(([titel, zeilen]) => `<div class="vw-sicht-gruppe"><h3>${titel}</h3>${zeilen.map(([id, name, erkl]) => `
         <label class="vw-sicht-zeile${zu.has(id) ? " zu" : ""}"><span>${esc(name)}${erkl ? `<small>${esc(erkl)}</small>` : ""}</span>
-        <span class="vs-zustand">${zu.has(id) ? "ausgeblendet" : "sichtbar"}</span><input type="checkbox" name="${id}" role="switch"${zu.has(id) ? " checked" : ""} aria-label="${esc(name)} ausblenden"></label>`).join("")}</div>`).join("")}
+        <span class="vs-zustand">${zu.has(id) ? "ausgeblendet" : "sichtbar"}</span><input type="checkbox" name="${id}" role="switch"${zu.has(id) ? "" : " checked"} aria-label="${esc(name)} sichtbar"></label>`).join("")}</div>`).join("")}
       <label class="rm-feld"><span>Hinweis für Besucher (freiwillig)</span><textarea name="text" rows="2" maxlength="300" placeholder="Zum Beispiel: Die Lernseiten werden zurzeit überarbeitet. Das Skript steht weiterhin als PDF zur Verfügung.">${esc(st.text || "")}</textarea></label>
       <div class="rm-fuss"><button class="knopf primaer">Speichern</button><a class="knopf leise" href="index.html" data-vorschau>Besucheransicht öffnen</a><span class="vi-meldung" role="status">${esc(meldung)}</span></div>
       <p class="vw-notiz">${stand}</p></form>`)}
@@ -360,12 +360,12 @@ function sichtbarkeitZeigen(st, meldung = "") {
   const form = box.querySelector("form");
   form.addEventListener("change", (e) => {
     const l = e.target.closest(".vw-sicht-zeile"); if (!l) return;
-    l.classList.toggle("zu", e.target.checked); l.querySelector(".vs-zustand").textContent = e.target.checked ? "ausgeblendet" : "sichtbar";
+    l.classList.toggle("zu", !e.target.checked); l.querySelector(".vs-zustand").textContent = e.target.checked ? "sichtbar" : "ausgeblendet";
     form.querySelector(".vi-meldung").textContent = "Noch nicht gespeichert.";
   });
   form.querySelectorAll(".vs-vorlage").forEach((b) => b.addEventListener("click", () => {
     form.querySelectorAll('input[type="checkbox"]').forEach((c) => {
-      c.checked = b.dataset.vorlage === "nur-skript" && NUR_SKRIPT.includes(c.name);
+      c.checked = !(b.dataset.vorlage === "nur-skript" && NUR_SKRIPT.includes(c.name));
       c.dispatchEvent(new Event("change", { bubbles: true }));
     });
   }));
@@ -373,7 +373,7 @@ function sichtbarkeitZeigen(st, meldung = "") {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const knopf = form.querySelector(".knopf.primaer"); knopf.disabled = true;
-    const bereiche = [...form.querySelectorAll('input[type="checkbox"]:checked')].map((c) => c.name);
+    const bereiche = [...form.querySelectorAll('input[type="checkbox"]:not(:checked)')].map((c) => c.name);
     const r = await api("/admin/sperre", { method: "POST", body: JSON.stringify({ bereiche, text: form.elements.text.value.trim() }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
     if (!r || !r.ok) { knopf.disabled = false; form.querySelector(".vi-meldung").textContent = "Speichern fehlgeschlagen."; return; }
     const j = await r.json();
