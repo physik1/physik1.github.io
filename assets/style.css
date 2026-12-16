@@ -2169,3 +2169,9 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-gruppe { border-top: 1px solid var(--linie); padding: 12px 0 4px; }
 .vw-sicht-gruppe:first-of-type { border-top: 0; }
 .vs-hinweis { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--linie); }
+/* Schalter etwas kürzer (Martin 16.12.) */
+.vw-sicht-zeile input { width: 56px; }
+.vw-sicht-zeile input::after { width: 34px; }
+.vw-sicht-zeile input:checked::after { transform: translateX(16px); }
+.vw-sicht-zeile input:active::after { width: 39px; }
+.vw-sicht-zeile input:checked:active::after { transform: translateX(11px); }
