@@ -346,8 +346,8 @@ function sichtbarkeitZeigen(st, meldung = "") {
       <div class="vw-sicht-vorlagen"><button type="button" class="knopf leise vs-vorlage" data-vorlage="nur-skript">Nur Skript, Forum und Rückmeldung</button>
       <button type="button" class="knopf leise vs-vorlage" data-vorlage="alles">Alles sichtbar</button></div>
       ${SICHT.map(([titel, zeilen]) => `<div class="vw-sicht-gruppe"><h3>${titel}</h3>${zeilen.map(([id, name, erkl]) => `
-        <label class="vw-sicht-zeile${zu.has(id) ? " zu" : ""}"><span>${esc(name)}${erkl ? `<small>${esc(erkl)}</small>` : ""}</span>
-        <span class="vs-zustand">${zu.has(id) ? "ausgeblendet" : "sichtbar"}</span><input type="checkbox" name="${id}" role="switch"${zu.has(id) ? "" : " checked"} aria-label="${esc(name)} sichtbar"></label>`).join("")}</div>`).join("")}
+        <div class="vs-eintrag"><label class="vw-sicht-zeile${zu.has(id) ? " zu" : ""}"><span>${esc(name)}</span>
+        <input type="checkbox" name="${id}" role="switch"${zu.has(id) ? "" : " checked"} aria-label="${esc(name)} sichtbar"></label>${erkl ? `<p class="vs-erkl">${esc(erkl)}</p>` : ""}</div>`).join("")}</div>`).join("")}
       <label class="rm-feld"><span>Hinweis für Besucher (freiwillig)</span><textarea name="text" rows="2" maxlength="300" placeholder="Zum Beispiel: Die Lernseiten werden zurzeit überarbeitet. Das Skript steht weiterhin als PDF zur Verfügung.">${esc(st.text || "")}</textarea></label>
       <div class="rm-fuss"><button class="knopf primaer">Speichern</button><a class="knopf leise" href="index.html" data-vorschau>Besucheransicht öffnen</a><span class="vi-meldung" role="status">${esc(meldung)}</span></div>
       <p class="vw-notiz">${stand}</p></form>`)}
@@ -360,7 +360,7 @@ function sichtbarkeitZeigen(st, meldung = "") {
   const form = box.querySelector("form");
   form.addEventListener("change", (e) => {
     const l = e.target.closest(".vw-sicht-zeile"); if (!l) return;
-    l.classList.toggle("zu", !e.target.checked); l.querySelector(".vs-zustand").textContent = e.target.checked ? "sichtbar" : "ausgeblendet";
+    l.classList.toggle("zu", !e.target.checked);
     form.querySelector(".vi-meldung").textContent = "Noch nicht gespeichert.";
   });
   form.querySelectorAll(".vs-vorlage").forEach((b) => b.addEventListener("click", () => {
