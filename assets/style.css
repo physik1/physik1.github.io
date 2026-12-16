@@ -2175,3 +2175,4 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-zeile input:checked::after { transform: translateX(16px); }
 .vw-sicht-zeile input:active::after { width: 39px; }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(11px); }
+.vs-feld[hidden] { display: none; }
