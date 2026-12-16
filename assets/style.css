@@ -2180,3 +2180,8 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-zeile input { width: 63px; }
 .vw-sicht-zeile input:checked::after { transform: translateX(23px); }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(18px); }
+/* Knopf einen halben Millimeter länger (Martin 16.12.) */
+.vw-sicht-zeile input::after { width: 37px; }
+.vw-sicht-zeile input:checked::after { transform: translateX(20px); }
+.vw-sicht-zeile input:active::after { width: 42px; }
+.vw-sicht-zeile input:checked:active::after { transform: translateX(15px); }
