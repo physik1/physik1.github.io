@@ -355,7 +355,7 @@ function sichtbarkeitZeigen(st, meldung = "") {
         <div class="vs-eintrag"><label class="vw-sicht-zeile${zu.has(id) ? " zu" : ""}"><span>${esc(name)}</span>
         <input type="checkbox" name="${id}" role="switch"${zu.has(id) ? "" : " checked"} aria-label="${esc(name)} sichtbar"></label>${erkl ? `<p class="vs-erkl">${esc(erkl)}</p>` : ""}</div>`).join("")}</div>`).join("")}
       <div class="vs-hinweis"><p class="vs-hinweis-titel">Hinweis für Besucher (freiwillig)</p>
-      <div class="vs-vorlagen" role="group" aria-label="Standardnachricht wählen">${HINWEISE.map(([n, t]) => `<button type="button" class="vs-chip${t === (st.text || "") ? " aktiv" : ""}" data-text="${esc(t)}">${esc(n)}</button>`).join("")}</div>
+      <div class="vs-vorlagen" role="group" aria-label="Standardnachricht wählen">${HINWEISE.map(([n, t]) => `<button type="button" class="vs-chip${t === (st.text || "") ? " aktiv" : ""}" data-text="${esc(t)}">${esc(n)}</button>`).join("")}<button type="button" class="vs-chip vs-eigen${st.text && !HINWEISE.some(([, t]) => t === st.text) ? " aktiv" : ""}">Eigener Text</button></div>
       <textarea name="text" rows="3" maxlength="300" aria-label="Hinweis für Besucher" placeholder="Standardnachricht wählen oder eigenen Text schreiben">${esc(st.text || "")}</textarea>
       <p class="vs-erkl">Erscheint auf der Startseite und auf ausgeblendeten Seiten, nur solange etwas ausgeblendet ist.</p></div>
       <div class="rm-fuss"><button class="knopf primaer">Speichern</button><a class="knopf leise" href="index.html" data-vorschau>Besucheransicht öffnen</a><span class="vi-meldung" role="status">${esc(meldung)}</span></div>
@@ -379,8 +379,16 @@ function sichtbarkeitZeigen(st, meldung = "") {
     });
   }));
   const feld = form.elements.text;
-  const chipsAbgleichen = () => form.querySelectorAll(".vs-chip").forEach((c) => c.classList.toggle("aktiv", c.dataset.text === feld.value.trim()));
-  form.querySelectorAll(".vs-chip").forEach((c) => c.addEventListener("click", () => {
+  const chipsAbgleichen = () => {
+    const t = feld.value.trim(), vorlage = HINWEISE.some(([, x]) => x === t);
+    form.querySelectorAll(".vs-chip").forEach((c) => c.classList.toggle("aktiv", c.classList.contains("vs-eigen") ? !!t && !vorlage : c.dataset.text === t));
+  };
+  form.querySelector(".vs-eigen").addEventListener("click", (e) => {
+    if (HINWEISE.some(([, x]) => x === feld.value.trim())) feld.value = "";
+    form.querySelectorAll(".vs-chip").forEach((c) => c.classList.toggle("aktiv", c === e.currentTarget));
+    feld.focus();
+  });
+  form.querySelectorAll(".vs-chip:not(.vs-eigen)").forEach((c) => c.addEventListener("click", () => {
     feld.value = c.dataset.text; chipsAbgleichen();
     form.querySelector(".vi-meldung").textContent = "Noch nicht gespeichert.";
   }));
