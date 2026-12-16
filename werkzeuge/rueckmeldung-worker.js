@@ -332,7 +332,7 @@ async function pseudonym(env, nutzer, neu = false) {
 }
 // Name und Rolle eines Admins: fest, nur über die Verwaltung (Einladung oder Verwaltungsschlüssel)
 async function adminNameSetzen(env, sub, name, rolle) {
-  const r = kurz(rolle, 30) || "Admin";
+  const r = kurz(String(rolle || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, "").replace(/\s+/g, " ").trim(), 30) || "Admin";
   if (NAME_SCHIMPF.some((w) => r.toLowerCase().includes(w))) return "Diese Rolle ist nicht zulässig.";
   const st = [
     env.DB.prepare("UPDATE nutzer SET rolle = ? WHERE sub = ?").bind(r, sub),
@@ -453,11 +453,12 @@ function personenname(p) {
   return (vor && nach) || (vor && initiale) || (nach && initiale) || w.filter((x) => VORNAMEN.has(x)).length >= 2;
 }
 function nameRegelwidrig(roh, admin = false) {
-  const p = String(roh || "").replace(/\s+/g, " ").trim();
+  // Steuerzeichen und unsichtbare Zeichen entfernen; Admins dürfen sonst alle Zeichen verwenden
+  const p = String(roh || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, "").replace(/\s+/g, " ").trim();
   if (p.length < 3 || p.length > (admin ? 48 : 24)) return ["", `Der Name muss 3 bis ${admin ? 48 : 24} Zeichen lang sein.`];
-  if (!/^[A-Za-zÄÖÜäöüÀ-ÿ][A-Za-zÄÖÜäöüÀ-ÿ0-9 ._-]*$/.test(p)) return ["", "Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich; am Anfang ein Buchstabe."];
+  if (!admin && !/^[A-Za-zÄÖÜäöüÀ-ÿ][A-Za-zÄÖÜäöüÀ-ÿ0-9 ._-]*$/.test(p)) return ["", "Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich; am Anfang ein Buchstabe."];
   if (!admin && (/[ ._-]{2}/.test(p) || /[ ._-]$/.test(p))) return ["", "Keine doppelten oder abschliessenden Satzzeichen."];
-  if (/\d{5}/.test(p)) return ["", "Keine langen Zahlenfolgen (z. B. Telefon- oder Matrikelnummern)."];
+  if (!admin && /\d{5}/.test(p)) return ["", "Keine langen Zahlenfolgen (z. B. Telefon- oder Matrikelnummern)."];
   const flach = nameFlach(p);
   if (NAME_SCHIMPF.some((w) => flach.includes(w)) || VERBOTEN.test(p)) return ["", "Dieser Name verstösst gegen die Forenregeln."];
   const woerter = p.split(/[ ._-]+/).map(nameFlach).filter(Boolean);
