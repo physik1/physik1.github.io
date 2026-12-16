@@ -26,7 +26,7 @@
 
 const ERLAUBT = ["https://physik1.github.io"];
 const REPO = "physik1/physik1.github.io";
-const SKRIPT_REPO = "physik1/Skript";
+const SKRIPT_REPO = "physik1/Physik-Skript-HS26-Mitschrift";
 const SKRIPT_LABEL = { Fehler: "fehler", Vorschlag: "vorschlag", Unklar: "question" };
 const ARTEN = ["Fehler", "Unklar", "Vorschlag", "Lob"];
 // SHA-256 des Verwaltungsschlüssels (der Schlüssel selbst steht nirgends im Code)
