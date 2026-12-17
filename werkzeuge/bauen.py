@@ -128,6 +128,10 @@ def _fuss() -> str:
             'Massgebend sind die Vorlesung und die offiziellen Unterlagen der Dozierenden. '
             'Fehler im Skript oder auf der Website bitte <a href="index.html#hinweis">melden</a>, auch wenn du dir nicht sicher bist; die Meldungen sind anonym. '
             'Der Lernfortschritt wird in diesem Browser gespeichert, mit freiwilliger Anmeldung auch geräteübergreifend. Die Nutzung wird anonym und ohne Cookies ausgewertet (<a href="datenschutz.html">Datenschutz</a>).</p>'
+            '<p class="fuss-klein fuss-lizenz">&copy; 2026 Prof. Dr. Daniela Rupp und Mitwirkende. Texte, Abbildungen und Skript stehen unter der Lizenz '
+            '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>, '
+            'der Quellcode (Seiten, Simulationen, Werkzeuge) unter der <a href="https://github.com/physik1/physik1.github.io/blob/main/LICENSE-CODE" rel="noopener" target="_blank">MIT-Lizenz</a>. '
+            'Ausgenommen sind Forumsbeiträge sowie die eingebundenen Schriften und KaTeX (eigene Lizenzen).</p>'
             '</div></footer>')
 
 
