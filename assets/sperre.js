@@ -39,7 +39,7 @@ const sichtbar = (el) => !el.closest("[data-gesperrt]");
 
 function seitenBereich(name) {
   if (KAPITEL.includes(name)) return "kap-" + name;
-  return { mathematik: "mathematik", formelsammlung: "formelsammlung", forum: "forum" }[name] || null;
+  return { mathematik: "mathematik", formelsammlung: "formelsammlung", forum: "forum", skript: "skript" }[name] || null;
 }
 function bereicheVon(href) {
   let u; try { u = new URL(href, location.href); } catch { return []; }

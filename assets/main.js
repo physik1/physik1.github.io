@@ -379,7 +379,13 @@ document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-o
     if (document.documentElement.hasAttribute("data-ruhig")) fertig();
     else dlg.addEventListener("animationend", fertig, { once: true });
   };
-  karte.addEventListener("click", () => { dlg.showModal(); document.documentElement.classList.add("overlay-offen"); });
+  karte.addEventListener("click", () => {
+    // Rückmeldeknöpfe: zuerst die Stelle markieren lassen (assets/markieren.js), dann das Formular
+    if (karte.matches(".rm-oeffnen, .sk-rm-oeffnen") && window.p1Markieren?.knopf(karte)) return;
+    if (dlg.id === "rueckmeldung" && window.p1Rm) return window.p1Rm.oeffnen(null);
+    if (dlg.id === "rueckmeldung-skript" && window.p1SkriptRm) return window.p1SkriptRm.oeffnen(null);
+    dlg.showModal(); document.documentElement.classList.add("overlay-offen");
+  });
   dlg.addEventListener("close", () => { document.documentElement.classList.remove("overlay-offen"); karte.focus({ preventScroll: true }); });
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); schliessen(); });
   dlg.querySelector(".ki-zu")?.addEventListener("click", schliessen);
@@ -787,6 +793,56 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
 // ---------- Rückmeldung ----------
 // Adresse des Cloudflare Workers; leer = Rückmeldefunktion ausgeblendet
 const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
+// Erst einschalten, wenn der Worker Skript-Meldungen annimmt.
+const RUECKMELDUNG_SKRIPT = true;
+
+// Dialog öffnen wie über einen Knopf (Animation, Overlay-Klasse)
+const dialogOeffnen = (dlg) => {
+  if (!dlg || dlg.open) return;
+  dlg.showModal(); document.documentElement.classList.add("overlay-offen");
+};
+
+// Anzeige der markierten Stelle im Formular (markieren.js liefert die Stelle)
+function stellenFeld(dlg, neuMarkieren) {
+  const box = dlg.querySelector(".rm-stelle"), knopf = dlg.querySelector(".rm-markieren-knopf");
+  let stelle = null;
+  const textEl = box.querySelector(".rm-stelle-text"), bild = box.querySelector(".rm-stelle-bild"), wahl = box.querySelector(".rm-stelle-bildwahl");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // Formeln ($…$) für die Vorschau mit KaTeX setzen, sonst als Text
+  const vorschau = (t) => {
+    const teile = String(t).split(/(\$[^$]+\$)/g);
+    return teile.map((x) => {
+      if (/^\$[^$]+\$$/.test(x) && window.katex) {
+        try { return window.katex.renderToString(x.slice(1, -1), { throwOnError: false }); } catch { /* Text */ }
+      }
+      return esc(x);
+    }).join("");
+  };
+  const zeigen = () => {
+    box.hidden = !stelle; knopf.hidden = !!stelle;
+    if (!stelle) return;
+    box.querySelector(".rm-stelle-art").textContent = stelle.art ? "· " + stelle.art : "";
+    textEl.innerHTML = stelle.text ? vorschau(stelle.text.length > 600 ? stelle.text.slice(0, 600) + " …" : stelle.text) : "";
+    textEl.hidden = !stelle.text;
+    bild.hidden = wahl.hidden = !stelle.bild;
+    if (stelle.bild) { bild.src = stelle.bild; wahl.querySelector("input").checked = true; }
+    else bild.removeAttribute("src");
+  };
+  box.querySelector(".rm-stelle-weg").addEventListener("click", () => { stelle = null; zeigen(); document.dispatchEvent(new CustomEvent("p1-stelle-weg")); });
+  const neu = () => { dlg.close(); neuMarkieren(); };
+  box.querySelector(".rm-stelle-neu").addEventListener("click", neu);
+  knopf.addEventListener("click", neu);
+  return {
+    setzen(s) { stelle = s || null; zeigen(); },
+    daten() {
+      if (!stelle) return null;
+      const bildMit = stelle.bild && wahl.querySelector("input").checked;
+      return { art: stelle.art || "", text: stelle.text || "", link: stelle.link || "", bild: bildMit ? stelle.bild : "" };
+    },
+    get stelle() { return stelle; },
+  };
+}
+
 {
   const dlg = document.getElementById("rueckmeldung");
   if (!RUECKMELDUNG_URL) document.documentElement.classList.add("rm-aus");
@@ -794,37 +850,47 @@ const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
     const form = dlg.querySelector("form"), wahl = form.elements.abschnitt, status = dlg.querySelector(".rm-status");
     const titel = (h) => [...h.childNodes].map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
     const abschnitte = [...document.querySelectorAll(".lesen > h2[id], .fs-gruppe h2, .startseite section > h2")].filter((h) => h.id !== "skript-titel");
-    const aktuell = () => {
+    // Abschnitt einer Stelle: letzte Überschrift vor dem Element, sonst die Lage im Fenster
+    const abschnittVon = (el) => {
+      if (el) {
+        let best = null;
+        for (const h of abschnitte) if (h === el || h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) best = h;
+        return best;
+      }
       let best = null;
       for (const h of abschnitte) { if (h.getBoundingClientRect().top < innerHeight * 0.4) best = h; else break; }
       return best;
     };
-    const fuellen = () => {
-      const jetzt = aktuell();
+    const fuellen = (el) => {
+      const jetzt = abschnittVon(el);
       wahl.textContent = "";
       wahl.append(new Option("Ganze Seite / allgemein", ""));
       abschnitte.forEach((h) => { const o = new Option(titel(h), titel(h)); if (h === jetzt) o.selected = true; wahl.append(o); });
-      if (RUECKMELDUNG_SKRIPT) wahl.append(new Option("Skript (PDF) …", "__skript"));
+      if (RUECKMELDUNG_SKRIPT && !document.querySelector(".sv")) wahl.append(new Option("Skript (PDF) …", "__skript"));
     };
+    const feld = stellenFeld(dlg, () => window.p1Markieren?.starten("website"));
+    const oeffnen = (stelle) => {
+      fuellen(stelle?.element || null);
+      feld.setzen(stelle);
+      if (stelle) { const f = form.querySelector('input[name=art][value="Fehler"]'); if (f && !form.elements.text.value.trim()) f.checked = true; }
+      status.textContent = ""; status.className = "rm-status";
+      dialogOeffnen(dlg);
+      setTimeout(() => form.elements.text.focus(), 60);
+    };
+    window.p1Rm = { oeffnen };
+    dlg.addEventListener("close", () => document.dispatchEvent(new CustomEvent("p1-rm-zu")));
     // Meldungen zum Skript laufen über das eigene Formular mit Kapitel und Abschnitt
     wahl.addEventListener("change", () => {
       if (wahl.value !== "__skript") return;
-      const knopf = document.querySelector(".sk-rm-oeffnen");
-      if (knopf) {
-        const sf = document.querySelector("#rueckmeldung-skript form");
-        if (sf) {
-          if (!sf.elements.text.value.trim()) sf.elements.text.value = form.elements.text.value;
-          const art = [...sf.querySelectorAll("input[name=art]")].find((r) => r.value === form.elements.art.value);
-          if (art) art.checked = true;
-        }
-        wahl.value = ""; dlg.close(); knopf.click();
+      const sf = document.querySelector("#rueckmeldung-skript form");
+      if (sf && window.p1SkriptRm) {
+        if (!sf.elements.text.value.trim()) sf.elements.text.value = form.elements.text.value;
+        const art = [...sf.querySelectorAll("input[name=art]")].find((r) => r.value === form.elements.art.value);
+        if (art) art.checked = true;
+        wahl.value = ""; dlg.close(); window.p1SkriptRm.oeffnen(null);
       }
       else location.href = "index.html?rm=skript#skript-titel";
     });
-    document.querySelectorAll(".rm-oeffnen").forEach((b) => b.addEventListener("click", () => {
-      fuellen(); status.textContent = ""; status.className = "rm-status";
-      setTimeout(() => form.elements.text.focus(), 60);
-    }));
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = form.elements.text.value.trim();
@@ -833,12 +899,12 @@ const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
       knopf.disabled = true; status.textContent = "Wird gesendet …"; status.className = "rm-status";
       try {
         const r = await fetch(RUECKMELDUNG_URL, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ art: form.elements.art.value, abschnitt: wahl.value, text,
+          body: JSON.stringify({ art: form.elements.art.value, abschnitt: wahl.value, text, stelle: feld.daten(),
             seite: document.title.replace(/ · Physik I$/, "") + " (" + location.pathname.split("/").pop() + ")", website: form.elements.website.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.fehler || "Fehler");
         status.textContent = "Danke, die Meldung ist angekommen."; status.className = "rm-status ok";
-        form.elements.text.value = "";
+        form.elements.text.value = ""; feld.setzen(null);
       } catch (err) {
         status.textContent = err.message === "Bitte kurz warten" ? "Bitte einen Moment warten und nochmals senden." : "Senden hat nicht geklappt. Bitte später nochmals versuchen.";
         status.className = "rm-status fehler";
@@ -848,14 +914,12 @@ const RUECKMELDUNG_URL = "https://rueckmeldung.physik1.workers.dev/";
 }
 
 // ---------- Rückmeldung zum Skript (Issue im Skript-Repo) ----------
-// Erst einschalten, wenn der Worker Skript-Meldungen annimmt.
-const RUECKMELDUNG_SKRIPT = true;
 {
   const dlg = document.getElementById("rueckmeldung-skript");
   if (dlg && RUECKMELDUNG_URL && RUECKMELDUNG_SKRIPT) {
     document.documentElement.classList.add("skrm-an");
     const form = dlg.querySelector("form"), kap = form.elements.kapitel, ab = form.elements.abschnitt, status = dlg.querySelector(".rm-status");
-    let gliederung = [], version = "";
+    let gliederung = [], version = "", geladen = null;
     const abschnitteFuellen = () => {
       const k = gliederung.find((g) => g.nr === kap.value);
       ab.textContent = "";
@@ -863,7 +927,7 @@ const RUECKMELDUNG_SKRIPT = true;
       (k ? k.abschnitte : []).forEach((a) => ab.append(new Option(a.nr + "  " + a.titel, a.nr + " " + a.titel)));
       ab.disabled = !(k && k.abschnitte.length);
     };
-    const laden = () => Promise.all([
+    const laden = () => geladen || (geladen = Promise.all([
       fetch("skript/gliederung.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => []),
       fetch("skript/stand.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({})),
     ]).then(([g, st]) => {
@@ -872,12 +936,31 @@ const RUECKMELDUNG_SKRIPT = true;
       kap.append(new Option("Bitte wählen", ""));
       g.forEach((k) => kap.append(new Option((/^\d/.test(k.nr) ? "Kapitel " : "Anhang ") + k.nr + "  " + k.titel, k.nr)));
       abschnitteFuellen();
-    });
-    kap.addEventListener("change", abschnitteFuellen);
-    document.querySelectorAll(".sk-rm-oeffnen").forEach((b) => b.addEventListener("click", () => {
-      status.textContent = ""; status.className = "rm-status";
-      if (!gliederung.length) laden();
     }));
+    kap.addEventListener("change", abschnitteFuellen);
+    // Im Skript-Viewer direkt markieren, sonst dorthin wechseln
+    const feld = stellenFeld(dlg, () => {
+      if (window.p1Markieren?.skript) window.p1Markieren.starten("skript");
+      else location.href = "skript.html#markieren";
+    });
+    const oeffnen = async (stelle) => {
+      status.textContent = ""; status.className = "rm-status";
+      feld.setzen(stelle);
+      dialogOeffnen(dlg);
+      await laden();
+      if (stelle) {
+        const f = form.querySelector('input[name=art][value="Fehler"]'); if (f && !form.elements.text.value.trim()) f.checked = true;
+        if (stelle.seite) form.elements.seite.value = stelle.seite;
+        if (stelle.kapitel && gliederung.some((g) => g.nr === stelle.kapitel)) {
+          kap.value = stelle.kapitel; abschnitteFuellen();
+          const o = [...ab.options].find((x) => stelle.abschnitt && x.value.startsWith(stelle.abschnitt + " "));
+          if (o) ab.value = o.value;
+        }
+      }
+      setTimeout(() => form.elements.text.focus(), 60);
+    };
+    window.p1SkriptRm = { oeffnen };
+    dlg.addEventListener("close", () => document.dispatchEvent(new CustomEvent("p1-rm-zu")));
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = form.elements.text.value.trim();
@@ -890,12 +973,12 @@ const RUECKMELDUNG_SKRIPT = true;
         const r = await fetch(RUECKMELDUNG_URL, { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ziel: "skript", art: form.elements.art.value,
             kapitel: k ? k.nr + " " + k.titel : kap.value, abschnitt: ab.value,
-            pdfseite: form.elements.seite.value, stelle: form.elements.stelle.value.trim(),
+            pdfseite: form.elements.seite.value, stelle_text: form.elements.stelle.value.trim(), stelle: feld.daten(),
             text, version, website: form.elements.website.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.fehler || "Fehler");
         status.textContent = "Danke, die Meldung ist angekommen."; status.className = "rm-status ok";
-        form.elements.text.value = ""; form.elements.stelle.value = ""; form.elements.seite.value = "";
+        form.elements.text.value = ""; form.elements.stelle.value = ""; form.elements.seite.value = ""; feld.setzen(null);
       } catch (err) {
         status.textContent = err.message === "Bitte kurz warten" ? "Bitte einen Moment warten und nochmals senden." : "Senden hat nicht geklappt. Bitte später nochmals versuchen.";
         status.className = "rm-status fehler";
@@ -904,8 +987,7 @@ const RUECKMELDUNG_SKRIPT = true;
     // Aufruf von einer anderen Seite: index.html?rm=skript öffnet direkt dieses Formular
     if (new URLSearchParams(location.search).get("rm") === "skript") {
       history.replaceState(null, "", location.pathname + location.hash);
-      setTimeout(() => document.querySelector(".sk-rm-oeffnen")?.click(), 400);
+      setTimeout(() => oeffnen(null), 400);
     }
   }
 }
-

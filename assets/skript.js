@@ -1,0 +1,358 @@
+// Skript-Viewer (skript.html): zeigt das Skript-PDF mit PDF.js (lokal, Apache-2.0, assets/pdfjs/).
+// Seiten werden erst gezeichnet, wenn sie in die Nähe des Fensters kommen, und weit entfernte wieder freigegeben.
+// Fehlerstellen: Text auswählen («Fehler melden») oder im Markiermodus einen Rahmen ziehen (assets/markieren.js).
+import * as pdfjs from "./pdfjs/pdf.min.mjs";
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.mjs", import.meta.url).href;
+
+const BASIS = "https://physik1.github.io/";
+const sv = document.querySelector(".sv");
+const seitenEl = sv.querySelector(".sv-seiten"), eingabe = sv.querySelector(".sv-seite"), anzahlEl = sv.querySelector(".sv-anzahl");
+const zoomWert = sv.querySelector(".sv-zoomwert"), toc = sv.querySelector(".sv-toc"), tocKnopf = sv.querySelector(".sv-inhalt-knopf");
+const ladeEl = sv.querySelector(".sv-laedt");
+const LUECKE = 16;
+
+let doc = null, n = 0, basisB = 595, basisH = 842, massstab = 1, passend = true;
+let labels = null, gliederung = [];
+const seiten = [];            // { el, canvas, text, task, gezeichnet (Massstab), inhalt (Promise textContent) }
+const dpr = () => Math.min(window.devicePixelRatio || 1, 2.5);
+
+// ---------- Aufbau ----------
+function passendMassstab() {
+  const breite = seitenEl.clientWidth - (innerWidth < 700 ? 16 : 48);
+  return Math.max(0.4, Math.min(breite / basisB, 2.2));
+}
+function groesseSetzen() {
+  seitenEl.style.setProperty("--scale-factor", massstab);
+  seitenEl.style.setProperty("--sv-b", Math.floor(basisB * massstab) + "px");
+  seitenEl.style.setProperty("--sv-h", Math.floor(basisH * massstab) + "px");
+  zoomWert.textContent = Math.round(massstab / (passendMassstab() || 1) * 100) + " %";
+}
+function seiteAnlegen(i) {
+  const el = document.createElement("div");
+  el.className = "sv-blatt"; el.dataset.seite = i + 1;
+  el.setAttribute("aria-label", "Seite " + (i + 1));
+  seitenEl.append(el);
+  seiten[i] = { el, canvas: null, text: null, task: null, gezeichnet: 0, inhalt: null, seite: null };
+}
+
+async function seiteHolen(i) {
+  const s = seiten[i];
+  if (!s.seite) s.seite = await doc.getPage(i + 1);
+  return s.seite;
+}
+async function zeichnen(i) {
+  const s = seiten[i];
+  if (s.gezeichnet === massstab || s.laeuft === massstab) return;
+  s.laeuft = massstab;
+  const m = massstab;
+  try {
+    const page = await seiteHolen(i);
+    const vp = page.getViewport({ scale: m });
+    const canvas = document.createElement("canvas");
+    const f = dpr();
+    canvas.width = Math.floor(vp.width * f); canvas.height = Math.floor(vp.height * f);
+    s.task?.cancel();
+    s.task = page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, transform: f !== 1 ? [f, 0, 0, f, 0, 0] : null });
+    await s.task.promise;
+    if (m !== massstab) return;
+    s.canvas?.remove(); s.canvas = canvas; s.el.prepend(canvas);
+    if (!s.inhalt) s.inhalt = page.getTextContent();
+    const tl = document.createElement("div"); tl.className = "textLayer";
+    const layer = new pdfjs.TextLayer({ textContentSource: await s.inhalt, container: tl, viewport: vp });
+    await layer.render();
+    if (m !== massstab) return;
+    s.text?.remove(); s.text = tl; s.el.append(tl);
+    s.gezeichnet = m;
+  } catch (e) {
+    if (e?.name !== "RenderingCancelledException") console.warn("Seite", i + 1, e);
+  } finally { if (s.laeuft === m) s.laeuft = 0; }
+}
+function freigeben(i) {
+  const s = seiten[i];
+  if (!s.gezeichnet || s.el.querySelector(".sv-rahmen")) return;
+  s.task?.cancel();
+  if (s.canvas) { s.canvas.width = 0; s.canvas.height = 0; s.canvas.remove(); }
+  s.text?.remove();
+  s.canvas = s.text = null; s.gezeichnet = 0;
+  s.seite?.cleanup(); s.seite = null;
+}
+
+const nahe = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) zeichnen(+e.target.dataset.seite - 1); }, { rootMargin: "120% 0px" });
+const fern = new IntersectionObserver((es) => { for (const e of es) if (!e.isIntersecting) freigeben(+e.target.dataset.seite - 1); }, { rootMargin: "500% 0px" });
+
+// ---------- Navigation ----------
+const seitenTop = (i) => seiten[i].el.getBoundingClientRect().top + scrollY;
+const versatz = () => (document.querySelector(".kopf")?.offsetHeight || 0) + sv.querySelector(".sv-leiste").offsetHeight + 12;
+function aktuelleSeite() {
+  if (!n) return 1;
+  const linie = scrollY + versatz() + innerHeight * 0.25 - seitenTop(0);
+  const takt = n > 1 ? seitenTop(1) - seitenTop(0) : basisH * massstab + LUECKE;
+  return Math.max(1, Math.min(n, Math.floor(linie / takt) + 1));
+}
+function gehe(nr, sanft = false) {
+  nr = Math.max(1, Math.min(n, nr | 0));
+  scrollTo({ top: seitenTop(nr - 1) - versatz(), behavior: sanft ? "smooth" : "instant" });
+  eingabe.value = nr;
+}
+let hashT = 0, zuletzt = 0;
+addEventListener("scroll", () => {
+  const a = aktuelleSeite();
+  if (a !== zuletzt) {
+    zuletzt = a;
+    if (document.activeElement !== eingabe) eingabe.value = a;
+    clearTimeout(hashT);
+    hashT = setTimeout(() => history.replaceState(null, "", "#seite=" + a), 400);
+    tocMarkieren(a);
+  }
+}, { passive: true });
+eingabe.addEventListener("change", () => gehe(parseInt(eingabe.value, 10) || 1));
+eingabe.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); gehe(parseInt(eingabe.value, 10) || 1); eingabe.blur(); } });
+sv.querySelector(".sv-zurueck").addEventListener("click", () => gehe(aktuelleSeite() - 1));
+sv.querySelector(".sv-vor").addEventListener("click", () => gehe(aktuelleSeite() + 1));
+
+function zoomen(neu, passendModus = false) {
+  const a = aktuelleSeite(), top = seitenTop(a - 1), rel = (scrollY + versatz() - top) / (basisH * massstab);
+  passend = passendModus;
+  massstab = Math.max(0.4, Math.min(4, neu));
+  groesseSetzen();
+  for (let i = 0; i < n; i++) { seiten[i].laeuft = 0; if (seiten[i].gezeichnet) seiten[i].gezeichnet = -1; }
+  scrollTo({ top: seitenTop(a - 1) + rel * basisH * massstab - versatz(), behavior: "instant" });
+  // sichtbare Seiten sofort neu zeichnen, die übrigen beim Hineinscrollen
+  for (let i = Math.max(0, a - 3); i < Math.min(n, a + 3); i++) zeichnen(i);
+  for (const s of seiten) { nahe.unobserve(s.el); nahe.observe(s.el); }
+}
+sv.querySelector(".sv-kleiner").addEventListener("click", () => zoomen(massstab / 1.2));
+sv.querySelector(".sv-groesser").addEventListener("click", () => zoomen(massstab * 1.2));
+zoomWert.addEventListener("click", () => zoomen(passendMassstab(), true));
+let rt = 0;
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (passend && Math.abs(passendMassstab() - massstab) > 0.01) zoomen(passendMassstab(), true); else groesseSetzen(); }, 200); });
+
+// ---------- Inhaltsverzeichnis ----------
+async function zielSeite(dest) {
+  try {
+    const d = typeof dest === "string" ? await doc.getDestination(dest) : dest;
+    if (!d) return 0;
+    return (typeof d[0] === "number" ? d[0] : await doc.getPageIndex(d[0])) + 1;
+  } catch { return 0; }
+}
+async function inhaltLaden() {
+  const outline = await doc.getOutline().catch(() => null);
+  if (!outline) { tocKnopf.hidden = true; return; }
+  const zeilen = [];
+  const lauf = async (liste, ebene) => {
+    for (const o of liste) {
+      const seite = await zielSeite(o.dest);
+      const m = /^([A-Z]|\d+)(\.\d+)*\s+/.exec(o.title);
+      zeilen.push({ titel: o.title, seite, ebene, nr: m ? m[0].trim() : "" });
+      if (ebene < 1 && o.items?.length) await lauf(o.items, ebene + 1);
+    }
+  };
+  await lauf(outline, 0);
+  gliederung = zeilen.filter((z) => z.seite);
+  toc.innerHTML = '<p class="sv-toc-titel">Inhalt</p><ol>' + gliederung.map((z, k) =>
+    `<li class="e${z.ebene}"><a href="#seite=${z.seite}" data-k="${k}"><span>${z.titel.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</span><i>${labels?.[z.seite - 1] || z.seite}</i></a></li>`).join("") + "</ol>";
+  toc.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-k]"); if (!a) return;
+    e.preventDefault(); gehe(gliederung[+a.dataset.k].seite);
+    if (innerWidth < 1100) tocUmschalten(false);
+  });
+  tocMarkieren(aktuelleSeite());
+}
+function tocMarkieren(a) {
+  let k = -1;
+  gliederung.forEach((z, j) => { if (z.seite <= a) k = j; });
+  toc.querySelectorAll("a.aktiv").forEach((x) => x.classList.remove("aktiv"));
+  toc.querySelector(`a[data-k="${k}"]`)?.classList.add("aktiv");
+}
+function tocUmschalten(an = toc.hidden) {
+  toc.hidden = !an; tocKnopf.setAttribute("aria-expanded", String(an)); sv.classList.toggle("toc-offen", an);
+}
+tocKnopf.addEventListener("click", () => tocUmschalten());
+
+// Kapitel und Abschnitt einer Seite aus den Lesezeichen
+function ortVon(seite) {
+  let kap = null, ab = null;
+  for (const z of gliederung) {
+    if (z.seite > seite) break;
+    if (z.ebene === 0) { kap = z; ab = null; } else if (z.nr) ab = z;
+  }
+  return { kapitel: kap?.nr || "", abschnitt: ab?.nr || "", titel: (ab || kap)?.titel || "" };
+}
+
+// ---------- Ausschnitt und Text einer Stelle ----------
+async function sicherGezeichnet(i) {
+  if (seiten[i].gezeichnet !== massstab) await zeichnen(i);
+}
+function zuschneiden(i, r) {
+  const s = seiten[i], c = s.canvas;
+  if (!c) return "";
+  const f = c.width / s.el.clientWidth, pad = 8;
+  const x = Math.max(0, (r.x - pad) * f), y = Math.max(0, (r.y - pad) * f);
+  const w = Math.min(c.width - x, (r.w + 2 * pad) * f), h = Math.min(c.height - y, (r.h + 2 * pad) * f);
+  if (w < 4 || h < 4) return "";
+  const k = Math.min(1, 1400 / w, 1400 / h), z = document.createElement("canvas");
+  z.width = Math.round(w * k); z.height = Math.round(h * k);
+  const g = z.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, z.width, z.height);
+  g.drawImage(c, x, y, w, h, 0, 0, z.width, z.height);
+  let url = z.toDataURL("image/png");
+  if (url.length > 560000) url = z.toDataURL("image/jpeg", 0.88);
+  if (url.length > 560000) url = z.toDataURL("image/jpeg", 0.7);
+  return url;
+}
+async function textIn(i, r) {
+  const s = seiten[i], page = await seiteHolen(i);
+  const vp = page.getViewport({ scale: massstab });
+  if (!s.inhalt) s.inhalt = page.getTextContent();
+  const tc = await s.inhalt;
+  const [ax, ay] = vp.convertToPdfPoint(r.x, r.y), [bx, by] = vp.convertToPdfPoint(r.x + r.w, r.y + r.h);
+  const x0 = Math.min(ax, bx), x1 = Math.max(ax, bx), y0 = Math.min(ay, by), y1 = Math.max(ay, by);
+  let t = "";
+  for (const it of tc.items) {
+    if (!("str" in it)) continue;
+    const ix = it.transform[4], iy = it.transform[5], ih = it.height || Math.abs(it.transform[3]) || 8;
+    const mitte = iy + ih * 0.35;
+    if (it.str && ix + it.width > x0 && ix < x1 && mitte > y0 && mitte < y1) t += it.str + (it.hasEOL ? "\n" : "");
+    else if (it.hasEOL && t && !t.endsWith("\n")) t += "\n";
+  }
+  return t.replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+}
+function stelleFuer(i, text, bild, art) {
+  const seite = i + 1, ort = ortVon(seite), label = labels?.[i];
+  return { art: art + (label && label !== String(seite) ? `, gedruckte Seitenzahl ${label}` : ""), text: text.slice(0, 1500), bild,
+    link: `${BASIS}skript.html#seite=${seite}`, seite, kapitel: ort.kapitel, abschnitt: ort.abschnitt };
+}
+
+// Weg 1: Textauswahl
+async function auswahl(range) {
+  const el = (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement)?.closest(".sv-blatt");
+  if (!el) return null;
+  const i = +el.dataset.seite - 1, b = el.getBoundingClientRect();
+  const rects = [...range.getClientRects()].filter((r) => r.width > 0.5 && r.top >= b.top - 2 && r.bottom <= b.bottom + 2);
+  const text = range.toString().replace(/\s+/g, " ").trim();
+  let bild = "";
+  if (rects.length) {
+    const x0 = Math.min(...rects.map((r) => r.left)), y0 = Math.min(...rects.map((r) => r.top));
+    const x1 = Math.max(...rects.map((r) => r.right)), y1 = Math.max(...rects.map((r) => r.bottom));
+    await sicherGezeichnet(i);
+    // ganze Zeilenbreite des Satzspiegels mitnehmen, damit Formeln daneben sichtbar bleiben
+    // und eine Zeile darüber und darunter als Zusammenhang
+    const rand = b.width * 0.1, zeile = Math.max(14, (y1 - y0) / Math.max(1, rects.length) * 1.3);
+    bild = zuschneiden(i, { x: Math.min(x0 - b.left, rand), y: y0 - b.top - zeile, w: Math.max(x1 - b.left, b.width - rand) - Math.min(x0 - b.left, rand), h: y1 - y0 + 2 * zeile });
+  }
+  return stelleFuer(i, text, bild, "Textauswahl");
+}
+
+// Weg 2: Rahmen ziehen
+let rahmen = null;
+function rahmenWeg() { seitenEl.querySelectorAll(".sv-rahmen").forEach((r) => r.remove()); }
+document.addEventListener("p1-rm-zu", rahmenWeg);
+document.addEventListener("p1-stelle-weg", rahmenWeg);
+const imModus = () => document.documentElement.classList.contains("mk-skript");
+function punkt(el, x, y) { const b = el.getBoundingClientRect(); return { x: Math.max(0, Math.min(b.width, x - b.left)), y: Math.max(0, Math.min(b.height, y - b.top)) }; }
+function rahmenStart(blatt, x, y) {
+  rahmenWeg();
+  const p = punkt(blatt, x, y), d = document.createElement("div");
+  d.className = "sv-rahmen"; blatt.append(d);
+  rahmen = { blatt, p, d, q: p };
+  rahmenZiehen(x, y);
+}
+function rahmenZiehen(x, y) {
+  if (!rahmen) return;
+  const q = punkt(rahmen.blatt, x, y); rahmen.q = q;
+  const r = { x: Math.min(rahmen.p.x, q.x), y: Math.min(rahmen.p.y, q.y), w: Math.abs(q.x - rahmen.p.x), h: Math.abs(q.y - rahmen.p.y) };
+  Object.assign(rahmen.d.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
+  rahmen.r = r;
+}
+async function rahmenEnde() {
+  const z = rahmen; rahmen = null;
+  if (!z) return;
+  if (!z.r || z.r.w < 12 || z.r.h < 8) { z.d.remove(); hinweisBlinken(); return; }
+  const i = +z.blatt.dataset.seite - 1;
+  await sicherGezeichnet(i);
+  const [text, bild] = [await textIn(i, z.r), zuschneiden(i, z.r)];
+  z.d.classList.add("fertig");
+  window.p1Markieren.fertig(stelleFuer(i, text, bild, "Bereich"), z.d);
+}
+function hinweisBlinken() {
+  const h = document.querySelector(".mk-leiste .mk-hilfe");
+  h?.classList.remove("blink"); void h?.offsetWidth; h?.classList.add("blink");
+}
+// Maus und Stift: direkt ziehen
+seitenEl.addEventListener("pointerdown", (e) => {
+  if (!imModus() || e.pointerType === "touch" || e.button !== 0) return;
+  const blatt = e.target.closest(".sv-blatt"); if (!blatt) return;
+  e.preventDefault(); seitenEl.setPointerCapture(e.pointerId);
+  rahmenStart(blatt, e.clientX, e.clientY);
+});
+seitenEl.addEventListener("pointermove", (e) => { if (rahmen && e.pointerType !== "touch") rahmenZiehen(e.clientX, e.clientY); });
+seitenEl.addEventListener("pointerup", (e) => { if (rahmen && e.pointerType !== "touch") rahmenEnde(); });
+// Berührung: kurz halten, dann ziehen (sonst wird gescrollt)
+let halten = null;
+seitenEl.addEventListener("touchstart", (e) => {
+  if (!imModus() || e.touches.length !== 1) { clearTimeout(halten?.t); halten = null; return; }
+  const blatt = e.target.closest(".sv-blatt"); if (!blatt) return;
+  const t = e.touches[0];
+  halten = { x: t.clientX, y: t.clientY, blatt, aktiv: false };
+  halten.t = setTimeout(() => {
+    if (!halten) return;
+    halten.aktiv = true; navigator.vibrate?.(12);
+    rahmenStart(blatt, halten.x, halten.y);
+  }, 280);
+}, { passive: true });
+seitenEl.addEventListener("touchmove", (e) => {
+  if (!halten) return;
+  const t = e.touches[0];
+  if (halten.aktiv) { e.preventDefault(); rahmenZiehen(t.clientX, t.clientY); }
+  else if (Math.hypot(t.clientX - halten.x, t.clientY - halten.y) > 8) { clearTimeout(halten.t); halten = null; }
+}, { passive: false });
+seitenEl.addEventListener("touchend", () => {
+  if (!halten) return;
+  clearTimeout(halten.t);
+  const aktiv = halten.aktiv; halten = null;
+  if (aktiv) rahmenEnde();
+});
+seitenEl.addEventListener("contextmenu", (e) => { if (imModus()) e.preventDefault(); });
+
+// ---------- Anmeldung bei markieren.js ----------
+const beruehrung = matchMedia("(pointer: coarse)").matches;
+const ADAPTER = {
+  bereich: () => seitenEl,
+  auswahl,
+  oeffnen: (s) => window.p1SkriptRm?.oeffnen(s),
+  titel: "Markiere die Stelle im Skript",
+  hilfe: beruehrung ? "Finger kurz halten, dann einen Rahmen um die Stelle ziehen." : "Mit der Maus einen Rahmen um die Stelle ziehen, etwa um eine Formel oder Abbildung.",
+  start() { getSelection()?.removeAllRanges(); rahmenWeg(); },
+  stopp() { if (rahmen) { rahmen.d.remove(); rahmen = null; } },
+};
+(function anmelden() { if (window.p1Markieren) window.p1Markieren.skript = ADAPTER; else setTimeout(anmelden, 30); })();
+
+// ---------- Laden ----------
+async function laden() {
+  const url = sv.dataset.pdf;
+  try {
+    doc = await pdfjs.getDocument({ url, isEvalSupported: false, enableXfa: false }).promise;
+  } catch (e) {
+    ladeEl.innerHTML = 'Das Skript konnte nicht geladen werden. <a href="' + url + '">PDF direkt öffnen</a>';
+    return;
+  }
+  n = doc.numPages; anzahlEl.textContent = n; eingabe.max = n;
+  const p1 = await doc.getPage(1), vp = p1.getViewport({ scale: 1 });
+  basisB = vp.width; basisH = vp.height;
+  labels = await doc.getPageLabels().catch(() => null);
+  massstab = passendMassstab();
+  groesseSetzen();
+  for (let i = 0; i < n; i++) seiteAnlegen(i);
+  ladeEl.hidden = true; sv.classList.add("bereit");
+  for (const s of seiten) { nahe.observe(s.el); fern.observe(s.el); }
+  inhaltLaden();
+  const h = location.hash;
+  const m = /seite=(\d+)/.exec(h);
+  if (m) gehe(+m[1]);
+  if (/markieren/.test(h)) {
+    history.replaceState(null, "", location.pathname + (m ? "#seite=" + m[1] : ""));
+    setTimeout(() => window.p1Markieren?.starten("skript"), 300);
+  }
+}
+addEventListener("hashchange", () => { const m = /seite=(\d+)/.exec(location.hash); if (m && +m[1] !== aktuelleSeite()) gehe(+m[1]); });
+laden();

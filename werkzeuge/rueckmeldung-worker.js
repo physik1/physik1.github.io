@@ -1,6 +1,8 @@
 // Cloudflare Worker «rueckmeldung» für physik1.github.io
 //
-//   POST /                 Rückmeldung → GitHub-Issue (Website-Repo oder, mit ziel "skript", Skript-Repo)
+//   POST /                 Rückmeldung → GitHub-Issue (Website-Repo oder, mit ziel "skript", Skript-Repo);
+//                          optional mit markierter Stelle und Bildausschnitt (D1-Tabelle ausschnitt)
+//   GET /ausschnitt/ID     Bildausschnitt einer Meldung (öffentlich, für die Anzeige im Issue)
 //   POST /e                anonyme Nutzungsereignisse (statistik.js) → D1-Tabelle ereignis
 //   POST /anmelden         Google-ID-Token prüfen → Sitzungsschlüssel (freiwilliges Konto)
 //   POST /abmelden         Sitzung beenden
@@ -84,6 +86,7 @@ async function schema(db) {
     try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN rolle TEXT`).run(); } catch { /* Spalte existiert schon */ }
   }
   try { await db.prepare("ALTER TABLE forum_antworten ADD COLUMN eltern INTEGER").run(); } catch { /* Spalte existiert schon */ }
+  await db.prepare("CREATE TABLE IF NOT EXISTS ausschnitt (id TEXT PRIMARY KEY, typ TEXT, daten BLOB, erstellt INTEGER)").run();
   await db.prepare("CREATE TABLE IF NOT EXISTS notfall (hash TEXT PRIMARY KEY, sub TEXT, ablauf INTEGER)").run();
   await db.prepare("CREATE TABLE IF NOT EXISTS eduid_schluessel (id INTEGER PRIMARY KEY, privat TEXT, oeffentlich TEXT, erstellt INTEGER)").run();
   await db.prepare("CREATE TABLE IF NOT EXISTS eduid_anfragen (state TEXT PRIMARY KEY, verifier TEXT, nonce TEXT, zurueck TEXT, ablauf INTEGER)").run();
@@ -746,6 +749,38 @@ async function forumAdmin(req, env, pfad, cors) {
 }
 
 // ---------- Rückmeldung → Issue ----------
+const BASIS_SEITE = "https://physik1.github.io/";
+const zitat = (t) => t.split("\n").map((z) => "> " + z).join("\n");
+
+// Bildausschnitt (data:-URL, PNG oder JPEG) speichern; liefert die öffentliche Adresse oder ""
+async function ausschnittSpeichern(env, url, bild) {
+  const m = /^data:image\/(png|jpeg);base64,([A-Za-z0-9+/=]+)$/.exec(String(bild || ""));
+  if (!m || !env.DB || m[2].length > 800000) return "";
+  let roh;
+  try { roh = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)); } catch { return ""; }
+  const png = roh[0] === 0x89 && roh[1] === 0x50, jpg = roh[0] === 0xff && roh[1] === 0xd8;
+  if (!(m[1] === "png" ? png : jpg)) return "";
+  await schema(env.DB);
+  const id = zufall(12);
+  await env.DB.prepare("INSERT INTO ausschnitt (id, typ, daten, erstellt) VALUES (?, ?, ?, ?)").bind(id, m[1], roh.buffer, Date.now()).run();
+  return `${url.origin}/ausschnitt/${id}.${m[1] === "png" ? "png" : "jpg"}`;
+}
+
+// Markierte Stelle als Markdown-Block; Formeln als $…$ bleiben lesbar (GitHub rendert sie)
+function stelleBlock(s, bildUrl) {
+  if (!s || typeof s !== "object") return [];
+  const art = kurz(s.art, 40), text = entschaerfen(s.text).slice(0, 1500);
+  let link = String(s.link || "");
+  if (!link.startsWith(BASIS_SEITE) || /[\s()<>\[\]]/.test(link)) link = "";
+  link = link.slice(0, 300);
+  if (!text && !bildUrl && !link) return [];
+  const z = [`**Markierte Stelle${art ? ` (${art})` : ""}:**`];
+  if (text) z.push("", zitat(text));
+  if (bildUrl) z.push("", `![Ausschnitt](${bildUrl})`);
+  if (link) z.push("", `[Zur Stelle](${link})`);
+  return [...z, ""];
+}
+
 async function rueckmeldung(req, env, cors) {
   let d;
   try { d = await req.json(); } catch { return antwort(400, { ok: false, fehler: "Ungültige Anfrage" }, cors); }
@@ -763,25 +798,31 @@ async function rueckmeldung(req, env, cors) {
   if (ip && (await cache.match(schluessel))) return antwort(429, { ok: false, fehler: "Bitte kurz warten" }, cors);
   if (ip) await cache.put(schluessel, new Response("1", { headers: { "Cache-Control": "max-age=20" } }));
 
+  let bildUrl = "";
+  try { bildUrl = d.stelle ? await ausschnittSpeichern(env, new URL(req.url), d.stelle.bild) : ""; } catch { bildUrl = ""; }
+  const markiert = stelleBlock(d.stelle, bildUrl);
+
   let repo = REPO, token = env.GITHUB_TOKEN, titel, koerper, labels;
   if (d.ziel === "skript") {
     const kapitel = entschaerfen(d.kapitel).slice(0, 120);
     const pdfseite = String(parseInt(d.pdfseite, 10) || "").slice(0, 4);
-    const stelle = entschaerfen(d.stelle).slice(0, 160);
+    const stelle = entschaerfen(d.stelle_text ?? (typeof d.stelle === "string" ? d.stelle : "")).slice(0, 160);
     const version = entschaerfen(d.version).slice(0, 60);
     repo = SKRIPT_REPO; token = env.SKRIPT_TOKEN || env.GITHUB_TOKEN;
     titel = `${art}: ${abschnitt || kapitel || "Skript"}${pdfseite ? ` (S. ${pdfseite})` : ""}`.slice(0, 120);
     koerper = [
       `**Art:** ${art}`, `**Kapitel:** ${kapitel || "–"}`, `**Unterkapitel:** ${abschnitt || "–"}`,
-      `**Seite im PDF:** ${pdfseite || "–"}`, `**Stelle:** ${stelle || "–"}`, `**PDF-Stand:** ${version || "–"}`, "",
-      text.split("\n").map((z) => "> " + z).join("\n"), "", "---", "_Über das Rückmeldeformular zum Skript auf der Website gesendet._",
+      `**Seite im PDF:** ${pdfseite ? `[${pdfseite}](${BASIS_SEITE}skript.html#seite=${pdfseite})` : "–"}`, `**Stelle:** ${stelle || "–"}`, `**PDF-Stand:** ${version || "–"}`, "",
+      ...markiert,
+      "**Meldung:**", "", zitat(text), "", "---", "_Über das Rückmeldeformular zum Skript auf der Website gesendet._",
     ].join("\n");
     labels = SKRIPT_LABEL[art] ? [SKRIPT_LABEL[art]] : [];
   } else {
     titel = `${art}: ${abschnitt || seite || "Website"}`.slice(0, 120);
     koerper = [
       `**Art:** ${art}`, `**Seite:** ${seite || "–"}`, `**Abschnitt:** ${abschnitt || "–"}`, "",
-      text.split("\n").map((z) => "> " + z).join("\n"), "", "---", "_Über das Rückmeldeformular der Website gesendet._",
+      ...markiert,
+      ...(markiert.length ? ["**Meldung:**", ""] : []), zitat(text), "", "---", "_Über das Rückmeldeformular der Website gesendet._",
     ].join("\n");
     labels = ["rückmeldung"];
   }
@@ -795,6 +836,19 @@ async function rueckmeldung(req, env, cors) {
     return antwort(502, { ok: false, fehler: "Weiterleitung fehlgeschlagen", github: r.status, grund: String(grund).slice(0, 120) }, cors);
   }
   return antwort(200, { ok: true }, cors);
+}
+
+// Bildausschnitt ausliefern (ohne Herkunftsprüfung: GitHub lädt das Bild über seinen Bild-Proxy)
+async function ausschnittLiefern(env, pfad) {
+  const m = /^\/ausschnitt\/([0-9a-f]{24})\.(png|jpg)$/.exec(pfad);
+  if (!m || !env.DB) return new Response("Nicht gefunden", { status: 404 });
+  await schema(env.DB);
+  const z = await env.DB.prepare("SELECT typ, daten FROM ausschnitt WHERE id = ?").bind(m[1]).first();
+  if (!z) return new Response("Nicht gefunden", { status: 404 });
+  return new Response(new Uint8Array(z.daten), { headers: {
+    "Content-Type": z.typ === "png" ? "image/png" : "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable",
+    "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'",
+  } });
 }
 
 function antwort(status, daten, cors) {
@@ -905,6 +959,9 @@ export default {
     if (pfad.startsWith("/eduid/") && req.method === "GET" && env.DB) {
       try { await schema(env.DB); const r = await eduid(req, env, pfad); if (r) return r; }
       catch (e) { return Response.redirect(ERLAUBT[0] + "/#anmeldung-fehler=server", 302); }
+    }
+    if (pfad.startsWith("/ausschnitt/") && req.method === "GET") {
+      try { return await ausschnittLiefern(env, pfad); } catch { return new Response("Fehler", { status: 500 }); }
     }
     const referer = req.headers.get("Referer") || "";
     const vonSeite = ERLAUBT.includes(origin) || (!origin && ERLAUBT.some((e) => referer.startsWith(e + "/")));

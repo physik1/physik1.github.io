@@ -75,7 +75,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
            + (' data-aktiv' if im_kapitel else '') + '>Kapitel<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
            + f'<div class="nav-kap-liste" id="nav-kap-liste">\n{kap}\n</div></div>'
            + f'\n<a class="nav-formeln" href="formelsammlung.html"{" aria-current=\"page\"" if aktiv == "formelsammlung" else ""}>Formeln</a>'
-           + '\n<a class="nav-skript" href="index.html#skript-titel">Skript</a>')
+           + f'\n<a class="nav-skript" href="skript.html"{" aria-current=\"page\"" if aktiv == "skript" else ""}>Skript</a>')
     forum_knopf = (f'<a class="kopf-forum" href="forum.html"{" aria-current=\"page\"" if aktiv == "forum" else ""}>'
                    '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5h13v8.5H9l-3.5 3v-3h-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8.2h6M7 10.6h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Forum</span></a>')
     return f"""<!DOCTYPE html>
@@ -97,6 +97,7 @@ def kopf(titel: str, beschreibung: str, aktiv: str | None) -> str:
 <script type="module" src="assets/konto.js"></script>
 <script type="module" src="assets/einstellungen.js"></script>
 <script type="module" src="assets/sperre.js"></script>
+<script type="module" src="assets/markieren.js"></script>
 </head>
 <body>
 <header class="kopf"><div class="kopf-innen">
@@ -131,8 +132,18 @@ def _fuss() -> str:
             '<p class="fuss-klein fuss-lizenz">&copy; 2026 Prof. Dr. Daniela Rupp und Mitwirkende. Texte, Abbildungen und Skript stehen unter der Lizenz '
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>, '
             'der Quellcode (Seiten, Simulationen, Werkzeuge) unter der <a href="https://github.com/physik1/physik1.github.io/blob/main/LICENSE-CODE" rel="noopener" target="_blank">MIT-Lizenz</a>. '
-            'Ausgenommen sind Forumsbeiträge sowie die eingebundenen Schriften und KaTeX (eigene Lizenzen).</p>'
+            'Ausgenommen sind Forumsbeiträge sowie die eingebundenen Schriften, KaTeX und PDF.js (eigene Lizenzen).</p>'
             '</div></footer>')
+
+
+STELLE_BLOCK = (
+    '<div class="rm-stelle" hidden><div class="rm-stelle-kopf"><span class="rm-stelle-titel">Markierte Stelle</span><span class="rm-stelle-art"></span>'
+    '<span class="rm-stelle-aktionen"><button type="button" class="rm-stelle-neu">Neu markieren</button><button type="button" class="rm-stelle-weg">Entfernen</button></span></div>'
+    '<div class="rm-stelle-text"></div><img class="rm-stelle-bild" alt="Markierter Ausschnitt" hidden>'
+    '<label class="rm-stelle-bildwahl" hidden><input type="checkbox" name="bild_mit" checked><span>Ausschnitt als Bild mitsenden</span></label></div>'
+    '<button type="button" class="rm-markieren-knopf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7V4.5a1 1 0 0 1 1-1H7M13 3.5h2.5a1 1 0 0 1 1 1V7M16.5 13v2.5a1 1 0 0 1-1 1H13M7 16.5H4.5a1 1 0 0 1-1-1V13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 10h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+    '<span>{}</span></button>'
+)
 
 
 RUECKMELDUNG = (
@@ -147,6 +158,7 @@ RUECKMELDUNG = (
     + "".join(f'<label><input type="radio" name="art" value="{a}"{" checked" if i == 0 else ""}><span>{t}</span></label>'
               for i, (a, t) in enumerate([("Fehler", "Fehler"), ("Unklar", "Unklar"), ("Vorschlag", "Vorschlag"), ("Lob", "Lob")]))
     + '</fieldset>'
+    + STELLE_BLOCK.format("Stelle auf der Seite markieren") +
     '<label class="rm-feld"><span>Betrifft</span><select name="abschnitt"></select></label>'
     '<label class="rm-feld"><span>Beschreibung</span><textarea name="text" rows="6" maxlength="4000" required '
     'placeholder="Was ist falsch oder unklar? Nenne wenn möglich die Gleichung, Abbildung oder Aufgabe."></textarea></label>'
@@ -203,6 +215,7 @@ SKRIPT_RUECKMELDUNG = (
     + "".join(f'<label><input type="radio" name="art" value="{a}"{" checked" if i == 0 else ""}><span>{t}</span></label>'
               for i, (a, t) in enumerate([("Fehler", "Fehler"), ("Unklar", "Unklar"), ("Vorschlag", "Vorschlag")]))
     + '</fieldset>'
+    + STELLE_BLOCK.format("Stelle im Skript markieren") +
     '<div class="skrm-zwei"><label class="rm-feld"><span>Kapitel</span><select name="kapitel" required></select></label>'
     '<label class="rm-feld"><span>Unterkapitel</span><select name="abschnitt"></select></label></div>'
     '<div class="skrm-zwei skrm-ort"><label class="rm-feld"><span>Seite im PDF <i>(falls bekannt)</i></span><input type="number" name="seite" min="1" max="999" inputmode="numeric" placeholder="z. B. 175"></label>'
@@ -651,7 +664,7 @@ def datenschutz() -> str:
 <h2 id="ds-forum">Forum</h2>
 <p>Beiträge im Forum sind öffentlich lesbar. Schreiben, bewerten und melden ist nur mit Anmeldung möglich. Im Forum erscheint nie dein Name, sondern ein automatisch erzeugter Name wie «Ruhiges Pendel 42» oder ein selbst gewählter Benutzername. Verwende dafür nicht deinen echten Namen. Einen eigenen Namen kannst du einmal pro Woche ändern; er erscheint auch bei deinen bisherigen Beiträgen. Unpassende Namen können Admins durch einen zufälligen ersetzen. Vor dem ersten Beitrag bestätigst du einmal die Forenregeln; gespeichert wird der Zeitpunkt. Gespeichert werden ausserdem Text, Zeitpunkt, Thema und die Zuordnung zum Konto, damit du eigene Beiträge löschen kannst und Missbrauch unterbunden werden kann. Wird das Konto gelöscht, bleiben Beiträge unter dem erzeugten Namen stehen, die Zuordnung zum Konto wird entfernt.</p>
 <h2 id="ds-rueckmeldung">Rückmeldungen</h2>
-<p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Bitte keine persönlichen Angaben in den Text schreiben.</p>
+<p>Über das Rückmeldeformular gesendete Texte werden ohne Namen als Eintrag in einem GitHub-Repository gespeichert, damit sie bearbeitet werden können. Eine markierte Stelle (der ausgewählte Text und, falls gewählt, ein Bildausschnitt der Abbildung oder Skriptseite) wird mit der Meldung übermittelt; der Bildausschnitt wird dafür beim Rückmeldedienst gespeichert. Bitte keine persönlichen Angaben in den Text schreiben.</p>
 </article>"""
     return (kopf("Datenschutz · Physik I", "Welche Daten die Website Physik I speichert und wofür.", None)
             + '<main class="startseite textseite">\n' + inhalt + "\n</main>\n" + FUSS)
@@ -716,6 +729,38 @@ def verwaltung() -> str:
     return k + '<main class="vw-seite">\n' + inhalt + "\n</main>\n" + FUSS
 
 
+def skriptseite() -> str:
+    """Skript-Viewer: das Skript-PDF mit PDF.js, Fehlerstellen per Auswahl oder Rahmen melden (assets/skript.js)."""
+    pfeil = lambda d: f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    inhalt = (
+        '<div class="sv" data-pdf="skript/Physik1_Skript.pdf">'
+        '<div class="sv-leiste"><div class="sv-leiste-innen">'
+        '<button type="button" class="sv-knopf sv-inhalt-knopf" aria-expanded="false" aria-controls="sv-toc">'
+        + pfeil("M4 5.5h12M4 10h12M4 14.5h8") + '<span>Inhalt</span></button>'
+        '<div class="sv-seitenwahl"><button type="button" class="sv-knopf sv-zurueck" aria-label="Vorherige Seite">' + pfeil("M12 5l-5 5 5 5") + '</button>'
+        '<label><span class="sv-vh">Seite</span><input class="sv-seite" type="number" min="1" value="1" inputmode="numeric" aria-label="Seite"></label>'
+        '<span class="sv-von">/ <span class="sv-anzahl">–</span></span>'
+        '<button type="button" class="sv-knopf sv-vor" aria-label="Nächste Seite">' + pfeil("M8 5l5 5-5 5") + '</button></div>'
+        '<div class="sv-zoom"><button type="button" class="sv-knopf sv-kleiner" aria-label="Verkleinern">' + pfeil("M5 10h10") + '</button>'
+        '<button type="button" class="sv-zoomwert" title="Auf Breite einpassen">100 %</button>'
+        '<button type="button" class="sv-knopf sv-groesser" aria-label="Vergrössern">' + pfeil("M5 10h10M10 5v10") + '</button></div>'
+        '<div class="sv-rechts">'
+        '<button type="button" class="knopf primaer sv-markieren sk-rm-oeffnen skrm-nur" data-dialog="rueckmeldung-skript" aria-haspopup="dialog">'
+        '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7V4.5a1 1 0 0 1 1-1H7M13 3.5h2.5a1 1 0 0 1 1 1V7M16.5 13v2.5a1 1 0 0 1-1 1H13M7 16.5H4.5a1 1 0 0 1-1-1V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+        '<span class="sv-lang">Fehler markieren</span><span class="sv-kurz">Markieren</span></button>'
+        '<a class="knopf sv-laden sk-pdf" href="skript/Physik1_Skript.pdf" download="Physik1_Skript.pdf" aria-label="PDF herunterladen">'
+        + pfeil("M10 3.5v9M6 9l4 4 4-4M4 16.5h12") + '<span>PDF</span></a></div>'
+        '</div></div>'
+        '<div class="sv-rumpf"><nav class="sv-toc" id="sv-toc" aria-label="Inhalt des Skripts" hidden></nav>'
+        '<div class="sv-spalte"><p class="sv-tipp skrm-nur">Fehler gefunden? Text auswählen und «Fehler melden» wählen, oder mit «Fehler markieren» einen Rahmen um die Stelle ziehen.</p>'
+        '<p class="sv-laedt" role="status">Skript wird geladen …</p><div class="sv-seiten" aria-label="Seiten des Skripts"></div></div></div>'
+        '</div>'
+        '<script type="module" src="assets/skript.js"></script>'
+    )
+    return (kopf("Skript · Physik I", "Das Skript zur Vorlesung Physik I im Browser lesen, mit Inhaltsverzeichnis und Fehlermeldung direkt an der Stelle.", "skript")
+            + '<main class="sv-haupt">\n' + inhalt + "\n</main>\n" + SKRIPT_RUECKMELDUNG + FUSS)
+
+
 def fragen_index() -> None:
     """assets/fragen.json: Kennung → [Seite, Abschnitt, Kurztext] für die Verwaltung."""
     import json
@@ -748,6 +793,7 @@ def main() -> None:
     (WURZEL / "datenschutz.html").write_text(datenschutz(), encoding="utf-8")
     (WURZEL / "verwaltung.html").write_text(verwaltung(), encoding="utf-8")
     (WURZEL / "forum.html").write_text(forum(), encoding="utf-8")
+    (WURZEL / "skript.html").write_text(skriptseite(), encoding="utf-8")
     fragen_index()
     versionieren()
     suchmaschinen()
@@ -761,13 +807,13 @@ def versionieren() -> None:
     for imp in ("verwaltung.js", "einstellungen.js", "forum.js"):
         vw = WURZEL / "assets" / imp
         vw.write_text(re.sub(r'from "\./konto\.js(\?v=\w+)?"', f'from "./konto.js?v={h("konto.js")}"', vw.read_text(encoding="utf-8")), encoding="utf-8")
-    namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js", "forum.js", "sperre.js"]
+    namen = ["style.css", "main.js", "statistik.js", "konto.js", "einstellungen.js", "verwaltung.js", "forum.js", "sperre.js", "markieren.js", "skript.js"]
     for datei in WURZEL.glob("*.html"):
         t = datei.read_text(encoding="utf-8")
         for n in namen:
             t = re.sub(rf'"assets/{re.escape(n)}(\?v=\w+)?"', f'"assets/{n}?v={h(n)}"', t)
         datei.write_text(t, encoding="utf-8")
-    print("Seiten erzeugt:", 2 + len(KAPITEL))
+    print("Seiten erzeugt:", 3 + len(KAPITEL))
 
 
 # Google Search Console: Inhalt des Bestätigungs-Meta-Tags (google-site-verification); leer = kein Tag

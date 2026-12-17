@@ -2210,3 +2210,139 @@ html[data-tor] .kopf .konto-knopf { margin-left: auto; }
 .fsu-kap a { display: block; padding: 3px 0; color: var(--text); }
 .fsu-kap a:hover { color: var(--akzent); text-decoration: none; }
 @media (max-width: 699px) { .formelseite .fs-uebersicht { padding: 14px 16px 6px; margin-bottom: 36px; } .fsu-kap ol { font-size: 14px; } .fsu-kap a { padding: 2px 0; } .fsu-kap { margin-bottom: 10px; } }
+
+/* ---------- Fehlerstellen markieren (assets/markieren.js) ---------- */
+.mk-pille { position: fixed; z-index: 80; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 11px; border: 0; border-radius: 980px;
+  font: 600 13.5px/1 var(--sans); background: var(--text); color: var(--papier); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22); animation: mk-ein .16s ease-out; }
+.mk-pille[hidden] { display: none; }
+.mk-pille svg { width: 17px; height: 17px; }
+.mk-pille:hover { filter: brightness(1.15); }
+@keyframes mk-ein { from { opacity: 0; transform: translateY(4px) scale(.96); } }
+.mk-leiste { position: fixed; z-index: 90; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1);
+  width: min(760px, calc(100vw - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 16px;
+  border-radius: 20px; background: var(--papier); color: var(--text); font-family: var(--sans);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 18px 50px rgba(0,0,0,.22); }
+.mk-leiste.da { opacity: 1; transform: translate(-50%, 0); }
+.mk-leiste[hidden] { display: none; }
+.mk-symbol { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--akzent) 12%, transparent); color: var(--akzent); }
+.mk-symbol svg { width: 22px; height: 22px; }
+.mk-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.mk-text b { font-size: 15px; }
+.mk-text span { font-size: 13px; color: var(--text-2); line-height: 1.4; }
+.mk-hilfe.blink { animation: mk-blink .9s; }
+@keyframes mk-blink { 30% { color: var(--akzent); } }
+.mk-knoepfe { display: flex; align-items: center; gap: 8px; flex: none; }
+.mk-knoepfe .knopf { white-space: nowrap; }
+.mk-knoepfe .knopf[hidden] { display: none; }
+.mk-zu { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--flaeche-2); color: var(--text-2); cursor: pointer; display: grid; place-items: center; }
+.mk-zu svg { width: 18px; height: 18px; }
+@media (max-width: 700px) {
+  .mk-leiste { bottom: 0; width: 100vw; border-radius: 20px 20px 0 0; flex-wrap: wrap; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); gap: 10px 12px; }
+  .mk-symbol { display: none; }
+  .mk-knoepfe { width: 100%; }
+  .mk-knoepfe .knopf { flex: 1; padding: 11px 12px; }
+  .mk-zu { position: absolute; top: 10px; right: 12px; }
+  .mk-text { padding-right: 40px; }
+}
+html.markiermodus .rm-knopf { opacity: 0; pointer-events: none; }
+html.mk-website main { cursor: default; }
+html.mk-website main a { cursor: default; }
+.mk-ziel { outline: 2px dashed color-mix(in srgb, var(--akzent) 70%, transparent); outline-offset: 5px; border-radius: 6px; cursor: pointer !important;
+  background-color: color-mix(in srgb, var(--akzent) 5%, transparent); }
+.mk-gewaehlt { outline: 2.5px solid var(--akzent) !important; outline-offset: 5px; border-radius: 6px; background-color: color-mix(in srgb, var(--akzent) 9%, transparent) !important; }
+::highlight(p1-stelle) { background-color: color-mix(in srgb, var(--akzent) 28%, transparent); }
+
+/* Markierte Stelle im Formular */
+.rm-stelle { border-radius: 14px; background: var(--flaeche); padding: 12px 14px; display: grid; gap: 8px; }
+.rm-stelle[hidden] { display: none; }
+.rm-stelle-kopf { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font: 600 13px var(--sans); color: var(--text-2); }
+.rm-stelle-art { font-weight: 500; color: var(--text-3); }
+.rm-stelle-aktionen { margin-left: auto; display: flex; gap: 12px; }
+.rm-stelle-aktionen button, .rm-markieren-knopf { border: 0; background: none; padding: 0; font: 600 13px var(--sans); color: var(--akzent); cursor: pointer; }
+.rm-stelle-text { font: 15px/1.5 var(--serif); color: var(--text); border-left: 3px solid var(--akzent); padding: 2px 0 2px 12px; max-height: 9.5em; overflow: auto; overflow-wrap: anywhere; }
+.rm-stelle-text .katex { font-size: 1.02em; }
+.rm-stelle-text[hidden] { display: none; }
+.rm-stelle-bild { max-width: 100%; max-height: 240px; justify-self: start; border-radius: 8px; border: 1px solid var(--linie); background: #fff; }
+.rm-stelle-bild[hidden] { display: none; }
+.rm-stelle-bildwahl { display: flex; align-items: center; gap: 8px; font: 13px var(--sans); color: var(--text-2); }
+.rm-stelle-bildwahl[hidden] { display: none; }
+.rm-markieren-knopf { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 10px 14px; border-radius: 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--akzent) 45%, transparent); background: color-mix(in srgb, var(--akzent) 5%, transparent); }
+.rm-markieren-knopf svg { width: 18px; height: 18px; }
+.rm-markieren-knopf[hidden] { display: none; }
+
+/* ---------- Skript-Viewer (skript.html, assets/skript.js) ---------- */
+.sv-haupt { background: var(--flaeche); min-height: calc(100vh - 52px); }
+.sv-leiste { position: sticky; top: 52px; z-index: 25; background: color-mix(in srgb, var(--papier) 88%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--linie); font-family: var(--sans); }
+.sv-leiste-innen { max-width: 1400px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 16px; }
+.sv-knopf { width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--text); display: inline-grid; place-items: center; cursor: pointer; }
+.sv-knopf:hover { background: var(--flaeche-2); }
+.sv-knopf svg { width: 19px; height: 19px; }
+.sv-inhalt-knopf { width: auto; display: inline-flex; gap: 7px; padding: 0 12px 0 9px; font: 600 14px var(--sans); }
+.sv-inhalt-knopf[aria-expanded="true"] { background: var(--flaeche-2); }
+.sv-seitenwahl, .sv-zoom { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--text-2); }
+.sv-seite { width: 58px; font: 600 14px var(--sans); text-align: center; padding: 6px 4px; border-radius: 9px; border: 1px solid var(--linie-2); background: var(--papier); color: var(--text); -moz-appearance: textfield; }
+.sv-seite::-webkit-inner-spin-button, .sv-seite::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.sv-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sv-von { margin: 0 4px 0 2px; white-space: nowrap; }
+.sv-zoomwert { min-width: 62px; border: 0; background: none; font: 600 13.5px var(--sans); color: var(--text-2); cursor: pointer; padding: 6px 4px; border-radius: 8px; }
+.sv-zoomwert:hover { background: var(--flaeche-2); }
+.sv-rechts { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.sv-rechts .knopf { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px 9px 13px; font-size: 14px; white-space: nowrap; }
+.sv-rechts .knopf svg { width: 18px; height: 18px; }
+.sv-kurz { display: none; }
+@media (max-width: 760px) { .sv-kurz { display: inline; } }
+.sv-rumpf { max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-start; gap: 24px; padding: 0 20px; }
+.sv-toc { position: sticky; top: 112px; flex: none; width: 300px; max-height: calc(100vh - 132px); overflow: auto; margin-top: 20px; padding: 14px 8px 14px 14px;
+  background: var(--papier); border-radius: 16px; box-shadow: 0 0 0 1px var(--linie); font-family: var(--sans); }
+.sv-toc[hidden] { display: none; }
+.sv-toc-titel { margin: 0 0 8px 6px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.sv-toc ol { list-style: none; margin: 0; padding: 0; }
+.sv-toc a { display: flex; gap: 10px; justify-content: space-between; padding: 6px 8px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 13.5px; line-height: 1.35; }
+.sv-toc a:hover { background: var(--flaeche); }
+.sv-toc a.aktiv { background: color-mix(in srgb, var(--akzent) 10%, transparent); color: var(--akzent); }
+.sv-toc li.e0 > a { font-weight: 600; margin-top: 6px; }
+.sv-toc li.e1 > a { padding-left: 20px; color: var(--text-2); }
+.sv-toc i { font-style: normal; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.sv-spalte { flex: 1; min-width: 0; padding: 18px 0 64px; }
+.sv-tipp { max-width: 720px; margin: 0 auto 16px; text-align: center; font: 13.5px/1.5 var(--sans); color: var(--text-3); }
+.sv-laedt { text-align: center; font: 15px var(--sans); color: var(--text-2); padding: 80px 0; }
+.sv-laedt[hidden] { display: none; }
+.sv-seiten { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.sv-blatt { position: relative; width: var(--sv-b); height: var(--sv-h); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 22px rgba(0,0,0,.08); border-radius: 3px; overflow: hidden; }
+.sv-blatt canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sv-blatt .textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; opacity: 1; transform-origin: 0 0; z-index: 1;
+  -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; caret-color: CanvasText; }
+.sv-blatt .textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.sv-blatt .textLayer span.markedContent { top: 0; height: 0; }
+.sv-blatt .textLayer ::selection { background: color-mix(in srgb, var(--akzent) 30%, transparent); }
+.sv-blatt .textLayer br::selection { background: transparent; }
+.sv-blatt .textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; }
+.sv-blatt .textLayer.selecting .endOfContent { top: 0; }
+:root[data-dunkel] .sv-blatt { box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
+.sv-rahmen { position: absolute; z-index: 3; border: 2px solid var(--akzent); background: color-mix(in srgb, var(--akzent) 12%, transparent); border-radius: 4px; pointer-events: none; }
+.sv-rahmen.fertig { box-shadow: 0 0 0 4px color-mix(in srgb, var(--akzent) 18%, transparent); }
+.sv-rahmen.mk-gewaehlt { outline: none !important; }
+html.mk-skript .sv-blatt { cursor: crosshair; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html.mk-skript .sv-blatt .textLayer { pointer-events: none; }
+html.mk-skript .sv-blatt::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--akzent) 35%, transparent); pointer-events: none; }
+body:has(.sv) .rm-knopf { bottom: 24px; }
+@media (max-width: 1099px) {
+  .sv-toc { position: fixed; z-index: 40; top: 112px; left: 12px; bottom: 12px; max-height: none; width: min(340px, calc(100vw - 24px)); margin: 0; box-shadow: 0 0 0 1px var(--linie), 0 20px 60px rgba(0,0,0,.25); }
+}
+@media (max-width: 760px) {
+  .sv-leiste-innen { padding: 6px 10px; gap: 6px; flex-wrap: nowrap; }
+  .sv-inhalt-knopf span, .sv-rechts .sv-laden, .sv-zoom, .sv-lang { display: none; }
+  .sv-inhalt-knopf { width: 36px; padding: 0; justify-content: center; }
+  .sv-seitenwahl { gap: 0; }
+  .sv-seite { width: 48px; }
+  .sv-rechts .knopf { padding: 9px 12px; font-size: 13.5px; }
+  .sv-rechts .sv-laden { padding: 9px; }
+  .sv-rumpf { padding: 0 8px; }
+  .sv-spalte { padding-top: 10px; }
+  .sv-tipp { font-size: 12.5px; padding: 0 8px; }
+  .sv-seiten { gap: 10px; }
+  .sv-toc { top: 104px; }
+}
