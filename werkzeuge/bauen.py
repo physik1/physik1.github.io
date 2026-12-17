@@ -284,7 +284,7 @@ def kapitelseite(i: int) -> str:
                 f'<p class="kk-lead">{lead}</p>\n'
                 f'<p class="kk-meta"><span>{len(teile)} Abschnitte</span><span class="kk-fragen">{len(fragen)} Aufgaben</span><span class="kk-sims">{sims} Simulationen</span><a class="kk-formeln" href="formelsammlung.html?kapitel={nr}">Formeln zu {kap_marke(nr).replace("Ergänzung", "den Werkzeugen")} ›</a>{skript_pdf_link(nr)}</p>\n'
                 f'{fbalken}\n'
-                f'<div class="kk-liste"><div class="kk-titel">Inhalt</div>{liste}</div>\n'
+                f'<nav class="kk-liste" aria-label="Übersicht des Kapitels"><div class="kk-titel">In diesem Kapitel</div>{liste}</nav>\n'
                 f'</header>\n' + kernideen(nr))
     wechsel = ['<nav class="kapitelwechsel" aria-label="Kapitelwechsel">']
     if i > 0:

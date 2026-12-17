@@ -2189,3 +2189,14 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(15px); }
 .sperr-karte .sperr-klein { font-size: 13px; color: var(--text-3); margin-top: 18px; }
 html[data-tor] .kopf .konto-knopf { margin-left: auto; }
+
+/* Kapitelübersicht im Kapitelkopf (wie \kapiteluebersicht im Skript), auf allen Breiten */
+.kapitelkopf .kk-liste { display: block; max-width: none; background: var(--papier); border: 1px solid var(--akzent-mittel); border-radius: var(--r); padding: 16px 20px 14px; margin: 20px 0 0; }
+.kapitelkopf .kk-titel { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin: 0 0 8px; }
+.kapitelkopf .kk-abschnitte { columns: 2; column-gap: 32px; font-size: 14.5px; line-height: 1.4; }
+.kapitelkopf .kk-abschnitte li { break-inside: avoid; }
+.kapitelkopf .kk-abschnitte a { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; color: var(--text); border-radius: 6px; }
+.kapitelkopf .kk-abschnitte a:hover { color: var(--akzent); text-decoration: none; }
+.kapitelkopf .kk-abschnitte .nr { color: var(--akzent); font-weight: 650; width: 34px; flex: none; font-variant-numeric: tabular-nums; }
+.kapitelkopf .kk-abschnitte .haken { margin-left: auto; padding-left: 6px; }
+@media (max-width: 699px) { .kapitelkopf .kk-abschnitte { columns: 1; } .kapitelkopf .kk-liste { padding: 12px 16px 10px; } }
