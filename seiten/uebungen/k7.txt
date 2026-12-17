@@ -148,3 +148,27 @@ loesung:
 Abwärme | \(Q_\mathrm{ab} = 2000 - 600 = 1400\,\mathrm J\).
 Bilanz | \(\Delta S_\mathrm{ges} = -2000/500 + 1400/300 = -4.0 + 4.667 = 0.667\,\mathrm{J/K} > 0\): irreversibel, wie es der zweite Hauptsatz verlangt.
 
+=== Eiswürfel im Wasserbad
+ziel: Entropiebilanz eines irreversiblen Schmelzvorgangs.
+Ein Eiswürfel von 20 g und 0 °C wird in ein grosses Wasserbad von 30 °C gelegt, dessen Temperatur sich dabei praktisch nicht ändert. Schmelzwärme \(L_\mathrm s = 334\,\mathrm{kJ/kg}\), spezifische Wärmekapazität des Wassers \(c = 4186\,\mathrm{J/(kg\,K)}\).
+--- Um wie viel nimmt die Entropie des Eises beim Schmelzen zu (in J/K)?
+tipp: Das Schmelzen geschieht bei der konstanten Temperatur 273.15 K.
+zahl: 24.46 | J/K | 0.01
+loesung:
+Umwandlungsentropie | \(\Delta S_1 = mL_\mathrm s/T_0 = 0.020\cdot334\,000\,\mathrm J/273.15\,\mathrm K = 6680/273.15\,\mathrm{J/K} = 24.46\,\mathrm{J/K}\).
+--- Um wie viel nimmt die Entropie des Schmelzwassers zu, während es sich auf 30 °C erwärmt (in J/K)?
+tipp: Für einen Körper mit konstanter Wärmekapazität gilt \(\Delta S = mc\ln(T_2/T_1)\).
+zahl: 8.72 | J/K | 0.01
+loesung:
+Erwärmen | \(\Delta S_2 = 0.020\cdot4186\cdot\ln(303.15/273.15)\,\mathrm{J/K} = 83.72\cdot0.1042\,\mathrm{J/K} = 8.72\,\mathrm{J/K}\).
+--- Wie gross ist die Entropieänderung des Wasserbads (in J/K)?
+tipp: Das Bad gibt die gesamte Wärme bei 303.15 K ab.
+zahl: -30.32 | J/K | 0.01
+loesung:
+Wärme | \(Q = mL_\mathrm s + mc\,(30\,\mathrm K) = 6680\,\mathrm J + 2512\,\mathrm J = 9192\,\mathrm J\).
+Bad | \(\Delta S_3 = -Q/T_\mathrm B = -9192/303.15\,\mathrm{J/K} = -30.32\,\mathrm{J/K}\).
+--- Wie gross ist die Änderung der Gesamtentropie (in J/K)?
+zahl: 2.86 | J/K | 0.03
+loesung:
+Summe | \(\Delta S_\mathrm{ges} = 24.46 + 8.72 - 30.32 = 2.86\,\mathrm{J/K} > 0\).
+Deutung | Das Bad gibt die Wärme bei höherer Temperatur ab, als das Eis sie aufnimmt, und verliert deshalb weniger Entropie, als das Eis gewinnt: Der Wärmeübertrag über die endliche Temperaturdifferenz produziert Entropie.

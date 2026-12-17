@@ -281,4 +281,89 @@ export default {
       f(c, i === 0 ? "Q = 0,  W = 0" : "ΔU = 0,  ΔS = νR ln 2", bx + bw / 2, oy + bh + 46, i === 0 ? C.text_2 : C.energie, "center", 14);
     }
   },
+  // Phasendiagramm eines reinen Stoffs (schematisch)
+  phasendiagramm(c, w, h) {
+    const b = { x0: w * 0.1, x1: w * 0.9, y0: h * 0.08, y1: h * 0.86 };
+    const { X, Y } = achsen(c, b, { xmin: 0, xmax: 3.4, ymin: 0, ymax: 3.4 }, { xl: "T", yl: "p" });
+    const Ttr = 1.0, ptr = 0.55, Tkr = 2.6, pkr = 2.7;
+    const k = Math.log(pkr / ptr) / (Tkr - Ttr);
+    kurve(c, X, Y, (T) => ptr * Math.exp(4.5 * (T - Ttr)), 0.35, Ttr, C.ort, 2.4);
+    kurve(c, X, Y, (T) => ptr * Math.exp(k * (T - Ttr)), Ttr, Tkr, C.ort, 2.4);
+    linie(c, [[X(Ttr), Y(ptr)], [X(Ttr + 0.06 * (3.3 - ptr)), Y(3.3)]], C.ort, 2.4);
+    const p0 = 1.6, Ts = Ttr + 0.06 * (p0 - ptr), Tv = Ttr + Math.log(p0 / ptr) / k;
+    pfeil(c, X(0.25), Y(p0), X(3.1), Y(p0), C.v, 2, 9);
+    marke(c, b.x0, Y(p0), "p_0", { lage: "links" });
+    for (const [T, lab] of [[Ts, "T_s"], [Tv, "T_v"]]) {
+      punkt(c, X(T), Y(p0), C.v);
+      linie(c, [[X(T), Y(p0)], [X(T), b.y1]], C.text_3, 1, [3, 3]);
+      marke(c, X(T), b.y1, lab);
+    }
+    const Tr = 1.45, pr = ptr * Math.exp(k * (Tr - Ttr));
+    pfeil(c, X(Tr), Y(2.35), X(Tr), Y(0.55), C.F, 2, 9);
+    punkt(c, X(Tr), Y(pr), C.F);
+    t(c, "Druck senken", X(Tr) + 8, Y(2.25), { farbe: C.F });
+    punkt(c, X(Ttr), Y(ptr), C.text, 4.5);
+    punkt(c, X(Tkr), Y(pkr), C.text, 4.5);
+    linie(c, [[X(Ttr) + 4, Y(ptr) + 3], [X(1.75) - 4, Y(0.22)]], C.text_3, 1);
+    t(c, "Tripelpunkt", X(1.75), Y(0.22), { farbe: C.text_2 });
+    t(c, "kritischer Punkt", X(Tkr) + 9, Y(pkr) - 2, { farbe: C.text_2 });
+    t(c, "fest", X(0.5), Y(2.3), { ausr: "center", farbe: C.text, gew: 600, gr: 14 });
+    t(c, "flüssig", X(1.85), Y(2.9), { ausr: "center", farbe: C.text, gew: 600, gr: 14 });
+    t(c, "gasförmig", X(2.65), Y(0.9), { ausr: "center", farbe: C.text, gew: 600, gr: 14 });
+  },
+
+  // Van-der-Waals-Isothermen (reduzierte Grössen) mit Maxwell-Konstruktion
+  vdw(c, w, h) {
+    const b = { x0: w * 0.08, x1: w * 0.8, y0: h * 0.08, y1: h * 0.88 };
+    const vmax = 4.6;
+    const { X, Y } = achsen(c, b, { xmin: 0.3, xmax: vmax, ymin: 0, ymax: 2.6 }, { xl: "V", yl: "p" });
+    const p = (v, T) => 8 * T / (3 * v - 1) - 3 / (v * v);
+    // Maxwell-Konstruktion: Druck ps, bei dem die Flächen gleich sind
+    const maxwell = (T) => {
+      const wurzeln = (ps) => {
+        const r = []; let alt = p(0.36, T) - ps;
+        for (let v = 0.36; v < 40; v += 0.0005) { const n = p(v, T) - ps; if ((n > 0) !== (alt > 0)) r.push(v); alt = n; }
+        return r;
+      };
+      const flaeche = (ps) => { const r = wurzeln(ps); const a = r[0], e = r[r.length - 1]; let s = 0; const n = 2000; for (let i = 0; i < n; i++) { const v = a + (e - a) * (i + 0.5) / n; s += (p(v, T) - ps) * (e - a) / n; } return s; };
+      let lo = 0.01, hi = 0.999;
+      // Grenzen der Schleife
+      let pmin = Infinity, pmax = -Infinity, fallend = true;
+      for (let v = 0.4; v < 8; v += 0.001) {
+        const d = p(v + 0.001, T) - p(v, T);
+        if (fallend && d > 0) { pmin = p(v, T); fallend = false; }
+        else if (!fallend && d < 0) { pmax = p(v, T); break; }
+      }
+      lo = Math.max(pmin, 0.001) + 1e-6; hi = pmax - 1e-6;
+      for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (flaeche(m) > 0) lo = m; else hi = m; }
+      const ps = (lo + hi) / 2, r = wurzeln(ps);
+      return { ps, vl: r[0], vg: r[r.length - 1] };
+    };
+    // Koexistenzgebiet
+    const links = [], rechts = [];
+    for (let T = 0.85; T < 0.999; T += 0.01) { const m = maxwell(T); links.push([X(m.vl), Y(m.ps)]); rechts.push([X(Math.min(m.vg, vmax)), Y(m.ps)]); }
+    linie(c, [...links, [X(1), Y(1)], ...rechts.reverse()], C.text_3, 1.2, [4, 4]);
+    // Isothermen
+    const T1 = 0.85, m = maxwell(T1);
+    // Flächen schraffieren (als getönte Flächen)
+    const unten = [], oben = [];
+    for (let i = 0; i <= 200; i++) {
+      const v = m.vl + (m.vg - m.vl) * i / 200, pv = p(v, T1);
+      if (pv < m.ps) unten.push([X(v), Y(Math.max(pv, 0))]); else oben.push([X(v), Y(pv)]);
+    }
+    if (unten.length) flaeche(c, [[unten[0][0], Y(m.ps)], ...unten, [unten[unten.length - 1][0], Y(m.ps)]], C.F, 0.28);
+    if (oben.length) flaeche(c, [[oben[0][0], Y(m.ps)], ...oben, [oben[oben.length - 1][0], Y(m.ps)]], C.F, 0.28);
+    kurve(c, X, Y, (v) => { const q = p(v, T1); return q >= 0 && q < 2.6 ? q : NaN; }, 0.45, vmax, C.ort, 1.2, [3, 3], 600);
+    kurve(c, X, Y, (v) => { if (v > m.vl && v < m.vg) return m.ps; const q = p(v, T1); return q < 2.6 ? q : NaN; }, 0.45, vmax, C.ort, 2.4, null, 600);
+    kurve(c, X, Y, (v) => { const q = p(v, 1); return q < 2.6 ? q : NaN; }, 0.5, vmax, C.dreh, 2.4, null, 600);
+    kurve(c, X, Y, (v) => { const q = p(v, 1.25); return q < 2.6 ? q : NaN; }, 0.55, vmax, C.F, 2.4, null, 600);
+    punkt(c, X(1), Y(1), C.text, 4.5);
+    t(c, "K", X(1) + 8, Y(1) - 12, { farbe: C.text, gew: 600 });
+    f(c, "T > T_{krit}", X(vmax) + 10, Y(p(vmax, 1.25)) - 4, C.F, "left", 13.5);
+    f(c, "T = T_{krit}", X(vmax) + 10, Y(p(vmax, 1)) + 2, C.dreh, "left", 13.5);
+    f(c, "T < T_{krit}", X(vmax) + 10, Y(p(vmax, T1)) + 16, C.ort, "left", 13.5);
+    t(c, "Flüssigkeit + Dampf", X(1.9), Y(0.28), { ausr: "center", farbe: C.text_3 });
+    t(c, "Gas", X(3.6), Y(1.4), { ausr: "center", farbe: C.text_2 });
+    if (w > 600) t(c, "flüssig", X(0.42), Y(2.2), { ausr: "right", farbe: C.text_2 });
+  },
 };

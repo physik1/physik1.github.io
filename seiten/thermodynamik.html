@@ -701,7 +701,7 @@ $$\Delta S_\mathrm{isoliert}\ge0,\qquad \Delta S = 0\ \text{reversibel},\quad \D
 
 <p class="aufgabe"><strong>Was du siehst.</strong> Links ein isolierter Behälter mit \(N\) Teilchen eines idealen Gases, zunächst alle in der linken Hälfte. Rechts der Anteil der Teilchen links über der Zeit, gestrichelt die Gleichverteilung und die typische Schwankung \(\pm1/(2\sqrt N)\). <strong>Ausprobieren.</strong> Entferne die Trennwand: Der Anteil fällt auf \(1/2\) und schwankt danach nur noch. Bei \(N = 4\) kommen gelegentlich alle Teilchen links zusammen (Wahrscheinlichkeit \(1/16\)); bei \(N = 400\) nie, und die Schwankungen werden zehnmal kleiner. Die Zeile \(\Delta S/k_B = N\ln2\) zeigt, wie schnell die Entropiezunahme mit \(N\) wächst.</p>
 
-<div class="kontrolle"><h4>Kontrollaufgaben zu 7.6</h4>
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.6.1 bis 7.6.3</h4>
 <div class="mc" data-id="k7-11">
 <p class="f">Ein Erfinder behauptet, seine Maschine nehme zwischen 400 K und 300 K pro Umlauf 1000 J Wärme auf und gebe 300 J Arbeit ab. Was gilt?</p>
 <ul>
@@ -730,12 +730,214 @@ $$\Delta S_\mathrm{isoliert}\ge0,\qquad \Delta S = 0\ \text{reversibel},\quad \D
 </div>
 </div>
 
+<p><span class="schritt">Reversibel oder irreversibel?</span>Mit der Entropie lassen sich die Merkmale beider Prozessarten zusammenfassen:</p>
+<table class="tabelle">
+<thead><tr><th>Merkmal</th><th>reversibel</th><th>irreversibel</th></tr></thead>
+<tbody>
+<tr><td>Umkehrbarkeit</td><td>System <em>und</em> Umgebung wiederherstellbar</td><td>nicht beide wiederherstellbar</td></tr>
+<tr><td>Prozessführung</td><td>quasistatisch und dissipationsfrei</td><td>z. B. Rühren, Reibung, freie Expansion</td></tr>
+<tr><td>Wärmeübertrag</td><td>infinitesimale Temperaturdifferenz</td><td>endliche Temperaturdifferenz</td></tr>
+<tr><td>Gesamtentropie</td><td>\(\Delta S_\mathrm{ges} = \Delta S_\mathrm{System} + \Delta S_\mathrm{Umgebung} = 0\)</td><td>\(\Delta S_\mathrm{ges} > 0\)</td></tr>
+<tr><td>Multiplizität</td><td>bleibt gleich: Abnahme in einem Teil genau kompensiert</td><td>nimmt zu</td></tr>
+</tbody></table>
+
+<h3><span class="nr">7.6.4</span>Thermodynamische Definition der Entropie</h3>
+<p>\(S = k_B\ln\Omega\) verlangt, Mikrozustände abzuzählen. Das gelingt nur für einfache Modelle. Lässt sich \(\Delta S\) auch aus messbaren Grössen bestimmen, aus Wärme und Temperatur? Den Hinweis gibt der Carnot-Prozess.</p>
+<details class="herleitung" open><summary>Vom Carnot-Prozess zum Kreisintegral<span class="zusatz">gilt für jeden reversiblen Kreisprozess</span></summary><div class="inhalt">
+<p><span class="schritt">Carnot</span>Aus \(\eta_\mathrm C = 1 - Q_\mathrm{ab}/Q_\mathrm{zu} = 1 - T_\mathrm{tief}/T_\mathrm{hoch}\) folgt \(Q_\mathrm{ab}/T_\mathrm{tief} = Q_\mathrm{zu}/T_\mathrm{hoch}\).</p>
+<p><span class="schritt">Vorzeichen</span>Mit den vom Gas aufgenommenen Wärmen \(Q_{12} = Q_\mathrm{zu}\) und \(Q_{34} = -Q_\mathrm{ab}\):</p>
+$$\frac{Q_{12}}{T_\mathrm{hoch}} + \frac{Q_{34}}{T_\mathrm{tief}} = 0 .$$
+<p><span class="schritt">Kreisintegral</span>Auf den Adiabaten ist \(\delta Q = 0\). Die Summe ist also das Integral über den ganzen Umlauf: \(\oint_\mathrm{Carnot}\delta Q_\mathrm{rev}/T = 0\).</p>
+<p><span class="schritt">Verallgemeinerung</span>Jeder reversible Kreisprozess lässt sich durch ein enges Netz von Adiabaten in schmale Carnot-Prozesse zerlegen. Die inneren Adiabatenstücke werden zweimal in entgegengesetzter Richtung durchlaufen und heben sich weg; es bleibt der Rand:</p>
+$$\oint\frac{\delta Q_\mathrm{rev}}{T} = 0 .$$
+</div></details>
+<p>Ein Integral, das über jeden geschlossenen Weg verschwindet, ist wegunabhängig, wie bei konservativen Kräften. \(\delta Q_\mathrm{rev}/T\) ist also das Differential einer Zustandsgrösse, obwohl \(\delta Q\) selbst keines ist: \(1/T\) ist ein <em>integrierender Faktor</em>.</p>
+<div class="kern"><span class="etikett">Entropie nach Clausius</span>
+$$dS = \frac{\delta Q_\mathrm{rev}}{T},\qquad \Delta S_{12} = \int_1^2\frac{\delta Q_\mathrm{rev}}{T}\quad\text{längs eines reversiblen Wegs}$$
+</div>
+<p>Das ist eine <strong>Rechenvorschrift</strong>: Man bestimmt Anfangs- und Endzustand, wählt <em>irgendeinen</em> reversiblen Prozess, der beide verbindet, und integriert. Der tatsächliche Weg, auch ein irreversibler, spielt keine Rolle, weil \(S\) eine Zustandsgrösse ist. So wurde bei der freien Expansion die Isotherme als Ersatzweg benutzt.</p>
+<aside class="randnotiz"><span class="etikett">Verträglich, nicht bewiesen</span><p>Für die isotherme Expansion liefert Clausius \(\int p\,dV/T = \nu R\ln(V_2/V_1)\), genau wie die Abzählung \(\Omega\propto V^N\). Das zeigt, dass beide Definitionen zusammenpassen; die allgemeine Gleichwertigkeit beweist erst die statistische Physik.</p></aside>
+<details class="herleitung" open><summary>Entropie des idealen Gases<span class="zusatz">Temperatur und Volumen ändern sich</span></summary><div class="inhalt">
+<p><span class="schritt">Erster Hauptsatz</span>Reversibel ist \(\delta Q_\mathrm{rev} = dU + p\,dV\), mit \(dU = \nu C_{V,\mathrm{mol}}\,dT\) und \(p = \nu RT/V\).</p>
+<p><span class="schritt">Durch T teilen</span>Jeder Term hängt nur noch von einer Variablen ab:</p>
+$$dS = \nu C_{V,\mathrm{mol}}\frac{dT}{T} + \nu R\frac{dV}{V}.$$
+<p><span class="schritt">Integrieren</span>Mit konstantem \(C_{V,\mathrm{mol}}\) folgt das Ergebnis unten.</p>
+<p><span class="schritt">Kontrolle</span>Auf der reversiblen Adiabate ist \(TV^{\kappa-1}\) konstant, also \(\ln(T_2/T_1) = -(\kappa-1)\ln(V_2/V_1)\). Mit \(C_{V,\mathrm{mol}}(\kappa-1) = R\) heben sich beide Terme auf: \(\Delta S = 0\). Die reversible Adiabate ist eine <em>Isentrope</em>.</p>
+</div></details>
+<div class="kern"><span class="etikett">Entropieänderung des idealen Gases</span>
+$$\Delta S = \nu C_{V,\mathrm{mol}}\ln\frac{T_2}{T_1} + \nu R\ln\frac{V_2}{V_1}$$
+</div>
+<p>Für einen Festkörper oder eine Flüssigkeit mit konstanter Wärmekapazität \(C = mc\) ist entsprechend \(\Delta S = \int C\,dT/T = mc\ln(T_2/T_1)\).</p>
+
+<h3><span class="nr">7.6.5</span>Maximaler Wirkungsgrad einer Wärmekraftmaschine</h3>
+<p>Für jeden Kreisprozess gilt \(\oint dS_\mathrm{System} = 0\), denn das Arbeitsmittel kehrt in seinen Anfangszustand zurück. Die Gesamtentropie ändert sich also nur in der Umgebung, den beiden Reservoirs. Sie bleiben im Gleichgewicht, für sie ist \(\Delta S = Q/T\):</p>
+<div class="formel">$$\Delta S_\mathrm{Umgebung} = \frac{Q_\mathrm{ab}}{T_\mathrm{tief}} - \frac{Q_\mathrm{zu}}{T_\mathrm{hoch}}\;\begin{cases} = 0 & \text{reversibel}\\ > 0 & \text{irreversibel}\end{cases}\quad\Longleftrightarrow\quad \eta = 1 - \frac{Q_\mathrm{ab}}{Q_\mathrm{zu}}\le1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} = \eta_\mathrm C .$$</div>
+<p>Es gibt also einen maximalen Wirkungsgrad für <em>jede</em> Wärmekraftmaschine, und in die Herleitung geht ausser dem zweiten Hauptsatz nichts ein: weder der Arbeitsstoff noch die Bauart.</p>
+<p><span class="schritt">Beispiel</span>Eine reversible Maschine zwischen 600 K und 300 K (\(\eta\le50\,\%\)) nimmt pro Umlauf 100 J auf:</p>
+<table class="tabelle">
+<thead><tr><th>Schritt</th><th>Energie</th><th>Entropie \(Q/T\)</th></tr></thead>
+<tbody>
+<tr><td>Wärmezufuhr bei 600 K</td><td>100 J</td><td>\(\tfrac16\) J/K</td></tr>
+<tr><td>abgegebene Arbeit</td><td>50 J</td><td>0</td></tr>
+<tr><td>Wärmeabgabe bei 300 K</td><td>50 J</td><td>\(\tfrac16\) J/K</td></tr>
+</tbody></table>
+<p>Die aufgenommene Entropie muss wieder hinaus, und die Arbeit trägt keine fort. Bei der halben Temperatur genügt die halbe Wärme, um dasselbe \(\Delta S\) abzuführen; der Rest der Energie steht als Arbeit zur Verfügung. Je kälter das kalte Reservoir, desto grösser dieser Rest.</p>
+
+<h3><span class="nr">7.6.6</span>Entropietransport und Entropieproduktion</h3>
+<p>Der erste Hauptsatz \(dU = \delta Q + \delta W\) beschreibt, wie Energie durch Wärme oder Arbeit über die Systemgrenze kommt; erzeugt oder vernichtet wird sie nie. Für die Entropie gilt eine ähnliche Bilanz mit einem zusätzlichen Term.</p>
+<div class="kern"><span class="etikett">Zweiter Hauptsatz als Entropiebilanz</span>
+$$dS = \frac{\delta Q}{T_\mathrm{Kontakt}} + dS_\mathrm{produziert},\qquad dS_\mathrm{produziert}\ge0$$
+<p>\(T_\mathrm{Kontakt}\) ist die Temperatur dort, wo die Wärme die Systemgrenze überquert; \(dS_\mathrm{produziert} = 0\) genau für reversible Prozesse.</p>
+</div>
+<ul>
+<li>Die Entropie ist eine Zustandsgrösse, aber <strong>keine Erhaltungsgrösse</strong>: Sie kann erzeugt, aber nie vernichtet werden.</li>
+<li><strong>Wärme</strong> transportiert Energie <em>und</em> Entropie, \(\delta Q/T\). <strong>Arbeit</strong> transportiert Energie, aber keine Entropie.</li>
+<li>Eine zyklische Wärmekraftmaschine nimmt mit \(Q_\mathrm{zu}\) Entropie auf und muss sie wieder loswerden, und das geht nur mit Wärme. Läuft sie irreversibel, muss sie zusätzlich die produzierte Entropie abgeben, und \(\eta\) sinkt.</li>
+<li>Bei der freien Expansion ist \(\delta Q = 0\): Der ganze Zuwachs \(\nu R\ln2\) ist produzierte Entropie.</li>
+</ul>
+<p>Bei der reversiblen adiabatischen Kompression erwärmt die Arbeit das Gas, ohne dass Wärme fliesst; die Entropie bleibt konstant. Aber das Volumen wird kleiner. Was gleicht die verlorenen Ortsmöglichkeiten aus?</p>
+<details class="herleitung" open><summary>Mikrozustände im Phasenraum<span class="zusatz">Orte und Impulse zählen</span></summary><div class="inhalt">
+<p><span class="schritt">Phasenraum</span>Ein Mikrozustand von \(N\) Teilchen hat \(6N\) Koordinaten: \(x_i, y_i, z_i\) und \(p_{x,i}, p_{y,i}, p_{z,i}\). Die Multiplizität misst den zugänglichen Bereich in Orts- <em>und</em> Impulsraum.</p>
+<p><span class="schritt">Ortsraum</span>Bei \(V\to2V\) verdoppelt sich der Ortsbereich jedes Teilchens: \(\Omega\to2^N\Omega\).</p>
+<p><span class="schritt">Impulsraum</span>Aus \(\tfrac32k_BT = \langle\vec p^{\,2}\rangle/(2m)\) wächst der charakteristische Impuls wie \(\sqrt T\). Bei \(T\to2T\) wird jede der \(3N\) Impulskomponenten um \(\sqrt2\) breiter:</p>
+$$\Omega\to\sqrt2^{\,3N}\,\Omega = 2^{\frac32N}\,\Omega .$$
+<p><span class="schritt">Zusammen</span>\(\Omega\propto V^NT^{3N/2}\), also \(S = \nu R\ln V + \nu\tfrac32R\ln T + \text{const}\). Mit \(C_{V,\mathrm{mol}} = \tfrac32R\) ist das genau die Formel von Clausius.</p>
+</div></details>
+<p>Bei der reversiblen adiabatischen Kompression wird die Entropieabnahme durch die Volumenverkleinerung also genau kompensiert durch den Zuwachs an Mikrozuständen im Impulsraum infolge der Temperaturerhöhung.</p>
+<aside class="randnotiz"><span class="etikett">Zweiatomige Gase</span><p>Bei zweiatomigen Molekülen kommen zwei Rotationsfreiheitsgrade hinzu: \(\Omega\propto V^NT^{5N/2}\), passend zu \(C_{V,\mathrm{mol}} = \tfrac52R\) und \(\kappa = \tfrac75\).</p></aside>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.6.4 bis 7.6.6</h4>
+<div class="zahl" data-id="k7-z14" data-wert="14.41" data-tol="0.02" data-einheit="J/K">
+<p class="f">Ein Mol eines einatomigen idealen Gases wird bei konstantem Druck reversibel von 300 K auf 600 K erwärmt. Um wie viel nimmt die Entropie zu?</p>
+<div class="erklaerung"><p>Das Volumen verdoppelt sich mit: \(\Delta S = \tfrac32R\ln2 + R\ln2 = \tfrac52R\ln2 = 14.41\,\mathrm{J/K}\). Bei konstantem Volumen wären es nur \(\tfrac32R\ln2 = 8.64\,\mathrm{J/K}\).</p></div>
+</div>
+<div class="mc" data-id="k7-13">
+<p class="f">Warum muss jede zyklische Wärmekraftmaschine Wärme an ein kaltes Reservoir abgeben?</p>
+<ul>
+<li data-hinweis="Auch eine reibungsfreie, reversible Maschine muss Wärme abgeben.">Weil Reibung unvermeidlich ist.</li>
+<li data-richtig>Weil sie die mit \(Q_\mathrm{zu}\) aufgenommene Entropie wieder loswerden muss und Arbeit keine Entropie trägt.</li>
+<li data-hinweis="Die Energiebilanz wäre auch mit \(Q_\mathrm{ab} = 0\) erfüllbar.">Weil sonst die Energie nicht erhalten wäre.</li>
+</ul>
+<div class="erklaerung"><p>Nach einem Umlauf hat die Maschine wieder dieselbe Entropie. Die aufgenommene Entropie \(Q_\mathrm{zu}/T_\mathrm{hoch}\) kann nur mit Wärme hinaus; bei \(T_\mathrm{tief}\) genügt dafür \(Q_\mathrm{ab} = Q_\mathrm{zu}T_\mathrm{tief}/T_\mathrm{hoch}\).</p></div>
+</div>
+<div class="mc" data-id="k7-14">
+<p class="f">Wie ändert sich die Entropie eines idealen Gases bei der reversiblen adiabatischen Kompression?</p>
+<ul>
+<li data-hinweis="Der Impulsraum wächst mit der Temperatur.">Sie nimmt ab, weil das Volumen kleiner wird.</li>
+<li data-hinweis="Ohne Wärmefluss und ohne Produktion bleibt S konstant.">Sie nimmt zu, weil Arbeit am Gas verrichtet wird.</li>
+<li data-richtig>Sie bleibt gleich: Die Volumenabnahme wird durch die Temperaturzunahme genau kompensiert.</li>
+</ul>
+<div class="erklaerung"><p>\(\delta Q = 0\) und reversibel heisst \(dS = 0\). Mikroskopisch: \(\Omega\propto V^NT^{3N/2}\), und auf der Adiabate ist \(TV^{2/3}\) konstant.</p></div>
+</div>
+</div>
+
 <!-- ================================================================ -->
-<h2 id="uebungen"><span class="nr">7.7</span>Übungsaufgaben</h2>
+<h2 id="phasen"><span class="nr">7.7</span>Phasenübergänge</h2>
+<p>Das ideale Gas besteht aus Punktmassen ohne anziehende Wechselwirkung; es kann weder kondensieren noch gefrieren. Reale Stoffe werden bei genügend tiefer Temperatur flüssig und fest. Dieser Abschnitt ist ein kurzer Ausblick.</p>
+
+<h3><span class="nr">7.7.1</span>Entropie beim Phasenübergang</h3>
+<p>Entropie entsteht durch Volumen- und Temperaturzunahme eines Gases, aber auch beim Übergang von einer geordneten in eine ungeordnete Phase: beim Schmelzen und Verdampfen. Im Kristall sitzen die Teilchen an Gitterplätzen, in der Flüssigkeit sind sie verschiebbar, im Gas frei.</p>
+<p>Solange beide Phasen vorhanden sind, steigt die Temperatur trotz Wärmezufuhr nicht. Die Wärme bricht Bindungen auf; sie heisst <strong>latente Wärme</strong>, \(Q_\mathrm{latent} = mL\). Für Wasser ist die Schmelzwärme \(L_\mathrm s = 334\,\mathrm{kJ/kg}\), die Verdampfungswärme \(L_\mathrm v = 2257\,\mathrm{kJ/kg}\), über fünfmal so viel wie zum Erwärmen von 0 °C auf 100 °C.</p>
+<p>Weil die Temperatur \(T_\mathrm{Ph}\) während des Übergangs konstant ist, kann die Wärme reversibel zugeführt werden:</p>
+<div class="kern"><span class="etikett">Umwandlungsentropie</span>
+$$\Delta S_\mathrm{Phasenübergang} = \frac{Q_\mathrm{latent}}{T_\mathrm{Ph}} = \frac{mL}{T_\mathrm{Ph}}$$
+</div>
+<p>Ein Kilogramm Eis gewinnt beim Schmelzen 1.22 kJ/K, ein Kilogramm Wasser beim Verdampfen 6.05 kJ/K: Der Dampf nimmt rund das 1700-fache Volumen ein.</p>
+<aside class="randnotiz"><span class="etikett">Erstarrende Schmelze</span><p>Kühlt eine Schmelze ab, so bleibt die Temperatur während des Erstarrens konstant: Die frei werdende latente Wärme deckt die Wärmeabgabe an die Umgebung.</p></aside>
+<details class="herleitung" open><summary>Eiswürfel im warmen Wasserbad<span class="zusatz">irreversibles Schmelzen durchgerechnet</span></summary><div class="inhalt">
+<p>10 g Eis von 0 °C kommen in ein grosses Wasserbad von 293.15 K, dessen Temperatur sich praktisch nicht ändert.</p>
+<p><span class="schritt">Schmelzen</span>\(\Delta S_1 = mL_\mathrm s/T_0 = 3340\,\mathrm J/273.15\,\mathrm K = 12.23\,\mathrm{J/K}\).</p>
+<p><span class="schritt">Erwärmen</span>\(\Delta S_2 = mc\ln(T_\mathrm B/T_0) = 41.86\,\mathrm{J/K}\cdot\ln(293.15/273.15) = 2.96\,\mathrm{J/K}\).</p>
+<p><span class="schritt">Bad</span>Es gibt \(Q = 3340\,\mathrm J + 837\,\mathrm J = 4177\,\mathrm J\) bei \(T_\mathrm B\) ab: \(\Delta S_3 = -14.25\,\mathrm{J/K}\).</p>
+<p><span class="schritt">Summe</span>\(\Delta S_\mathrm{ges} = +0.94\,\mathrm{J/K} > 0\). Das Bad verliert seine Wärme bei der höheren Temperatur, also weniger Entropie, als das Eis gewinnt. Im Tripelpunktgefäss dagegen haben Eis und Wasser dieselbe Temperatur, und \(\Delta S_\mathrm{Eis}\) wird von \(\Delta S_\mathrm{Wasser}\) genau kompensiert.</p>
+</div></details>
+
+<h3><span class="nr">7.7.2</span>Phasendiagramm</h3>
+<p>In welcher Phase ein Stoff vorliegt, hängt von Druck und Temperatur ab. Das Phasendiagramm teilt die \(pT\)-Ebene in die Bereiche fest, flüssig und gasförmig.</p>
+<figure class="abb breit" data-abb="k7/phasendiagramm" data-verh="0.62"><figcaption>Phasendiagramm eines reinen Stoffs (schematisch). Auf den Phasengrenzen stehen zwei Phasen im Gleichgewicht, im Tripelpunkt drei; die Dampfdruckkurve endet im kritischen Punkt. Grün: Erwärmen bei konstantem Druck. Rot: Druck senken bei fester Temperatur, die Flüssigkeit beginnt zu sieden.</figcaption></figure>
+<ul>
+<li><strong>Phasengrenzen:</strong> Zwei Phasen im thermodynamischen Gleichgewicht, in beliebigem Mengenverhältnis. Dampfdruckkurve (flüssig/gasförmig), Schmelzkurve (fest/flüssig), Sublimationskurve (fest/gasförmig). Beim Überqueren wird latente Wärme umgesetzt.</li>
+<li><strong>Tripelpunkt:</strong> Alle drei Phasen im Gleichgewicht; für Wasser 273.16 K und 611.7 Pa.</li>
+<li><strong>Kritischer Punkt:</strong> Oberhalb von \(T_\mathrm{krit}\) gibt es keinen Unterschied zwischen Flüssigkeit und Gas mehr, und kein Druck verflüssigt das Gas. Wasser: 647 K, 22.1 MPa.</li>
+<li>Bei Wasser ist die Schmelzkurve leicht nach links geneigt, weil Eis eine geringere Dichte hat als Wasser.</li>
+</ul>
+<aside class="randnotiz"><span class="etikett">Kochen bei Raumtemperatur</span><p>Senkt man über Wasser den Druck unter den Dampfdruck (2.3 kPa bei 20 °C), so siedet es. Pumpt man über flüssigem Stickstoff ab, kühlt die Verdampfung die Flüssigkeit bis zum Tripelpunkt bei 63 K, und es entsteht Stickstoffschnee.</p></aside>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.7</h4>
+<div class="zahl" data-id="k7-z15" data-wert="6.05" data-tol="0.02" data-einheit="kJ/K">
+<p class="f">Um wie viel nimmt die Entropie zu, wenn 1 kg Wasser bei 100 °C verdampft (\(L_\mathrm v = 2257\,\mathrm{kJ/kg}\))?</p>
+<div class="erklaerung"><p>\(\Delta S = mL_\mathrm v/T = 2257\,\mathrm{kJ}/373.15\,\mathrm K = 6.05\,\mathrm{kJ/K}\), fast fünfmal die Schmelzentropie.</p></div>
+</div>
+<div class="mc" data-id="k7-15">
+<p class="f">Warum bleibt die Temperatur beim Schmelzen konstant, obwohl Wärme zugeführt wird?</p>
+<ul>
+<li data-richtig>Die Wärme bricht Bindungen auf (latente Wärme) und erhöht nicht die mittlere kinetische Energie.</li>
+<li data-hinweis="Die Wärme geht nicht verloren; sie ändert die innere Energie.">Die Wärme geht an die Umgebung verloren.</li>
+<li data-hinweis="Die Wärmekapazität ist während des Übergangs nicht null, sondern formal unendlich.">Die Wärmekapazität ist beim Schmelzen null.</li>
+</ul>
+<div class="erklaerung"><p>Erst wenn alles geschmolzen ist, steigt die Temperatur weiter. Deshalb kann Schmelzen am Schmelzpunkt reversibel ablaufen, und \(\Delta S = mL/T\).</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="reale-gase"><span class="nr">7.8</span>Zustandsgleichung realer Gase</h2>
+<p>Misst man die Isothermen von Kohlendioxid, wie es schon 1869 geschah, so bleibt der Druck unterhalb einer bestimmten Temperatur bei der Kompression über einen ganzen Volumenbereich konstant: Das Gas kondensiert. Das ideale Gas vernachlässigt zwei Eigenschaften realer Teilchen: Sie haben ein eigenes Volumen, und sie ziehen sich an.</p>
+<div class="kern"><span class="etikett">Van-der-Waals-Gleichung</span>
+$$\Bigl(p + a\frac{\nu^2}{V^2}\Bigr)\bigl(V - \nu b\bigr) = \nu RT$$
+<p>\(a\) und \(b\) sind materialspezifische Parameter.</p>
+</div>
+<ul>
+<li><strong>Kovolumen \(\nu b\):</strong> Die Teilchen nehmen selbst Volumen ein; frei bleibt \(V - \nu b\). Für harte Kugeln ist \(b\) das Vierfache ihres Eigenvolumens pro Mol.</li>
+<li><strong>Binnendruck \(a\nu^2/V^2\):</strong> Ein Teilchen, das auf die Wand zufliegt, wird von seinen Nachbarn ins Gas zurückgezogen und trifft mit kleinerem Impuls auf. Die Druckabnahme ist proportional zur Zahl der auftreffenden Teilchen und zur Zahl der Nachbarn, beide \(\propto\nu/V\).</li>
+<li>Für grosses Volumen verschwinden beide Korrekturen, und es bleibt \(pV = \nu RT\).</li>
+</ul>
+<figure class="abb breit" data-abb="k7/vdw" data-verh="0.6"><figcaption>Isothermen der Van-der-Waals-Gleichung. Oberhalb von \(T_\mathrm{krit}\) fallen sie monoton, bei \(T_\mathrm{krit}\) hat die Isotherme im kritischen Punkt K einen Wendepunkt mit waagrechter Tangente. Darunter ersetzt eine waagrechte Strecke die Schleife (gleich grosse rote Flächen); im gestrichelten Gebiet koexistieren Flüssigkeit und Dampf.</figcaption></figure>
+<p>Unterhalb von \(T_\mathrm{krit}\) steigt die Van-der-Waals-Isotherme auf einem Stück mit dem Volumen an. Ein solcher Zustand ist instabil: Eine kleine Kompression senkt den Druck, und das Gas fällt weiter zusammen. Tatsächlich zerfällt es in Flüssigkeit und Dampf, und der Druck bleibt bei der Kompression gleich dem Dampfdruck. Die Höhe der waagrechten Strecke legt die Bedingung gleich grosser Flächen fest (Maxwell-Konstruktion).</p>
+<details class="herleitung"><summary>Kritischer Punkt<span class="zusatz">Wendepunkt mit waagrechter Tangente</span></summary><div class="inhalt">
+<p><span class="schritt">Bedingungen</span>Mit dem Molvolumen \(V_\mathrm m\) ist \(p = RT/(V_\mathrm m - b) - a/V_\mathrm m^2\). Im kritischen Punkt verschwinden erste und zweite Ableitung:</p>
+$$-\frac{RT}{(V_\mathrm m - b)^2} + \frac{2a}{V_\mathrm m^3} = 0,\qquad \frac{2RT}{(V_\mathrm m - b)^3} - \frac{6a}{V_\mathrm m^4} = 0 .$$
+<p><span class="schritt">Volumen</span>Die erste Gleichung gibt \(RT = 2a(V_\mathrm m - b)^2/V_\mathrm m^3\); in die zweite eingesetzt folgt \(4V_\mathrm m = 6(V_\mathrm m - b)\), also \(V_\mathrm{m,krit} = 3b\).</p>
+<p><span class="schritt">Temperatur, Druck</span>Einsetzen ergibt</p>
+$$RT_\mathrm{krit} = \frac{8a}{27b},\qquad p_\mathrm{krit} = \frac{a}{27b^2}.$$
+</div></details>
+<table class="tabelle">
+<thead><tr><th>Gas</th><th>\(a\) in Pa m⁶/mol²</th><th>\(b\) in 10⁻⁵ m³/mol</th><th>\(T_\mathrm{krit}\)</th></tr></thead>
+<tbody>
+<tr><td>Helium</td><td>0.0035</td><td>2.38</td><td>5.2 K</td></tr>
+<tr><td>Stickstoff</td><td>0.137</td><td>3.87</td><td>126 K</td></tr>
+<tr><td>Kohlendioxid</td><td>0.364</td><td>4.27</td><td>304 K</td></tr>
+<tr><td>Wasser</td><td>0.554</td><td>3.05</td><td>647 K</td></tr>
+</tbody></table>
+<p>Die kritischen Temperaturen trifft die Gleichung recht gut; das Verhältnis \(p_\mathrm{krit}V_\mathrm{m,krit}/(RT_\mathrm{krit}) = 3/8\) liegt dagegen über den gemessenen Werten von 0.23 bis 0.31. Die Van-der-Waals-Gleichung ist ein qualitatives Modell.</p>
+<p><span class="schritt">Ausströmen aus der Druckflasche</span>Helium erwärmt sich bei der Druckabnahme leicht, Stickstoff kühlt sich ab; ein ideales Gas bliebe gleich warm. Die beiden Korrekturen wirken gegeneinander:</p>
+<ul>
+<li><strong>Binnendruck:</strong> Beim Ausdehnen wächst der Teilchenabstand; die Arbeit gegen die Anziehung stammt aus der kinetischen Energie, das Gas kühlt sich ab. Dominiert bei Stickstoff (grössere Anziehung, näher an \(T_\mathrm{krit}\)).</li>
+<li><strong>Kovolumen:</strong> Wegen des Eigenvolumens ist \(pV\) bei hohem Druck grösser als \(\nu RT\); in der Bilanz der Verschiebearbeiten am Ventil gewinnt das Gas netto Energie und erwärmt sich. Dominiert bei Helium (schwache Anziehung, weit über \(T_\mathrm{krit}\)).</li>
+</ul>
+<aside class="randnotiz"><span class="etikett">Joule-Thomson-Effekt</span><p>Die Temperaturänderung bei der Entspannung durch ein Ventil wechselt bei der Inversionstemperatur das Vorzeichen: für Stickstoff etwa 620 K, für Helium etwa 40 K. Darauf beruht die technische Gasverflüssigung.</p></aside>
+
+<div class="kontrolle"><h4>Kontrollaufgaben zu 7.8</h4>
+<div class="mc" data-id="k7-16">
+<p class="f">Warum lässt sich Kohlendioxid bei 20 °C durch Kompression verflüssigen, Stickstoff aber nicht?</p>
+<ul>
+<li data-hinweis="Stickstoff ist bei 20 °C weit über seiner kritischen Temperatur.">Stickstoff bräuchte nur einen höheren Druck.</li>
+<li data-richtig>Weil 20 °C unter der kritischen Temperatur von CO₂ (304 K) liegt, aber weit über der von Stickstoff (126 K).</li>
+<li data-hinweis="Die Molekülmasse entscheidet nicht; es kommt auf \(T_\mathrm{krit}\) an.">Weil CO₂-Moleküle schwerer sind.</li>
+</ul>
+<div class="erklaerung"><p>Nur unterhalb von \(T_\mathrm{krit}\) hat die Isotherme das waagrechte Koexistenzstück. Stickstoff muss zuerst unter 126 K abgekühlt werden.</p></div>
+</div>
+<div class="zahl" data-id="k7-z16" data-wert="126" data-tol="0.02" data-einheit="K">
+<p class="f">Berechnen Sie mit \(a = 0.137\,\mathrm{Pa\,m^6/mol^2}\) und \(b = 3.87\cdot10^{-5}\,\mathrm{m^3/mol}\) die kritische Temperatur von Stickstoff nach Van der Waals.</p>
+<div class="erklaerung"><p>\(T_\mathrm{krit} = 8a/(27Rb) = 8\cdot0.137/(27\cdot8.314\cdot3.87\cdot10^{-5})\,\mathrm K = 126\,\mathrm K\), in guter Übereinstimmung mit dem Messwert.</p></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="uebungen"><span class="nr">7.9</span>Übungsaufgaben</h2>
 <p>Jede Aufgabe ist in Teile gegliedert. Versuche zuerst selbst eine Lösung; die Hinweise geben einen Anstoss, ohne die Rechnung vorwegzunehmen. Zahlenergebnisse kannst du eingeben und prüfen lassen, danach erscheint der vollständige Lösungsweg.</p>
 <!--UEBUNGEN-->
 
-<h2 id="zusammenfassung"><span class="nr">7.8</span>Zusammenfassung</h2>
+<h2 id="zusammenfassung"><span class="nr">7.10</span>Zusammenfassung</h2>
 <table class="tabelle">
 <thead><tr><th>Thema</th><th>Kernaussage</th></tr></thead>
 <tbody>
@@ -755,5 +957,10 @@ $$\Delta S_\mathrm{isoliert}\ge0,\qquad \Delta S = 0\ \text{reversibel},\quad \D
 <tr><td>Kreisprozess</td><td>\(Q_\mathrm{zu} - Q_\mathrm{ab} = \oint p\,dV\) = Fläche; \(\eta = W/Q_\mathrm{zu} &lt; 1\), \(\varepsilon_\mathrm{WP} = Q_\mathrm{ab}/W = \varepsilon_\mathrm{KS} + 1\).</td></tr>
 <tr><td>Carnot</td><td>\(\eta_\mathrm C = 1 - T_\mathrm{tief}/T_\mathrm{hoch}\); obere Grenze für jede Wärmekraftmaschine.</td></tr>
 <tr><td>Entropie</td><td>\(S = k_B\ln\Omega\); \(\Delta S = \nu R\ln(V_2/V_1)\); \(\Delta S_\mathrm{isoliert}\ge0\).</td></tr>
+<tr><td>Entropie nach Clausius</td><td>\(dS = \delta Q_\mathrm{rev}/T\) längs eines reversiblen Ersatzwegs; ideales Gas \(\Delta S = \nu C_{V,\mathrm{mol}}\ln(T_2/T_1) + \nu R\ln(V_2/V_1)\).</td></tr>
+<tr><td>Entropiebilanz</td><td>\(dS = \delta Q/T + dS_\mathrm{prod}\), \(dS_\mathrm{prod}\ge0\); Arbeit trägt keine Entropie, daher \(\eta\le\eta_\mathrm C\).</td></tr>
+<tr><td>Phasenübergang</td><td>\(Q_\mathrm{latent} = mL\) bei konstanter Temperatur, \(\Delta S = mL/T_\mathrm{Ph}\); Tripelpunkt, kritischer Punkt.</td></tr>
+<tr><td>Reale Gase</td><td>\((p + a\nu^2/V^2)(V - \nu b) = \nu RT\); \(T_\mathrm{krit} = 8a/(27Rb)\).</td></tr>
 </tbody></table>
 <p>Der zweite Hauptsatz begrenzt jede Wärmekraftmaschine durch den Carnot-Wirkungsgrad, und die Entropie \(S = k_B\ln\Omega\) erklärt die Richtung der Vorgänge: Ein isoliertes System geht in wahrscheinlichere Makrozustände über, \(\Delta S_\mathrm{isoliert}\ge0\).</p>
+<p>Thermodynamisch ist \(dS = \delta Q_\mathrm{rev}/T\). Entropie wird mit der Wärme transportiert und kann produziert, aber nicht vernichtet werden. Bei Phasenübergängen fliesst latente Wärme bei konstanter Temperatur, und die Van-der-Waals-Gleichung beschreibt qualitativ, wie reale Gase kondensieren.</p>

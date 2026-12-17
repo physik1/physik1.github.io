@@ -76,3 +76,12 @@ $$\eta_\mathrm C = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}}$$
 </ol>
 <p>Für das ideale Gas ist \(\Omega\propto V^N\), also \(S = Nk_B\ln V + \text{const}\): proportional zur Teilchenzahl, wie es sich für eine extensive Grösse gehört.</p>
 
+=== Entropietransport und Entropieproduktion | Warum Wärme abgegeben werden muss | Schritt für Schritt
+<ol>
+<li><b>Bilanz:</b> \(dS = \delta Q/T + dS_\mathrm{prod}\) mit \(dS_\mathrm{prod}\ge0\). Arbeit kommt in der Bilanz nicht vor.</li>
+<li><b>Aufnahme:</b> Die Maschine nimmt bei \(T_\mathrm{hoch}\) die Wärme \(Q_\mathrm{zu}\) und damit die Entropie \(Q_\mathrm{zu}/T_\mathrm{hoch}\) auf.</li>
+<li><b>Umlauf:</b> Nach einem Umlauf ist die Maschine im Anfangszustand, ihre Entropie also wieder dieselbe.</li>
+<li><b>Abgabe:</b> Die Entropie muss hinaus, und das geht nur mit Wärme: \(Q_\mathrm{ab}/T_\mathrm{tief}\ge Q_\mathrm{zu}/T_\mathrm{hoch}\).</li>
+<li><b>Folge:</b> \(Q_\mathrm{ab}\ge Q_\mathrm{zu}T_\mathrm{tief}/T_\mathrm{hoch}\), also \(\eta\le1 - T_\mathrm{tief}/T_\mathrm{hoch}\).</li>
+</ol>
+<p>Zahlen: Zwischen 600 K und 300 K nimmt die Maschine mit 100 J die Entropie \(\tfrac16\) J/K auf. Bei 300 K genügen 50 J, um sie wieder abzugeben; 50 J bleiben als Arbeit.</p>

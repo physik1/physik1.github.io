@@ -42,3 +42,12 @@ $ S = k_B \ln\Omega ;; \(\Omega\): Zahl der Mikrozustände eines Makrozustands; 
 $ \Delta S = \nu R \ln\frac{V_2}{V_1} = \frac{Q_\mathrm{rev}}{T} ;; Ideales Gas bei konstanter Temperatur.
 $ \Delta S_\mathrm{isoliert} \ge 0 ;; Gleichheit nur für reversible Prozesse; freie Expansion: \(\Delta S = \nu R\ln 2\).
 
+=== Thermodynamische Entropie
+$ dS = \frac{\delta Q_\mathrm{rev}}{T} ;; \(\Delta S\) längs irgendeines reversiblen Wegs zwischen Anfangs- und Endzustand.
+$ \Delta S = \nu C_{V,\mathrm{mol}}\ln\frac{T_2}{T_1} + \nu R\ln\frac{V_2}{V_1} ;; Ideales Gas; auf der reversiblen Adiabate \(\Delta S = 0\).
+=== Entropiebilanz
+$ dS = \frac{\delta Q}{T_\mathrm{Kontakt}} + dS_\mathrm{prod},\qquad dS_\mathrm{prod}\ge0 ;; Wärme transportiert Entropie, Arbeit nicht; deshalb muss jede Wärmekraftmaschine Wärme abgeben.
+=== Phasenübergänge
+$ \Delta S = \frac{mL}{T_\mathrm{Ph}} ;; Latente Wärme fliesst bei konstanter Temperatur. Phasendiagramm mit Tripelpunkt und kritischem Punkt.
+=== Reale Gase
+$ \Bigl(p + a\frac{\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT ;; Van der Waals: Binnendruck und Kovolumen; \(T_\mathrm{krit} = 8a/(27Rb)\).

@@ -27,7 +27,7 @@ KAPITEL = [
     ("erhaltungsgroessen", 4, "Erhaltungsgrössen", "Energie, Impuls und Drehimpuls, Stösse, Raketen und das Zweikörperproblem mit den Keplerschen Gesetzen."),
     ("starre-koerper", 5, "Starre Körper", "Schwerpunkt, Gleichgewicht, Trägheitsmoment, Drehimpuls, Kreisel und rollende Körper."),
     ("schwingungen", 6, "Schwingungen", "Harmonischer Oszillator, Dämpfung, erzwungene Schwingungen, Resonanz, Überlagerung und gekoppelte Schwingungen."),
-    ("thermodynamik", 7, "Thermodynamik", "Temperatur und Wärme, ideales Gas, kinetische Gastheorie, erster Hauptsatz, Kreisprozesse, zweiter Hauptsatz und Entropie."),
+    ("thermodynamik", 7, "Thermodynamik", "Temperatur und Wärme, ideales Gas, kinetische Gastheorie, erster Hauptsatz, Kreisprozesse, zweiter Hauptsatz und Entropie, Phasenübergänge, reale Gase."),
     ("mathematik", "M", "Mathematische Werkzeuge", "Vektoren, Ableitung und Integral, Taylorentwicklung, Koordinaten, Vektoranalysis, komplexe Zahlen und Differentialgleichungen."),
 ]
 

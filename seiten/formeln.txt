@@ -386,12 +386,22 @@ Carnot-Wärmepumpe und -Kältemaschine ;; \varepsilon_\mathrm{WP} = \frac{T_\mat
   bedeutung: Additiv, weil sich die Multiplizitäten unabhängiger Systeme multiplizieren.
 Entropie bei Volumenänderung ;; \Delta S = Nk_B\ln\frac{V_2}{V_1} = \nu R\ln\frac{V_2}{V_1} ;; ideales Gas, \(T\) konstant; freie Expansion auf das Doppelte: \(\nu R\ln2\).
   rechner: \Delta S | J/K | n*8.314*log(r) | n:\nu:mol:1, r:V_2/V_1:–:2
-Thermodynamische Entropie ;; dS = \frac{\delta Q_\mathrm{rev}}{T} ;; nur längs reversibler Wege.
+*Thermodynamische Entropie ;; dS = \frac{\delta Q_\mathrm{rev}}{T},\qquad \oint\frac{\delta Q_\mathrm{rev}}{T} = 0 ;; \(\Delta S\) längs irgendeines reversiblen Ersatzwegs berechnen.
+  bedeutung: \(1/T\) macht aus der Prozessgrösse \(\delta Q_\mathrm{rev}\) das Differential einer Zustandsgrösse.
+  herleitung: Carnot: \(Q_{12}/T_\mathrm{hoch} + Q_{34}/T_\mathrm{tief} = 0\). || Jeder reversible Kreisprozess zerfällt in schmale Carnot-Prozesse: \(\oint\delta Q_\mathrm{rev}/T = 0\). || Wegunabhängig, also Zustandsgrösse.
+Entropie des idealen Gases ;; \Delta S = \nu C_{V,\mathrm{mol}}\ln\frac{T_2}{T_1} + \nu R\ln\frac{V_2}{V_1} ;; reversible Adiabate: \(\Delta S = 0\).
+  rechner: \Delta S | J/K | n*cv*8.314*log(t) + n*8.314*log(r) | n:\nu:mol:1, cv:C_V/R:–:1.5, t:T_2/T_1:–:2, r:V_2/V_1:–:1
+Erwärmen eines Körpers ;; \Delta S = mc\ln\frac{T_2}{T_1} ;; konstante Wärmekapazität.
+Entropiebilanz ;; dS = \frac{\delta Q}{T_\mathrm{Kontakt}} + dS_\mathrm{prod},\qquad dS_\mathrm{prod}\ge0 ;; Wärme transportiert Entropie, Arbeit nicht.
+Maximaler Wirkungsgrad ;; \frac{Q_\mathrm{ab}}{T_\mathrm{tief}} - \frac{Q_\mathrm{zu}}{T_\mathrm{hoch}}\ge0\quad\Leftrightarrow\quad\eta\le\eta_\mathrm C ;; Entropiebilanz der Reservoirs, jede Maschine.
 
-## Reale Gase und Phasenübergänge | A |  | k7/isothermen 0.8
-> Ausblick über die Vorlesung hinaus.
-Van-der-Waals-Gas ;; \Bigl(p + \frac{a\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT ;; ;; Stoffmenge \(n\)
-Latente Wärme ;; Q = m\,L ;; bei konstanter Temperatur.
+## Phasenübergänge und reale Gase | 7 | thermodynamik#phasen | k7/vdw 0.6
+> Latente Wärme, Umwandlungsentropie und die Van-der-Waals-Gleichung.
+Latente Wärme ;; Q_\mathrm{latent} = m\,L ;; bei konstanter Temperatur; Wasser: \(L_\mathrm s = 334\) kJ/kg, \(L_\mathrm v = 2257\) kJ/kg.
+*Umwandlungsentropie ;; \Delta S = \frac{mL}{T_\mathrm{Ph}} ;; reversibel möglich, weil \(T_\mathrm{Ph}\) konstant bleibt.
+  rechner: \Delta S | J/K | m*L*1000/T | m:m:kg:1, L:L:kJ/kg:334, T:T_\mathrm{Ph}:K:273.15
+*Van-der-Waals-Gas ;; \Bigl(p + \frac{a\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT ;; \(a\): Binnendruck (Anziehung), \(b\): Kovolumen. ;; Stoffmenge \(n\)
+Kritischer Punkt ;; V_\mathrm{m,krit} = 3b,\qquad T_\mathrm{krit} = \frac{8a}{27Rb},\qquad p_\mathrm{krit} = \frac{a}{27b^2} ;; Wendepunkt mit waagrechter Tangente.
 Clausius-Clapeyron ;; \frac{dp}{dT} = \frac{L}{T\,(v_d - v_{fl})} ;; \(v\): spezifische Volumina.
 
 ## Geometrie und Koordinaten | M | mathematik#krummlinig | kM/kugel 0.8

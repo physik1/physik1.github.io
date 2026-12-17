@@ -23,3 +23,7 @@ $$\eta_\mathrm C = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} .$$
 $$\Delta S = \nu R\ln\frac{V_2}{V_1} = \frac{Q_\mathrm{rev}}{T} .$$
 <p>Ein isoliertes System geht in Zustände grösserer Multiplizität über: \(\Delta S_\mathrm{isoliert}\ge0\).</p>
 
+=== hell | Reale Gase | Anziehung und Eigenvolumen erklären die Kondensation. | k7/vdw 0.6
+<p>Die Van-der-Waals-Gleichung ergänzt das ideale Gas um den Binnendruck \(a\nu^2/V^2\) und das Kovolumen \(\nu b\):</p>
+$$\Bigl(p + a\frac{\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT .$$
+<p>Unterhalb der kritischen Temperatur \(T_\mathrm{krit} = 8a/(27Rb)\) zerfällt das Gas bei der Kompression in Flüssigkeit und Dampf; der Druck bleibt dabei konstant.</p>
