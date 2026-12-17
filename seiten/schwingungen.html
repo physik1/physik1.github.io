@@ -435,6 +435,15 @@ $$\ddot x + 2\delta\,\dot x + \omega_0^2\,x = \frac{F_0}{m}\cos(\Omega t)$$
 <li>Danach schwingt das System mit der <strong>Anregungsfrequenz</strong> \(\Omega\), nicht mit seiner Eigenfrequenz.</li>
 <li>Die Anfangsbedingungen stecken nur im homogenen Anteil. Der stationäre Zustand ist daher unabhängig davon, wie das System gestartet wurde.</li>
 </ul>
+<p><span class="schritt">Einschwingen in der Resonanz</span>Wird ein ruhender Oszillator ab \(t = 0\) genau mit \(\Omega = \omega_0\) angetrieben, so ergeben die Anfangsbedingungen \(x(0) = \dot x(0) = 0\) für schwache Dämpfung \(\delta\ll\omega_0\)</p>
+<div class="formel">$$x(t) = A(t)\sin\omega_0t,\qquad A(t) = A_\mathrm{os}\bigl(1 - e^{-\delta t}\bigr),\qquad A_\mathrm{os} = \frac{F_0}{2m\delta\omega_0}.$$</div>
+<p>Für \(\delta t\ll1\) wächst die Amplitude linear, \(A\approx F_0t/(2m\omega_0)\), unabhängig von der Dämpfung: Solange die Geschwindigkeit klein ist, ist die Reibung vernachlässigbar, und die zugeführte Energie bleibt im Oszillator. Für \(\delta t\gg1\) ist der stationäre Wert erreicht; die dissipierte Leistung wächst mit \(A^2\), die zugeführte nur mit \(A\), und bei \(A = A_\mathrm{os}\) sind beide gleich.</p>
+<details class="herleitung"><summary>Exakte Lösung<span class="zusatz">Anfangsbedingungen einsetzen</span></summary><div class="inhalt">
+<p><span class="schritt">Ansatz</span>\(x = e^{-\delta t}(K_1\cos\omega t + K_2\sin\omega t) + A_\mathrm{os}\sin\omega_0t\); bei \(\Omega = \omega_0\) ist \(\varphi_0 = -\pi/2\).</p>
+<p><span class="schritt">Anfangsbedingungen</span>\(x(0) = K_1 = 0\); \(\dot x(0) = K_2\omega + A_\mathrm{os}\omega_0 = 0\), also \(K_2 = -A_\mathrm{os}\omega_0/\omega\).</p>
+$$x(t) = A_\mathrm{os}\Bigl[\sin\omega_0t - \frac{\omega_0}{\omega}\,e^{-\delta t}\sin\omega t\Bigr].$$
+<p><span class="schritt">Näherung</span>Für \(\delta\ll\omega_0\) ist \(\omega\approx\omega_0\); die beiden Sinusfunktionen laufen erst nach \(t\approx2\omega_0/\delta^2\gg1/\delta\) auseinander. Ausklammern ergibt \(A(t) = A_\mathrm{os}(1 - e^{-\delta t})\).</p>
+</div></details>
 
 <h3><span class="nr">6.3.2</span>Amplitude und Phase</h3>
 <figure class="abb rand" data-abb="k6/phase" data-verh="0.8"><figcaption>Phasenverschiebung zwischen Antrieb und Antwort als Funktion von \(\eta=\Omega/\omega_0\). Bei \(\eta=1\) hinkt der Oszillator immer um \(\pi/2\) nach, unabhängig von der Dämpfung; je schwächer die Dämpfung, desto abrupter der Sprung.</figcaption></figure>

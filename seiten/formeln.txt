@@ -297,6 +297,7 @@ Dimensionslos ;; \frac{A_\mathrm{os}}{x_\mathrm{st}} = \frac{1}{\sqrt{(1-\eta^2)
 Phase ;; \tan\varphi_0 = -\frac{2\delta\Omega}{\omega_0^2-\Omega^2},\qquad -\pi\le\varphi_0\le0 ;; ;; \(\phi\)
 Grenzfälle ;; \Omega\ll\omega_0:\ A_\mathrm{os}\approx x_\mathrm{st};\quad \Omega = \omega_0:\ A_\mathrm{os} = Q\,x_\mathrm{st};\quad \Omega\gg\omega_0:\ A_\mathrm{os}\approx\frac{F_0}{m\Omega^2} ;;
 Amplitudenresonanz ;; \Omega_\mathrm{res} = \sqrt{\omega_0^2 - 2\delta^2} ;;
+Einschwingen in der Resonanz ;; x = A(t)\sin\omega_0t,\qquad A(t) = A_\mathrm{os}\bigl(1 - e^{-\delta t}\bigr) ;; \(\Omega = \omega_0\), Start aus der Ruhe, \(\delta\ll\omega_0\); anfangs \(\dot A = F_0/(2m\omega_0)\), unabhängig von der Dämpfung.
 
 ## Überlagerung und Kopplung | 6 | schwingungen#ueberlagerung | k6/moden 0.85
 > Die Schwingungsgleichung ist linear: Summen von Lösungen sind wieder Lösungen.
@@ -368,6 +369,7 @@ Isotherm ;; \Delta U = 0,\qquad \Delta Q = -\Delta W = \nu RT\ln\frac{V_2}{V_1} 
 *Adiabatisch ;; \Delta Q = 0,\qquad pV^\kappa,\ TV^{\kappa-1},\ T^\kappa p^{1-\kappa}\ \text{konstant} ;; Poisson-Gleichungen.
   herleitung: \(\delta Q = 0\): \(dU = -p\,dV\) mit \(dU = \nu C_{V,\mathrm{mol}}\,dT\). || \(p = \nu RT/V\) einsetzen: \(C_{V,\mathrm{mol}}\frac{dT}{T} = -R\frac{dV}{V}\). || Mit \(R = C_{p,\mathrm{mol}} - C_{V,\mathrm{mol}}\) und \(\kappa = C_p/C_V\): \(\frac{dT}{T} = -(\kappa - 1)\frac{dV}{V}\). || Integrieren: \(TV^{\kappa-1} = \text{const}\); mit der Zustandsgleichung folgt \(pV^\kappa = \text{const}\).
 Rüchardt-Versuch ;; \omega_0^2 = \frac{\kappa p_0A^2}{mV_0} ;;
+Stirling- und Ericsson-Prozess ;; |W| = \nu R\,(T_\mathrm{hoch} - T_\mathrm{tief})\ln\frac{V_2}{V_1} ;; Isothermen verbunden durch Isochoren bzw. Isobaren; mit Regenerator \(\eta = \eta_\mathrm C\).
 Kreisprozess ;; |W| = \oint p\,dV = Q_\mathrm{zu} - |Q_\mathrm{ab}| ;; Fläche im pV-Diagramm.
 *Wirkungsgrad ;; \eta = \frac{|W|}{Q_\mathrm{zu}} < 1 ;;
 Leistungszahlen ;; \varepsilon_\mathrm{WP} = \frac{|Q_\mathrm{ab}|}{|W|},\qquad \varepsilon_\mathrm{KS} = \frac{Q_\mathrm{zu}}{|W|} = \varepsilon_\mathrm{WP} - 1 ;;
@@ -394,6 +396,8 @@ Entropie des idealen Gases ;; \Delta S = \nu C_{V,\mathrm{mol}}\ln\frac{T_2}{T_1
 Erwärmen eines Körpers ;; \Delta S = mc\ln\frac{T_2}{T_1} ;; konstante Wärmekapazität.
 Entropiebilanz ;; dS = \frac{\delta Q}{T_\mathrm{Kontakt}} + dS_\mathrm{prod},\qquad dS_\mathrm{prod}\ge0 ;; Wärme transportiert Entropie, Arbeit nicht.
 Maximaler Wirkungsgrad ;; \frac{Q_\mathrm{ab}}{T_\mathrm{tief}} - \frac{Q_\mathrm{zu}}{T_\mathrm{hoch}}\ge0\quad\Leftrightarrow\quad\eta\le\eta_\mathrm C ;; Entropiebilanz der Reservoirs, jede Maschine.
+Irreversible Maschine ;; \eta = \eta_\mathrm C - \frac{T_\mathrm{tief}\,\Delta S_\mathrm{prod}}{Q_\mathrm{zu}} ;; \(\Delta S_\mathrm{prod}\): pro Umlauf erzeugte Entropie; sie muss bei \(T_\mathrm{tief}\) abgeführt werden.
+  rechner: \eta | % | 100*(1-Tk/Tw-Tk*S/Q) | Tw:T_\mathrm{hoch}:K:600, Tk:T_\mathrm{tief}:K:300, Q:Q_\mathrm{zu}:J:3000, S:\Delta S_\mathrm{prod}:J/K:0.5
 
 ## Phasenübergänge und reale Gase | 7 | thermodynamik#phasen | k7/vdw 0.6
 > Latente Wärme, Umwandlungsentropie und die Van-der-Waals-Gleichung.
@@ -401,6 +405,7 @@ Latente Wärme ;; Q_\mathrm{latent} = m\,L ;; bei konstanter Temperatur; Wasser:
 *Umwandlungsentropie ;; \Delta S = \frac{mL}{T_\mathrm{Ph}} ;; reversibel möglich, weil \(T_\mathrm{Ph}\) konstant bleibt.
   rechner: \Delta S | J/K | m*L*1000/T | m:m:kg:1, L:L:kJ/kg:334, T:T_\mathrm{Ph}:K:273.15
 *Van-der-Waals-Gas ;; \Bigl(p + \frac{a\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT ;; \(a\): Binnendruck (Anziehung), \(b\): Kovolumen. ;; Stoffmenge \(n\)
+Innere Energie des Van-der-Waals-Gases ;; U = \frac f2\,\nu RT - \frac{a\nu^2}{V} ;; \(U\) hängt auch von \(V\) ab; freie Expansion kühlt das Gas ab.
 Kritischer Punkt ;; V_\mathrm{m,krit} = 3b,\qquad T_\mathrm{krit} = \frac{8a}{27Rb},\qquad p_\mathrm{krit} = \frac{a}{27b^2} ;; Wendepunkt mit waagrechter Tangente.
 Clausius-Clapeyron ;; \frac{dp}{dT} = \frac{L}{T\,(v_d - v_{fl})} ;; \(v\): spezifische Volumina.
 

@@ -759,6 +759,7 @@ $$\eta_\mathrm{C} = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}},\qquad \frac{Q_\
 <div class="formel">$$\varepsilon_\mathrm{WP,C} = \frac{T_\mathrm{hoch}}{T_\mathrm{hoch} - T_\mathrm{tief}},\qquad \varepsilon_\mathrm{KS,C} = \frac{T_\mathrm{tief}}{T_\mathrm{hoch} - T_\mathrm{tief}}.$$</div>
 <p>Je kleiner die Temperaturdifferenz, desto weniger Arbeit braucht der Wärmetransport: Eine Wärmepumpe von Grundwasser (283 K) in eine Fussbodenheizung (308 K) erreicht höchstens \(\varepsilon = 308/25\approx12\).</p>
 <aside class="randnotiz"><span class="etikett">Stirling mit Regenerator</span><p>Der Stirling-Prozess (zwei Isothermen, zwei Isochoren) tauscht auf den Isochoren Wärme über endliche Temperaturdifferenzen aus und bleibt unter \(\eta_\mathrm C\). Ein Regenerator speichert diese Wärme intern und gibt sie zurück; dann ist \(\eta = 1 - T_\mathrm{tief}/T_\mathrm{hoch}\).</p></aside>
+<aside class="randnotiz"><span class="etikett">Ericsson-Prozess</span><p>Zwei Isothermen, verbunden durch zwei Isobaren. Nach Gay-Lussac haben die Isothermen dasselbe Volumenverhältnis \(r\), und die Arbeit ist wie beim Stirling-Prozess \(\nu R(T_\mathrm{hoch} - T_\mathrm{tief})\ln r\). Mit Regenerator für die isobaren Wärmen \(\pm\nu C_{p,\mathrm{mol}}\Delta T\) gilt ebenfalls \(\eta = \eta_\mathrm C\).</p></aside>
 
 <div class="kontrolle"><h4>Kontrollaufgaben zu 7.5</h4>
 <div class="zahl" data-id="k7-z6" data-wert="208" data-tol="0.02" data-einheit="J">
@@ -976,6 +977,9 @@ $$dS = \frac{\delta Q}{T_\mathrm{Kontakt}} + dS_\mathrm{produziert},\qquad dS_\m
 <li>Eine zyklische Wärmekraftmaschine nimmt mit \(Q_\mathrm{zu}\) Entropie auf und muss sie wieder loswerden, und das geht nur mit Wärme. Läuft sie irreversibel, muss sie zusätzlich die produzierte Entropie abgeben, und \(\eta\) sinkt.</li>
 <li>Bei der freien Expansion ist \(\delta Q = 0\): Der ganze Zuwachs \(\nu R\ln2\) ist produzierte Entropie.</li>
 </ul>
+<p><span class="schritt">Irreversible Maschine</span>Erzeugt eine Maschine zwischen \(T_\mathrm{hoch}\) und \(T_\mathrm{tief}\) pro Umlauf die Entropie \(\Delta S_\mathrm{prod}\), so lauten die Bilanzen des Arbeitsmittels über einen Umlauf \(0 = Q_\mathrm{zu} - Q_\mathrm{ab} - W\) und \(0 = Q_\mathrm{zu}/T_\mathrm{hoch} - Q_\mathrm{ab}/T_\mathrm{tief} + \Delta S_\mathrm{prod}\). Daraus folgt \(Q_\mathrm{ab} = Q_\mathrm{zu}T_\mathrm{tief}/T_\mathrm{hoch} + T_\mathrm{tief}\Delta S_\mathrm{prod}\) und</p>
+<div class="formel">$$\eta = \eta_\mathrm C - \frac{T_\mathrm{tief}\,\Delta S_\mathrm{prod}}{Q_\mathrm{zu}}.$$</div>
+<p>Jede erzeugte Entropie muss bei \(T_\mathrm{tief}\) mit zusätzlicher Wärme abgeführt werden und kostet dort die Arbeit \(T_\mathrm{tief}\Delta S_\mathrm{prod}\). Beispiel: 600 K und 300 K, \(Q_\mathrm{zu} = 3.0\) kJ, \(\Delta S_\mathrm{prod} = 0.50\) J/K ergibt \(\eta = 0.50 - 0.05 = 0.45\).</p>
 <p>Bei der reversiblen adiabatischen Kompression erwärmt die Arbeit das Gas, ohne dass Wärme fliesst; die Entropie bleibt konstant. Aber das Volumen wird kleiner. Was gleicht die verlorenen Ortsmöglichkeiten aus?</p>
 <details class="herleitung" open><summary>Mikrozustände im Phasenraum<span class="zusatz">Orte und Impulse zählen</span></summary><div class="inhalt">
 <p><span class="schritt">Phasenraum</span>Ein Mikrozustand von \(N\) Teilchen hat \(6N\) Koordinaten: \(x_i, y_i, z_i\) und \(p_{x,i}, p_{y,i}, p_{z,i}\). Die Multiplizität misst den zugänglichen Bereich in Orts- <em>und</em> Impulsraum.</p>
@@ -1099,6 +1103,9 @@ $$RT_\mathrm{krit} = \frac{8a}{27b},\qquad p_\mathrm{krit} = \frac{a}{27b^2}.$$
 <tr><td>Wasser</td><td>0.554</td><td>3.05</td><td>647 K</td></tr>
 </tbody></table></div>
 <p>Die kritischen Temperaturen trifft die Gleichung recht gut; das Verhältnis \(p_\mathrm{krit}V_\mathrm{m,krit}/(RT_\mathrm{krit}) = 3/8\) liegt dagegen über den gemessenen Werten von 0.23 bis 0.31. Die Van-der-Waals-Gleichung ist ein qualitatives Modell.</p>
+<p><span class="schritt">Innere Energie</span>Gegen den Binnendruck \(a\nu^2/V^2\) wird beim Ausdehnen die Arbeit \((a\nu^2/V^2)\,dV\) verrichtet und als potentielle Energie der Anziehung gespeichert. Mit \(U_\mathrm{pot}\to0\) für \(V\to\infty\) und dem Gleichverteilungssatz für die kinetische Energie folgt</p>
+<div class="formel">$$U(T,V) = \frac f2\,\nu RT - \frac{a\nu^2}{V}.$$</div>
+<p>Das Kovolumen trägt keine Energie. Isotherm von \(V_1\) auf \(V_2\) ausgedehnt, nimmt \(U\) um \(a\nu^2(1/V_1 - 1/V_2)\) zu; das Gas muss mehr Wärme aufnehmen, als es Arbeit abgibt. Bei der freien Expansion ist \(\Delta U = 0\), und das Gas kühlt sich um \(\Delta T = -\frac{2a\nu}{fR}\bigl(\frac1{V_1} - \frac1{V_2}\bigr)\) ab: für ein Mol Stickstoff von 1 L auf 2 L um 3.3 K.</p>
 <p><span class="schritt">Ausströmen aus der Druckflasche</span>Helium erwärmt sich bei der Druckabnahme leicht, Stickstoff kühlt sich ab; ein ideales Gas bliebe gleich warm. Die beiden Korrekturen wirken gegeneinander:</p>
 <ul>
 <li><strong>Binnendruck:</strong> Beim Ausdehnen wächst der Teilchenabstand; die Arbeit gegen die Anziehung stammt aus der kinetischen Energie, das Gas kühlt sich ab. Dominiert bei Stickstoff (grössere Anziehung, näher an \(T_\mathrm{krit}\)).</li>
