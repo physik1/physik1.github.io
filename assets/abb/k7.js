@@ -366,4 +366,33 @@ export default {
     t(c, "Gas", X(3.6), Y(1.4), { ausr: "center", farbe: C.text_2 });
     if (w > 600) t(c, "flüssig", X(0.42), Y(2.2), { ausr: "right", farbe: C.text_2 });
   },
+  // Stirling-Prozess: Isothermen bei T_hoch (rot) und T_tief (blau), Isochoren grün
+  stirling(c, w, h) {
+    const b = { x0: w * 0.1, x1: w * 0.86, y0: h * 0.1, y1: h * 0.86 };
+    const { X, Y } = achsen(c, b, { xmin: 0, xmax: 5, ymin: 0, ymax: 3.4 }, { xl: "V", yl: "p" });
+    const Th = 1.6, Tk = 1.0, v1 = 1.2, v3 = 3.4, c0 = 2.3;
+    const iso = (T) => (v) => c0 * T / v;
+    const teil = (f0, a, e, n = 80) => { const pts = []; for (let i = 0; i <= n; i++) { const v = a + (e - a) * i / n; pts.push([X(v), Y(f0(v))]); } return pts; };
+    const p23 = teil(iso(Th), v1, v3), p41 = teil(iso(Tk), v3, v1);
+    const p12 = [[X(v1), Y(iso(Tk)(v1))], [X(v1), Y(iso(Th)(v1))]], p34 = [[X(v3), Y(iso(Th)(v3))], [X(v3), Y(iso(Tk)(v3))]];
+    flaeche(c, [...p23, ...p41], C.energie, 0.13);
+    kurve(c, X, Y, iso(Th), v3, 4.9, C.F, 1, [4, 4]);
+    kurve(c, X, Y, iso(Tk), v3, 4.9, C.ort, 1, [4, 4]);
+    for (const [pts, farbe] of [[p23, C.F], [p41, C.ort]]) {
+      linie(c, pts, farbe, 2.6);
+      const a = pts[38], e = pts[42];
+      pfeil(c, a[0], a[1], e[0], e[1], farbe, 2.6, 10);
+    }
+    for (const pts of [p12, p34]) {
+      linie(c, pts, C.v, 2.6);
+      const [a, e] = pts, ym = (a[1] + e[1]) / 2, d = Math.sign(e[1] - a[1]) * 5;
+      pfeil(c, a[0], ym - d, a[0], ym + d, C.v, 2.6, 10);
+    }
+    const ecken = [[v1, iso(Tk)(v1), "1", -12, 10], [v1, iso(Th)(v1), "2", -12, -8], [v3, iso(Th)(v3), "3", 12, -8], [v3, iso(Tk)(v3), "4", 12, 12]];
+    for (const [v, pp, lab, dx, dy] of ecken) { punkt(c, X(v), Y(pp), C.text, 4); f(c, lab, X(v) + dx, Y(pp) + dy, C.text, "center", 14); }
+    f(c, "T_{hoch}", X(4.98), Y(iso(Th)(4.98)) - 12, C.F, "right", 14);
+    f(c, "T_{tief}", X(4.98), Y(iso(Tk)(4.98)) + 16, C.ort, "right", 14);
+    t(c, "isochor", X(v1) - 10, Y((iso(Th)(v1) + iso(Tk)(v1)) / 2), { farbe: C.v, ausr: "right" });
+    t(c, "isochor", X(v3) + 10, Y((iso(Th)(v3) + iso(Tk)(v3)) / 2), { farbe: C.v, ausr: "left" });
+  },
 };

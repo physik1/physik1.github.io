@@ -172,3 +172,200 @@ zahl: 2.86 | J/K | 0.03
 loesung:
 Summe | \(\Delta S_\mathrm{ges} = 24.46 + 8.72 - 30.32 = 2.86\,\mathrm{J/K} > 0\).
 Deutung | Das Bad gibt die Wärme bei höherer Temperatur ab, als das Eis sie aufnimmt, und verliert deshalb weniger Entropie, als das Eis gewinnt: Der Wärmeübertrag über die endliche Temperaturdifferenz produziert Entropie.
+
+=== Edelgas im Druckbehälter
+ziel: Stoffmenge, Wärmekapazität und isochore Erwärmung eines idealen Gases.
+Ein Behälter von 20 L enthält ein einatomiges ideales Gas bei 5.0 bar und 27 °C. Der Behälter dehnt sich nicht aus.
+--- Wie viel Gas enthält er (in mol)?
+zahl: 4.01 | mol | 0.01
+loesung:
+Zustandsgleichung | \(\nu = \frac{pV}{RT} = \frac{5.0\cdot10^5\cdot0.020}{8.314\cdot300.15}\,\mathrm{mol} = 4.01\,\mathrm{mol}\).
+--- Wie gross ist die Wärmekapazität des Gases bei konstantem Volumen (in J/K)?
+zahl: 50.0 | J/K | 0.01
+loesung:
+Gleichverteilung | Einatomig: \(f = 3\), \(C_V = \tfrac32\nu R = 1.5\cdot4.01\cdot8.314\,\mathrm{J/K} = 50.0\,\mathrm{J/K}\).
+Kontrolle | \(C_V = \tfrac32pV/T\) braucht \(\nu\) gar nicht: \(1.5\cdot10^4\,\mathrm J/300.15\,\mathrm K = 50.0\,\mathrm{J/K}\).
+--- Dem Gas werden 1.5 kJ Wärme zugeführt. Welcher Druck stellt sich ein (in bar)?
+zahl: 5.50 | bar | 0.01
+loesung:
+Erwärmung | Isochor ist \(\Delta W = 0\), also \(\Delta T = \Delta Q/C_V = 1500/50.0\,\mathrm K = 30.0\,\mathrm K\).
+Druck | \(p_2 = p_1\,T_2/T_1 = 5.0\,\mathrm{bar}\cdot330.15/300.15 = 5.50\,\mathrm{bar}\).
+Deutung | Mit \(C_V = \tfrac32pV/T\) gilt allgemein \(\Delta p = \tfrac23\Delta Q/V\): Die zugeführte Wärme pro Volumen bestimmt den Druckanstieg direkt.
+
+=== Heliumballon
+ziel: Auftrieb mit der idealen Gasgleichung und Wärmezufuhr bei konstantem Volumen oder Druck.
+Ein Heliumballon soll eine Last (Hülle, Korb, Personen) von 600 kg gerade in der Schwebe halten. Gegeben sind nur die molaren Massen \(M_\mathrm L = 29\,\mathrm{g/mol}\) (Luft) und \(M_\mathrm{He} = 4.0\,\mathrm{g/mol}\); Helium und umgebende Luft haben denselben Druck und dieselbe Temperatur.
+--- Wie viel Helium braucht er (in kg)?
+tipp: Schwebend: Gewicht der verdrängten Luft = Gewicht von Last und Helium. Bei gleichem \(p\) und \(T\) verhalten sich die Dichten wie die molaren Massen.
+zahl: 96 | kg | 0.01
+loesung:
+Gleichgewicht | \(\rho_\mathrm LVg = m_\mathrm{Last}g + \rho_\mathrm{He}Vg\), also \(m_\mathrm{He} = \rho_\mathrm{He}V = \frac{m_\mathrm{Last}}{\rho_\mathrm L/\rho_\mathrm{He} - 1}\).
+Dichteverhältnis | Aus \(pV = \frac mMRT\) folgt \(\rho = \frac{pM}{RT}\), also \(\rho_\mathrm L/\rho_\mathrm{He} = 29/4.0 = 7.25\).
+Ergebnis | \(m_\mathrm{He} = 600\,\mathrm{kg}/6.25 = 96\,\mathrm{kg}\). Druck und Temperatur fallen heraus, solange sie innen und aussen gleich sind.
+--- Welches Volumen hat der Ballon bei 15 °C und 0.95 bar (in m³)?
+zahl: 605 | m³ | 0.01
+loesung:
+Stoffmenge | \(\nu = 96\,\mathrm{kg}/(0.0040\,\mathrm{kg/mol}) = 24\,000\,\mathrm{mol}\).
+Volumen | \(V = \frac{\nu RT}{p} = \frac{24\,000\cdot8.314\cdot288.15}{0.95\cdot10^5}\,\mathrm{m^3} = 605\,\mathrm{m^3}\).
+--- Das Helium wird um 2.0 K erwärmt, und zwar bei fester Hülle. Wie viel Wärme braucht das (in kJ)?
+tipp: Annahme: Die ganze Wärme geht ins Helium, nicht in Hülle oder Umgebung.
+zahl: 599 | kJ | 0.01
+loesung:
+Isochor | \(\Delta Q = \nu C_{V,\mathrm{mol}}\Delta T = 24\,000\cdot\tfrac32\cdot8.314\cdot2.0\,\mathrm J = 599\,\mathrm{kJ}\).
+--- Wie viel ist es, wenn sich die Hülle frei ausdehnt und der Druck konstant bleibt (in kJ)?
+zahl: 998 | kJ | 0.01
+loesung:
+Isobar | \(\Delta Q = \nu C_{p,\mathrm{mol}}\Delta T = 24\,000\cdot\tfrac52\cdot8.314\cdot2.0\,\mathrm J = 998\,\mathrm{kJ}\).
+Deutung | Die Differenz \(\nu R\Delta T = 399\,\mathrm{kJ}\) ist die Arbeit \(p\Delta V\), die das Gas beim Ausdehnen gegen die Atmosphäre verrichtet. Das Verhältnis \(998/599 = 5/3 = \kappa\).
+
+=== Aluminiumbecher mit Wasser
+ziel: Mischungstemperatur, Entropiebilanz und Schmelzwärme in einem isolierten System.
+Ein perfekt isolierter Aluminiumbecher (150 g, 25 °C) wird mit 200 g Wasser von 8.0 °C gefüllt. Spezifische Wärmekapazitäten: Aluminium \(900\,\mathrm{J/(kg\,K)}\), Wasser \(4186\,\mathrm{J/(kg\,K)}\), Eis \(2100\,\mathrm{J/(kg\,K)}\); Schmelzwärme \(L_\mathrm s = 334\,\mathrm{kJ/kg}\).
+--- Welche Temperatur stellt sich ein (in °C)?
+zahl: 10.36 | °C | 0.01
+loesung:
+Energiebilanz | Abgegebene = aufgenommene Wärme: \(m_\mathrm{Al}c_\mathrm{Al}(25\,{}^\circ\mathrm C - T) = m_\mathrm Wc_\mathrm W(T - 8\,{}^\circ\mathrm C)\).
+Ergebnis | \(T = \frac{135\cdot25 + 837.2\cdot8.0}{135 + 837.2}\,{}^\circ\mathrm C = 10.36\,{}^\circ\mathrm C\). Das Wasser dominiert wegen seiner sechsmal grösseren Wärmekapazität.
+--- Um wie viel ändert sich die Entropie des Gesamtsystems (in J/K)?
+tipp: Für einen Körper mit konstanter Wärmekapazität ist \(\Delta S = \int\frac{mc\,dT}{T} = mc\ln\frac{T_\mathrm e}{T_\mathrm a}\), mit absoluten Temperaturen.
+zahl: 0.203 | J/K | 0.03
+loesung:
+Wasser | \(\Delta S_\mathrm W = 837.2\,\mathrm{J/K}\cdot\ln\frac{283.51}{281.15} = +7.000\,\mathrm{J/K}\).
+Aluminium | \(\Delta S_\mathrm{Al} = 135\,\mathrm{J/K}\cdot\ln\frac{283.51}{298.15} = -6.797\,\mathrm{J/K}\).
+Summe | \(\Delta S = +0.203\,\mathrm{J/K} > 0\). Die gleiche Wärme verlässt den Becher bei höherer Temperatur, als das Wasser sie aufnimmt; der Wärmeausgleich ist irreversibel.
+--- Später haben Becher und Wasser 25 °C. Ein Eiswürfel von −10 °C wird hineingelegt; nach dem Schmelzen haben alle 12 °C. Wie schwer war der Eiswürfel (in g)?
+tipp: Das Eis wird auf 0 °C erwärmt, schmilzt und das Schmelzwasser erwärmt sich auf 12 °C.
+zahl: 31.2 | g | 0.02
+loesung:
+Abgegeben | \((m_\mathrm{Al}c_\mathrm{Al} + m_\mathrm Wc_\mathrm W)\cdot13\,\mathrm K = 972.2\cdot13\,\mathrm J = 12\,640\,\mathrm J\).
+Pro kg Eis | \(c_\mathrm E\cdot10\,\mathrm K + L_\mathrm s + c_\mathrm W\cdot12\,\mathrm K = (21\,000 + 334\,000 + 50\,232)\,\mathrm{J/kg} = 405\,232\,\mathrm{J/kg}\).
+Ergebnis | \(m_\mathrm E = 12\,640/405\,232\,\mathrm{kg} = 31.2\,\mathrm g\). Über 80 % der Wärme gehen ins Schmelzen.
+
+=== Pressluftflasche beim Tauchen
+ziel: Ideale Gasgleichung mit hydrostatischem Druck.
+Eine Tauchflasche von 12 L ist bei 20 °C mit Luft von 200 bar gefüllt. Ein Taucher atmet pro Minute 15-mal je 1.5 L, gemessen beim Druck und der Temperatur, die in seiner Lunge herrschen. Die Flasche ist leer, sobald ihr Druck auf den Umgebungsdruck gefallen ist. Luftdruck 1.0 bar, Meerwasser \(\rho = 1025\,\mathrm{kg/m^3}\).
+--- Wie lange reicht die Flasche an der Oberfläche bei 20 °C (in min)?
+tipp: Bei konstanter Temperatur bleibt \(pV\) einer festen Gasmenge konstant. Nutzbar ist die Gasmenge, die dem Druckabfall von 200 bar auf 1.0 bar entspricht.
+zahl: 106 | min | 0.01
+loesung:
+Nutzbares Volumen | \(V = V_\mathrm F\,\frac{p_\mathrm F - p}{p} = 12\,\mathrm L\cdot\frac{199}{1.0} = 2388\,\mathrm L\) bei 1.0 bar.
+Zeit | Verbrauch \(15\cdot1.5\,\mathrm{L/min} = 22.5\,\mathrm{L/min}\), also \(t = 2388/22.5\,\mathrm{min} = 106\,\mathrm{min}\).
+--- Wie lange reicht sie in 30 m Tiefe, wo das Wasser und mit der Zeit auch die Flasche 12 °C haben (in min)?
+tipp: Druck in der Tiefe \(p = p_0 + \rho gh\). Die Abkühlung senkt auch den Flaschendruck.
+zahl: 25.3 | min | 0.02
+loesung:
+Umgebungsdruck | \(p = 1.0\,\mathrm{bar} + 1025\cdot9.81\cdot30\,\mathrm{Pa} = 4.02\,\mathrm{bar}\).
+Flasche | Isochor abgekühlt: \(p_\mathrm F = 200\,\mathrm{bar}\cdot285.15/293.15 = 194.5\,\mathrm{bar}\).
+Nutzbares Volumen | \(V = 12\,\mathrm L\cdot\frac{194.5 - 4.02}{4.02} = 569\,\mathrm L\) bei 4.02 bar und 12 °C.
+Zeit | \(t = 569/22.5\,\mathrm{min} = 25.3\,\mathrm{min}\). Jeder Atemzug enthält in der Tiefe rund viermal so viele Moleküle wie an der Oberfläche.
+
+=== Isotherme Expansion eines realen Gases
+ziel: Volumenarbeit, innere Energie und Wärme für ideales und Van-der-Waals-Gas vergleichen.
+2.0 mol Kohlendioxid expandieren langsam bei 300 K von 2.0 L auf 20 L; das Gas steht dabei in Wärmekontakt mit einem Bad. Van-der-Waals-Konstanten: \(a = 0.364\,\mathrm{J\,m^3/mol^2}\), \(b = 4.27\cdot10^{-5}\,\mathrm{m^3/mol}\).
+abb: k7/vdw 0.5 | Van-der-Waals-Isothermen: Bei grossem Volumen nähern sie sich den Isothermen des idealen Gases.
+--- Welche Arbeit gibt das Gas als ideales Gas ab (in kJ)?
+zahl: 11.49 | kJ | 0.01
+loesung:
+Integral | \(W_\mathrm{ab} = \int_{V_\mathrm A}^{V_\mathrm E}p\,dV = \nu RT\ln\frac{V_\mathrm E}{V_\mathrm A}\).
+Einsetzen | \(W_\mathrm{ab} = 2.0\cdot8.314\cdot300\cdot\ln10\,\mathrm J = 11.49\,\mathrm{kJ}\).
+--- Welche Arbeit gibt es als Van-der-Waals-Gas ab (in kJ)?
+tipp: \(p = \frac{\nu RT}{V - \nu b} - \frac{a\nu^2}{V^2}\). Integriere beide Terme einzeln.
+zahl: 11.03 | kJ | 0.01
+loesung:
+Integral | \(W_\mathrm{ab} = \nu RT\ln\frac{V_\mathrm E - \nu b}{V_\mathrm A - \nu b} - a\nu^2\Bigl(\frac1{V_\mathrm A} - \frac1{V_\mathrm E}\Bigr)\).
+Eigenvolumen | \(\nu b = 0.0854\,\mathrm L\): \(4988\,\mathrm J\cdot\ln\frac{19.915}{1.915} = 4988\,\mathrm J\cdot2.342 = 11.68\,\mathrm{kJ}\).
+Binnendruck | \(a\nu^2(1/V_\mathrm A - 1/V_\mathrm E) = 1.456\cdot450\,\mathrm J = 0.655\,\mathrm{kJ}\).
+Ergebnis | \(W_\mathrm{ab} = 11.68 - 0.66 = 11.03\,\mathrm{kJ}\). Das Eigenvolumen erhöht die Arbeit, die Anziehung senkt sie; hier überwiegt die Anziehung.
+--- Wie ändert sich die innere Energie des Van-der-Waals-Gases (in J)?
+tipp: Die innere Energie des Van-der-Waals-Gases ist \(U = \frac f2\nu RT - \frac{a\nu^2}V\).
+zahl: 655 | J | 0.01
+loesung:
+Einsetzen | \(\Delta U = a\nu^2\Bigl(\frac1{V_\mathrm A} - \frac1{V_\mathrm E}\Bigr) = 655\,\mathrm J > 0\), obwohl \(T\) konstant ist.
+Deutung | Beim Auseinanderziehen wird gegen die gegenseitige Anziehung Arbeit verrichtet; die potentielle Energie der Teilchen steigt. Beim idealen Gas fehlt dieser Term, und isotherm ist \(\Delta U = 0\).
+--- Welche Wärme nimmt das Van-der-Waals-Gas aus dem Bad auf (in kJ)?
+zahl: 11.68 | kJ | 0.01
+loesung:
+Erster Hauptsatz | \(\Delta U = \Delta Q + \Delta W\) mit der am Gas verrichteten Arbeit \(\Delta W = -W_\mathrm{ab}\).
+Ergebnis | \(\Delta Q = \Delta U + W_\mathrm{ab} = 0.655 + 11.03\,\mathrm{kJ} = 11.68\,\mathrm{kJ}\). Beim idealen Gas wären es genau \(W_\mathrm{ab} = 11.49\,\mathrm{kJ}\).
+
+=== Kolben auf einem Gaspolster
+ziel: Isobare und isochore Zustandsänderung an einem Kolben.
+Ein senkrechter Zylinder mit Innendurchmesser 2.0 cm wird oben von einem reibungsfrei beweglichen Kolben abgeschlossen. Darunter ist Gas eingeschlossen, darüber herrscht der Luftdruck 1.00 bar. Bei 20 °C beträgt der Gasdruck 1.05 bar.
+--- Wie schwer ist der Kolben (in g)?
+zahl: 160 | g | 0.01
+loesung:
+Kräftegleichgewicht | \(mg = (p_1 - p_0)A\) mit \(A = \pi(d/2)^2 = 3.14\cdot10^{-4}\,\mathrm{m^2}\).
+Ergebnis | \(m = \frac{5000\cdot3.14\cdot10^{-4}}{9.81}\,\mathrm{kg} = 0.160\,\mathrm{kg}\).
+--- Das Gas wird auf 60 °C erwärmt. Um welchen Faktor wächst die Höhe des Gasraums?
+tipp: Der Kolben bestimmt den Druck; er bleibt gleich.
+zahl: 1.136 | | 0.005
+loesung:
+Isobar | Gay-Lussac: \(V \propto T\). Bei konstantem Querschnitt ist \(h \propto V\).
+Ergebnis | \(h_2/h_1 = 333.15/293.15 = 1.136\). Mit Celsius-Werten erhielte man fälschlich 3.
+--- Bei 60 °C soll der Kolben wieder auf der Anfangshöhe stehen. Welche Zusatzmasse ist nötig (in g)?
+zahl: 459 | g | 0.01
+loesung:
+Isochor | Bei der Anfangshöhe ist das Volumen wieder \(V_1\), also \(p_2 = p_1\,T_2/T_1 = 1.05\,\mathrm{bar}\cdot1.136 = 1.193\,\mathrm{bar}\).
+Gleichgewicht | \((m + m_\mathrm z)g = (p_2 - p_0)A = 19\,330\,\mathrm{Pa}\cdot3.14\cdot10^{-4}\,\mathrm{m^2} = 6.07\,\mathrm N\), also \(m + m_\mathrm z = 0.619\,\mathrm{kg}\).
+Ergebnis | \(m_\mathrm z = 0.619 - 0.160\,\mathrm{kg} = 0.459\,\mathrm{kg}\). Der Überdruck steigt fast um den Faktor vier, weil nur \(p_2 - p_0\) zählt.
+
+=== Carnot-Maschine mit Entropieproduktion
+ziel: Den Wirkungsgradverlust einer irreversiblen Maschine aus der Entropiebilanz herleiten.
+Eine Maschine arbeitet zwischen \(T_\mathrm{hoch}\) und \(T_\mathrm{tief}\) wie ein Carnot-Prozess, erzeugt aber pro Umlauf im Arbeitsgas die Entropie \(\Delta S_\mathrm{irr} > 0\). Sie nimmt bei \(T_\mathrm{hoch}\) die Wärme \(Q_\mathrm{zu}\) auf und gibt bei \(T_\mathrm{tief}\) die Wärme \(Q_\mathrm{ab}\) ab.
+abb: k7/carnot 0.55 | Wärme wird nur auf den Isothermen ausgetauscht.
+--- Was gilt für das Arbeitsgas nach einem vollen Umlauf?
+wahl: *\(\Delta U = 0\) und \(\Delta S = 0\), weil beide Zustandsgrössen sind.
+wahl: \(\Delta U = 0\), aber \(\Delta S = \Delta S_\mathrm{irr} > 0\). || Die erzeugte Entropie verbleibt nicht im Gas; sie wird mit der Abwärme an das kalte Reservoir abgegeben.
+wahl: \(\Delta S = 0\), aber \(\Delta U = W\). || Das Gas kehrt in denselben Zustand zurück; \(U\) hängt nur vom Zustand ab.
+loesung:
+Zustandsgrössen | Nach einem Umlauf ist das Gas im Anfangszustand, also verschwinden die Änderungen aller Zustandsgrössen.
+Energie | \(0 = Q_\mathrm{zu} - Q_\mathrm{ab} - W\).
+Entropie | \(0 = \frac{Q_\mathrm{zu}}{T_\mathrm{hoch}} - \frac{Q_\mathrm{ab}}{T_\mathrm{tief}} + \Delta S_\mathrm{irr}\): Mit der Abwärme verlässt mehr Entropie das Gas, als mit der Zufuhr hineinkommt.
+--- Welcher Wirkungsgrad folgt daraus?
+wahl: *\(\eta = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} - \frac{T_\mathrm{tief}\,\Delta S_\mathrm{irr}}{Q_\mathrm{zu}}\)
+wahl: \(\eta = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} + \frac{T_\mathrm{tief}\,\Delta S_\mathrm{irr}}{Q_\mathrm{zu}}\) || Dann läge \(\eta\) über dem Carnot-Wirkungsgrad, im Widerspruch zum zweiten Hauptsatz.
+wahl: \(\eta = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} - \frac{T_\mathrm{hoch}\,\Delta S_\mathrm{irr}}{Q_\mathrm{zu}}\) || Die zusätzliche Entropie wird bei \(T_\mathrm{tief}\) abgegeben; dort kostet sie \(T_\mathrm{tief}\Delta S_\mathrm{irr}\) Wärme.
+loesung:
+Abwärme | Aus der Entropiebilanz: \(Q_\mathrm{ab} = Q_\mathrm{zu}\frac{T_\mathrm{tief}}{T_\mathrm{hoch}} + T_\mathrm{tief}\Delta S_\mathrm{irr}\).
+Arbeit | \(W = Q_\mathrm{zu} - Q_\mathrm{ab} = Q_\mathrm{zu}\Bigl(1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}}\Bigr) - T_\mathrm{tief}\Delta S_\mathrm{irr}\).
+Deutung | Jede erzeugte Entropieeinheit muss bei \(T_\mathrm{tief}\) abgeführt werden und kostet dort die Arbeit \(T_\mathrm{tief}\Delta S_\mathrm{irr}\). Für \(\Delta S_\mathrm{irr} = 0\) folgt der Carnot-Wirkungsgrad.
+--- Mit \(T_\mathrm{hoch} = 600\,\mathrm K\), \(T_\mathrm{tief} = 300\,\mathrm K\), \(Q_\mathrm{zu} = 3.0\,\mathrm{kJ}\) und \(\Delta S_\mathrm{irr} = 0.50\,\mathrm{J/K}\): Wie gross ist der Wirkungsgrad?
+zahl: 0.45 | | 0.01
+loesung:
+Einsetzen | \(\eta = 1 - \frac{300}{600} - \frac{300\cdot0.50}{3000} = 0.50 - 0.05 = 0.45\).
+Kontrolle | \(W = 1350\,\mathrm J\), \(Q_\mathrm{ab} = 1650\,\mathrm J\); Entropie: \(-3000/600 + 1650/300 = 0.50\,\mathrm{J/K}\) an die Umgebung, wie erzeugt.
+
+=== Stirling-Maschine mit Argon
+ziel: Drücke, Arbeit und Wirkungsgrad eines Stirling-Prozesses mit und ohne Regenerator.
+Eine Wärmekraftmaschine arbeitet mit 4.0 g Argon (einatomig, \(M = 39.95\,\mathrm{g/mol}\)). Zustand 1: 400 K, 0.20 L. Der Kreisprozess: 1→2 isochore Erwärmung auf 500 K, 2→3 isotherme Expansion auf 0.60 L, 3→4 isochore Abkühlung auf 400 K, 4→1 isotherme Kompression.
+abb: k7/stirling 0.55 | Stirling-Prozess: zwei Isothermen, zwei Isochoren.
+--- Wie gross ist der höchste Druck im Prozess (in bar)?
+zahl: 20.8 | bar | 0.01
+loesung:
+Stoffmenge | \(\nu = 4.0/39.95\,\mathrm{mol} = 0.1001\,\mathrm{mol}\).
+Drücke | \(p = \nu RT/V\): \(p_1 = 16.6\), \(p_2 = 20.8\), \(p_3 = 6.94\), \(p_4 = 5.55\,\mathrm{bar}\). Der höchste Druck herrscht in Zustand 2 (kleines Volumen, hohe Temperatur).
+--- Welche Nettoarbeit gibt die Maschine pro Umlauf ab (in J)?
+tipp: Nur auf den Isothermen wird Arbeit verrichtet.
+zahl: 91.5 | J | 0.01
+loesung:
+Isothermen | Expansion bei 500 K gibt \(\nu R\cdot500\,\mathrm K\cdot\ln3 = 457.3\,\mathrm J\) ab, Kompression bei 400 K nimmt \(\nu R\cdot400\,\mathrm K\cdot\ln3 = 365.8\,\mathrm J\) auf.
+Netto | \(W = \nu R\,(T_\mathrm{hoch} - T_\mathrm{tief})\ln\frac{V_3}{V_2} = 91.5\,\mathrm J\).
+--- Wie gross ist der Wirkungsgrad ohne Regenerator?
+tipp: Wärme nimmt das Gas auf der isochoren Erwärmung 1→2 und auf der isothermen Expansion 2→3 auf.
+zahl: 0.157 | | 0.02
+loesung:
+Wärmezufuhr | \(Q_{12} = \tfrac32\nu R\cdot100\,\mathrm K = 124.9\,\mathrm J\), \(Q_{23} = 457.3\,\mathrm J\), zusammen \(582.1\,\mathrm J\).
+Wirkungsgrad | \(\eta = 91.5/582.1 = 0.157\), das sind 79 % des Carnot-Wirkungsgrads \(1 - 400/500 = 0.20\).
+--- Ein idealer Regenerator speichert die auf 3→4 abgegebene Wärme und gibt sie auf 1→2 zurück. Welcher Wirkungsgrad folgt?
+zahl: 0.20 | | 0.01
+loesung:
+Wärmezufuhr | Die isochoren Wärmen \(Q_{12} = -Q_{34}\) heben sich intern auf; von aussen kommt nur noch \(Q_{23} = \nu RT_\mathrm{hoch}\ln3\).
+Wirkungsgrad | \(\eta = \frac{\nu R(T_\mathrm{hoch} - T_\mathrm{tief})\ln3}{\nu RT_\mathrm{hoch}\ln3} = 1 - \frac{T_\mathrm{tief}}{T_\mathrm{hoch}} = 0.20\), der Carnot-Wert.
+Deutung | Mit Regenerator tauscht das Gas Wärme mit der Aussenwelt nur noch bei \(T_\mathrm{hoch}\) und \(T_\mathrm{tief}\) aus; die Entropiebilanz ist dieselbe wie beim Carnot-Prozess.
+--- Beim Ericsson-Prozess sind die beiden Isochoren durch Isobaren ersetzt. Welchen Wirkungsgrad erreicht er mit idealem Regenerator?
+wahl: *Ebenfalls \(1 - T_\mathrm{tief}/T_\mathrm{hoch}\).
+wahl: Weniger als Carnot, weil auf den Isobaren Arbeit verrichtet wird. || Die Arbeiten auf den beiden Isobaren \(-\nu R\Delta T\) und \(+\nu R\Delta T\) heben sich auf.
+wahl: Mehr als Carnot, weil die Isobaren zusätzliche Arbeit liefern. || Kein Prozess zwischen zwei Reservoirs übertrifft den Carnot-Wirkungsgrad.
+loesung:
+Isobaren | Mit derselben Nummerierung (1→2 isobare Erwärmung, 3→4 isobare Abkühlung) gibt Gay-Lussac \(V_2/V_1 = V_3/V_4 = T_\mathrm{hoch}/T_\mathrm{tief}\), also \(V_3/V_2 = V_4/V_1\): Die beiden Isothermen haben dasselbe Volumenverhältnis.
+Bilanz | Die Isobarenarbeiten heben sich auf, die Isobarenwärmen übernimmt der Regenerator. Es bleibt \(\eta = 1 - T_\mathrm{tief}/T_\mathrm{hoch}\). Entscheidend ist allein, dass Wärme mit der Umgebung nur bei den beiden Reservoirtemperaturen ausgetauscht wird.

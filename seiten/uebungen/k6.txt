@@ -124,3 +124,107 @@ zahl: 49.7 | s | 0.02
 loesung:
 Schwebung | Die Amplitude des ersten Pendels ist \(\propto|\cos(\tfrac12\Delta\omega\,t)|\); sie verschwindet bei \(t = \pi/\Delta\omega\).
 Einsetzen | \(\Delta\omega = 0.0632\,\mathrm{s^{-1}}\), \(t = 49.7\,\mathrm s\), rund 25 Perioden.
+
+=== Vorzeichen von Ort, Geschwindigkeit und Beschleunigung
+ziel: Die Phasenlage einer harmonischen Schwingung aus dem momentanen Zustand ablesen.
+Ein Federpendel schwingt harmonisch um seine Ruhelage \(x = 0\), beschrieben durch \(x(t) = A_0\cos(\omega_0t + \varphi_0)\) mit \(A_0 > 0\).
+abb: k6/xva 0.5 | Ort, Geschwindigkeit und Beschleunigung der harmonischen Schwingung.
+--- Welche Kombination tritt während der Schwingung nie auf?
+wahl: \(x > 0,\ v > 0,\ a < 0\) || Die Masse entfernt sich von der Ruhelage nach oben und wird dabei abgebremst. Das geschieht in jeder Periode.
+wahl: \(x < 0,\ v < 0,\ a > 0\) || Spiegelbildlich zum Fall \(x > 0,\ v > 0\): Die Masse läuft auf den unteren Umkehrpunkt zu.
+wahl: *\(x < 0,\ v > 0,\ a < 0\)
+wahl: \(x > 0,\ v < 0,\ a < 0\) || Die Masse kehrt vom oberen Umkehrpunkt zurück und wird zur Ruhelage hin beschleunigt.
+loesung:
+Bewegungsgleichung | \(a = \ddot x = -\omega_0^2x\). Die Beschleunigung hat stets das entgegengesetzte Vorzeichen des Orts.
+Folgerung | Mit \(x < 0\) ist zwingend \(a > 0\), unabhängig von \(v\). Die Geschwindigkeit kann in jedem Quadranten beide Vorzeichen haben.
+--- Zur Zeit \(t = 0\) sei \(\varphi_0 = \pi/3\). In welche Richtung bewegt sich die Masse?
+wahl: *In negative \(x\)-Richtung, auf die Ruhelage zu.
+wahl: In positive \(x\)-Richtung, vom Nullpunkt weg. || Prüfe das Vorzeichen von \(\dot x(0) = -A_0\omega_0\sin\varphi_0\).
+wahl: Sie ruht momentan. || Das gilt nur für \(\varphi_0 = 0\) oder \(\pi\).
+loesung:
+Ort | \(x(0) = A_0\cos(\pi/3) = \tfrac12A_0 > 0\).
+Geschwindigkeit | \(\dot x(0) = -A_0\omega_0\sin(\pi/3) = -\tfrac{\sqrt3}{2}A_0\omega_0 < 0\). Die Masse liegt rechts der Ruhelage und läuft auf sie zu.
+Deutung | Im Zeigerbild steht der Zeiger bei \(60^\circ\) und dreht im Gegenuhrzeigersinn; seine Projektion auf die \(x\)-Achse nimmt ab.
+--- Ein Teilchen bewegt sich in einer Kraft \(F(x)\), die bei \(x_1\) und \(x_2\) verschwindet. Bei \(x_1\) gilt \(F^{\,\prime}(x_1) < 0\), bei \(x_2\) gilt \(F^{\,\prime}(x_2) > 0\). Um welchen Punkt kann es schwingen?
+wahl: *Nur um \(x_1\).
+wahl: Nur um \(x_2\). || Bei \(F^{\,\prime} > 0\) zeigt die Kraft nach einer Auslenkung von der Gleichgewichtslage weg.
+wahl: Um beide, weil die Kraft dort verschwindet. || \(F = 0\) macht einen Punkt zur Gleichgewichtslage, sagt aber nichts über ihre Stabilität.
+loesung:
+Linearisieren | Nahe \(x_i\) gilt \(F \approx F^{\,\prime}(x_i)\,(x - x_i)\), also \(m\ddot\xi = F^{\,\prime}(x_i)\,\xi\) mit \(\xi = x - x_i\).
+Bedingung | Eine Schwingung mit \(\omega_0^2 = -F^{\,\prime}(x_i)/m\) entsteht nur für \(F^{\,\prime}(x_i) < 0\). Wegen \(F = -U^{\,\prime}\) heisst das \(U^{\,\prime\prime}(x_i) > 0\): ein Minimum der potentiellen Energie.
+Instabil | Bei \(x_2\) ist \(U^{\,\prime\prime} < 0\) (Maximum); die Auslenkung wächst exponentiell mit \(e^{\sqrt{F^{\,\prime}/m}\,t}\).
+
+=== Kiesel auf einer schwingenden Platte
+ziel: Die Kontaktbedingung mit der Beschleunigung der harmonischen Schwingung verknüpfen.
+Eine waagrechte Platte schwingt harmonisch auf und ab, \(z(t) = z_0\sin(\omega t)\), mit der Frequenz \(f = 1.5\,\mathrm{Hz}\). Auf ihr liegt ein kleiner Kiesel.
+--- An welcher Stelle der Schwingung verliert der Kiesel zuerst den Kontakt, wenn man \(z_0\) langsam erhöht?
+wahl: Am unteren Umkehrpunkt. || Dort zeigt die Beschleunigung nach oben; die Platte drückt den Kiesel stärker an.
+wahl: *Am oberen Umkehrpunkt.
+wahl: Beim Durchgang durch die Ruhelage. || Dort ist die Geschwindigkeit maximal, die Beschleunigung aber null; die Normalkraft ist gerade \(mg\).
+loesung:
+Normalkraft | Für den Kiesel gilt \(m\ddot z = F_N - mg\), also \(F_N = m\,(g + \ddot z)\). Kontakt besteht, solange \(F_N \ge 0\).
+Kritische Stelle | \(\ddot z = -\omega^2z\) ist am oberen Umkehrpunkt am stärksten nach unten gerichtet, \(\ddot z = -\omega^2z_0\). Dort wird \(F_N\) zuerst null.
+--- Wie gross darf die Amplitude höchstens sein (in cm)?
+zahl: 11.0 | cm | 0.02
+loesung:
+Bedingung | \(\omega^2z_0 \le g\).
+Einsetzen | \(z_0 \le \frac{g}{(2\pi f)^2} = \frac{9.81}{(2\pi\cdot1.5)^2}\,\mathrm m = 0.110\,\mathrm m\).
+Deutung | Die Grenze sinkt mit \(1/f^2\): Bei doppelter Frequenz genügt ein Viertel der Amplitude, damit der Kiesel springt.
+
+=== Pendel mit zwei Eigenfrequenzen
+ziel: Mathematisches und physikalisches Pendel vergleichen und zwei senkrechte Schwingungen überlagern.
+Ein T-förmiger Körper hängt an einer Aufhängung, die Auslenkungen in \(x\)- und \(y\)-Richtung zulässt, aber keine Drehung um die Vertikale. Ein masseloser senkrechter Stab der Länge \(h = 0.50\,\mathrm m\) trägt an seinem unteren Ende einen dünnen, homogenen Querbalken der Länge \(l = 0.60\,\mathrm m\) und Masse \(m\), der in \(y\)-Richtung liegt.
+abb: k6/lissajous 0.36 | Momentane Bahn des Schwerpunkts für die Zahlen dieser Aufgabe: Die Phasendifferenz \(\Delta\varphi = (\omega_x - \omega_y)\,t\) wächst langsam, und die Bahn geht von einer Diagonalen über eine Ellipse in die andere Diagonale über.
+--- Der Körper schwingt in \(x\)-Richtung, senkrecht zum Querbalken. Wie gross ist \(\omega_x\)?
+tipp: Bei der Drehung um die \(y\)-Achse liegt jedes Massenelement des Balkens im Abstand \(h\) von der Drehachse.
+zahl: 4.43 | s⁻¹ | 0.01
+loesung:
+Trägheitsmoment | Um die \(y\)-Achse durch den Aufhängepunkt ist \(I_y = mh^2\): Der Balken wirkt wie ein Massenpunkt.
+Ergebnis | \(\omega_x = \sqrt{\frac{mgh}{I_y}} = \sqrt{g/h} = \sqrt{9.81/0.50}\,\mathrm{s^{-1}} = 4.43\,\mathrm{s^{-1}}\), wie beim Fadenpendel der Länge \(h\).
+--- Der Körper schwingt in \(y\)-Richtung, längs des Querbalkens. Wie gross ist nun \(\omega_y\)?
+tipp: Jetzt dreht sich der Balken um die \(x\)-Achse. Trägheitsmoment des Stabs um seine Mitte plus Steiner-Anteil.
+zahl: 4.185 | s⁻¹ | 0.005
+loesung:
+Trägheitsmoment | \(I_x = \tfrac1{12}ml^2 + mh^2\).
+Bewegungsgleichung | \(I_x\ddot\varphi = -mgh\sin\varphi \approx -mgh\,\varphi\).
+Ergebnis | \(\omega_y = \sqrt{\frac{mgh}{I_x}} = \frac{\sqrt{g/h}}{\sqrt{1 + \frac1{12}(l/h)^2}} = \frac{4.429}{\sqrt{1.12}}\,\mathrm{s^{-1}} = 4.185\,\mathrm{s^{-1}}\).
+Deutung | Die Ausdehnung des Balkens in Schwingungsrichtung erhöht das Trägheitsmoment, nicht aber das Rückstellmoment: \(\omega_y < \omega_x\). Für \(l \ll h\) fallen beide Frequenzen zusammen.
+--- Der Körper wird schräg ausgelenkt, sodass er zur Zeit \(t = 0\) mit \((x, y) = (x_0\sin\omega_xt,\ y_0\sin\omega_yt)\) durch die Ruhelage schwingt. Nach welcher Zeit schwingt er wieder auf derselben Diagonalen wie zu Beginn?
+tipp: Die Bahn ist eine Gerade, wenn die Phasendifferenz \((\omega_x - \omega_y)\,t\) ein Vielfaches von \(2\pi\) ist.
+zahl: 25.7 | s | 0.02
+loesung:
+Überlagerung | Die beiden Richtungen sind entkoppelt; die Bewegung ist die Summe zweier unabhängiger Schwingungen (Lissajous-Figur).
+Phasendrift | Die Phasendifferenz \(\Delta\varphi(t) = (\omega_x - \omega_y)\,t\) wächst langsam. Bei \(\Delta\varphi = \pi/2\) ist die Bahn eine Ellipse, bei \(\pi\) die andere Diagonale.
+Ergebnis | \(t = \frac{2\pi}{\omega_x - \omega_y} = \frac{2\pi}{0.244}\,\mathrm s = 25.7\,\mathrm s\), etwa 18 Perioden. Das ist dieselbe Struktur wie die Schwebung, nur mit senkrechten statt parallelen Schwingungen.
+
+=== Einschwingen in der Resonanz
+ziel: Die vollständige Lösung des getriebenen Oszillators bei \(\Omega = \omega_0\) und ihre Grenzfälle.
+Die Grundschwingung eines dünnwandigen Glases wird als gedämpfter Oszillator modelliert: effektive Masse \(m = 2.0\,\mathrm g\), Eigenfrequenz \(f_0 = 500\,\mathrm{Hz}\), Abklingkonstante \(\delta = 1.0\,\mathrm{s^{-1}}\). Ein Lautsprecher übt ab \(t = 0\) die Kraft \(F_0\cos(\omega_0t)\) mit \(F_0 = 10\,\mathrm{mN}\) aus; zu Beginn ruht das Glas in der Gleichgewichtslage.
+abb: k6/resonanz 0.5 | Amplitude der erzwungenen Schwingung; bei kleiner Dämpfung ist die Resonanz sehr scharf.
+--- Welche Phasenbeziehung besteht im stationären Zustand zwischen Kraft und Auslenkung?
+wahl: Die Auslenkung ist in Phase mit der Kraft. || Das gilt nur weit unterhalb der Resonanz, \(\Omega \ll \omega_0\).
+wahl: *Die Auslenkung hinkt der Kraft um \(\pi/2\) nach; die Geschwindigkeit ist in Phase mit der Kraft.
+wahl: Die Auslenkung ist gegenphasig zur Kraft. || Das gilt weit oberhalb der Resonanz, \(\Omega \gg \omega_0\).
+loesung:
+Ansatz | \(x_\mathrm p = C_1\cos\omega_0t + C_2\sin\omega_0t\) in \(\ddot x + 2\delta\dot x + \omega_0^2x = \frac{F_0}m\cos\omega_0t\). Die Terme \(\ddot x_\mathrm p\) und \(\omega_0^2x_\mathrm p\) heben sich auf.
+Koeffizienten | Vergleich vor \(\sin\) und \(\cos\): \(C_1 = 0\), \(C_2 = \frac{F_0}{2m\delta\omega_0}\). Also \(x_\mathrm p = A_\infty\sin\omega_0t = A_\infty\cos(\omega_0t - \pi/2)\).
+Deutung | Bei \(\Omega = \omega_0\) gleicht die Kraft allein die Reibung aus; deshalb ist sie in Phase mit \(\dot x\), und die aufgenommene Leistung ist maximal.
+--- Wie gross ist die stationäre Amplitude \(A_\infty\) (in mm)?
+zahl: 0.796 | mm | 0.02
+loesung:
+Einsetzen | \(A_\infty = \frac{F_0}{2m\delta\omega_0} = \frac{0.010}{2\cdot0.002\cdot1.0\cdot2\pi\cdot500}\,\mathrm m = 7.96\cdot10^{-4}\,\mathrm m\).
+Gütefaktor | \(Q = \omega_0/(2\delta) = 1571\): Die Amplitude ist \(Q\)-mal grösser als die statische Auslenkung \(F_0/D\).
+--- Mit welcher Rate wächst die Amplitude zu Beginn (in mm/s)?
+tipp: Die Lösung zu \(x(0) = \dot x(0) = 0\) lautet für \(\delta \ll \omega_0\) näherungsweise \(x(t) = A_\infty\bigl(1 - e^{-\delta t}\bigr)\sin\omega_0t\). Entwickle für \(\delta t \ll 1\).
+zahl: 0.796 | mm/s | 0.02
+loesung:
+Vollständige Lösung | \(x = x_\mathrm h + x_\mathrm p\) mit \(x_\mathrm h = e^{-\delta t}(K_1\cos\omega t + K_2\sin\omega t)\). Die Anfangsbedingungen geben \(K_1 = 0\), \(K_2 = -A_\infty\omega_0/\omega\); mit \(\omega \approx \omega_0\) folgt die Hüllkurve \(A(t) = A_\infty(1 - e^{-\delta t})\).
+Taylor | \(e^{-\delta t} \approx 1 - \delta t\) gibt \(A(t) \approx A_\infty\delta\,t = \frac{F_0}{2m\omega_0}\,t\).
+Einsetzen | \(\dot A = \frac{0.010}{2\cdot0.002\cdot3142}\,\mathrm{m/s} = 0.796\,\mathrm{mm/s}\).
+Deutung | Die Anfangssteigung hängt nicht von \(\delta\) ab: Solange die Geschwindigkeit klein ist, ist die Reibung vernachlässigbar, und die ganze zugeführte Energie bleibt in der Schwingung.
+--- Das Glas bricht bei einer Amplitude von 0.30 mm. Nach welcher Zeit geschieht das?
+zahl: 0.473 | s | 0.02
+loesung:
+Bedingung | \(A_\infty(1 - e^{-\delta t}) = 0.30\,\mathrm{mm}\), also \(e^{-\delta t} = 1 - 0.377 = 0.623\).
+Ergebnis | \(t = -\ln(0.623)/\delta = 0.473\,\mathrm s\), rund 240 Perioden.
+Kontrolle | Die lineare Näherung gäbe \(0.30/0.796\,\mathrm s = 0.377\,\mathrm s\); sie unterschätzt die Zeit, weil bei \(\delta t \approx 0.4\) die Reibung schon merklich wird. Für \(t \gg 1/\delta\) erreicht die Amplitude \(A_\infty\).

@@ -184,4 +184,24 @@ export default {
       f(c, i ? "ω^2 = ω_0^2 + 2D/m" : "ω = ω_0", cx, h * 0.97, C.text_2, "center", 13);
     });
   },
+  // Momentane Bahn des Schwerpunkts bei zwei senkrechten Schwingungen; die Phasendifferenz wächst langsam
+  lissajous(c, w, h) {
+    const n = 3, bw = w / n;
+    const fall = [[0, "Δφ = 0", "t = 0"], [Math.PI / 2, "Δφ = π/2", "t = 6.4 s"], [Math.PI, "Δφ = π", "t = 12.9 s"]];
+    fall.forEach(([dphi, oben, unten], i) => {
+      const cx = bw * (i + 0.5), rx = bw * 0.32, ry = Math.min(rx * 0.8, (h - 80) / 2), cy = (42 + h - 38) / 2;
+      linie(c, [[cx - rx - 8, cy], [cx + rx + 8, cy]], C.text_3, 1);
+      linie(c, [[cx, cy + ry + 10], [cx, cy - ry - 12]], C.text_3, 1);
+      linie(c, [[cx - rx, cy - ry], [cx + rx, cy - ry], [cx + rx, cy + ry], [cx - rx, cy + ry], [cx - rx, cy - ry]], C.hilf, 1, [4, 4]);
+      const pts = [];
+      for (let k = 0; k <= 200; k++) { const s0 = 2 * Math.PI * k / 200; pts.push([cx + rx * Math.sin(s0), cy - ry * Math.sin(s0 - dphi)]); }
+      linie(c, pts, C.ort, 2.4);
+      if (w > 560) {
+        f(c, "x", cx + rx + 8, cy + 14, C.text_2, "left", 13);
+        f(c, "y", cx + 7, cy - ry - 12, C.text_2, "left", 13);
+      }
+      t(c, oben, cx, 12, { ausr: "center", farbe: C.text, gew: 600 });
+      t(c, unten, cx, h - 12, { ausr: "center", farbe: C.text_2 });
+    });
+  },
 };
