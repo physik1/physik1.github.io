@@ -704,6 +704,11 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
     feld.addEventListener("input", anwenden);
     addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== feld) { e.preventDefault(); feld.focus(); } });
     anwenden();
+    // Übersicht: Sprung zu einer Gruppe, die Filter oder Suche gerade ausblenden, löst die Filter
+    document.querySelectorAll(".fs-uebersicht a").forEach((a) => a.addEventListener("click", () => {
+      const g = document.querySelector(a.getAttribute("href"));
+      if (g?.hidden) { kap = ""; feld.value = ""; nurKern?.setAttribute("aria-pressed", "false"); anwenden(); }
+    }));
 
     // Details auf- und zuklappen
     const umschalten = (z, auf) => {

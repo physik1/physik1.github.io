@@ -538,10 +538,19 @@ def formelsammlung() -> str:
         teile.append(f'<section class="fs-gruppe" data-kap="{kap}" id="fs-{i + 1}"><div class="fs-kopf"><p class="fs-marke">{marke}</p>'
                      f'<h2>{html.escape(g["titel"])}</h2>' + (f'<p class="fs-intro">{verweise(g["intro"])}</p>' if g["intro"] else "")
                      + f'{bild}{verweis}</div><ol class="fs-liste">{"".join(zeilen)}</ol></section>')
+    # Übersicht wie die Kapitelübersicht im Kapitelkopf: Gruppen je Kapitel, klickbar
+    bloecke = {}
+    for i, g in enumerate(gruppen):
+        bloecke.setdefault(g["kap"], []).append(f'<li><a href="#fs-{i + 1}">{html.escape(g["titel"])}</a></li>')
+    uebersicht = ('<nav class="kk-liste fs-uebersicht" aria-label="Übersicht der Formelsammlung"><div class="kk-titel">In dieser Formelsammlung</div><div class="fsu-raster">'
+                  + "".join(f'<div class="fsu-kap"><p class="fsu-marke">{html.escape(("Kapitel " + k + " · ") if k.isdigit() else "")}{html.escape(KAP_NAME[k])}</p><ol>{"".join(v)}</ol></div>'
+                            for k, v in sorted(bloecke.items(), key=lambda kv: ([str(n) for _, n, _, _ in KAPITEL] + ["A"]).index(kv[0])))
+                  + '</div></nav>')
     inhalt = (f'<header class="fs-held"><p class="ein-kz">Physik I</p><h1>Formelsammlung</h1>'
               f'<p class="ein-text">{anzahl} Formeln aus Mechanik, Thermodynamik und Mathematik in der Notation dieses Kurses. '
               f'{len(kerne)} Kernformeln sind hervorgehoben. Ein Klick auf eine Formel zeigt Bedeutung, Gültigkeit, Einheiten und Zusammenhänge, '
               f'bei {n_rechner} Formeln auch einen Rechner zum Nachrechnen. Wo die offizielle Formelsammlung andere Symbole verwendet, steht deren Schreibweise daneben.</p></header>'
+              + uebersicht +
               f'<section class="fs-kerne" aria-labelledby="kerne-titel"><h2 id="kerne-titel">Die Kernformeln</h2>'
               f'<p class="fs-kerne-text">Wer diese Gleichungen versteht und anwenden kann, hat das Gerüst des Kurses. Ein Klick springt zur Formel mit allen Details.</p>'
               f'<div class="reihe fs-kerne-reihe"><ol class="kf-liste">{"".join(kerne)}</ol></div>'
