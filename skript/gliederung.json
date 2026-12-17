@@ -266,5 +266,19 @@
     "titel": "Thermodynamik"
    }
   ]
+ },
+ {
+  "nr": "E",
+  "titel": "Notation und Symbole",
+  "abschnitte": [
+   {
+    "nr": "E.1",
+    "titel": "Schreibweisen"
+   },
+   {
+    "nr": "E.2",
+    "titel": "Symbole"
+   }
+  ]
  }
 ]
