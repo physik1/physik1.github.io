@@ -2235,6 +2235,7 @@ html[data-tor] .kopf .konto-knopf { margin-left: auto; }
 .mk-knoepfe { display: flex; align-items: center; gap: 8px; flex: none; }
 .mk-knoepfe .knopf { white-space: nowrap; }
 .mk-knoepfe .knopf[hidden] { display: none; }
+.mk-weiter { min-width: 0; }
 .mk-zu { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--flaeche-2); color: var(--text-2); cursor: pointer; display: grid; place-items: center; }
 .mk-zu svg { width: 18px; height: 18px; }
 @media (max-width: 700px) {
@@ -2253,20 +2254,22 @@ html.mk-website main a { cursor: default; }
 .mk-gewaehlt { outline: 2.5px solid var(--akzent) !important; outline-offset: 5px; border-radius: 6px; background-color: color-mix(in srgb, var(--akzent) 9%, transparent) !important; }
 ::highlight(p1-stelle) { background-color: color-mix(in srgb, var(--akzent) 28%, transparent); }
 
-/* Markierte Stelle im Formular */
-.rm-stelle { border-radius: 14px; background: var(--flaeche); padding: 12px 14px; display: grid; gap: 8px; }
+/* Markierte Stellen im Formular */
+.rm-stelle { border-radius: 14px; background: var(--flaeche); padding: 12px 14px; display: grid; gap: 10px; }
 .rm-stelle[hidden] { display: none; }
-.rm-stelle-kopf { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font: 600 13px var(--sans); color: var(--text-2); }
-.rm-stelle-art { font-weight: 500; color: var(--text-3); }
-.rm-stelle-aktionen { margin-left: auto; display: flex; gap: 12px; }
-.rm-stelle-aktionen button, .rm-markieren-knopf { border: 0; background: none; padding: 0; font: 600 13px var(--sans); color: var(--akzent); cursor: pointer; }
-.rm-stelle-text { font: 15px/1.5 var(--serif); color: var(--text); border-left: 3px solid var(--akzent); padding: 2px 0 2px 12px; max-height: 9.5em; overflow: auto; overflow-wrap: anywhere; }
+.rm-stelle-titel { margin: 0; font: 600 13px var(--sans); color: var(--text-2); }
+.rm-stellen { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 340px; overflow: auto; }
+.rm-stellen > li { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--papier); box-shadow: 0 0 0 1px var(--linie); }
+.rm-stelle-kopf { display: flex; align-items: center; gap: 8px; font: 600 13px var(--sans); color: var(--text-2); }
+.rm-stelle-nr { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; background: var(--akzent); color: #fff; }
+.rm-stelle-art { font-weight: 500; color: var(--text-3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-stelle-weg { margin-left: auto; border: 0; background: none; padding: 0; font: 600 13px var(--sans); color: var(--akzent); cursor: pointer; }
+.rm-stelle-text { font: 15px/1.5 var(--serif); color: var(--text); border-left: 3px solid var(--akzent); padding: 1px 0 1px 11px; max-height: 7.5em; overflow: auto; overflow-wrap: anywhere; }
 .rm-stelle-text .katex { font-size: 1.02em; }
-.rm-stelle-text[hidden] { display: none; }
-.rm-stelle-bild { max-width: 100%; max-height: 240px; justify-self: start; border-radius: 8px; border: 1px solid var(--linie); background: #fff; }
-.rm-stelle-bild[hidden] { display: none; }
+.rm-stelle-bild { max-width: 100%; max-height: 180px; justify-self: start; border-radius: 8px; border: 1px solid var(--linie); background: #fff; }
 .rm-stelle-bildwahl { display: flex; align-items: center; gap: 8px; font: 13px var(--sans); color: var(--text-2); }
 .rm-stelle-bildwahl[hidden] { display: none; }
+.rm-markieren-knopf { border: 0; background: none; padding: 0; font: 600 13px var(--sans); color: var(--akzent); cursor: pointer; }
 .rm-markieren-knopf { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 10px 14px; border-radius: 12px;
   border: 1.5px dashed color-mix(in srgb, var(--akzent) 45%, transparent); background: color-mix(in srgb, var(--akzent) 5%, transparent); }
 .rm-markieren-knopf svg { width: 18px; height: 18px; }
@@ -2306,11 +2309,11 @@ html.mk-website main a { cursor: default; }
 .sv-toc li.e0 > a { font-weight: 600; margin-top: 6px; }
 .sv-toc li.e1 > a { padding-left: 20px; color: var(--text-2); }
 .sv-toc i { font-style: normal; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.sv-spalte { flex: 1; min-width: 0; padding: 18px 0 64px; }
+.sv-spalte { flex: 1; min-width: 0; padding: 18px 0 64px; overflow-x: auto; }
 .sv-tipp { max-width: 720px; margin: 0 auto 16px; text-align: center; font: 13.5px/1.5 var(--sans); color: var(--text-3); }
 .sv-laedt { text-align: center; font: 15px var(--sans); color: var(--text-2); padding: 80px 0; }
 .sv-laedt[hidden] { display: none; }
-.sv-seiten { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.sv-seiten { display: flex; flex-direction: column; align-items: safe center; gap: 16px; }
 .sv-blatt { position: relative; width: var(--sv-b); height: var(--sv-h); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 22px rgba(0,0,0,.08); border-radius: 3px; overflow: hidden; }
 .sv-blatt canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sv-blatt .textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; opacity: 1; transform-origin: 0 0; z-index: 1;
@@ -2323,8 +2326,11 @@ html.mk-website main a { cursor: default; }
 .sv-blatt .textLayer.selecting .endOfContent { top: 0; }
 :root[data-dunkel] .sv-blatt { box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
 .sv-rahmen { position: absolute; z-index: 3; border: 2px solid var(--akzent); background: color-mix(in srgb, var(--akzent) 12%, transparent); border-radius: 4px; pointer-events: none; }
-.sv-rahmen.fertig { box-shadow: 0 0 0 4px color-mix(in srgb, var(--akzent) 18%, transparent); }
-.sv-rahmen.mk-gewaehlt { outline: none !important; }
+.sv-rahmen { display: none; }
+.sv-rahmen.zieht, .sv-rahmen.mk-gewaehlt { display: block; }
+.sv-rahmen.mk-gewaehlt { outline: none !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--akzent) 18%, transparent); }
+.sv-rahmen.mk-gewaehlt::before { content: attr(data-mk-nr); position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 12px var(--sans); background: var(--akzent); color: #fff; }
 html.mk-skript .sv-blatt { cursor: crosshair; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 html.mk-skript .sv-blatt .textLayer { pointer-events: none; }
 html.mk-skript .sv-blatt::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--akzent) 35%, transparent); pointer-events: none; }

@@ -1,7 +1,9 @@
 // Fehlerstellen direkt markieren.
 // Weg 1: Text auswählen → kleines Feld «Fehler melden» → Formular mit der Stelle.
-// Weg 2: Rückmeldeknopf → Markiermodus (Text auswählen oder Formel, Abbildung, Absatz anklicken;
-//         im Skript-Viewer einen Rahmen ziehen) → Formular mit der Stelle; «Ohne Markierung weiter» möglich.
+// Weg 2: Rückmeldeknopf → Markiermodus: beliebig viele Stellen markieren (Text auswählen oder Formel,
+//         Abbildung, Absatz anklicken; im Skript-Viewer Rahmen ziehen), dann «Weiter» zum Formular.
+//         «Ohne Markierung weiter» führt direkt zum Formular. Im Formular «Weitere Stelle markieren».
+// Die Stellen bleiben gesammelt (je Ziel website/skript), bis die Meldung gesendet oder sie entfernt werden.
 // Das Formular selbst steht in main.js (window.p1Rm, window.p1SkriptRm); der Skript-Viewer
 // (assets/skript.js) meldet sich über window.p1Markieren.skript an.
 
@@ -31,21 +33,42 @@ export function textMitTex(range) {
   return frag.textContent.replace(/\s+/g, " ").replace(/ ([.,;:!?)])/g, "$1").trim();
 }
 
-// ---------- Hervorhebung ----------
-let gewaehlt = null;
-function hervorheben(ziel) {
-  aufheben();
-  if (ziel instanceof Range) {
-    if (window.CSS?.highlights && window.Highlight) CSS.highlights.set("p1-stelle", new Highlight(ziel));
-  } else if (ziel) { ziel.classList.add("mk-gewaehlt"); gewaehlt = ziel; }
-}
-function aufheben() {
+// ---------- Gesammelte Stellen und Hervorhebung ----------
+const MAX = 8;
+const listen = { website: [], skript: [] };   // { stelle, hervor (Range oder Element) }
+function verbergen() {
   if (window.CSS?.highlights) CSS.highlights.delete("p1-stelle");
-  gewaehlt?.classList.remove("mk-gewaehlt"); gewaehlt = null;
   document.querySelectorAll(".mk-gewaehlt").forEach((e) => e.classList.remove("mk-gewaehlt"));
 }
-document.addEventListener("p1-rm-zu", aufheben);
-document.addEventListener("p1-stelle-weg", aufheben);
+function zeigen(name) {
+  verbergen();
+  const ranges = [];
+  listen[name].forEach(({ hervor }, i) => {
+    if (hervor instanceof Range) ranges.push(hervor);
+    else if (hervor) { hervor.classList.add("mk-gewaehlt"); hervor.dataset.mkNr = i + 1; }
+  });
+  if (ranges.length && window.CSS?.highlights && window.Highlight) CSS.highlights.set("p1-stelle", new Highlight(...ranges));
+}
+function wegraeumen(eintrag) { if (eintrag.hervor instanceof Element && eintrag.hervor.matches(".sv-rahmen")) eintrag.hervor.remove(); }
+function hinzufuegen(name, stelle, hervor) {
+  const l = listen[name];
+  if (hervor instanceof Element && !hervor.matches(".sv-rahmen")) {
+    const k = l.findIndex((e) => e.hervor === hervor);
+    if (k >= 0) { entfernen(name, k); return false; }   // erneut anklicken = abwählen
+  }
+  if (l.length >= MAX) { wegraeumen({ hervor }); hinweis(`Höchstens ${MAX} Stellen pro Meldung.`); return false; }
+  l.push({ stelle, hervor });
+  zeigen(name); zaehler();
+  return true;
+}
+function entfernen(name, i) {
+  const [e] = listen[name].splice(i, 1);
+  if (e) { e.hervor?.classList?.remove("mk-gewaehlt"); wegraeumen(e); }
+  zeigen(name); zaehler();
+}
+function leeren(name) { listen[name].forEach(wegraeumen); listen[name] = []; verbergen(); zaehler(); }
+const liste = (name) => listen[name].map((e) => e.stelle);
+document.addEventListener("p1-rm-zu", () => { if (!modus) verbergen(); });
 
 // ---------- Website: Stelle aus Auswahl oder Element ----------
 const KANDIDATEN = [".katex-display", ".katex", ".formel", "figure", ".sim", ".kern", ".merke", ".gueltig", ".randnotiz", ".mc", ".zahl",
@@ -113,8 +136,9 @@ function auswahlStelle(range) {
 const WEBSITE = {
   bereich: () => inhalt(),
   auswahl: async (range) => auswahlStelle(range),
-  oeffnen: (s) => window.p1Rm?.oeffnen(s),
-  titel: "Markiere die Stelle, die du meinst",
+  oeffnen: (l) => window.p1Rm?.oeffnen(l),
+  titel: "Markiere die Stellen, die du meinst",
+  mehr: beruehrung ? "Weitere Stellen antippen oder auswählen. Nochmals antippen hebt eine Markierung auf." : "Weitere Stellen anklicken oder Text auswählen. Nochmals anklicken hebt eine Markierung auf.",
   hilfe: beruehrung ? "Auf eine Formel, Abbildung oder einen Absatz tippen oder Text auswählen." : "Text auswählen oder auf eine Formel, Abbildung oder einen Absatz klicken.",
 };
 const ziel = (name) => (name === "skript" ? api.skript : WEBSITE);
@@ -172,9 +196,9 @@ pille.addEventListener("click", async () => {
   pilleWeg();
   const s = await z.auswahl(r.cloneRange());
   if (!s) return;
-  hervorheben(r.cloneRange());
   getSelection()?.removeAllRanges();
-  z.oeffnen(s);
+  hinzufuegen(name, s, r.cloneRange());
+  z.oeffnen(liste(name));
 });
 
 // ---------- Weg 2: Markiermodus ----------
@@ -183,26 +207,39 @@ leiste.className = "mk-leiste"; leiste.hidden = true;
 leiste.setAttribute("role", "dialog"); leiste.setAttribute("aria-label", "Stelle markieren");
 leiste.innerHTML = '<div class="mk-symbol" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3.5 7V4.5a1 1 0 0 1 1-1H7M13 3.5h2.5a1 1 0 0 1 1 1V7M16.5 13v2.5a1 1 0 0 1-1 1H13M7 16.5H4.5a1 1 0 0 1-1-1V13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>'
   + '<div class="mk-text"><b class="mk-titel"></b><span class="mk-hilfe"></span></div>'
-  + '<div class="mk-knoepfe"><button type="button" class="knopf primaer mk-uebernehmen" hidden>Auswahl übernehmen</button>'
+  + '<div class="mk-knoepfe"><button type="button" class="knopf mk-uebernehmen" hidden>Auswahl übernehmen</button>'
   + '<button type="button" class="knopf mk-ohne">Ohne Markierung weiter</button>'
+  + '<button type="button" class="knopf primaer mk-weiter" hidden>Weiter</button>'
   + '<button type="button" class="mk-zu" aria-label="Abbrechen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>';
 document.body.append(leiste);
-const uebernehmen = leiste.querySelector(".mk-uebernehmen");
+const uebernehmen = leiste.querySelector(".mk-uebernehmen"), weiterK = leiste.querySelector(".mk-weiter"), ohneK = leiste.querySelector(".mk-ohne");
+const hilfeEl = leiste.querySelector(".mk-hilfe");
 
 let modus = null, hover = null;
+function zaehler() {
+  if (!modus) return;
+  const k = listen[modus].length;
+  weiterK.hidden = !k; ohneK.hidden = !!k;
+  weiterK.textContent = k === 1 ? "Weiter mit 1 Stelle" : `Weiter mit ${k} Stellen`;
+  leiste.querySelector(".mk-titel").textContent = k ? (k === 1 ? "1 Stelle markiert" : `${k} Stellen markiert`) : ziel(modus).titel;
+  hilfeEl.textContent = k ? ziel(modus).mehr : ziel(modus).hilfe;
+}
+function hinweis(t) {
+  hilfeEl.textContent = t;
+  hilfeEl.classList.remove("blink"); void hilfeEl.offsetWidth; hilfeEl.classList.add("blink");
+}
 function starten(name = "website") {
   const z = ziel(name);
   if (!z) return false;
   if (modus) beenden();
   modus = name;
-  pilleWeg(); aufheben();
-  leiste.querySelector(".mk-titel").textContent = z.titel;
-  leiste.querySelector(".mk-hilfe").textContent = z.hilfe;
+  pilleWeg();
   leiste.hidden = false; uebernehmen.hidden = true;
   html.classList.add("markiermodus", "mk-" + name);
+  zaehler(); zeigen(name);
   requestAnimationFrame(() => leiste.classList.add("da"));
   z.start?.();
-  leiste.querySelector(".mk-ohne").focus({ preventScroll: true });
+  (weiterK.hidden ? ohneK : weiterK).focus({ preventScroll: true });
   return true;
 }
 function beenden() {
@@ -213,25 +250,27 @@ function beenden() {
   hover?.classList.remove("mk-ziel"); hover = null;
   modus = null;
 }
-function fertig(stelle, hervor) {
+function weiter() {
   const name = modus || zielJetzt();
   beenden();
-  if (hervor) hervorheben(hervor);
-  setTimeout(() => ziel(name).oeffnen(stelle), stelle ? 260 : 0);
+  zeigen(name);
+  setTimeout(() => ziel(name).oeffnen(liste(name)), listen[name].length ? 200 : 0);
 }
-leiste.querySelector(".mk-ohne").addEventListener("click", () => fertig(null));
-leiste.querySelector(".mk-zu").addEventListener("click", () => beenden());
+ohneK.addEventListener("click", weiter);
+weiterK.addEventListener("click", weiter);
+leiste.querySelector(".mk-zu").addEventListener("click", () => { const n = modus; beenden(); if (n && !html.classList.contains("overlay-offen")) verbergen(); });
 uebernehmen.addEventListener("click", async () => {
   const r = aktuelleAuswahl(modus); if (!r) return;
   const s = await ziel(modus).auswahl(r.cloneRange());
   getSelection()?.removeAllRanges();
-  fertig(s, r.cloneRange());
+  if (s) hinzufuegen(modus, s, r.cloneRange());
+  uebernehmen.hidden = true;
 });
 function leisteAuswahl() {
   if (modus !== "website") return;
   uebernehmen.hidden = !aktuelleAuswahl("website");
 }
-addEventListener("keydown", (e) => { if (e.key === "Escape" && modus) { e.preventDefault(); beenden(); } });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && modus) { e.preventDefault(); beenden(); verbergen(); } });
 
 // Website: Elemente hervorheben und anklicken
 const imInhalt = (t) => t && t.nodeType === 1 && inhalt()?.contains(t) && !t.closest(SPERRE);
@@ -251,11 +290,12 @@ document.addEventListener("click", async (e) => {
   if (r && !beruehrung) {
     const s = await WEBSITE.auswahl(r.cloneRange());
     getSelection()?.removeAllRanges();
-    return fertig(s, r.cloneRange());
+    if (s) hinzufuegen("website", s, r.cloneRange());
+    return;
   }
   if (r) return; // Berührung: «Auswahl übernehmen» in der Leiste
   const k = kandidat(e.target);
-  if (k) fertig(elementStelle(k), k);
+  if (k) hinzufuegen("website", elementStelle(k), k);
 }, true);
 
 // ---------- Rückmeldeknöpfe abfangen ----------
@@ -271,5 +311,5 @@ function knopf(karte) {
   return starten("website");
 }
 
-const api = { knopf, starten, beenden, fertig, hervorheben, aufheben, textMitTex, skript: null };
+const api = { knopf, starten, beenden, hinzufuegen, entfernen, leeren, liste, zeigen, verbergen, hinweis, textMitTex, skript: null };
 window.p1Markieren = api;

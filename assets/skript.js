@@ -70,7 +70,7 @@ async function zeichnen(i) {
 }
 function freigeben(i) {
   const s = seiten[i];
-  if (!s.gezeichnet || s.el.querySelector(".sv-rahmen")) return;
+  if (!s.gezeichnet) return;
   s.task?.cancel();
   if (s.canvas) { s.canvas.width = 0; s.canvas.height = 0; s.canvas.remove(); }
   s.text?.remove();
@@ -167,8 +167,16 @@ function tocMarkieren(a) {
 }
 function tocUmschalten(an = toc.hidden) {
   toc.hidden = !an; tocKnopf.setAttribute("aria-expanded", String(an)); sv.classList.toggle("toc-offen", an);
+  try { localStorage.setItem("p1-skript-inhalt", an ? "1" : "0"); } catch { /* egal */ }
+  // Auf breiten Schirmen steht das Verzeichnis neben den Seiten: Seitenbreite neu einpassen
+  if (passend && n) requestAnimationFrame(() => { if (Math.abs(passendMassstab() - massstab) > 0.01) zoomen(passendMassstab(), true); });
+  if (an) toc.querySelector("a.aktiv")?.scrollIntoView({ block: "center" });
 }
 tocKnopf.addEventListener("click", () => tocUmschalten());
+// Schmale Schirme: das Verzeichnis liegt über den Seiten und schliesst bei einem Klick daneben
+document.addEventListener("pointerdown", (e) => {
+  if (!toc.hidden && innerWidth < 1100 && !toc.contains(e.target) && !tocKnopf.contains(e.target)) tocUmschalten(false);
+});
 
 // Kapitel und Abschnitt einer Seite aus den Lesezeichen
 function ortVon(seite) {
@@ -243,17 +251,13 @@ async function auswahl(range) {
   return stelleFuer(i, text, bild, "Textauswahl");
 }
 
-// Weg 2: Rahmen ziehen
+// Weg 2: Rahmen ziehen (mehrere möglich; Lage in Prozent der Seite, damit Zoomen sie nicht verschiebt)
 let rahmen = null;
-function rahmenWeg() { seitenEl.querySelectorAll(".sv-rahmen").forEach((r) => r.remove()); }
-document.addEventListener("p1-rm-zu", rahmenWeg);
-document.addEventListener("p1-stelle-weg", rahmenWeg);
 const imModus = () => document.documentElement.classList.contains("mk-skript");
 function punkt(el, x, y) { const b = el.getBoundingClientRect(); return { x: Math.max(0, Math.min(b.width, x - b.left)), y: Math.max(0, Math.min(b.height, y - b.top)) }; }
 function rahmenStart(blatt, x, y) {
-  rahmenWeg();
   const p = punkt(blatt, x, y), d = document.createElement("div");
-  d.className = "sv-rahmen"; blatt.append(d);
+  d.className = "sv-rahmen zieht"; blatt.append(d);
   rahmen = { blatt, p, d, q: p };
   rahmenZiehen(x, y);
 }
@@ -261,22 +265,19 @@ function rahmenZiehen(x, y) {
   if (!rahmen) return;
   const q = punkt(rahmen.blatt, x, y); rahmen.q = q;
   const r = { x: Math.min(rahmen.p.x, q.x), y: Math.min(rahmen.p.y, q.y), w: Math.abs(q.x - rahmen.p.x), h: Math.abs(q.y - rahmen.p.y) };
-  Object.assign(rahmen.d.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
+  const b = rahmen.blatt.clientWidth, h = rahmen.blatt.clientHeight, pz = (v, g) => (100 * v / g).toFixed(3) + "%";
+  Object.assign(rahmen.d.style, { left: pz(r.x, b), top: pz(r.y, h), width: pz(r.w, b), height: pz(r.h, h) });
   rahmen.r = r;
 }
 async function rahmenEnde() {
   const z = rahmen; rahmen = null;
   if (!z) return;
-  if (!z.r || z.r.w < 12 || z.r.h < 8) { z.d.remove(); hinweisBlinken(); return; }
+  if (!z.r || z.r.w < 12 || z.r.h < 8) { z.d.remove(); window.p1Markieren.hinweis(ADAPTER.hilfe); return; }
   const i = +z.blatt.dataset.seite - 1;
   await sicherGezeichnet(i);
   const [text, bild] = [await textIn(i, z.r), zuschneiden(i, z.r)];
-  z.d.classList.add("fertig");
-  window.p1Markieren.fertig(stelleFuer(i, text, bild, "Bereich"), z.d);
-}
-function hinweisBlinken() {
-  const h = document.querySelector(".mk-leiste .mk-hilfe");
-  h?.classList.remove("blink"); void h?.offsetWidth; h?.classList.add("blink");
+  z.d.classList.remove("zieht");
+  window.p1Markieren.hinzufuegen("skript", stelleFuer(i, text, bild, "Bereich"), z.d);
 }
 // Maus und Stift: direkt ziehen
 seitenEl.addEventListener("pointerdown", (e) => {
@@ -319,10 +320,11 @@ const beruehrung = matchMedia("(pointer: coarse)").matches;
 const ADAPTER = {
   bereich: () => seitenEl,
   auswahl,
-  oeffnen: (s) => window.p1SkriptRm?.oeffnen(s),
-  titel: "Markiere die Stelle im Skript",
+  oeffnen: (l) => window.p1SkriptRm?.oeffnen(l),
+  titel: "Markiere die Stellen im Skript",
   hilfe: beruehrung ? "Finger kurz halten, dann einen Rahmen um die Stelle ziehen." : "Mit der Maus einen Rahmen um die Stelle ziehen, etwa um eine Formel oder Abbildung.",
-  start() { getSelection()?.removeAllRanges(); rahmenWeg(); },
+  mehr: beruehrung ? "Für weitere Stellen wieder Finger halten und Rahmen ziehen, auch auf anderen Seiten." : "Weitere Rahmen ziehen, auch auf anderen Seiten.",
+  start() { getSelection()?.removeAllRanges(); },
   stopp() { if (rahmen) { rahmen.d.remove(); rahmen = null; } },
 };
 (function anmelden() { if (window.p1Markieren) window.p1Markieren.skript = ADAPTER; else setTimeout(anmelden, 30); })();
@@ -345,7 +347,9 @@ async function laden() {
   for (let i = 0; i < n; i++) seiteAnlegen(i);
   ladeEl.hidden = true; sv.classList.add("bereit");
   for (const s of seiten) { nahe.observe(s.el); fern.observe(s.el); }
-  inhaltLaden();
+  await inhaltLaden();
+  let offen = false; try { offen = localStorage.getItem("p1-skript-inhalt") === "1"; } catch { /* egal */ }
+  if (offen && innerWidth >= 1100 && !tocKnopf.hidden) tocUmschalten(true);
   const h = location.hash;
   const m = /seite=(\d+)/.exec(h);
   if (m) gehe(+m[1]);

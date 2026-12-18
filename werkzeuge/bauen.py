@@ -137,10 +137,8 @@ def _fuss() -> str:
 
 
 STELLE_BLOCK = (
-    '<div class="rm-stelle" hidden><div class="rm-stelle-kopf"><span class="rm-stelle-titel">Markierte Stelle</span><span class="rm-stelle-art"></span>'
-    '<span class="rm-stelle-aktionen"><button type="button" class="rm-stelle-neu">Neu markieren</button><button type="button" class="rm-stelle-weg">Entfernen</button></span></div>'
-    '<div class="rm-stelle-text"></div><img class="rm-stelle-bild" alt="Markierter Ausschnitt" hidden>'
-    '<label class="rm-stelle-bildwahl" hidden><input type="checkbox" name="bild_mit" checked><span>Ausschnitt als Bild mitsenden</span></label></div>'
+    '<div class="rm-stelle" hidden><p class="rm-stelle-titel">Markierte Stelle</p><ol class="rm-stellen"></ol>'
+    '<label class="rm-stelle-bildwahl" hidden><input type="checkbox" name="bild_mit" checked><span>Bildausschnitte mitsenden</span></label></div>'
     '<button type="button" class="rm-markieren-knopf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7V4.5a1 1 0 0 1 1-1H7M13 3.5h2.5a1 1 0 0 1 1 1V7M16.5 13v2.5a1 1 0 0 1-1 1H13M7 16.5H4.5a1 1 0 0 1-1-1V13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 10h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
     '<span>{}</span></button>'
 )

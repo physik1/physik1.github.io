@@ -767,14 +767,14 @@ async function ausschnittSpeichern(env, url, bild) {
 }
 
 // Markierte Stelle als Markdown-Block; Formeln als $…$ bleiben lesbar (GitHub rendert sie)
-function stelleBlock(s, bildUrl) {
+function stelleBlock(s, bildUrl, nr) {
   if (!s || typeof s !== "object") return [];
-  const art = kurz(s.art, 40), text = entschaerfen(s.text).slice(0, 1500);
+  const art = kurz(s.art, 60), text = entschaerfen(s.text).slice(0, 1500);
   let link = String(s.link || "");
   if (!link.startsWith(BASIS_SEITE) || /[\s()<>\[\]]/.test(link)) link = "";
   link = link.slice(0, 300);
   if (!text && !bildUrl && !link) return [];
-  const z = [`**Markierte Stelle${art ? ` (${art})` : ""}:**`];
+  const z = [`**Markierte Stelle${nr ? " " + nr : ""}${art ? ` (${art})` : ""}:**`];
   if (text) z.push("", zitat(text));
   if (bildUrl) z.push("", `![Ausschnitt](${bildUrl})`);
   if (link) z.push("", `[Zur Stelle](${link})`);
@@ -798,9 +798,15 @@ async function rueckmeldung(req, env, cors) {
   if (ip && (await cache.match(schluessel))) return antwort(429, { ok: false, fehler: "Bitte kurz warten" }, cors);
   if (ip) await cache.put(schluessel, new Response("1", { headers: { "Cache-Control": "max-age=20" } }));
 
-  let bildUrl = "";
-  try { bildUrl = d.stelle ? await ausschnittSpeichern(env, new URL(req.url), d.stelle.bild) : ""; } catch { bildUrl = ""; }
-  const markiert = stelleBlock(d.stelle, bildUrl);
+  // Markierte Stellen (höchstens 8), früher als einzelnes Objekt «stelle»
+  const stellen = (Array.isArray(d.stellen) ? d.stellen : d.stelle && typeof d.stelle === "object" ? [d.stelle] : [])
+    .filter((x) => x && typeof x === "object").slice(0, 8);
+  const markiert = [];
+  for (const [i, st] of stellen.entries()) {
+    let bildUrl = "";
+    try { bildUrl = await ausschnittSpeichern(env, new URL(req.url), st.bild); } catch { bildUrl = ""; }
+    markiert.push(...stelleBlock(st, bildUrl, stellen.length > 1 ? i + 1 : 0));
+  }
 
   let repo = REPO, token = env.GITHUB_TOKEN, titel, koerper, labels;
   if (d.ziel === "skript") {

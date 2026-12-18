@@ -382,8 +382,8 @@ document.querySelectorAll(".ki-karte, .gz-knopf, .fs-herl, .rm-oeffnen, .sk-rm-o
   karte.addEventListener("click", () => {
     // Rückmeldeknöpfe: zuerst die Stelle markieren lassen (assets/markieren.js), dann das Formular
     if (karte.matches(".rm-oeffnen, .sk-rm-oeffnen") && window.p1Markieren?.knopf(karte)) return;
-    if (dlg.id === "rueckmeldung" && window.p1Rm) return window.p1Rm.oeffnen(null);
-    if (dlg.id === "rueckmeldung-skript" && window.p1SkriptRm) return window.p1SkriptRm.oeffnen(null);
+    if (dlg.id === "rueckmeldung" && window.p1Rm) return window.p1Rm.oeffnen();
+    if (dlg.id === "rueckmeldung-skript" && window.p1SkriptRm) return window.p1SkriptRm.oeffnen();
     dlg.showModal(); document.documentElement.classList.add("overlay-offen");
   });
   dlg.addEventListener("close", () => { document.documentElement.classList.remove("overlay-offen"); karte.focus({ preventScroll: true }); });
@@ -802,44 +802,47 @@ const dialogOeffnen = (dlg) => {
   dlg.showModal(); document.documentElement.classList.add("overlay-offen");
 };
 
-// Anzeige der markierten Stelle im Formular (markieren.js liefert die Stelle)
-function stellenFeld(dlg, neuMarkieren) {
+// Anzeige der markierten Stellen im Formular (markieren.js sammelt sie, je Ziel «website» oder «skript»)
+function stellenFeld(dlg, name, neuMarkieren) {
   const box = dlg.querySelector(".rm-stelle"), knopf = dlg.querySelector(".rm-markieren-knopf");
-  let stelle = null;
-  const textEl = box.querySelector(".rm-stelle-text"), bild = box.querySelector(".rm-stelle-bild"), wahl = box.querySelector(".rm-stelle-bildwahl");
+  const listeEl = box.querySelector(".rm-stellen"), wahl = box.querySelector(".rm-stelle-bildwahl");
+  let stellen = [];
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // Formeln ($…$) für die Vorschau mit KaTeX setzen, sonst als Text
-  const vorschau = (t) => {
-    const teile = String(t).split(/(\$[^$]+\$)/g);
-    return teile.map((x) => {
-      if (/^\$[^$]+\$$/.test(x) && window.katex) {
-        try { return window.katex.renderToString(x.slice(1, -1), { throwOnError: false }); } catch { /* Text */ }
-      }
-      return esc(x);
-    }).join("");
-  };
+  const vorschau = (t) => String(t).split(/(\$[^$]+\$)/g).map((x) => {
+    if (/^\$[^$]+\$$/.test(x) && window.katex) {
+      try { return window.katex.renderToString(x.slice(1, -1), { throwOnError: false }); } catch { /* Text */ }
+    }
+    return esc(x);
+  }).join("");
   const zeigen = () => {
-    box.hidden = !stelle; knopf.hidden = !!stelle;
-    if (!stelle) return;
-    box.querySelector(".rm-stelle-art").textContent = stelle.art ? "· " + stelle.art : "";
-    textEl.innerHTML = stelle.text ? vorschau(stelle.text.length > 600 ? stelle.text.slice(0, 600) + " …" : stelle.text) : "";
-    textEl.hidden = !stelle.text;
-    bild.hidden = wahl.hidden = !stelle.bild;
-    if (stelle.bild) { bild.src = stelle.bild; wahl.querySelector("input").checked = true; }
-    else bild.removeAttribute("src");
+    box.hidden = !stellen.length;
+    box.querySelector(".rm-stelle-titel").textContent = stellen.length > 1 ? `Markierte Stellen (${stellen.length})` : "Markierte Stelle";
+    knopf.querySelector("span").textContent = stellen.length ? "Weitere Stelle markieren" : knopf.dataset.text;
+    listeEl.innerHTML = stellen.map((s, i) => {
+      const t = s.text ? (s.text.length > 400 ? s.text.slice(0, 400) + " …" : s.text) : "";
+      return `<li><div class="rm-stelle-kopf"><span class="rm-stelle-nr">${i + 1}</span><span class="rm-stelle-art">${esc(s.art || "Stelle")}</span>`
+        + `<button type="button" class="rm-stelle-weg" data-i="${i}" aria-label="Stelle ${i + 1} entfernen">Entfernen</button></div>`
+        + (t ? `<div class="rm-stelle-text">${vorschau(t)}</div>` : "")
+        + (s.bild ? `<img class="rm-stelle-bild" alt="Ausschnitt ${i + 1}" src="${s.bild}">` : "") + "</li>";
+    }).join("");
+    wahl.hidden = !stellen.some((s) => s.bild);
   };
-  box.querySelector(".rm-stelle-weg").addEventListener("click", () => { stelle = null; zeigen(); document.dispatchEvent(new CustomEvent("p1-stelle-weg")); });
-  const neu = () => { dlg.close(); neuMarkieren(); };
-  box.querySelector(".rm-stelle-neu").addEventListener("click", neu);
-  knopf.addEventListener("click", neu);
+  knopf.dataset.text = knopf.querySelector("span").textContent;
+  listeEl.addEventListener("click", (e) => {
+    const b = e.target.closest(".rm-stelle-weg"); if (!b) return;
+    window.p1Markieren?.entfernen(name, +b.dataset.i);
+    stellen = window.p1Markieren?.liste(name) || [];
+    zeigen();
+  });
+  knopf.addEventListener("click", () => { dlg.close(); neuMarkieren(); });
   return {
-    setzen(s) { stelle = s || null; zeigen(); },
+    setzen(l) { stellen = l ? [...l] : []; zeigen(); },
     daten() {
-      if (!stelle) return null;
-      const bildMit = stelle.bild && wahl.querySelector("input").checked;
-      return { art: stelle.art || "", text: stelle.text || "", link: stelle.link || "", bild: bildMit ? stelle.bild : "" };
+      const bildMit = wahl.querySelector("input").checked;
+      return stellen.map((s) => ({ art: s.art || "", text: s.text || "", link: s.link || "", bild: bildMit ? s.bild || "" : "" }));
     },
-    get stelle() { return stelle; },
+    get stellen() { return stellen; },
   };
 }
 
@@ -868,10 +871,12 @@ function stellenFeld(dlg, neuMarkieren) {
       abschnitte.forEach((h) => { const o = new Option(titel(h), titel(h)); if (h === jetzt) o.selected = true; wahl.append(o); });
       if (RUECKMELDUNG_SKRIPT && !document.querySelector(".sv")) wahl.append(new Option("Skript (PDF) …", "__skript"));
     };
-    const feld = stellenFeld(dlg, () => window.p1Markieren?.starten("website"));
-    const oeffnen = (stelle) => {
+    const feld = stellenFeld(dlg, "website", () => window.p1Markieren?.starten("website"));
+    const oeffnen = (stellen) => {
+      stellen = stellen || window.p1Markieren?.liste("website") || [];
+      const stelle = stellen[0] || null;
       fuellen(stelle?.element || null);
-      feld.setzen(stelle);
+      feld.setzen(stellen);
       if (stelle) { const f = form.querySelector('input[name=art][value="Fehler"]'); if (f && !form.elements.text.value.trim()) f.checked = true; }
       status.textContent = ""; status.className = "rm-status";
       dialogOeffnen(dlg);
@@ -887,7 +892,7 @@ function stellenFeld(dlg, neuMarkieren) {
         if (!sf.elements.text.value.trim()) sf.elements.text.value = form.elements.text.value;
         const art = [...sf.querySelectorAll("input[name=art]")].find((r) => r.value === form.elements.art.value);
         if (art) art.checked = true;
-        wahl.value = ""; dlg.close(); window.p1SkriptRm.oeffnen(null);
+        wahl.value = ""; dlg.close(); window.p1SkriptRm.oeffnen();
       }
       else location.href = "index.html?rm=skript#skript-titel";
     });
@@ -899,12 +904,12 @@ function stellenFeld(dlg, neuMarkieren) {
       knopf.disabled = true; status.textContent = "Wird gesendet …"; status.className = "rm-status";
       try {
         const r = await fetch(RUECKMELDUNG_URL, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ art: form.elements.art.value, abschnitt: wahl.value, text, stelle: feld.daten(),
+          body: JSON.stringify({ art: form.elements.art.value, abschnitt: wahl.value, text, stellen: feld.daten(),
             seite: document.title.replace(/ · Physik I$/, "") + " (" + location.pathname.split("/").pop() + ")", website: form.elements.website.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.fehler || "Fehler");
         status.textContent = "Danke, die Meldung ist angekommen."; status.className = "rm-status ok";
-        form.elements.text.value = ""; feld.setzen(null);
+        form.elements.text.value = ""; window.p1Markieren?.leeren("website"); feld.setzen(null);
       } catch (err) {
         status.textContent = err.message === "Bitte kurz warten" ? "Bitte einen Moment warten und nochmals senden." : "Senden hat nicht geklappt. Bitte später nochmals versuchen.";
         status.className = "rm-status fehler";
@@ -939,18 +944,21 @@ function stellenFeld(dlg, neuMarkieren) {
     }));
     kap.addEventListener("change", abschnitteFuellen);
     // Im Skript-Viewer direkt markieren, sonst dorthin wechseln
-    const feld = stellenFeld(dlg, () => {
+    const feld = stellenFeld(dlg, "skript", () => {
       if (window.p1Markieren?.skript) window.p1Markieren.starten("skript");
       else location.href = "skript.html#markieren";
     });
-    const oeffnen = async (stelle) => {
+    const oeffnen = async (stellen) => {
+      stellen = stellen || window.p1Markieren?.liste("skript") || [];
+      const stelle = stellen[0] || null;
       status.textContent = ""; status.className = "rm-status";
-      feld.setzen(stelle);
+      feld.setzen(stellen);
       dialogOeffnen(dlg);
       await laden();
       if (stelle) {
         const f = form.querySelector('input[name=art][value="Fehler"]'); if (f && !form.elements.text.value.trim()) f.checked = true;
-        if (stelle.seite) form.elements.seite.value = stelle.seite;
+        const seiten = [...new Set(stellen.map((x) => x.seite).filter(Boolean))];
+        if (seiten.length) form.elements.seite.value = seiten[0];
         if (stelle.kapitel && gliederung.some((g) => g.nr === stelle.kapitel)) {
           kap.value = stelle.kapitel; abschnitteFuellen();
           const o = [...ab.options].find((x) => stelle.abschnitt && x.value.startsWith(stelle.abschnitt + " "));
@@ -973,12 +981,12 @@ function stellenFeld(dlg, neuMarkieren) {
         const r = await fetch(RUECKMELDUNG_URL, { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ziel: "skript", art: form.elements.art.value,
             kapitel: k ? k.nr + " " + k.titel : kap.value, abschnitt: ab.value,
-            pdfseite: form.elements.seite.value, stelle_text: form.elements.stelle.value.trim(), stelle: feld.daten(),
+            pdfseite: form.elements.seite.value, stelle_text: form.elements.stelle.value.trim(), stellen: feld.daten(),
             text, version, website: form.elements.website.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.fehler || "Fehler");
         status.textContent = "Danke, die Meldung ist angekommen."; status.className = "rm-status ok";
-        form.elements.text.value = ""; form.elements.stelle.value = ""; form.elements.seite.value = ""; feld.setzen(null);
+        form.elements.text.value = ""; form.elements.stelle.value = ""; form.elements.seite.value = ""; window.p1Markieren?.leeren("skript"); feld.setzen(null);
       } catch (err) {
         status.textContent = err.message === "Bitte kurz warten" ? "Bitte einen Moment warten und nochmals senden." : "Senden hat nicht geklappt. Bitte später nochmals versuchen.";
         status.className = "rm-status fehler";
@@ -987,7 +995,7 @@ function stellenFeld(dlg, neuMarkieren) {
     // Aufruf von einer anderen Seite: index.html?rm=skript öffnet direkt dieses Formular
     if (new URLSearchParams(location.search).get("rm") === "skript") {
       history.replaceState(null, "", location.pathname + location.hash);
-      setTimeout(() => oeffnen(null), 400);
+      setTimeout(() => oeffnen([]), 400);
     }
   }
 }
