@@ -4,6 +4,9 @@
 import * as pdfjs from "./pdfjs/pdf.min.mjs";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.mjs", import.meta.url).href;
+// Den Worker hat skript.html schon beim Laden der Seite gestartet (window.svVorab), parallel zu PDF.js.
+const vorab = window.svVorab || {};
+if (vorab.worker) pdfjs.GlobalWorkerOptions.workerPort = vorab.worker;
 
 const BASIS = "https://physik1.github.io/";
 const sv = document.querySelector(".sv");
@@ -424,9 +427,16 @@ const ADAPTER = {
 // ---------- Laden ----------
 async function laden() {
   const url = sv.dataset.pdf;
+  // Schon einmal geladen? Dann liegt das PDF (zum aktuellen Stand) im Browser-Speicher und muss nicht übers Netz.
+  const bis = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((r) => setTimeout(() => r(null), ms))]);
+  const stand = await bis(vorab.stand, 1500);
+  const daten = await bis(vorab.pdf, 1500);
+  const schluessel = stand?.version ? url + "?v=" + stand.version : "";
   try {
-    doc = await pdfjs.getDocument({ url, isEvalSupported: false, enableXfa: false }).promise;
+    const quelle = daten ? { data: new Uint8Array(daten) } : { url, rangeChunkSize: 131072, disableStream: true, disableAutoFetch: true };
+    doc = await pdfjs.getDocument({ ...quelle, isEvalSupported: false, enableXfa: false }).promise;
   } catch (e) {
+    sv.querySelector(".sv-vorschau")?.remove();
     ladeEl.innerHTML = 'Das Skript konnte nicht geladen werden. <a href="' + url + '">PDF direkt öffnen</a>';
     return;
   }
@@ -438,6 +448,8 @@ async function laden() {
   groesseSetzen();
   for (let i = 0; i < n; i++) seiteAnlegen(i);
   ladeEl.hidden = true; sv.classList.add("bereit");
+  sv.querySelector(".sv-vorschau")?.remove();
+  if (!daten && schluessel && window.caches) setTimeout(() => speichern(schluessel), 4000);   // erst wenn die ersten Seiten stehen
   for (const s of seiten) { nahe.observe(s.el); fern.observe(s.el); }
   await inhaltLaden();
   // Inhaltsverzeichnis beim Öffnen des Skripts immer zeigen (schmal als Schublade, die sich nach der Wahl eines Eintrags schliesst),
@@ -450,6 +462,15 @@ async function laden() {
     history.replaceState(null, "", location.pathname + (m ? "#seite=" + m[1] : ""));
     setTimeout(() => window.p1Markieren?.starten("skript"), 300);
   }
+}
+// Vollständiges PDF im Hintergrund in den Browser-Speicher legen (ältere Stände ersetzen)
+async function speichern(schluessel) {
+  try {
+    const d = await doc.getData();
+    const c = await caches.open("p1-skript");
+    for (const k of await c.keys()) await c.delete(k);
+    await c.put(schluessel, new Response(d, { headers: { "Content-Type": "application/pdf" } }));
+  } catch { /* Speicher voll oder gesperrt: dann eben übers Netz */ }
 }
 addEventListener("hashchange", () => { const m = /seite=(\d+)/.exec(location.hash); if (m && +m[1] !== aktuelleSeite()) gehe(+m[1]); });
 laden();

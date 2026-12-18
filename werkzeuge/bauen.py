@@ -727,6 +727,20 @@ def verwaltung() -> str:
     return k + '<main class="vw-seite">\n' + inhalt + "\n</main>\n" + FUSS
 
 
+# Vorab im <head> der Skript-Seite, noch vor dem CSS (das sonst Inline-Skripte blockiert): Worker starten,
+# Stand abfragen, zwischengespeichertes PDF suchen, PDF.js und Titelseite vorladen; alles parallel.
+SKRIPT_VORAB = (
+    '<script>(function(){var v=window.svVorab={};'
+    'try{v.worker=new Worker("assets/pdfjs/pdf.worker.min.mjs",{type:"module"})}catch(e){}'
+    'v.stand=fetch("skript/stand.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});'
+    'v.pdf=v.stand.then(function(s){if(!s||!s.version||!window.caches)return null;'
+    'return caches.open("p1-skript").then(function(c){return c.match("skript/Physik1_Skript.pdf?v="+s.version)}).then(function(r){return r?r.arrayBuffer():null})}).catch(function(){return null});'
+    'if(/seite=/.test(location.hash))document.documentElement.classList.add("sv-ohne-vorschau")})();</script>'
+    '<link rel="modulepreload" href="assets/pdfjs/pdf.min.mjs">'
+    '<link rel="preload" href="skript/titelseite.jpg" as="image">'
+)
+
+
 def skriptseite() -> str:
     """Skript-Viewer: das Skript-PDF mit PDF.js, Fehlerstellen per Auswahl oder Rahmen melden (assets/skript.js)."""
     pfeil = lambda d: f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -753,11 +767,14 @@ def skriptseite() -> str:
         '</div></div>'
         '<div class="sv-rumpf"><nav class="sv-toc" id="sv-toc" aria-label="Inhalt des Skripts" hidden></nav>'
         '<div class="sv-spalte"><p class="sv-tipp skrm-nur">Fehler gefunden? Text auswählen und «Fehler melden» wählen, oder mit «Fehler markieren» einen Rahmen um die Stelle ziehen.</p>'
-        '<p class="sv-laedt" role="status">Skript wird geladen …</p><div class="sv-seiten" aria-label="Seiten des Skripts"></div></div></div>'
+        '<p class="sv-laedt" role="status">Skript wird geladen …</p><div class="sv-vorschau" aria-hidden="true"></div>'
+        '<div class="sv-seiten" aria-label="Seiten des Skripts"></div></div></div>'
         '</div>'
         '<script type="module" src="assets/skript.js"></script>'
     )
-    return (kopf("Skript · Physik I", "Das Skript zur Vorlesung Physik I im Browser lesen, mit Inhaltsverzeichnis und Fehlermeldung direkt an der Stelle.", "skript")
+    k = kopf("Skript · Physik I", "Das Skript zur Vorlesung Physik I im Browser lesen, mit Inhaltsverzeichnis und Fehlermeldung direkt an der Stelle.", "skript")
+    k = k.replace('<link rel="stylesheet"', SKRIPT_VORAB + '\n<link rel="stylesheet"', 1)
+    return (k
             + '<main class="sv-haupt">\n' + inhalt + "\n</main>\n" + SKRIPT_RUECKMELDUNG + FUSS)
 
 
