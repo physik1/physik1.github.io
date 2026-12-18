@@ -1,0 +1,80 @@
+name: Pull Requests automatisch übernehmen
+
+# Pull Requests aus Branches dieses Repositorys (z. B. von Codex/ChatGPT oder
+# anderen Werkzeugen, die nur Pull Requests erstellen) werden automatisch
+# übernommen, wenn die Seite fehlerfrei gebaut werden kann:
+#   1. PR-Branch auschecken, werkzeuge/bauen.py ausführen, JS-Syntax prüfen,
+#   2. erzeugte Seiten in den PR-Branch committen,
+#   3. den PR per Squash in main übernehmen und den Branch löschen,
+#   4. GitHub Pages neu bauen lassen und bei Bedarf den Worker hochladen.
+# Nur Personen mit Schreibrecht können Branches in diesem Repository anlegen;
+# Pull Requests aus Forks werden nicht automatisch übernommen.
+# Ausnahme: PRs mit dem Label «nicht-mergen» bleiben offen.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  pages: write
+
+concurrency:
+  group: automerge-website
+  cancel-in-progress: false
+
+jobs:
+  uebernehmen:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      !contains(github.event.pull_request.labels.*.name, 'nicht-mergen')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: PR-Branch auschecken
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Mit dem neusten main zusammenführen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main
+          git merge --no-edit origin/main || { echo "::error::Konflikt mit main. Bitte den Branch auf den neusten Stand von main bringen."; exit 1; }
+
+      - name: Seiten bauen und prüfen
+        run: |
+          python3 werkzeuge/bauen.py
+          for f in assets/*.js assets/sims/*.js assets/abb/*.js werkzeuge/rueckmeldung-worker.js; do
+            cp "$f" /tmp/pruefen.mjs && node --check /tmp/pruefen.mjs || { echo "::error file=$f::Syntaxfehler"; exit 1; }
+          done
+
+      - name: Erzeugte Seiten in den PR-Branch übernehmen
+        run: |
+          git add -A
+          if ! git diff --cached --quiet || [ "$(git rev-parse HEAD)" != "${{ github.event.pull_request.head.sha }}" ]; then
+            git diff --cached --quiet || git commit -q -m "Seiten neu gebaut"
+            git push -q origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi
+
+      - name: Pull Request übernehmen (Squash)
+        run: |
+          WORKER=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -cE '^werkzeuge/(rueckmeldung-worker\.js|wrangler\.toml)$' || true)
+          echo "WORKER=$WORKER" >> "$GITHUB_ENV"
+          gh pr ready "$PR" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          sleep 3
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+
+      - name: GitHub Pages neu bauen
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "Pages-Build konnte nicht angestossen werden (wird beim nächsten Push nachgeholt)."
+
+      - name: Worker hochladen (falls geändert)
+        if: env.WORKER != '0'
+        run: gh workflow run worker.yml --repo "$GITHUB_REPOSITORY" --ref main
