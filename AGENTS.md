@@ -1,0 +1,23 @@
+# Anleitung für KI-Agenten (Codex, ChatGPT, Claude u. a.)
+
+Verbindlich ist [CLAUDE.md](CLAUDE.md). Die Datei heisst nach einem der
+Werkzeuge, gilt aber unverändert für **jeden** KI-Agenten, der in diesem
+Repository arbeitet. Vor der ersten Änderung vollständig lesen. Fachliche
+Regeln (Notation, Didaktik) stehen in der `CLAUDE.md` des Skript-Repositorys
+`physik1/Physik-Skript-HS26-Mitschrift`.
+
+Kurz das Wichtigste:
+
+- Vor jeder Änderung den neusten Stand von `main` holen (der Skript-Workflow
+  committet selbst in `skript/`). Änderungen gehen direkt auf `main`; erlaubt
+  die Umgebung nur Pull Requests, einen Pull Request gegen `main` öffnen.
+  Nie force-pushen.
+- Inhalte in `seiten/` und den Kurzformaten bearbeiten, danach
+  `python3 werkzeuge/bauen.py` ausführen und die erzeugten Seiten mitcommitten.
+- Neue Übungen immer ans Ende der jeweiligen Datei (IDs hängen an der
+  Reihenfolge).
+- Keine Schlüssel, Tokens oder Mitschriften ins Repository. Änderungen am
+  Worker (`werkzeuge/rueckmeldung-worker.js`) werden beim Push automatisch
+  hochgeladen; vorher Syntax prüfen.
+- Deutsch mit Schweizer Rechtschreibung, sachliche Texte, keine
+  Alltagsanalogien.
