@@ -12,6 +12,11 @@ Kurz das Wichtigste:
   committet selbst in `skript/`). Änderungen gehen direkt auf `main`; erlaubt
   die Umgebung nur Pull Requests, einen Pull Request gegen `main` öffnen.
   Nie force-pushen.
+- Pull Requests übernimmt der Workflow `automerge.yml` automatisch: Er baut
+  die Seiten, prüft die JS-Syntax und führt per Squash in `main` zusammen;
+  Pages und gegebenenfalls der Worker werden danach aktualisiert. Bei einem
+  Fehler bleibt der Pull Request offen. Label `nicht-mergen` verhindert die
+  Übernahme.
 - Inhalte in `seiten/` und den Kurzformaten bearbeiten, danach
   `python3 werkzeuge/bauen.py` ausführen und die erzeugten Seiten mitcommitten.
 - Neue Übungen immer ans Ende der jeweiligen Datei (IDs hängen an der
