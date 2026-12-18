@@ -28,7 +28,7 @@ skript/                 Skript-PDFs, vom Skript-Repository automatisch aktualisi
 .github/workflows/      Worker-Deploy, Notfallzugang
 ```
 
-Nach Änderungen in `seiten/` oder `werkzeuge/bauen.py`: `python3 werkzeuge/bauen.py`. Lokal ansehen mit `python3 -m http.server` im Wurzelverzeichnis. Ausführliche Arbeitsregeln (Inhalt, Gestaltung, Formate, Abläufe) stehen in [CLAUDE.md](CLAUDE.md).
+Nach Änderungen in `seiten/` oder `werkzeuge/bauen.py`: `python3 werkzeuge/bauen.py`. Lokal ansehen mit `python3 -m http.server` im Wurzelverzeichnis. Ausführliche Arbeitsregeln (Inhalt, Gestaltung, Formate, Abläufe) stehen in [CLAUDE.md](CLAUDE.md) (für andere KI-Agenten: [AGENTS.md](AGENTS.md)).
 
 Farbcode: Ort blau, Geschwindigkeit grün, Beschleunigung orange, Kraft rot, Drehgrössen violett.
 
