@@ -192,6 +192,40 @@ die Nummer `"M"` (Dateien `kM.*`), wird aber ohne «M.»-Präfix angezeigt.
 - Den Meta-Tag `GOOGLE_VERIFIZIERUNG` in `bauen.py` nicht entfernen
   (Bestätigung in der Google Search Console).
 
+## Versionsverlauf und Rückgängigmachen
+
+- Jede Änderung ist ein Commit auf `main`. Bei Pull Requests fasst die
+  Squash-Übernahme alles zu **einem** Commit mit dem Titel des Pull Requests
+  zusammen. Titel und Commit-Nachrichten deshalb auf Deutsch und so, dass
+  man später versteht, was geändert wurde.
+- Verlauf ansehen: auf GitHub «Commits» (Startseite des Repositorys) oder
+  der Verlauf einer einzelnen Datei («History»). Jeder frühere Stand der Seite lässt sich dort
+  ansehen.
+- Eine Änderung zurücknehmen:
+  - im übernommenen Pull Request auf **«Revert»** klicken: GitHub erstellt
+    einen Pull Request, der die Änderung rückgängig macht; er wird wie jeder
+    andere automatisch übernommen;
+  - oder dem KI-Agenten auftragen, z. B. «Nimm die Änderung ‹…› vom 18.12.
+    zurück». Der Agent sucht den Commit und verwendet `git revert <commit>`
+    (neuer Commit, der Verlauf bleibt erhalten), nie `git reset` oder
+    force-push.
+- Nichts wird endgültig gelöscht: Jeder frühere Stand bleibt im Verlauf
+  abrufbar.
+
+## Pull Requests und automatische Übernahme
+
+- Werkzeuge, die nur Pull Requests erstellen (z. B. Codex/ChatGPT), oder
+  Sitzungen, die nicht direkt pushen dürfen, öffnen einen Pull Request gegen
+  `main`. Der Workflow `.github/workflows/automerge.yml` übernimmt jeden
+  Pull Request aus einem Branch dieses Repositorys automatisch, sobald der
+  Build gelingt (Squash, Branch wird gelöscht), und stösst danach Release
+  (Pages, gegebenenfalls Worker) an. Das gilt unabhängig vom Werkzeug (Codex, Claude
+  oder von Hand).
+- Schlägt der Build fehl, bleibt der Pull Request offen; der Fehler steht
+  unter «Checks». Mit dem Label `nicht-mergen` bleibt ein Pull Request
+  bewusst offen (z. B. zum Durchsehen).
+- Pull Requests aus Forks werden nie automatisch übernommen.
+
 ## Lizenz
 
 Inhalte (Texte, Übungen, Formelsammlung, Abbildungen, Skript-PDFs) CC BY-NC-SA

@@ -26,3 +26,10 @@ Kurz das Wichtigste:
   hochgeladen; vorher Syntax prüfen.
 - Deutsch mit Schweizer Rechtschreibung, sachliche Texte, keine
   Alltagsanalogien.
+- Versionsverlauf: Jede Änderung ist ein Commit mit verständlichem deutschem
+  Titel. Zurücknehmen nur mit `git revert` bzw. dem «Revert»-Knopf im
+  übernommenen Pull Request, nie mit `git reset` oder force-push (Details im
+  Abschnitt «Versionsverlauf und Rückgängigmachen» der CLAUDE.md).
+
+Wechselt man das Werkzeug (z. B. von Codex zu Claude oder umgekehrt), gilt
+alles unverändert: Claude liest CLAUDE.md, andere Agenten diese Datei.
