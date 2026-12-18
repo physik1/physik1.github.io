@@ -1,21 +1,34 @@
 # Physik I
 
-Interaktive Simulationen zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik): **https://physik1.github.io**
+Interaktive Begleitseite zur Vorlesung Physik I (Klassische Mechanik und Thermodynamik): **https://physik1.github.io**
 
 Inoffizielles Lernangebot von Studierenden. Jede Simulation integriert die Bewegungsgleichungen live im Browser (Runge-Kutta 4. Ordnung bzw. symplektischer Leapfrog beim Keplerproblem) und vergleicht Messwerte mit den analytischen Ergebnissen.
+
+## Inhalt
+
+- Kapitel 1–7 und «Mathematische Werkzeuge» mit Text, Abbildungen, Simulationen, «Genauer erklärt»-Overlays, Verständnisfragen und Übungen
+- Formelsammlung mit Suche und Kapitelfilter
+- Skript als PDF, im Viewer (`skript.html`) und als Kapitel-PDFs, automatisch aktuell
+- Rückmeldung mit Markieren der Fehlerstelle (Website und Skript), Forum (Schreiben mit ETH-Login), freiwilliges Konto für den Lernfortschritt
 
 ## Aufbau
 
 ```
-seiten/<kapitel>.html   Inhalt der Kapitelseiten (ohne Kopf und Fuss)
-werkzeuge/bauen.py      erzeugt index.html und <kapitel>.html im Wurzelverzeichnis
+seiten/                 Inhalte: <kapitel>.html, index.html und Kurzformate
+                        (kernideen/, genauer/, uebungen/, zusammenfassung/, formeln.txt)
+werkzeuge/bauen.py      erzeugt alle Seiten im Wurzelverzeichnis
+werkzeuge/uebungen.py   setzt die Übungen ein
+werkzeuge/rueckmeldung-worker.js  Cloudflare Worker (Rückmeldung, Konto, Forum, Verwaltung)
 assets/style.css        Gestaltung (hell/dunkel, mobil)
-assets/sim.js           gemeinsame Bausteine: Leinwand, Regler, Diagramme, rk4, Schleife
+assets/main.js, sim.js  Seitenlogik, Bausteine der Simulationen
 assets/sims/<name>.js   eine Simulation pro Datei, eingebunden mit <div class="sim" data-sim="<name>">
-assets/katex/           KaTeX 0.16.11 (MIT-Lizenz) für die Formeln
+assets/abb/kN.js        gezeichnete Abbildungen je Kapitel
+assets/katex/, pdfjs/   KaTeX 0.16.11, PDF.js 4.10 (lokal)
+skript/                 Skript-PDFs, vom Skript-Repository automatisch aktualisiert
+.github/workflows/      Worker-Deploy, Notfallzugang
 ```
 
-Nach Änderungen in `seiten/` oder `werkzeuge/bauen.py`: `python3 werkzeuge/bauen.py`. Lokal ansehen mit `python3 -m http.server` im Wurzelverzeichnis.
+Nach Änderungen in `seiten/` oder `werkzeuge/bauen.py`: `python3 werkzeuge/bauen.py`. Lokal ansehen mit `python3 -m http.server` im Wurzelverzeichnis. Ausführliche Arbeitsregeln (Inhalt, Gestaltung, Formate, Abläufe) stehen in [CLAUDE.md](CLAUDE.md).
 
 Farbcode: Ort blau, Geschwindigkeit grün, Beschleunigung orange, Kraft rot, Drehgrössen violett.
 
