@@ -186,7 +186,7 @@ die Nummer `"M"` (Dateien `kM.*`), wird aber ohne «M.»-Präfix angezeigt.
   (Regeln gegen Titel, Admin-Namen, Personennamen), einmalige Freischaltung,
   Wortfilter und Meldungen.
 - **Verwaltung** (`verwaltung.html`, nicht indexiert): Statistik, Issues,
-  Admins (Einladung per Link, genau ein Hauptadmin, übertragbar), Forum,
+  Admins (Einladung per Link), Forum,
   **Sichtbarkeit** (Bereiche für Besucher ausblenden, optional nur mit
   ETH-Login; Admins sehen alles). Ausblenden ist kein Zugriffsschutz.
 - Den Meta-Tag `GOOGLE_VERIFIZIERUNG` in `bauen.py` nicht entfernen
