@@ -2277,9 +2277,9 @@ html.mk-website main a { cursor: default; }
 
 /* ---------- Skript-Viewer (skript.html, assets/skript.js) ---------- */
 .sv-haupt { background: var(--flaeche); min-height: calc(100vh - 52px); }
-.sv-leiste { position: sticky; top: 52px; z-index: 25; background: color-mix(in srgb, var(--papier) 88%, transparent);
+.sv-leiste { position: sticky; top: var(--sv-kopf, 52px); z-index: 25; background: color-mix(in srgb, var(--papier) 88%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--linie); font-family: var(--sans); }
-.sv-leiste-innen { padding: 8px 20px 8px 14px; display: flex; align-items: center; gap: 16px; }
+.sv-leiste-innen { padding: 6px 20px 6px 14px; display: flex; align-items: center; gap: 16px; }
 .sv-knopf { width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--text); display: inline-grid; place-items: center; cursor: pointer; }
 .sv-knopf:hover { background: var(--flaeche-2); }
 .sv-knopf svg { width: 19px; height: 19px; }
@@ -2336,6 +2336,16 @@ html.mk-skript .sv-blatt { cursor: crosshair; -webkit-touch-callout: none; -webk
 html.mk-skript .sv-blatt .textLayer { pointer-events: none; }
 html.mk-skript .sv-blatt::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--akzent) 35%, transparent); pointer-events: none; }
 body:has(.sv) .rm-knopf { bottom: 24px; }
+/* Kopfzeile weicht beim Lesen aus (assets/skript.js), Werkzeugleiste rückt nach oben */
+body:has(.sv) .kopf { transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+.sv-leiste, .sv-toc { transition: top .28s cubic-bezier(.2,.7,.2,1); }
+html.sv-kopf-weg body:has(.sv) .kopf { transform: translateY(-100%); }
+html.sv-kopf-weg .sv-leiste { top: 0; }
+@media (prefers-reduced-motion: reduce) { body:has(.sv) .kopf, .sv-leiste, .sv-toc { transition: none; } }
+:root[data-ruhig] body:has(.sv) .kopf, :root[data-ruhig] .sv-leiste, :root[data-ruhig] .sv-toc { transition: none; }
+.sv-vollbild[aria-pressed="true"] { background: var(--flaeche-2); }
+.sv-vollbild[hidden] { display: none; }
+html:fullscreen .sv-haupt { min-height: 100vh; }
 @media (max-width: 1099px) {
   .sv-toc { position: fixed; z-index: 40; top: var(--sv-oben, 105px); left: 0; bottom: 0; height: auto; width: min(340px, 88vw); box-shadow: 12px 0 40px rgba(0,0,0,.14); }
 }

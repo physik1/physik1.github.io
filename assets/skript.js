@@ -12,20 +12,34 @@ const zoomWert = sv.querySelector(".sv-zoomwert"), toc = sv.querySelector(".sv-t
 const ladeEl = sv.querySelector(".sv-laedt");
 const LUECKE = 16;
 
-let doc = null, n = 0, basisB = 595, basisH = 842, massstab = 1, passend = true;
+let doc = null, n = 0, basisB = 595, basisH = 842, massstab = 1, passend = "breite";   // passend: "breite", "seite" oder "" (freier Zoom)
 let labels = null, gliederung = [];
 const seiten = [];            // { el, canvas, text, task, gezeichnet (Massstab), inhalt (Promise textContent) }
 const dpr = () => Math.min(window.devicePixelRatio || 1, 2.5);
 
 // ---------- Aufbau ----------
-function passendMassstab() {
+function passendMassstab(art = passend || "breite") {
   const breite = seitenEl.clientWidth - (innerWidth < 700 ? 0 : 32);
-  return Math.max(0.4, Math.min(breite / basisB, 2.2));
+  const mb = Math.max(0.4, Math.min(breite / basisB, 2.2));
+  if (art !== "seite") return mb;
+  const hoehe = innerHeight - sv.querySelector(".sv-leiste").offsetHeight - 2 * LUECKE;
+  return Math.max(0.4, Math.min(hoehe / basisH, mb));
 }
+// Kopfzeile der Website: weicht beim Lesen nach oben aus (mehr Höhe für das Skript), kommt beim Zurückscrollen wieder.
+const kopfEl = document.querySelector(".kopf"), wurzel = document.documentElement;
+let kopfWeg = false;
+const kopfHoehe = () => (kopfWeg ? 0 : kopfEl?.offsetHeight || 0);
 // Oberkante unter Kopf und Werkzeugleiste (für die Seitenleiste)
 function obenSetzen() {
-  const o = (document.querySelector(".kopf")?.offsetHeight || 0) + sv.querySelector(".sv-leiste").offsetHeight;
-  document.documentElement.style.setProperty("--sv-oben", o + "px");
+  wurzel.style.setProperty("--sv-kopf", (kopfEl?.offsetHeight || 0) + "px");
+  wurzel.style.setProperty("--sv-oben", kopfHoehe() + sv.querySelector(".sv-leiste").offsetHeight + "px");
+}
+function kopfZeigen(zeigen) {
+  const weg = !zeigen || !!document.fullscreenElement;
+  if (weg === kopfWeg) return;
+  kopfWeg = weg;
+  wurzel.classList.toggle("sv-kopf-weg", weg);
+  obenSetzen();
 }
 obenSetzen();
 addEventListener("resize", obenSetzen);
@@ -33,7 +47,8 @@ function groesseSetzen() {
   seitenEl.style.setProperty("--scale-factor", massstab);
   seitenEl.style.setProperty("--sv-b", Math.floor(basisB * massstab) + "px");
   seitenEl.style.setProperty("--sv-h", Math.floor(basisH * massstab) + "px");
-  zoomWert.textContent = Math.round(massstab / (passendMassstab() || 1) * 100) + " %";
+  zoomWert.textContent = Math.round(massstab / (passendMassstab("breite") || 1) * 100) + " %";
+  zoomWert.title = passend === "breite" ? "Ganze Seite anzeigen" : "Auf Breite einpassen";
 }
 function seiteAnlegen(i) {
   const el = document.createElement("div");
@@ -90,20 +105,28 @@ const fern = new IntersectionObserver((es) => { for (const e of es) if (!e.isInt
 
 // ---------- Navigation ----------
 const seitenTop = (i) => seiten[i].el.getBoundingClientRect().top + scrollY;
-const versatz = () => (document.querySelector(".kopf")?.offsetHeight || 0) + sv.querySelector(".sv-leiste").offsetHeight + 12;
+const versatz = () => kopfHoehe() + sv.querySelector(".sv-leiste").offsetHeight + 12;
 function aktuelleSeite() {
   if (!n) return 1;
   const linie = scrollY + versatz() + innerHeight * 0.25 - seitenTop(0);
   const takt = n > 1 ? seitenTop(1) - seitenTop(0) : basisH * massstab + LUECKE;
   return Math.max(1, Math.min(n, Math.floor(linie / takt) + 1));
 }
+let selbst = 0;   // Zeitpunkt des letzten programmatischen Scrollens (Kopfzeile dann nicht umschalten)
 function gehe(nr, sanft = false) {
   nr = Math.max(1, Math.min(n, nr | 0));
+  if (nr > 1) kopfZeigen(false);
+  selbst = performance.now() + (sanft ? 900 : 150);
   scrollTo({ top: seitenTop(nr - 1) - versatz(), behavior: sanft ? "smooth" : "instant" });
   eingabe.value = nr;
 }
-let hashT = 0, zuletzt = 0;
+let hashT = 0, zuletzt = 0, letzteY = scrollY;
 addEventListener("scroll", () => {
+  const y = scrollY, dy = y - letzteY;
+  if (y < 40) { kopfZeigen(true); letzteY = y; }
+  else if (performance.now() < selbst) letzteY = y;
+  else if (dy > 12) { if (!kopfEl?.contains(document.activeElement) && !kopfEl?.querySelector('[aria-expanded="true"]')) kopfZeigen(false); letzteY = y; }
+  else if (dy < -40) { kopfZeigen(true); letzteY = y; }   // kleinere Bewegungen werden gesammelt
   const a = aktuelleSeite();
   if (a !== zuletzt) {
     zuletzt = a;
@@ -118,22 +141,84 @@ eingabe.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventD
 sv.querySelector(".sv-zurueck").addEventListener("click", () => gehe(aktuelleSeite() - 1));
 sv.querySelector(".sv-vor").addEventListener("click", () => gehe(aktuelleSeite() + 1));
 
-function zoomen(neu, passendModus = false) {
-  const a = aktuelleSeite(), top = seitenTop(a - 1), rel = (scrollY + versatz() - top) / (basisH * massstab);
-  passend = passendModus;
-  massstab = Math.max(0.4, Math.min(4, neu));
+// Zoom mit Ankerpunkt: der Punkt (cx, cy) im Fenster bleibt beim Vergrössern an derselben Stelle der Seite.
+// zeichnenJetzt = false: nur die Grösse anpassen (während einer Geste), neu gezeichnet wird erst danach.
+const spalte = sv.querySelector(".sv-spalte");
+function zoomen(neu, modus = "", anker = null, zeichnenJetzt = true) {
+  neu = Math.max(0.4, Math.min(4, neu));
+  passend = modus;
+  if (!n) { massstab = neu; groesseSetzen(); return; }
+  const cx = anker ? anker[0] : innerWidth / 2, cy = anker ? anker[1] : versatz();
+  const yDoc = scrollY + cy;
+  let i = aktuelleSeite() - 1;
+  if (anker) { for (let k = Math.max(0, i - 3); k < Math.min(n, i + 4); k++) if (seitenTop(k) <= yDoc) i = k; }
+  const r0 = seiten[i].el.getBoundingClientRect();
+  const relY = (yDoc - seitenTop(i)) / (basisH * massstab), relX = (cx - r0.left) / r0.width;
+  massstab = neu;
   groesseSetzen();
-  for (let i = 0; i < n; i++) { seiten[i].laeuft = 0; if (seiten[i].gezeichnet) seiten[i].gezeichnet = -1; }
-  scrollTo({ top: seitenTop(a - 1) + rel * basisH * massstab - versatz(), behavior: "instant" });
+  for (let k = 0; k < n; k++) { seiten[k].laeuft = 0; if (seiten[k].gezeichnet) seiten[k].gezeichnet = -1; }
+  selbst = performance.now() + 150;
+  scrollTo({ top: seitenTop(i) + relY * basisH * massstab - cy, behavior: "instant" });
+  const r1 = seiten[i].el.getBoundingClientRect();
+  spalte.scrollLeft += r1.left + relX * r1.width - cx;
+  if (zeichnenJetzt) neuZeichnen(); else { clearTimeout(zt); zt = setTimeout(neuZeichnen, 180); }
+}
+let zt = 0;
+function neuZeichnen() {
+  clearTimeout(zt);
+  const a = aktuelleSeite();
   // sichtbare Seiten sofort neu zeichnen, die übrigen beim Hineinscrollen
   for (let i = Math.max(0, a - 3); i < Math.min(n, a + 3); i++) zeichnen(i);
   for (const s of seiten) { nahe.unobserve(s.el); nahe.observe(s.el); }
 }
 sv.querySelector(".sv-kleiner").addEventListener("click", () => zoomen(massstab / 1.2));
 sv.querySelector(".sv-groesser").addEventListener("click", () => zoomen(massstab * 1.2));
-zoomWert.addEventListener("click", () => zoomen(passendMassstab(), true));
+// Klick auf die Prozentzahl: Seitenbreite ↔ ganze Seite
+zoomWert.addEventListener("click", () => { const art = passend === "breite" ? "seite" : "breite"; zoomen(passendMassstab(art), art); });
 let rt = 0;
-addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (passend && Math.abs(passendMassstab() - massstab) > 0.01) zoomen(passendMassstab(), true); else groesseSetzen(); }, 200); });
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (passend && Math.abs(passendMassstab() - massstab) > 0.01) zoomen(passendMassstab(), passend); else groesseSetzen(); }, 200); });
+
+// Ctrl/Cmd + Mausrad und Trackpad-Geste (Chrome, Firefox, Edge senden die Geste als wheel mit ctrlKey)
+const imViewer = (e) => e.target instanceof Element && !!e.target.closest(".sv-spalte, .sv-leiste");
+addEventListener("wheel", (e) => {
+  if (!(e.ctrlKey || e.metaKey) || !imViewer(e)) return;
+  e.preventDefault();
+  let d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+  // Mausrad: grobe Rasten (≈ 100 px) → feste Stufe; Trackpad: kleine Werte → stufenlos
+  const f = Math.abs(d) >= 50 && Number.isInteger(e.deltaY) ? (d > 0 ? 1 / 1.12 : 1.12) : Math.exp(-Math.max(-60, Math.min(60, d)) * 0.01);
+  zoomen(massstab * f, "", [e.clientX, e.clientY], false);
+}, { passive: false });
+// Safari (macOS): Zwei-Finger-Zoom als GestureEvent; auf Touch-Geräten bleibt das Zoomen des Browsers.
+if ("GestureEvent" in window && matchMedia("(pointer: fine)").matches) {
+  let start = 1;
+  const g = (e) => { if (!imViewer(e)) return false; e.preventDefault(); return true; };
+  addEventListener("gesturestart", (e) => { if (g(e)) start = massstab; }, { passive: false });
+  addEventListener("gesturechange", (e) => { if (g(e)) zoomen(start * e.scale, "", [e.clientX, e.clientY], false); }, { passive: false });
+  addEventListener("gestureend", (e) => { g(e); }, { passive: false });
+}
+// Tastatur: Ctrl/Cmd + Plus/Minus/0 zoomt das Skript statt der ganzen Website
+addEventListener("keydown", (e) => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || document.querySelector("dialog[open]")) return;
+  if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomen(massstab * 1.2); }
+  else if (e.key === "-") { e.preventDefault(); zoomen(massstab / 1.2); }
+  else if (e.key === "0") { e.preventDefault(); zoomen(passendMassstab("breite"), "breite"); }
+});
+
+// Vollbild: Browserleisten und Kopfzeile weg, nur Werkzeugleiste und Skript
+const vollKnopf = sv.querySelector(".sv-vollbild");
+if (vollKnopf) {
+  if (!document.fullscreenEnabled) vollKnopf.hidden = true;
+  vollKnopf.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else wurzel.requestFullscreen?.().catch(() => {});
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const an = !!document.fullscreenElement;
+    vollKnopf.setAttribute("aria-pressed", an); vollKnopf.setAttribute("aria-label", an ? "Vollbild beenden" : "Vollbild");
+    vollKnopf.title = an ? "Vollbild beenden" : "Vollbild";
+    kopfZeigen(!an && scrollY < 40);
+  });
+}
 
 // ---------- Inhaltsverzeichnis ----------
 async function zielSeite(dest) {
@@ -176,7 +261,7 @@ function tocUmschalten(an = toc.hidden) {
   toc.hidden = !an; tocKnopf.setAttribute("aria-expanded", String(an)); sv.classList.toggle("toc-offen", an);
   try { localStorage.setItem("p1-skript-inhalt", an ? "1" : "0"); } catch { /* egal */ }
   // Auf breiten Schirmen steht das Verzeichnis neben den Seiten: Seitenbreite neu einpassen
-  if (passend && n) requestAnimationFrame(() => { if (Math.abs(passendMassstab() - massstab) > 0.01) zoomen(passendMassstab(), true); });
+  if (passend && n) requestAnimationFrame(() => { if (Math.abs(passendMassstab() - massstab) > 0.01) zoomen(passendMassstab(), passend); });
   if (an) toc.querySelector("a.aktiv")?.scrollIntoView({ block: "center" });
 }
 tocKnopf.addEventListener("click", () => tocUmschalten());
