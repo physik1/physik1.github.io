@@ -176,7 +176,9 @@ die Nummer `"M"` (Dateien `kM.*`), wird aber ohne «M.»-Präfix angezeigt.
   Markiermodus über die Rückmeldeknöpfe; bis zu 8 Stellen pro Meldung. Im
   Skript-Viewer `skript.html` Text wählen oder einen Rahmen ziehen (Bildausschnitt
   wird im Issue eingebettet), Seite und Kapitel aus den PDF-Lesezeichen.
-  «Fehler im Skript melden» öffnet `skript.html#markieren`.
+  Ausserhalb des Viewers öffnet «Rückmeldung zum Skript» zuerst das Formular;
+  nach der Wahl von Kapitel/Unterkapitel öffnet «Stelle im Skript markieren»
+  `skript.html#markieren&abschnitt=3.2` genau dort (Entwurf bleibt erhalten).
 - **Konto** (freiwillig): ETH-Login (SWITCH edu-ID) als Hauptweg, Google als
   «Andere Anmeldung». Speichert Fortschritt und Einstellungen. Datenschutz:
   `datenschutz.html`.

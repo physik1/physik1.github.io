@@ -303,8 +303,8 @@ function knopf(karte) {
   if (!window.p1Rm && !window.p1SkriptRm) return false;
   if (karte.matches(".sk-rm-oeffnen")) {
     if (api.skript) return starten("skript");
-    location.href = "skript.html#markieren";
-    return true;
+    // ausserhalb des Skripts: zuerst das Formular (Kapitel wählen), das öffnet dann das Skript an dieser Stelle
+    return false;
   }
   if (api.skript) return starten("skript");
   if (ausgeschlossen() || !inhalt()) return false;

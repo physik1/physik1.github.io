@@ -213,9 +213,11 @@ SKRIPT_RUECKMELDUNG = (
     + "".join(f'<label><input type="radio" name="art" value="{a}"{" checked" if i == 0 else ""}><span>{t}</span></label>'
               for i, (a, t) in enumerate([("Fehler", "Fehler"), ("Unklar", "Unklar"), ("Vorschlag", "Vorschlag")]))
     + '</fieldset>'
-    + STELLE_BLOCK.format("Stelle im Skript markieren") +
-    '<div class="skrm-zwei"><label class="rm-feld"><span>Kapitel</span><select name="kapitel" required></select></label>'
+    + '<div class="skrm-zwei"><label class="rm-feld"><span>Kapitel</span><select name="kapitel" required></select></label>'
     '<label class="rm-feld"><span>Unterkapitel</span><select name="abschnitt"></select></label></div>'
+    # ausserhalb des Skript-Viewers: zuerst Kapitel wählen, dann öffnet «markieren» das Skript genau dort
+    '<p class="skrm-markier-hinweis">Zuerst Kapitel und, wenn möglich, Unterkapitel wählen. «Stelle im Skript markieren» öffnet das Skript dann genau dort.</p>'
+    + STELLE_BLOCK.format("Stelle im Skript markieren") +
     '<div class="skrm-zwei skrm-ort"><label class="rm-feld"><span>Seite im PDF <i>(falls bekannt)</i></span><input type="number" name="seite" min="1" max="999" inputmode="numeric" placeholder="z. B. 175"></label>'
     '<label class="rm-feld"><span>Genaue Stelle <i>(falls bekannt)</i></span><input type="text" name="stelle" maxlength="160" placeholder="z. B. Gleichung (6.30), Abbildung 6.11"></label></div>'
     '<label class="rm-feld"><span>Was ist falsch oder unklar?</span><textarea name="text" rows="6" maxlength="4000" required '

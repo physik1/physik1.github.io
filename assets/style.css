@@ -2321,6 +2321,8 @@ html.mk-website main a { cursor: default; }
 /* Vorschau der Titelseite, bis PDF.js die erste Seite gezeichnet hat */
 .sv-vorschau { width: min(calc(100% - 32px), 1309px); aspect-ratio: 595 / 842; margin: 0 auto; border-radius: 3px;
   background: #fff url(../skript/titelseite.jpg) center / 100% 100% no-repeat; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 22px rgba(0,0,0,.08); }
+.skrm-markier-hinweis { margin: -4px 0 10px; font: 13px/1.5 var(--sans); color: var(--text-3); }
+body:has(.sv) .skrm-markier-hinweis { display: none; }
 .sv-vorschau[hidden], .sv-ohne-vorschau .sv-vorschau { display: none; }
 html:not(.sv-ohne-vorschau) .sv-laedt:has(+ .sv-vorschau) { padding: 0 0 14px; font-size: 13.5px; color: var(--text-3); }
 .sv-blatt[data-seite="1"] { background: #fff url(../skript/titelseite.jpg) center / 100% 100% no-repeat; }

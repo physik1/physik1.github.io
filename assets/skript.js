@@ -116,11 +116,13 @@ function aktuelleSeite() {
   return Math.max(1, Math.min(n, Math.floor(linie / takt) + 1));
 }
 let selbst = 0;   // Zeitpunkt des letzten programmatischen Scrollens (Kopfzeile dann nicht umschalten)
-function gehe(nr, sanft = false) {
+// y: optional Höhe im PDF (Punkte von unten, wie in den Lesezeichen), sonst Seitenanfang
+function gehe(nr, sanft = false, y = null) {
   nr = Math.max(1, Math.min(n, nr | 0));
   if (nr > 1) kopfZeigen(false);
   selbst = performance.now() + (sanft ? 900 : 150);
-  scrollTo({ top: seitenTop(nr - 1) - versatz(), behavior: sanft ? "smooth" : "instant" });
+  const tief = y == null ? 0 : Math.max(0, (basisH - y) * massstab - 24);
+  scrollTo({ top: seitenTop(nr - 1) + tief - versatz(), behavior: sanft ? "smooth" : "instant" });
   eingabe.value = nr;
 }
 let hashT = 0, zuletzt = 0, letzteY = scrollY;
@@ -228,7 +230,8 @@ async function zielSeite(dest) {
   try {
     const d = typeof dest === "string" ? await doc.getDestination(dest) : dest;
     if (!d) return 0;
-    return (typeof d[0] === "number" ? d[0] : await doc.getPageIndex(d[0])) + 1;
+    const seite = (typeof d[0] === "number" ? d[0] : await doc.getPageIndex(d[0])) + 1;
+    return { seite, y: d[1]?.name === "XYZ" && typeof d[3] === "number" ? d[3] : null };
   } catch { return 0; }
 }
 async function inhaltLaden() {
@@ -237,9 +240,9 @@ async function inhaltLaden() {
   const zeilen = [];
   const lauf = async (liste, ebene) => {
     for (const o of liste) {
-      const seite = await zielSeite(o.dest);
+      const { seite, y } = (await zielSeite(o.dest)) || {};
       const m = /^([A-Z]|\d+)(\.\d+)*\s+/.exec(o.title);
-      zeilen.push({ titel: o.title, seite, ebene, nr: m ? m[0].trim() : "" });
+      zeilen.push({ titel: o.title, seite, y, ebene, nr: m ? m[0].trim() : "" });
       if (ebene < 1 && o.items?.length) await lauf(o.items, ebene + 1);
     }
   };
@@ -249,7 +252,7 @@ async function inhaltLaden() {
     `<li class="e${z.ebene}"><a href="#seite=${z.seite}" data-k="${k}"><span>${z.titel.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</span><i>${labels?.[z.seite - 1] || z.seite}</i></a></li>`).join("") + "</ol>";
   toc.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-k]"); if (!a) return;
-    e.preventDefault(); gehe(gliederung[+a.dataset.k].seite);
+    e.preventDefault(); const z = gliederung[+a.dataset.k]; gehe(z.seite, false, z.y);
     if (innerWidth < 1100) tocUmschalten(false);
   });
   tocMarkieren(aktuelleSeite());
@@ -454,12 +457,18 @@ async function laden() {
   await inhaltLaden();
   // Inhaltsverzeichnis beim Öffnen des Skripts immer zeigen (schmal als Schublade, die sich nach der Wahl eines Eintrags schliesst),
   // kurz verzögert, damit zuerst das Skript erscheint und das Inhaltsverzeichnis dann hereingleitet
-  if (!tocKnopf.hidden) setTimeout(() => { if (toc.hidden) { toc.classList.add("sv-toc-ein"); tocUmschalten(true); } }, 800);
   const h = location.hash;
-  const m = /seite=(\d+)/.exec(h);
-  if (m) gehe(+m[1]);
-  if (/markieren/.test(h)) {
-    history.replaceState(null, "", location.pathname + (m ? "#seite=" + m[1] : ""));
+  const mark = /markieren/.test(h);
+  // auf schmalen Bildschirmen im Markiermodus nicht, sonst verdeckt die Schublade die Stelle
+  if (!tocKnopf.hidden && !(mark && innerWidth < 1100)) setTimeout(() => { if (toc.hidden) { toc.classList.add("sv-toc-ein"); tocUmschalten(true); } }, 800);
+  let m = /seite=(\d+)/.exec(h)?.[1];
+  // #abschnitt=3.2 (bzw. 3, A): Anfang dieses Kapitels/Abschnitts laut Lesezeichen des PDFs
+  const ab = /abschnitt=([\w.]+)/.exec(h)?.[1];
+  const ziel = !m && ab ? gliederung.find((z) => z.nr === decodeURIComponent(ab)) : null;
+  if (ziel) { m = ziel.seite; gehe(ziel.seite, false, ziel.y); }
+  else if (m) gehe(+m);
+  if (mark) {
+    history.replaceState(null, "", location.pathname + (m ? "#seite=" + m : ""));
     setTimeout(() => window.p1Markieren?.starten("skript"), 300);
   }
 }

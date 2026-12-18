@@ -835,7 +835,8 @@ function stellenFeld(dlg, name, neuMarkieren) {
     stellen = window.p1Markieren?.liste(name) || [];
     zeigen();
   });
-  knopf.addEventListener("click", () => { dlg.close(); neuMarkieren(); });
+  // neuMarkieren() === false: Dialog bleibt offen (z. B. noch kein Kapitel gewählt)
+  knopf.addEventListener("click", () => { if (neuMarkieren() !== false) dlg.close(); });
   return {
     setzen(l) { stellen = l ? [...l] : []; zeigen(); },
     daten() {
@@ -944,10 +945,31 @@ function stellenFeld(dlg, name, neuMarkieren) {
     }));
     kap.addEventListener("change", abschnitteFuellen);
     // Im Skript-Viewer direkt markieren, sonst dorthin wechseln
+    // Entwurf über den Seitenwechsel ins Skript retten (sessionStorage), dort beim Öffnen des Formulars zurückholen
+    const ENTWURF = "p1-skrm-entwurf";
+    const entwurfSichern = () => {
+      try { sessionStorage.setItem(ENTWURF, JSON.stringify({ art: form.elements.art.value, kapitel: kap.value, abschnitt: ab.value,
+        seite: form.elements.seite.value, stelle: form.elements.stelle.value, text: form.elements.text.value })); } catch { /* egal */ }
+    };
+    const entwurfHolen = () => {
+      let e = null; try { e = JSON.parse(sessionStorage.getItem(ENTWURF)); sessionStorage.removeItem(ENTWURF); } catch { /* egal */ }
+      if (!e) return;
+      const r = [...form.querySelectorAll("input[name=art]")].find((x) => x.value === e.art); if (r) r.checked = true;
+      if (e.kapitel && gliederung.some((g) => g.nr === e.kapitel)) { kap.value = e.kapitel; abschnitteFuellen(); if ([...ab.options].some((o) => o.value === e.abschnitt)) ab.value = e.abschnitt; }
+      for (const n of ["seite", "stelle", "text"]) if (e[n] && !form.elements[n].value) form.elements[n].value = e[n];
+    };
+    // Im Skript-Viewer direkt markieren; sonst das Skript beim gewählten Kapitel bzw. Unterkapitel im Markiermodus öffnen
     const feld = stellenFeld(dlg, "skript", () => {
-      if (window.p1Markieren?.skript) window.p1Markieren.starten("skript");
-      else location.href = "skript.html#markieren";
+      if (window.p1Markieren?.skript) return window.p1Markieren.starten("skript");
+      const nr = ab.value.split(" ")[0] || kap.value;
+      if (!nr) {
+        status.textContent = "Bitte zuerst das Kapitel wählen, dann öffnet sich das Skript genau dort.";
+        status.className = "rm-status fehler"; kap.focus(); return false;
+      }
+      entwurfSichern();
+      location.href = "skript.html#markieren&abschnitt=" + encodeURIComponent(nr);
     });
+    kap.addEventListener("change", () => { if (status.classList.contains("fehler")) { status.textContent = ""; status.className = "rm-status"; } });
     const oeffnen = async (stellen) => {
       stellen = stellen || window.p1Markieren?.liste("skript") || [];
       const stelle = stellen[0] || null;
@@ -955,6 +977,7 @@ function stellenFeld(dlg, name, neuMarkieren) {
       feld.setzen(stellen);
       dialogOeffnen(dlg);
       await laden();
+      entwurfHolen();
       if (stelle) {
         const f = form.querySelector('input[name=art][value="Fehler"]'); if (f && !form.elements.text.value.trim()) f.checked = true;
         const seiten = [...new Set(stellen.map((x) => x.seite).filter(Boolean))];
