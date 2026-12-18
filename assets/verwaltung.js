@@ -269,6 +269,7 @@ async function adminsLaden() {
       <span class="va-name">${esc(a.name || a.notiz || "Noch kein Name")} <span class="fo-rolle">${esc(a.rolle || "Admin")}</span>${a.ich ? ' <span class="vi-label">du</span>' : ""}<small>seit ${tag(a.erstellt)} · zuletzt aktiv ${tag(a.zuletzt)}</small></span>
       <span class="va-knoepfe">${a.ich || schluessel ? `<button type="button" class="knopf leise va-bearbeiten" data-sub="${esc(a.sub)}" data-name="${esc(a.name || a.notiz || "")}" data-rolle="${esc(a.rolle || "Admin")}">Bearbeiten</button>` : ""}
       ${a.ich && !a.haupt && (admins.length > 1 || schluessel) ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Eigene Rechte abgeben</button>` : ""}
+      ${!a.ich && !a.haupt && schluessel ? `<button type="button" class="knopf leise va-haupt" data-sub="${esc(a.sub)}">Zum Hauptadmin machen</button>` : ""}
       ${!a.ich && !a.haupt && schluessel ? `<button type="button" class="knopf leise va-entziehen" data-sub="${esc(a.sub)}">Rechte entziehen</button>` : ""}</span></li>`).join("")}</ol>`
       : '<p class="vw-leer">Noch kein Konto mit Verwaltungsrechten. Melde dich auf diesem Gerät mit Google an; weil der Verwaltungsschlüssel hier gespeichert ist, erhält dein Konto die Rechte automatisch.</p>')
       + '<p class="vw-notiz">Gespeichert ist nur eine anonyme Kennung. Name und Rolle gelten überall auf der Website, auch im Forum. Alle Admins können neue Admins einladen und die eigenen Rechte abgeben. Name und Rolle ändert jeder Admin selbst (hier oder direkt im Forum). Wer die Rechte abgibt, schreibt danach unter einem Zufallsnamen.</p>')}
@@ -294,6 +295,12 @@ async function adminsLaden() {
     if (b.dataset.sicher !== "1") { b.dataset.sicher = "1"; b.textContent = "Wirklich? Nochmals klicken"; return; }
     const r3 = await api("/admin/entziehen", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
     if (r3 && !r3.ok) { const j = await r3.json().catch(() => ({})); alertText(j.fehler || "Nicht möglich."); }
+    adminsLaden();
+  }));
+  box.querySelectorAll(".va-haupt").forEach((b) => b.addEventListener("click", async () => {
+    if (b.dataset.sicher !== "1") { b.dataset.sicher = "1"; b.textContent = "Rolle wirklich übertragen? Nochmals klicken"; return; }
+    const r4 = await api("/admin/hauptuebertragen", { method: "POST", body: JSON.stringify({ sub: b.dataset.sub }), headers: { "Content-Type": "text/plain" } }).catch(() => null);
+    if (r4 && !r4.ok) { const j = await r4.json().catch(() => ({})); alertText(j.fehler || "Nicht möglich."); }
     adminsLaden();
   }));
   // Ein Formular: Name und Rolle gelten überall (Verwaltung und Forum)
