@@ -13,7 +13,7 @@
 //   GET /ich               Anmeldestatus (admin ja/nein)
 //   POST /admin/beanspruchen  angemeldetes Konto mit Verwaltungsschlüssel zum Admin machen
 //   GET /admin/statistik?tage=N, GET /admin/issues   nur für Admins
-//   GET /admin/admins, POST /admin/einladung {notiz}, POST /admin/entziehen {sub}, POST /admin/hauptuebertragen {sub}   Admins verwalten
+//   GET /admin/admins, POST /admin/einladung {notiz}, POST /admin/entziehen {sub}   Admins verwalten
 //   POST /admin/issue {quelle, nr, aktion: schliessen|oeffnen|loeschen}   Rückmeldung bearbeiten
 //   GET /forum, GET /forum/b/ID          Forum lesen (öffentlich)
 //   POST /forum/b, /forum/b/ID/antwort   schreiben (angemeldet, Pseudonym, Vorprüfung, Bremse)
@@ -90,7 +90,7 @@ async function schema(db) {
   await db.prepare("CREATE TABLE IF NOT EXISTS notfall (hash TEXT PRIMARY KEY, sub TEXT, ablauf INTEGER)").run();
   await db.prepare("CREATE TABLE IF NOT EXISTS eduid_schluessel (id INTEGER PRIMARY KEY, privat TEXT, oeffentlich TEXT, erstellt INTEGER)").run();
   await db.prepare("CREATE TABLE IF NOT EXISTS eduid_anfragen (state TEXT PRIMARY KEY, verifier TEXT, nonce TEXT, zurueck TEXT, ablauf INTEGER)").run();
-  // Hauptadmin: gibt es keinen, wird das älteste Admin-Konto dazu (einmalige Umstellung)
+  // Feld haupt: gibt es kein markiertes Konto, wird das älteste Admin-Konto markiert (einmalige Umstellung)
   const h = await db.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE haupt = 1 AND admin = 1").first();
   if (!h?.n) await db.prepare("UPDATE nutzer SET haupt = 1 WHERE sub = (SELECT sub FROM nutzer WHERE admin = 1 ORDER BY erstellt LIMIT 1)").run();
   schemaBereit = true;
@@ -120,8 +120,8 @@ async function jwtPruefen(token, schluesselHolen) {
   if (!(daten.exp * 1000 > Date.now())) throw new Error("abgelaufen");
   return daten;
 }
-// Notfallzugang über GitHub: nur ein von Martins GitHub-Konto gestarteter Workflow im Website-Repo
-// (GitHub-OIDC-Token, kein gespeichertes Geheimnis) kann ein Konto zum Hauptadmin machen.
+// Notfallzugang über GitHub: nur ein vom Inhaber des Repositorys gestarteter Workflow im Website-Repo
+// (GitHub-OIDC-Token, kein gespeichertes Geheimnis) kann einem Konto Verwaltungsrechte geben.
 const NOTFALL = { aud: "physik1-notfall", repository_id: "1491855810", actor_id: "208366142" };
 async function githubPruefen(token) {
   const d = await jwtPruefen(token, async () => (await fetch("https://token.actions.githubusercontent.com/.well-known/jwks")).json());
@@ -452,7 +452,7 @@ function personenname(p) {
   if (w.length < 2) return false;
   const vor = w.some((x) => VORNAMEN.has(x)), nach = w.some((x) => NACHNAMEN.has(x));
   const initiale = p.split(/[\s._-]+/).some((x) => /^[A-Za-zÄÖÜäöü]$/.test(x));
-  // Vorname + Nachname, Vorname + Initiale, Initiale + Nachname, zwei Vornamen (einer kann Nachname sein, z. B. «Martin»)
+  // Vorname + Nachname, Vorname + Initiale, Initiale + Nachname, zwei Vornamen (einer kann Nachname sein, z. B. «Thomas»)
   return (vor && nach) || (vor && initiale) || (nach && initiale) || w.filter((x) => VORNAMEN.has(x)).length >= 2;
 }
 function nameRegelwidrig(roh, admin = false) {
@@ -1033,7 +1033,7 @@ export default {
           return antwort(200, { ok: true, daten: {}, admin: !!nutzer.admin }, cors);
         }
         if (req.method === "DELETE" && pfad === "/konto") {
-      if (nutzer.admin) return antwort(409, { ok: false, fehler: nutzer.haupt ? "Als Hauptadmin zuerst die Hauptadmin-Rolle an einen anderen Admin übertragen und dann die Admin-Rechte abgeben (Verwaltung → Admins). Danach lässt sich das Konto löschen." : "Als Admin zuerst die Admin-Rechte abgeben (Verwaltung → Admins), dann lässt sich das Konto löschen." }, cors);
+      if (nutzer.admin) return antwort(409, { ok: false, fehler: nutzer.haupt ? "Dieses Konto kann nicht gelöscht werden." : "Als Admin zuerst die Admin-Rechte abgeben (Verwaltung → Admins), dann lässt sich das Konto löschen." }, cors);
           await env.DB.batch([
             env.DB.prepare("DELETE FROM fortschritt WHERE sub = ?").bind(nutzer.sub),
             env.DB.prepare("DELETE FROM einstellungen WHERE sub = ?").bind(nutzer.sub),
@@ -1088,7 +1088,7 @@ export default {
         const st = [
           env.DB.prepare("DELETE FROM notfall WHERE hash = ?").bind(await sha256(code)),
           env.DB.prepare("UPDATE nutzer SET haupt = 0 WHERE sub != ?").bind(n.sub),
-          env.DB.prepare("UPDATE nutzer SET admin = 1, haupt = 1, forum_ok = 1, notiz = COALESCE(notiz, 'Hauptadmin') WHERE sub = ?").bind(n.sub),
+          env.DB.prepare("UPDATE nutzer SET admin = 1, haupt = 1, forum_ok = 1, notiz = COALESCE(notiz, 'Admin') WHERE sub = ?").bind(n.sub),
         ];
         if (d.alle_entfernen === true || d.alle_entfernen === "true") st.push(
           env.DB.prepare("UPDATE nutzer SET admin = 0, rolle = NULL WHERE sub != ? AND admin = 1").bind(n.sub),
@@ -1162,8 +1162,8 @@ export default {
           const d = await req.json().catch(() => ({}));
           const ziel = kurz(d.sub, 64), schluessel = await schluesselOk(req) || !!nutzer?.haupt;
           const zh = await env.DB.prepare("SELECT haupt FROM nutzer WHERE sub = ?").bind(ziel).first();
-          if (zh?.haupt) return antwort(403, { ok: false, fehler: ziel === nutzer?.sub ? "Zuerst die Hauptadmin-Rolle an einen anderen Admin übertragen, dann lassen sich die eigenen Rechte abgeben." : "Dem Hauptadmin lassen sich die Rechte nicht entziehen. Er kann die Rolle selbst übertragen (oder über den Notfallzugang auf GitHub)." }, cors);
-          if (ziel !== nutzer?.sub && !schluessel) return antwort(403, { ok: false, fehler: "Anderen Admins kann nur der Hauptadmin die Rechte entziehen." }, cors);
+          if (zh?.haupt) return antwort(403, { ok: false, fehler: ziel === nutzer?.sub ? "Die Rechte dieses Kontos lassen sich hier nicht abgeben." : "Diesem Konto lassen sich die Rechte nicht entziehen." }, cors);
+          if (ziel !== nutzer?.sub && !schluessel) return antwort(403, { ok: false, fehler: "Die Rechte anderer Admins lassen sich mit diesem Konto nicht entziehen." }, cors);
           const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM nutzer WHERE admin = 1").first();
           if ((n?.n || 0) <= 1 && !schluessel) return antwort(409, { ok: false, fehler: "Mindestens ein Admin muss bleiben" }, cors);
           await env.DB.batch([
@@ -1174,11 +1174,11 @@ export default {
           await pseudonym(env, { sub: ziel }, true);
           return antwort(200, { ok: true }, cors);
         }
-        // Hauptadmin-Rolle übertragen: nur der Hauptadmin selbst (oder der Verwaltungsschlüssel).
-        // Es gibt danach immer genau einen Hauptadmin.
+        // Markierung haupt übertragen: nur das markierte Konto selbst (oder der Verwaltungsschlüssel).
+        // Danach ist immer genau ein Konto markiert.
         if (pfad === "/admin/hauptuebertragen" && req.method === "POST") {
           const d = await req.json().catch(() => ({}));
-          if (!nutzer?.haupt && !(await schluesselOk(req))) return antwort(403, { ok: false, fehler: "Nur der Hauptadmin kann die Rolle übertragen." }, cors);
+          if (!nutzer?.haupt && !(await schluesselOk(req))) return antwort(403, { ok: false, fehler: "Nicht möglich." }, cors);
           const ziel = kurz(d.sub, 64);
           const z = await env.DB.prepare("SELECT sub, haupt FROM nutzer WHERE sub = ? AND admin = 1").bind(ziel).first();
           if (!z) return antwort(404, { ok: false, fehler: "Admin nicht gefunden" }, cors);
@@ -1192,9 +1192,9 @@ export default {
         if (pfad === "/admin/forumname" && req.method === "POST") {
           const d = await req.json().catch(() => ({}));
           const zielSub = d.sub ? kurz(d.sub, 64) : nutzer?.sub;
-          // Jeder Admin ändert den eigenen Namen und die Rolle; der Hauptadmin (oder Schlüssel) auch die der anderen
+          // Jeder Admin ändert den eigenen Namen und die Rolle; das markierte Konto (oder der Schlüssel) auch die der anderen
           const darf = (await schluesselOk(req)) || nutzer?.haupt || (nutzer?.admin && zielSub === nutzer.sub);
-          if (!darf) return antwort(403, { ok: false, fehler: "Name und Rolle legt der Hauptadmin fest." }, cors);
+          if (!darf) return antwort(403, { ok: false, fehler: "Name und Rolle der anderen Admins lassen sich mit diesem Konto nicht ändern." }, cors);
           const z = await env.DB.prepare("SELECT sub FROM nutzer WHERE sub = ? AND admin = 1").bind(zielSub).first();
           if (!z) return antwort(404, { ok: false, fehler: "Admin nicht gefunden" }, cors);
           const fehler = await adminNameSetzen(env, z.sub, d.name, d.rolle);

@@ -1960,7 +1960,7 @@ body:has(.fo) .rm-knopf { display: none; }
 .fo-meta > span:has(.fo-rolle) { display: inline-flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
 .fo-meta .fo-verifiziert { margin: 0 0 0 3px; }
 .fo-meta .fo-rolle { margin-left: 5px; vertical-align: 0; }
-/* Verwaltung: Hauptadmin, Notfallzugang */
+/* Verwaltung: Notfallzugang */
 .vi-haupt { background: var(--akzent) !important; color: #fff !important; }
 .vw-notfall { margin-top: 14px; border-top: 1px solid var(--linie); padding-top: 12px; }
 .vw-notfall summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text-2); }
@@ -1978,7 +1978,7 @@ body:has(.fo) .rm-knopf { display: none; }
 .fo-freigeben { color: var(--richtig) !important; }
 .fo-ich b:has(.fo-rolle) { display: inline-flex; align-items: center; white-space: nowrap; }
 .fo-ich b .fo-rolle { margin-left: 5px; }
-/* Kopf immer deckend (Martin: kein Durchschimmern) */
+/* Kopf immer deckend (kein Durchschimmern) */
 .kopf { background: var(--papier) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .vw-admliste li > .va-bearbeiten-form { flex: 1 1 100%; width: 100%; display: grid; gap: 16px; padding-bottom: 6px; }
 /* Logo: Apfel mit Newton-Pendel */
@@ -2171,18 +2171,18 @@ a.sperr-link { color: inherit; cursor: text; text-decoration: none; }
 .vw-sicht-gruppe { border-top: 1px solid var(--linie); padding: 12px 0 4px; }
 .vw-sicht-gruppe:first-of-type { border-top: 0; }
 .vs-hinweis { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--linie); }
-/* Schalter etwas kürzer (Martin 16.12.) */
+/* Schalter etwas kürzer */
 .vw-sicht-zeile input { width: 56px; }
 .vw-sicht-zeile input::after { width: 34px; }
 .vw-sicht-zeile input:checked::after { transform: translateX(16px); }
 .vw-sicht-zeile input:active::after { width: 39px; }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(11px); }
 .vs-feld[hidden] { display: none; }
-/* Spur wieder länger, Knopf bleibt (Martin 16.12.) */
+/* Spur wieder länger, Knopf bleibt */
 .vw-sicht-zeile input { width: 63px; }
 .vw-sicht-zeile input:checked::after { transform: translateX(23px); }
 .vw-sicht-zeile input:checked:active::after { transform: translateX(18px); }
-/* Knopf einen halben Millimeter länger (Martin 16.12.) */
+/* Knopf einen halben Millimeter länger */
 .vw-sicht-zeile input::after { width: 37px; }
 .vw-sicht-zeile input:checked::after { transform: translateX(20px); }
 .vw-sicht-zeile input:active::after { width: 42px; }

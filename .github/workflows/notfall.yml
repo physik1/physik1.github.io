@@ -1,5 +1,5 @@
-# Notfallzugang zur Verwaltung: macht das Konto, das auf der Verwaltungsseite den Code
-# angefordert hat, zum Hauptadmin. Wirkt nur, wenn der Inhaber des Repositorys den
+# Notfallzugang zur Verwaltung: gibt dem Konto, das auf der Verwaltungsseite den Code
+# angefordert hat, die Verwaltungsrechte. Wirkt nur, wenn der Inhaber des Repositorys den
 # Workflow selbst startet (geprüft über das GitHub-OIDC-Token, kein gespeichertes Geheimnis).
 name: Notfallzugang
 on:
@@ -19,7 +19,7 @@ jobs:
   notfall:
     runs-on: ubuntu-latest
     steps:
-      - name: Hauptadmin setzen
+      - name: Verwaltungsrechte setzen
         env:
           CODE: ${{ inputs.code }}
           ALLE: ${{ inputs.alle_entfernen }}
@@ -31,7 +31,7 @@ jobs:
             -H "Authorization: Bearer $TOKEN" --data "$BODY")
           echo "$ANTWORT"
           if [ "$(echo "$ANTWORT" | jq -r .ok)" = "true" ]; then
-            echo "### Erledigt: Das Konto ist jetzt Hauptadmin. Verwaltungsseite neu laden." >> "$GITHUB_STEP_SUMMARY"
+            echo "### Erledigt: Das Konto hat jetzt Verwaltungsrechte. Verwaltungsseite neu laden." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "### Fehlgeschlagen: $(echo "$ANTWORT" | jq -r .fehler)" >> "$GITHUB_STEP_SUMMARY"
             exit 1
