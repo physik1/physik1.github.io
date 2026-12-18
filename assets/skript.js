@@ -19,9 +19,16 @@ const dpr = () => Math.min(window.devicePixelRatio || 1, 2.5);
 
 // ---------- Aufbau ----------
 function passendMassstab() {
-  const breite = seitenEl.clientWidth - (innerWidth < 700 ? 16 : 48);
+  const breite = seitenEl.clientWidth - (innerWidth < 700 ? 0 : 32);
   return Math.max(0.4, Math.min(breite / basisB, 2.2));
 }
+// Oberkante unter Kopf und Werkzeugleiste (für die Seitenleiste)
+function obenSetzen() {
+  const o = (document.querySelector(".kopf")?.offsetHeight || 0) + sv.querySelector(".sv-leiste").offsetHeight;
+  document.documentElement.style.setProperty("--sv-oben", o + "px");
+}
+obenSetzen();
+addEventListener("resize", obenSetzen);
 function groesseSetzen() {
   seitenEl.style.setProperty("--scale-factor", massstab);
   seitenEl.style.setProperty("--sv-b", Math.floor(basisB * massstab) + "px");

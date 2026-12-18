@@ -2279,7 +2279,7 @@ html.mk-website main a { cursor: default; }
 .sv-haupt { background: var(--flaeche); min-height: calc(100vh - 52px); }
 .sv-leiste { position: sticky; top: 52px; z-index: 25; background: color-mix(in srgb, var(--papier) 88%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--linie); font-family: var(--sans); }
-.sv-leiste-innen { max-width: 1400px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 16px; }
+.sv-leiste-innen { padding: 8px 20px 8px 14px; display: flex; align-items: center; gap: 16px; }
 .sv-knopf { width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--text); display: inline-grid; place-items: center; cursor: pointer; }
 .sv-knopf:hover { background: var(--flaeche-2); }
 .sv-knopf svg { width: 19px; height: 19px; }
@@ -2297,9 +2297,10 @@ html.mk-website main a { cursor: default; }
 .sv-rechts .knopf svg { width: 18px; height: 18px; }
 .sv-kurz { display: none; }
 @media (max-width: 760px) { .sv-kurz { display: inline; } }
-.sv-rumpf { max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-start; gap: 24px; padding: 0 20px; }
-.sv-toc { position: sticky; top: 112px; flex: none; width: 300px; max-height: calc(100vh - 132px); overflow: auto; margin-top: 20px; padding: 14px 8px 14px 14px;
-  background: var(--papier); border-radius: 16px; box-shadow: 0 0 0 1px var(--linie); font-family: var(--sans); }
+.sv-rumpf { display: flex; align-items: flex-start; }
+/* Seitenleiste bündig am linken Rand, volle Höhe unter der Werkzeugleiste */
+.sv-toc { position: sticky; top: var(--sv-oben, 105px); flex: none; width: 320px; height: calc(100vh - var(--sv-oben, 105px)); overflow: auto; overscroll-behavior: contain;
+  margin: 0; padding: 18px 10px 24px 12px; box-sizing: border-box; background: var(--papier); border-right: 1px solid var(--linie); font-family: var(--sans); }
 .sv-toc[hidden] { display: none; }
 .sv-toc-titel { margin: 0 0 8px 6px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
 .sv-toc ol { list-style: none; margin: 0; padding: 0; }
@@ -2309,7 +2310,7 @@ html.mk-website main a { cursor: default; }
 .sv-toc li.e0 > a { font-weight: 600; margin-top: 6px; }
 .sv-toc li.e1 > a { padding-left: 20px; color: var(--text-2); }
 .sv-toc i { font-style: normal; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.sv-spalte { flex: 1; min-width: 0; padding: 18px 0 64px; overflow-x: auto; }
+.sv-spalte { flex: 1; min-width: 0; padding: 18px 20px 64px; overflow-x: auto; }
 .sv-tipp { max-width: 720px; margin: 0 auto 16px; text-align: center; font: 13.5px/1.5 var(--sans); color: var(--text-3); }
 .sv-laedt { text-align: center; font: 15px var(--sans); color: var(--text-2); padding: 80px 0; }
 .sv-laedt[hidden] { display: none; }
@@ -2336,7 +2337,7 @@ html.mk-skript .sv-blatt .textLayer { pointer-events: none; }
 html.mk-skript .sv-blatt::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--akzent) 35%, transparent); pointer-events: none; }
 body:has(.sv) .rm-knopf { bottom: 24px; }
 @media (max-width: 1099px) {
-  .sv-toc { position: fixed; z-index: 40; top: 112px; left: 12px; bottom: 12px; max-height: none; width: min(340px, calc(100vw - 24px)); margin: 0; box-shadow: 0 0 0 1px var(--linie), 0 20px 60px rgba(0,0,0,.25); }
+  .sv-toc { position: fixed; z-index: 40; top: var(--sv-oben, 105px); left: 0; bottom: 0; height: auto; width: min(340px, 88vw); box-shadow: 12px 0 40px rgba(0,0,0,.14); }
 }
 @media (max-width: 760px) {
   .sv-leiste-innen { padding: 6px 10px; gap: 6px; flex-wrap: nowrap; }
@@ -2346,9 +2347,8 @@ body:has(.sv) .rm-knopf { bottom: 24px; }
   .sv-seite { width: 48px; }
   .sv-rechts .knopf { padding: 9px 12px; font-size: 13.5px; }
   .sv-rechts .sv-laden { padding: 9px; }
-  .sv-rumpf { padding: 0 8px; }
+  .sv-spalte { padding-left: 8px; padding-right: 8px; }
   .sv-spalte { padding-top: 10px; }
   .sv-tipp { font-size: 12.5px; padding: 0 8px; }
   .sv-seiten { gap: 10px; }
-  .sv-toc { top: 104px; }
 }
