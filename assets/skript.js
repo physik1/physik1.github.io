@@ -440,8 +440,9 @@ async function laden() {
   ladeEl.hidden = true; sv.classList.add("bereit");
   for (const s of seiten) { nahe.observe(s.el); fern.observe(s.el); }
   await inhaltLaden();
-  let offen = false; try { offen = localStorage.getItem("p1-skript-inhalt") === "1"; } catch { /* egal */ }
-  if (offen && innerWidth >= 1100 && !tocKnopf.hidden) tocUmschalten(true);
+  // Inhaltsverzeichnis beim Öffnen des Skripts immer zeigen (schmal als Schublade, die sich nach der Wahl eines Eintrags schliesst),
+  // kurz verzögert, damit zuerst das Skript erscheint und das Inhaltsverzeichnis dann hereingleitet
+  if (!tocKnopf.hidden) setTimeout(() => { if (toc.hidden) { toc.classList.add("sv-toc-ein"); tocUmschalten(true); } }, 800);
   const h = location.hash;
   const m = /seite=(\d+)/.exec(h);
   if (m) gehe(+m[1]);

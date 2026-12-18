@@ -2302,6 +2302,10 @@ html.mk-website main a { cursor: default; }
 .sv-toc { position: sticky; top: var(--sv-oben, 105px); flex: none; width: 320px; height: calc(100vh - var(--sv-oben, 105px)); overflow: auto; overscroll-behavior: contain;
   margin: 0; padding: 18px 10px 24px 12px; box-sizing: border-box; background: var(--papier); border-right: 1px solid var(--linie); font-family: var(--sans); }
 .sv-toc[hidden] { display: none; }
+.sv-toc.sv-toc-ein { animation: sv-toc-ein .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes sv-toc-ein { from { transform: translateX(-28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sv-toc.sv-toc-ein { animation: none; } }
+:root[data-ruhig] .sv-toc.sv-toc-ein { animation: none; }
 .sv-toc-titel { margin: 0 0 8px 6px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
 .sv-toc ol { list-style: none; margin: 0; padding: 0; }
 .sv-toc a { display: flex; gap: 10px; justify-content: space-between; padding: 6px 8px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 13.5px; line-height: 1.35; }
