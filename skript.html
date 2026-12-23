@@ -17,10 +17,10 @@
 <script>/* Ausgeblendete Bereiche: Abfrage sofort starten, Inhalt bis zur Antwort verbergen (höchstens 1.5 s) */(function(){var d=document.documentElement,c=null,a=false,v=false;try{c=JSON.parse(localStorage.getItem("p1-sperre"));var k=JSON.parse(localStorage.getItem("p1-konto"));a=!!(k&&k.admin)||!!localStorage.getItem("p1-verwaltung");v=sessionStorage.getItem("p1-sperre-vorschau")=="1"}catch(x){}window.p1Sperre=fetch("https://rueckmeldung.physik1.workers.dev/sperre").then(function(r){return r.json()}).catch(function(){return null});if((!a||v)&&(!c||(c.bereiche&&c.bereiche.length))){d.setAttribute("data-sperre-warten","");setTimeout(function(){d.removeAttribute("data-sperre-warten")},1500)}})();</script>
 <script>(function(){var v=window.svVorab={};try{v.worker=new Worker("assets/pdfjs/pdf.worker.min.mjs",{type:"module"})}catch(e){}v.stand=fetch("skript/stand.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});v.pdf=v.stand.then(function(s){if(!s||!s.version||!window.caches)return null;return caches.open("p1-skript").then(function(c){return c.match("skript/Physik1_Skript.pdf?v="+s.version)}).then(function(r){return r?r.arrayBuffer():null})}).catch(function(){return null});if(/seite=/.test(location.hash))document.documentElement.classList.add("sv-ohne-vorschau")})();</script><link rel="modulepreload" href="assets/pdfjs/pdf.min.mjs"><link rel="preload" href="skript/titelseite.jpg" as="image">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=a094575c">
+<link rel="stylesheet" href="assets/style.css?v=602d837c">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
-<script type="module" src="assets/main.js?v=e1064f78"></script>
+<script type="module" src="assets/main.js?v=22600d14"></script>
 <script type="module" src="assets/statistik.js?v=b2a33403"></script>
 <script type="module" src="assets/konto.js?v=d03158c7"></script>
 <script type="module" src="assets/einstellungen.js?v=97199511"></script>

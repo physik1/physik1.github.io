@@ -38,8 +38,8 @@ def kap_marke(nr) -> str:
 
 
 def skript_pdf_link(nr) -> str:
-    """Link auf das passende Kapitel-PDF des Skripts (skript/kapitel/, vom Skript-Workflow erzeugt)."""
-    datei = f"kapitel-{nr}.pdf" if str(nr).isdigit() else "kapitel-a.pdf"
+    """Link auf das passende Kapitel- bzw. Anhang-PDF des Skripts (skript/kapitel/, vom Skript-Workflow erzeugt)."""
+    datei = f"kapitel-{nr}.pdf" if str(nr).isdigit() else "anhang-a.pdf"
     if not (WURZEL / "skript" / "kapitel" / datei).exists():
         return ""
     text = f"Skript-Kapitel {nr} als PDF" if str(nr).isdigit() else "Skript-Anhang A als PDF"

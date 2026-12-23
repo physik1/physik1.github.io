@@ -773,17 +773,21 @@ document.querySelectorAll("canvas[data-live]").forEach((cv) => {
   }
 }
 
-// ---------- Skript: einzelne Kapitel als PDF (skript/kapitel/kapitel.json) ----------
+// ---------- Skript: Inhaltsverzeichnis, Kapitel und Anhänge als PDF (skript/kapitel/kapitel.json) ----------
 {
   const box = document.querySelector(".sk-kapitel");
   if (box) fetch("skript/kapitel/kapitel.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((liste) => {
     if (!Array.isArray(liste) || !liste.length) return;
     const flach = (t) => t.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-    box.querySelector(".sk-kliste").innerHTML = liste.map((k) => {
-      const name = `Physik1_${k.nr === "A" ? "Anhang" : "Kapitel"}_${k.nr}_${flach(k.titel)}.pdf`;
+    box.querySelector(".sk-kliste").innerHTML = liste.map((k, i) => {
+      const anhang = k.art === "anhang";
+      const name = ["Physik1", k.nr && (anhang ? "Anhang" : "Kapitel"), k.nr, flach(k.titel)].filter(Boolean).join("_") + ".pdf";
+      // Zwischentitel, wo die Kapitel bzw. die Anhänge beginnen
+      const gruppe = k.nr && k.art !== liste[i - 1]?.art ? `<li class="sk-k-gruppe">${anhang ? "Anhang" : "Kapitel"}</li>` : "";
+      const marke = k.nr ? esc(k.nr) : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h.01M7 5h10M3 10h.01M7 10h10M3 15h.01M7 15h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
       const href = `skript/kapitel/${encodeURIComponent(k.datei)}?v=${encodeURIComponent(k.seiten + "-" + k.mb)}`;
-      return `<li><a href="${href}" download="${esc(name)}"><span class="sk-k-nr">${esc(k.nr)}</span><span class="sk-k-titel">${esc(k.titel)}</span>`
+      return `${gruppe}<li><a href="${href}" download="${esc(name)}"><span class="sk-k-nr">${marke}</span><span class="sk-k-titel">${esc(k.titel)}</span>`
         + `<span class="sk-k-meta">${k.seiten} S. · ${k.mb} MB</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9M6 9l4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`;
     }).join("");
     box.hidden = false;

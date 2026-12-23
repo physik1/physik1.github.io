@@ -1,5 +1,14 @@
 [
  {
+  "art": "inhalt",
+  "nr": "",
+  "titel": "Inhaltsverzeichnis",
+  "datei": "inhaltsverzeichnis.pdf",
+  "seiten": 6,
+  "mb": 0.2
+ },
+ {
+  "art": "kapitel",
   "nr": "1",
   "titel": "Einführung",
   "datei": "kapitel-1.pdf",
@@ -7,6 +16,7 @@
   "mb": 0.4
  },
  {
+  "art": "kapitel",
   "nr": "2",
   "titel": "Kinematik",
   "datei": "kapitel-2.pdf",
@@ -14,6 +24,7 @@
   "mb": 0.6
  },
  {
+  "art": "kapitel",
   "nr": "3",
   "titel": "Dynamik von Massenpunkten",
   "datei": "kapitel-3.pdf",
@@ -21,6 +32,7 @@
   "mb": 1.1
  },
  {
+  "art": "kapitel",
   "nr": "4",
   "titel": "Erhaltungsgrössen der Mechanik",
   "datei": "kapitel-4.pdf",
@@ -28,6 +40,7 @@
   "mb": 1.2
  },
  {
+  "art": "kapitel",
   "nr": "5",
   "titel": "Starre Körper",
   "datei": "kapitel-5.pdf",
@@ -35,6 +48,7 @@
   "mb": 1.1
  },
  {
+  "art": "kapitel",
   "nr": "6",
   "titel": "Schwingungen",
   "datei": "kapitel-6.pdf",
@@ -42,6 +56,7 @@
   "mb": 0.8
  },
  {
+  "art": "kapitel",
   "nr": "7",
   "titel": "Thermodynamik",
   "datei": "kapitel-7.pdf",
@@ -49,10 +64,43 @@
   "mb": 1.0
  },
  {
+  "art": "anhang",
   "nr": "A",
   "titel": "Mathematische Hilfsmittel",
-  "datei": "kapitel-a.pdf",
+  "datei": "anhang-a.pdf",
   "seiten": 43,
-  "mb": 0.8
+  "mb": 0.9
+ },
+ {
+  "art": "anhang",
+  "nr": "B",
+  "titel": "Übersicht der Vorlesungen",
+  "datei": "anhang-b.pdf",
+  "seiten": 3,
+  "mb": 0.1
+ },
+ {
+  "art": "anhang",
+  "nr": "C",
+  "titel": "Bezeichnungen in der Formelsammlung",
+  "datei": "anhang-c.pdf",
+  "seiten": 2,
+  "mb": 0.3
+ },
+ {
+  "art": "anhang",
+  "nr": "D",
+  "titel": "Lösungen der Verständnisfragen",
+  "datei": "anhang-d.pdf",
+  "seiten": 19,
+  "mb": 0.4
+ },
+ {
+  "art": "anhang",
+  "nr": "E",
+  "titel": "Notation und Symbole",
+  "datei": "anhang-e.pdf",
+  "seiten": 4,
+  "mb": 0.2
  }
 ]

@@ -115,7 +115,8 @@ assets/sperre.js               Sichtbarkeit von Bereichen
 assets/statistik.js            cookielose Nutzungsereignisse
 assets/fragen.json             Fragenindex (von bauen.py erzeugt)
 assets/katex/, fonts/          KaTeX 0.16.11, Schriften (lokal)
-skript/                        vom Skript-Workflow geschrieben: PDF, Kapitel-PDFs,
+skript/                        vom Skript-Workflow geschrieben: PDF, PDFs von
+                               Inhaltsverzeichnis, Kapiteln und Anhängen,
                                Titelseitenbild, stand.json, gliederung.json
 .github/workflows/worker.yml   lädt den Worker bei Änderungen hoch
 .github/workflows/notfall.yml  Notfallzugang zur Verwaltung
